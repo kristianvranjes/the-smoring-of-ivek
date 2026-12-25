@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>The Smoring of Ivek</title>
+<title>The Smoring of Ivek — v39 Christmas Update</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -388,7 +388,7 @@
 
     <div class="overlay show" id="ovStart">
       <img class="heroimg" src="assets/sprites/v31/portrait_ivek.png" alt="Ivek Jr. pixel-art portrait — brown messy hair, mustard shirt, chibi proportions" style="border-radius:14px;object-fit:contain;background:transparent" />
-      <span class="tag gold">15 FLOORS • 33 BOSSES • 6 SIDE PATHS • 32 FOODS • STACK EVERYTHING</span>
+      <span class="tag gold">🎄 CHRISTMAS UPDATE • 16 FLOORS • 34 BOSSES • 6 SIDE PATHS • 32 FOODS • STACK EVERYTHING</span>
       <h2 class="big">THE <span class="org">SMORING</span><br/>OF IVEK</h2>
       <p class="ovtext">One continuous 15-floor run with a different set of bosses every time. After some bosses a second way down opens: pay the price and take the sewer, the box, granny's house, space, the cathedral or hell. Everything you pick up stacks and shows on your character. Beat <b>Pasulj Filip</b> on Floor 9 and the run rolls on through the flooded Sava, the Formal Underworld and the Last Kafana — clear <b>Floor 12</b> there to unlock Pasulj Filip himself — then cross Stari Most, storm Kalemegdan and face <b>Veliki Gazda</b> at the Heavenly Table on Floor 15. Cards, pills and trinkets fill your pockets, and some strong items carry real downsides — read before you bite!</p>
       <button class="playbtn" id="playBtn" type="button">▶ PLAY</button>
@@ -398,6 +398,8 @@
         <input id="seedInput" type="text" inputmode="text" autocomplete="off" placeholder="Seed (blank = random)" style="font-family:inherit;font-size:13px;font-weight:700;color:#fff;background:var(--panel2);border:2px solid var(--line);border-radius:9px;padding:7px 10px;width:190px;text-align:center" />
         <button class="playbtn" id="seedBtn" type="button" style="font-size:15px;padding:7px 16px 4px;margin-top:0">▶ SEED RUN</button>
       </div>
+      <button class="playbtn" id="christmasBtn" type="button" style="background:#c1272e;color:#fff;font-size:19px;padding:9px 26px 6px">🎄 CHRISTMAS UPDATE — DEDA MRAZ</button>
+      <button class="playbtn" id="descentBtn" type="button" style="background:#3d2f58;color:#e8cf8a;font-size:19px;padding:9px 26px 6px">THE DESCENT: potezni odred</button>
       <button class="playbtn gold" id="dailyBtn" type="button" style="font-size:15px;padding:7px 16px 4px;margin-top:0">☀ DAILY RUN</button>
       <div class="bestline" id="dailyLine"></div>
       <div class="bestline" id="bestLine"></div>
@@ -447,8 +449,14 @@
           <div class="cstat">SPD ●●● · DMG ●●○</div>
 
         </button>
+        <button class="charcard" id="charBozicni" type="button">
+          <span class="cardwrap"><img src="assets/sprites/v39/portrait_bozicni.png" alt="Božićni Ivek — Santa hat, red Christmas shirt, cigarette" /></span>
+          <div class="cname">BOŽIĆNI IVEK</div>
+          <div class="cdesc">🎄 CHRISTMAS UPDATE. Santa hat, red shirt, cigarette. 3 hearts. Attack: DIM IZ CIGARETE — he blows smoke puffs. Passive BLAGDANSKI DUH: cleared rooms sometimes drop a gift pickup.</div>
+          <div class="cstat">SPD ●●○ · DMG ●●● · 🎁</div>
+        </button>
       </div>
-      <p class="ovtext">Tap a fighter to start the run. Keys <b>1</b> – <b>5</b> work too.</p>
+      <p class="ovtext">Tap a fighter to start the run. Keys <b>1</b> – <b>6</b> work too.</p>
     </div>
 
     <div class="overlay" id="ovSaves">
@@ -592,7 +600,7 @@ var SaveSys=(function(){
       if(raw.settings&&typeof raw.settings==='object'){ s.settings.muted=!!raw.settings.muted; s.settings.touchOn=!!raw.settings.touchOn; s.settings.wide=!!raw.settings.wide; }
       if(raw.run&&typeof raw.run==='object'&&raw.run.player&&typeof raw.run.player==='object'){
         s.run=raw.run;
-        s.run.floorIdx=Math.max(0,Math.min(14,Math.floor(+s.run.floorIdx||0)));
+        s.run.floorIdx=Math.max(0,Math.min(15,Math.floor(+s.run.floorIdx||0)));
         s.run.runSeed=(+s.run.runSeed||0)>>>0;
         var xh=s.run.player.xh; s.run.player.maxHp=(Array.isArray(xh)&&xh.length)?Math.max(0,+s.run.player.maxHp||0):Math.max(2,+s.run.player.maxHp||6);
         s.run.player.hp=Math.max(0,+s.run.player.hp||0);
@@ -1531,7 +1539,7 @@ function nextPoolItem(){ while(poolIdx<itemPool.length && (has(itemPool[poolIdx]
 /* ============ INPUT ============ */
 var keys={},mouse={x:W/2,y:100,down:false,seen:false};
 var joyVec={x:0,y:0},touchFiring=false,touchAim={x:0,y:0};
-document.addEventListener('keydown',function(e){var k=e.key.toLowerCase(); if(['arrowup','arrowdown','arrowleft','arrowright',' '].indexOf(k)>=0)e.preventDefault(); keys[k]=true; if(e.repeat)return; /* holding a key must not machine-gun bombs/actives */ if(state==='charselect'){ if(k==='1')pickChar('ivek'); else if(k==='2')pickChar('garfield'); else if(k==='3')pickChar('pivek'); else if(k==='4')pickChar('mafija'); else if(k==='5')pickChar('filip'); else if(k==='escape'){state='menu'; showOverlay('ovStart');} return; } document.body.classList.remove('touch'); /* keyboard/controller play hides the virtual gamepad */ if(k==='p'||k==='escape')togglePause(); if(k==='m')toggleMute(); if(k==='e')placeBomb(); if(k==='q')useActive(); if(k==='f')usePocket37();});
+document.addEventListener('keydown',function(e){var k=e.key.toLowerCase(); if(['arrowup','arrowdown','arrowleft','arrowright',' '].indexOf(k)>=0)e.preventDefault(); keys[k]=true; if(e.repeat)return; /* holding a key must not machine-gun bombs/actives */ if(state==='charselect'){ if(k==='1')pickChar('ivek'); else if(k==='2')pickChar('garfield'); else if(k==='3')pickChar('pivek'); else if(k==='4')pickChar('mafija'); else if(k==='5')pickChar('filip'); else if(k==='6')pickChar('bozicni'); else if(k==='escape'){state='menu'; showOverlay('ovStart');} return; } document.body.classList.remove('touch'); /* keyboard/controller play hides the virtual gamepad */ if(k==='p'||k==='escape')togglePause(); if(k==='m')toggleMute(); if(k==='e')placeBomb(); if(k==='q')useActive(); if(k==='f')usePocket37();});
 /* Long-press / right-click must never open a menu over the game (the "phone copies
    the buttons" glitch): swallow context menu, text selection and iOS gestures. */
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
@@ -1671,6 +1679,7 @@ function applyCharPortrait(){
   else if(CHAR==='pivek'){ img.src='assets/sprites/v31/portrait_pivek.png'; img.alt='Pivek'; img.style.display=''; cv.style.display='none'; }
   else if(CHAR==='mafija'){ img.src='assets/sprites/v31/portrait_mafija.png'; img.alt='Mafija'; img.style.display=''; cv.style.display='none'; }
   else if(CHAR==='garfield'){ img.src='assets/sprites/v31/portrait_garfield.png'; img.alt='PoznataNarancastaMacka'; img.style.display=''; cv.style.display='none'; }
+  else if(CHAR==='bozicni'){ img.src='assets/sprites/v39/portrait_bozicni.png'; img.alt='Božićni Ivek'; img.style.display=''; cv.style.display='none'; }
   else { img.src='assets/sprites/v31/portrait_ivek.png'; img.alt='Ivek'; img.style.display=''; cv.style.display='none'; }
 }
 function pickChar(c){
@@ -1869,7 +1878,7 @@ function updateHUD(){ hud37(); try{SaveSys.bankCoins();}catch(e){} if(typeof pai
   var hd6=el('hudLuck'); if(hd6)hd6.textContent=String(player.luck||0);
   var hd7=el('hudFormal'); if(hd7)hd7.textContent=Math.round(dc.devil*100)+'%';
   var hd8=el('hudLove'); if(hd8)hd8.textContent=Math.round(dc.angel*100)+'%';
-  var hpn=el('hudPName'); if(hpn)hpn.textContent=CHAR==='garfield'?'PoznataNarancastaMacka':CHAR==='pivek'?'PIVEK':CHAR==='mafija'?'MAFIJA':CHAR==='filip'?'FILIP':'IVEK';
+  var hpn=el('hudPName'); if(hpn)hpn.textContent=CHAR==='garfield'?'PoznataNarancastaMacka':CHAR==='pivek'?'PIVEK':CHAR==='mafija'?'MAFIJA':CHAR==='filip'?'FILIP':CHAR==='bozicni'?'BOŽIĆNI IVEK':'IVEK';
   var ap=el('activePanel'); if(ap){ ap.classList.toggle('show',state==='playing'||state==='paused');
     var abf=el('activeBarFill'); if(abf){ var pct=player.activeCd>0?Math.max(4,Math.round((1-player.activeCd/ACTIVE_ROOMS)*100)):100; abf.style.width=pct+'%'; abf.className=player.activeCd>0?'cool':''; } }
   var hs=el('hudSeed'); if(hs)hs.textContent='SEED '+formatSeed(runSeed);
@@ -2062,6 +2071,7 @@ function gameOver(){
   else if(CHAR==='garfield'){ oi.src='assets/sprites/v31/dead_garfield.png'; oi.style.display=''; oc.style.display='none'; }
   else if(CHAR==='pivek'){ oi.src='assets/sprites/v31/dead_pivek.png'; oi.style.display=''; oc.style.display='none'; }
   else if(CHAR==='mafija'){ oi.src='assets/sprites/v31/dead_mafija.png'; oi.style.display=''; oc.style.display='none'; }
+  else if(CHAR==='bozicni'){ oi.src='assets/sprites/v39/dead_bozicni.png'; oi.style.display=''; oc.style.display='none'; }
   else { oi.src='assets/sprites/v31/dead_ivek.png'; oi.style.display=''; oc.style.display='none'; }
   showOverlay('ovOver');
 }
@@ -2551,6 +2561,13 @@ function drawBuddies(){
 <script src="assets/data/v36.js"></script>
 <script src="assets/data/v37.js"></script>
 <script src="assets/data/v38.js"></script>
+<script src="assets/data/v39.js"></script>
+<script src="assets/data/christmas.js"></script>
+<script src="assets/data/mega.js"></script>
+<script src="assets/data/descent.js"></script>
+<link rel="stylesheet" href="assets/odred/odred.css">
+<script src="assets/data/odred-core.js"></script>
+<script src="assets/data/odred-ui.js"></script>
 <script>
 "use strict";
 /* ============ SPAWNING ============ */
