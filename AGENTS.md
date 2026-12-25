@@ -1,0 +1,91 @@
+# Upute za AI agente
+
+"The Smoring of Ivek" je pixel-art igra za preglednik u stilu Binding of Isaaca, s balkanskom tematikom. Čisti JavaScript i canvas: nema builda, npm-a ni servera. Pokreće se otvaranjem `The-Smoring-of-Ivek-v29/index.html`.
+
+S vlasnikom razgovaraj na hrvatskom.
+
+## Struktura
+
+| Putanja | Što je |
+| --- | --- |
+| `The-Smoring-of-Ivek-v29/` | **Jedini živi izvor igre.** Ime mape je povijesno, igra je odavno novija od v29. |
+| `The-Smoring-of-Ivek-v29/index.html` | HTML, CSS i jezgra glavne igre |
+| `The-Smoring-of-Ivek-v29/assets/data/` | Dodaci koji se učitavaju iz `index.html`, po verzijama |
+| `The-Smoring-of-Ivek-v29/assets/` (ostalo) | Slike i fontovi |
+| `alati-za-crtanje/` | Python skripte (Pillow) koje crtaju slike |
+| `testovi/` | Testovi u pravom pregledniku |
+| `Christmas-Update-v30/`, `The-Descent/` | Stari ZIP paketi. Arhiva: ne uređuj ih i ne uzimaj kod iz njih. |
+
+Ostale mape u korijenu na vlasnikovu računalu (probe, stari `index.v*.html`, ZIP-ovi) namjerno su izvan gita. Ne diraj ih. `.gitignore` propušta samo ono što je u njemu navedeno, pa novu mapu u korijenu moraš dopisati.
+
+## Kako je kod složen
+
+- Sve su skripte obične, bez modula, i dijele globalni prostor. Redoslijed `<script>` oznaka u `index.html` je bitan: neke se dodatne datoteke učitavaju prije kraja jezgre.
+- Redoslijed: `costumes34, v34, v35, v36, v37, v38, v39, christmas, mega, descent, odred-core, odred-ui`.
+- Dodaci dopunjuju jezgru na dva načina: jezgra zove njihove funkcije (sufiks je broj verzije, npr. `boss34`, `isTreas38`) ili dodatak omota postojeću funkciju (`var _update=update; update=function(dt){...}`). Prije promjene funkcije pretraži `index.html` i sve datoteke u `assets/data/`.
+- Za novi sadržaj prvo dopuni postojeću tablicu (npr. `ITEMDEF35` za predmete), a tek onda razmišljaj o novoj datoteci.
+
+### The Descent
+
+| Datoteka | Uloga |
+| --- | --- |
+| `odred-core.js` | Potezni mod: podaci (likovi, zgrade, poglavlja) i pravila borbe. Bez DOM-a, radi i u Nodeu. |
+| `odred-ui.js` | Sučelje, spremanje i tijek ekspedicije. `ODRED._t` služi samo testovima. |
+| `assets/odred/` | CSS i slike poteznog moda |
+| `descent.js`, `mega.js` | Stari Descent u stvarnom vremenu. Otvara se iz Priručnika. |
+
+Gumb na početnom ekranu otvara potezni mod. Novi lik ili zgrada traži podatke u `odred-core.js` i crtež u `art_odred.py`.
+
+## Spremljene igre
+
+Napredak je u `localStorage`: glavna igra `smoringSaveV1_<n>`, potezni Descent `smoringOdredV1`, stari Descent `smoringDescentMetaV1`. Ne preimenuj ključeve ni postojeće id-jeve. Novom polju daj zadanu vrijednost pri učitavanju, tako da stara igra i dalje radi.
+
+## Slike
+
+Pokreći iz korijena repozitorija. Potreban je Python s paketom Pillow.
+
+```
+python alati-za-crtanje/art38.py build The-Smoring-of-Ivek-v29
+python alati-za-crtanje/art38.py contact pregled.png
+python -P alati-za-crtanje/art_odred.py The-Smoring-of-Ivek-v29 pregled.png
+python -P alati-za-crtanje/art_bozicni.py The-Smoring-of-Ivek-v29 pregled.png
+```
+
+- `build` prepisuje slike u igri. Prvo pogledaj `contact` pregled, a nakon gradnje `git status`.
+- Slike mijenjaj kroz skriptu koja ih crta, inače će ih sljedeća gradnja pregaziti.
+- `art_odred.py` čita slike iz `assets/mega`, pa ide nakon `art_mega.py`. `art_bozicni.py` ispravlja Božićnog Iveka i ide nakon `art_christmas.py`.
+- Stil: mali pixel art, debeli tamni obrub, bez zaglađivanja. Glavni likovi su 44x48, bossovi 88x76. Lik mora biti okrenut u smjeru u kojem hoda.
+- `assets/deals/` sadrži vlasnikove portrete. Ne mijenjaj ih i ne šalji vanjskim servisima.
+
+## Testovi
+
+Potrebni su Node 22+ i Microsoft Edge. Ako je Edge drugdje, putanju zadaj varijablom okoline `EDGE`.
+
+```
+node testovi/preglednik.mjs testovi/glavna-igra.js     # glavna igra se učita i igra
+node testovi/preglednik.mjs testovi/odred-grad.js      # grad, zgrade, likovi, stara spremljena igra
+node testovi/preglednik.mjs testovi/odred-vodic.js     # vodič, miš, tipkovnica, stari Descent
+node testovi/preglednik.mjs testovi/odred-prolaz.js    # odigra poglavlja 0, 4 i 6
+node testovi/odred-ravnoteza.cjs                       # postoci pobjeda po poglavlju
+```
+
+- Prolaz završava s `page errors: 0` i izlaznim kodom 0. Pala provjera ispisuje `BAD` i vraća kod 2.
+- Slike ekrana idu u `testovi/izlaz/`. Nakon promjene sučelja pogledaj ih. Test ne vidi ružan raspored.
+- `odred-prolaz.js` prima varijable `W`, `H`, `CH` i `TAG`. Za mobitel: `W=390 H=844 CH='[2]' TAG=mob`.
+- Odjednom pokreni najviše tri testa u pregledniku.
+- Nakon svake promjene pokreni `glavna-igra.js`, jer dodaci dijele globalni prostor.
+- Kad mijenjaš brojeve likova ili neprijatelja, usporedi `odred-ravnoteza.cjs` prije i poslije.
+
+## Sučelje
+
+- Tekst mora biti čitljiv na 1280x720 i na mobitelu uspravno (390x844) i položeno (844x390).
+- Font za hrvatski tekst mora imati č, ć, đ, š i ž. Titan One u `assets/fonts` ih ima.
+- U poteznom Descentu ikone su nacrtane slike, a ne emoji. Gumb kojem nije jasna svrha dobiva objašnjenje.
+
+## Git
+
+- Radi na grani `feature/<opis>` i spajaj u `main` kroz pull request. Commitaj, pushaj i spajaj samo kad vlasnik to traži.
+- Prvo `git fetch`: na projektu radi više ljudi, i to svatko sa svojim agentom.
+- Commitaj raspakirane datoteke, nikad ZIP. Pakete za itch.io stavi u GitHub Releases.
+- U repozitorij ne idu lozinke, ključevi, osobni podaci ni putanje s nečijeg računala.
+- U izvještaju reci što nije napravljeno ili provjereno. Ako nešto iz stare verzije nije preneseno, to izričito navedi.
