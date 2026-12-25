@@ -1,0 +1,220 @@
+{
+  "project": "The Smoring of Ivek",
+  "pack_version": "11.0-expansion",
+  "compatibility": "Engine-agnostic content and browser Canvas reference implementation. Muse AI must adapt to the existing game engine, not replace it.",
+  "design_rules": {
+    "reference_photos": "Reference only. Never render raw photos, screenshots, sprite sheets, contact sheets, or full atlas images in gameplay.",
+    "pixel_art": "Use individually cropped sprite files, nearest-neighbour scaling, preserve aspect ratio and dark outline.",
+    "pedestals": "Every collectible world item must use a pedestal AND a verified item sprite. No sprite means no spawn. No text-only, emoji, placeholder, guessed crop, or generic item art on a pedestal.",
+    "world_pickups": "Coins, keys, bombs, hearts and room-clear rewards are resource pickups, not collectible item pedestals. Keep them visually distinct and never register them as collectible items.",
+    "boss_placement": "Boss sprites appear only in boss arenas. Bero statue belongs to Matija’s Formal deal room as a fixed decorative statue, not a boss or collectible.",
+    "final_boss": "Floor 9 remains the canonical campaign finale with Pasulj Filip. Floors 10 and 11 are optional postgame floors unlocked after the Floor 9 clear, preserving existing save progression.",
+    "deals": "Deal rooms are optional branches. Matija’s Formal is the devil deal; Jesus’s Love is the angel deal. A run can receive at most one deal room at a given deal branch unless the existing game already supports a mutually exclusive choice."
+  },
+  "new_floors": [
+    {
+      "id": "flooded_sava",
+      "number": 10,
+      "name": "The Flooded Sava",
+      "unlock": "Clear Floor 9 once",
+      "theme": "Submerged riverside ruins, wet brick, reeds, green-black water, broken fishing platforms and pale river fog.",
+      "palette": [
+        "#142d32",
+        "#315d58",
+        "#78907b",
+        "#b68b55"
+      ],
+      "room_count": 12,
+      "boss": "Sava Som",
+      "mechanics": [
+        "shallow water slows movement by 12% unless flight is active",
+        "current lanes push player and tears gently",
+        "waterlogged doors require a key or room clear",
+        "dry stone islands preserve normal movement"
+      ],
+      "boss_attacks": [
+        "slow rolling wave",
+        "mud bubble volleys",
+        "current sweep telegraphed by reeds bending"
+      ],
+      "treasure_room": "Flooded gold vault with a dry central pedestal island"
+    },
+    {
+      "id": "formal_underworld",
+      "number": 11,
+      "name": "The Formal Underworld",
+      "unlock": "Clear Floor 10 after unlocking postgame",
+      "theme": "A surreal Balkan bureaucratic underworld: maroon velvet halls, marble offices, broken clocks, brass queue rails, ash, candlelit archives.",
+      "palette": [
+        "#241326",
+        "#4a1f34",
+        "#a77c49",
+        "#d7c6a2"
+      ],
+      "room_count": 13,
+      "boss": "The Queue Warden",
+      "mechanics": [
+        "periodic rotating archive walls",
+        "paper seals temporarily lock one door",
+        "bureaucratic stamp hazards are clearly telegraphed"
+      ],
+      "boss_attacks": [
+        "stamp slam",
+        "queue barrier sweep",
+        "paperwork storm with safe gaps"
+      ],
+      "treasure_room": "Marble archive chamber with a single gold-rimmed pedestal"
+    }
+  ],
+  "deal_rooms": [
+    {
+      "id": "matijas_formal",
+      "name": "Matija’s Formal",
+      "type": "devil_deal",
+      "chance_base": 0.35,
+      "chance_cap": 0.9,
+      "visual": "A dark maroon-and-black ceremonial chamber with ember seams, red velvet, brass trim, candle clusters and a central deal dais. The Bero statue holding the roasted pig stands at the back as a fixed stone monument.",
+      "statue_asset": "assets/new_art/bero_statue.png",
+      "altar_asset": "assets/new_art/matijas_formal_altar.png",
+      "rules": [
+        "The statue is decorative scenery and cannot be picked up, damaged, or used as a pedestal.",
+        "All offered deal items must have verified individual sprites and sit on their own pedestals.",
+        "Offer 2–3 deals; prices are heart containers or soul hearts as configured by the existing health system.",
+        "Never take payment until the player confirms the selected offer.",
+        "No sprite = do not offer the item."
+      ],
+      "audio": "low organ drone, distant fire crackle"
+    },
+    {
+      "id": "jesus_love",
+      "name": "Jesus’s Love",
+      "type": "angel_deal",
+      "chance_base": 0.22,
+      "chance_cap": 0.85,
+      "visual": "A calm ivory-and-gold sanctuary with soft shafts of light, blue banners, white stone, floating dust motes and a warm central altar. Display two framed pixel portraits on the back wall: Tito and the older gray-haired bearded man from the supplied photo reference, interpreted as pixel art.",
+      "altar_asset": "assets/new_art/jesus_love_altar.png",
+      "portrait_assets": [
+        "assets/new_art/tito_portrait.png",
+        "assets/new_art/jesus_portrait.png"
+      ],
+      "rules": [
+        "Portraits are wall decoration only, never item sprites or pickups.",
+        "All offered angel items must have verified individual sprites and sit on their own pedestals.",
+        "Offer 1–2 defensive, healing, flight or utility items.",
+        "Never grant an item without a valid item sprite and data definition."
+      ],
+      "audio": "soft choir pad and bell tones"
+    }
+  ],
+  "new_art": [
+    {
+      "id": "bero_statue",
+      "path": "assets/new_art/bero_statue.png",
+      "kind": "decoration",
+      "size": [
+        512,
+        512
+      ],
+      "usage": "Matija’s Formal rear statue; not collectible."
+    },
+    {
+      "id": "bero_boar_boss",
+      "path": "assets/new_art/bero_boar_boss.png",
+      "kind": "boss_concept_sprite",
+      "size": [
+        512,
+        512
+      ],
+      "usage": "Reference concept only; crop/animate only after manual inspection."
+    },
+    {
+      "id": "matijas_formal_altar",
+      "path": "assets/new_art/matijas_formal_altar.png",
+      "kind": "room_prop",
+      "size": [
+        512,
+        512
+      ],
+      "usage": "Devil deal altar visual."
+    },
+    {
+      "id": "jesus_love_altar",
+      "path": "assets/new_art/jesus_love_altar.png",
+      "kind": "room_prop",
+      "size": [
+        512,
+        512
+      ],
+      "usage": "Angel deal altar visual."
+    },
+    {
+      "id": "tito_portrait",
+      "path": "assets/new_art/tito_portrait.png",
+      "kind": "wall_portrait",
+      "size": [
+        512,
+        512
+      ],
+      "usage": "Pixel portrait decoration; not a pickup."
+    },
+    {
+      "id": "jesus_portrait",
+      "path": "assets/new_art/jesus_portrait.png",
+      "kind": "wall_portrait",
+      "size": [
+        512,
+        512
+      ],
+      "usage": "Pixel portrait based on supplied older-man photo reference; not a pickup."
+    }
+  ],
+  "ui": {
+    "layout": "Compact Isaac-style HUD with safe-area support. Keep the playfield dominant.",
+    "stats": [
+      "damage",
+      "speed",
+      "shot_speed",
+      "tears",
+      "matijas_formal_chance",
+      "jesus_love_chance"
+    ],
+    "display": [
+      "top-left character portrait, hearts, green active charge, KM coins, bombs, keys",
+      "top-right minimap and floor name",
+      "top-centre boss name and segmented health bar during boss fights",
+      "pause screen has full stat panel, item list, minimap legend, controls and discovered foods",
+      "bottom-left active effect line only while active"
+    ],
+    "mobile": [
+      "portrait-first responsive layout",
+      "joystick bottom-left",
+      "four-direction shoot pad bottom-right",
+      "small bomb and active item buttons",
+      "no keyboard labels on touch UI",
+      "respect iOS safe areas",
+      "do not overlay player, doors, enemies, pedestals or boss telegraphs"
+    ],
+    "desktop": [
+      "WASD/arrows move",
+      "mouse/Space shoot",
+      "E bomb",
+      "Q active item",
+      "hide touch controls"
+    ]
+  },
+  "pedestal_contract": {
+    "required_fields": [
+      "id",
+      "name",
+      "sprite",
+      "spriteVerified",
+      "placement",
+      "pedestalStyle",
+      "rarity"
+    ],
+    "valid_placement": "pedestal",
+    "spawn_condition": "sprite exists in asset registry AND spriteVerified === true AND item definition exists",
+    "fallback": "Do not spawn the item; log a content validation warning in development. Never substitute placeholder art.",
+    "pedestal_style": "dark stone plinth, gold rim, floating bob animation, subtle rarity glow, parchment nameplate; shop price below nameplate."
+  }
+}

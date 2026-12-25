@@ -1,0 +1,185 @@
+{
+  "project": "The Smoring of Ivek",
+  "version": "12.0-complete-expansion",
+  "campaign": {
+    "canonical_floors": 9,
+    "postgame_floors": [
+      10,
+      11,
+      12
+    ],
+    "final_boss": "Pasulj Filip",
+    "postgame_unlock": "Beat Floor 9 once"
+  },
+  "floors": [
+    {
+      "number": 10,
+      "id": "flooded_sava",
+      "name": "The Flooded Sava",
+      "boss": "Sava Som",
+      "rooms": 12,
+      "theme": "Submerged riverside ruins, wet brick, reeds, green-black water and pale river fog",
+      "mechanics": [
+        "shallow water slows movement by 12% unless flying",
+        "current lanes gently push player and tears",
+        "dry stone islands preserve normal movement"
+      ]
+    },
+    {
+      "number": 11,
+      "id": "formal_underworld",
+      "name": "The Formal Underworld",
+      "boss": "The Queue Warden",
+      "rooms": 13,
+      "theme": "Maroon velvet halls, marble offices, broken clocks, brass queue rails and candlelit archives",
+      "mechanics": [
+        "rotating archive walls",
+        "paper seals temporarily lock one door",
+        "clearly telegraphed stamp hazards"
+      ]
+    },
+    {
+      "number": 12,
+      "id": "last_kafana",
+      "name": "The Last Kafana",
+      "boss": "Kafana King",
+      "rooms": 14,
+      "theme": "An impossible midnight Balkan kafana: dark timber, amber lamps, tiled floor, brass instruments, smoky rafters and rain-streaked windows",
+      "mechanics": [
+        "rhythm pulses telegraph hazards",
+        "tables create temporary cover",
+        "musician minibosses summon slow sound-wave projectiles"
+      ]
+    }
+  ],
+  "deal_rooms": [
+    {
+      "id": "matijas_formal",
+      "name": "Matija’s Formal",
+      "type": "devil_deal",
+      "base_chance": 0.35,
+      "cap": 0.9,
+      "visual_asset": "assets/new_art/matijas_formal_altar.png",
+      "statue_asset": "assets/new_art/bero_statue.png",
+      "statue_rule": "Bero holding the roasted pig is a fixed decorative statue at the rear; never a collectible, pedestal or enemy in this room."
+    },
+    {
+      "id": "jesus_love",
+      "name": "Jesus’s Love",
+      "type": "angel_deal",
+      "base_chance": 0.22,
+      "cap": 0.85,
+      "visual_asset": "assets/new_art/jesus_love_altar.png",
+      "portraits": [
+        "assets/new_art/tito_portrait.png",
+        "assets/new_art/jesus_portrait.png"
+      ],
+      "portrait_rule": "Tito and the older gray-haired bearded man are framed wall portraits only; never pickups or pedestal items."
+    }
+  ],
+  "ui": {
+    "stats": [
+      "damage",
+      "speed",
+      "shotSpeed",
+      "tears",
+      "matijasFormalChance",
+      "jesusLoveChance"
+    ],
+    "hud": "Compact corner HUD, hearts/resources top-left, floor/minimap top-right, boss health top-centre, active effects bottom-left; detailed stats in pause screen.",
+    "mobile": "Portrait-first; safe-area inset; directional pad bottom-right; joystick bottom-left; small bomb and active-item buttons; hide touch controls on desktop."
+  },
+  "pedestal_contract": {
+    "required": [
+      "id",
+      "name",
+      "sprite",
+      "spriteVerified",
+      "placement",
+      "pedestalStyle",
+      "rarity"
+    ],
+    "placement": "pedestal",
+    "spawn_only_if": "sprite file exists, is loaded, frame crop is measured and spriteVerified === true",
+    "failure": "Do not spawn. Never substitute emoji, text, placeholder, another item sprite or loose floor item.",
+    "resource_exceptions": [
+      "coins",
+      "keys",
+      "bombs",
+      "hearts"
+    ]
+  },
+  "content_rules": {
+    "photo_references": "Reference only; recreate as original pixel art. Never show raw photos in game.",
+    "sheets": "Never show full sprite sheets in gameplay. Crop individual frames and icons; record measured source rectangles in data/verified_frames.json.",
+    "original_campaign": "Keep original Floors 1–9 and the Floor 9 Pasulj Filip finale intact. Floors 10–12 are optional postgame.",
+    "bosses": [
+      "Burek",
+      "Jogurt",
+      "Ćevap",
+      "Sarma",
+      "Krofna",
+      "Pečenje",
+      "Plenković",
+      "Milanović",
+      "Pasulj Filip",
+      "Sava Som",
+      "The Queue Warden",
+      "Kafana King"
+    ],
+    "folklore_enemies": [
+      "Baba Roga",
+      "Drekavac",
+      "Vukodlak",
+      "Mora",
+      "Vila",
+      "Vještica",
+      "Vampir",
+      "Krampus",
+      "Domovoj",
+      "Đavo",
+      "Zmaj",
+      "Kuga",
+      "Rusalka",
+      "Kamenjak",
+      "Hajduk",
+      "Aga",
+      "Alović",
+      "Lesnik"
+    ],
+    "foods": [
+      "Burek",
+      "Ćevapi",
+      "Pljeskavica",
+      "Sudžuk",
+      "Ražnjići",
+      "Kobasica",
+      "Pita",
+      "Sir",
+      "Kajmak",
+      "Jogurt",
+      "Ajvar",
+      "Sarma",
+      "Grah",
+      "Čorba",
+      "Pasulj",
+      "Paprikaš",
+      "Dolma",
+      "Punjene paprike",
+      "Čvarci",
+      "Slanina",
+      "Pršut",
+      "Kulen",
+      "Pečenje",
+      "Janjetina",
+      "Teletina",
+      "Roštilj",
+      "Somun",
+      "Pogača",
+      "Kifla",
+      "Krofna",
+      "Baklava",
+      "Tulumba"
+    ]
+  }
+}

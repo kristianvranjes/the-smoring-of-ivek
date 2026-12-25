@@ -1,0 +1,217 @@
+[
+  {
+    "path": "MUSE_IMPLEMENTATION_PROMPT.md",
+    "bytes": 6581,
+    "type": ".md"
+  },
+  {
+    "path": "PACK_CONTENTS.txt",
+    "bytes": 229,
+    "type": ".txt"
+  },
+  {
+    "path": "README.md",
+    "bytes": 2127,
+    "type": ".md"
+  },
+  {
+    "path": "assets/characters/brownshirt_player_character_sheet.jpeg",
+    "bytes": 318301,
+    "type": ".jpeg"
+  },
+  {
+    "path": "assets/characters/garfield_character_sheet.png",
+    "bytes": 2027159,
+    "type": ".png"
+  },
+  {
+    "path": "assets/characters/longhair_ladle_character_sheet.png",
+    "bytes": 2114080,
+    "type": ".png"
+  },
+  {
+    "path": "assets/enemies/balkan_enemy_roster.png",
+    "bytes": 2111460,
+    "type": ".png"
+  },
+  {
+    "path": "assets/items/balkan_food_items_sheet.png",
+    "bytes": 2065435,
+    "type": ".png"
+  },
+  {
+    "path": "assets/new_art/bero_boar_boss.png",
+    "bytes": 343973,
+    "type": ".png"
+  },
+  {
+    "path": "assets/new_art/bero_statue.png",
+    "bytes": 377176,
+    "type": ".png"
+  },
+  {
+    "path": "assets/new_art/deals_and_bero_sprite_sheet.png",
+    "bytes": 2642934,
+    "type": ".png"
+  },
+  {
+    "path": "assets/new_art/jesus_love_altar.png",
+    "bytes": 469001,
+    "type": ".png"
+  },
+  {
+    "path": "assets/new_art/jesus_portrait.png",
+    "bytes": 487574,
+    "type": ".png"
+  },
+  {
+    "path": "assets/new_art/matijas_formal_altar.png",
+    "bytes": 426271,
+    "type": ".png"
+  },
+  {
+    "path": "assets/new_art/tito_portrait.png",
+    "bytes": 476467,
+    "type": ".png"
+  },
+  {
+    "path": "assets/reference_only/bero_bumbar_photo_reference.jpeg",
+    "bytes": 323195,
+    "type": ".jpeg"
+  },
+  {
+    "path": "assets/reference_only/jesus_portrait_photo_reference.webp",
+    "bytes": 37038,
+    "type": ".webp"
+  },
+  {
+    "path": "assets/rooms/filip_boss_room_concept.png",
+    "bytes": 2035542,
+    "type": ".png"
+  },
+  {
+    "path": "assets/rooms/room_and_shop_design_reference.png",
+    "bytes": 2169195,
+    "type": ".png"
+  },
+  {
+    "path": "data/asset_manifest_base.json",
+    "bytes": 2843,
+    "type": ".json"
+  },
+  {
+    "path": "data/content_index.json",
+    "bytes": 238,
+    "type": ".json"
+  },
+  {
+    "path": "data/expansion_content.json",
+    "bytes": 8642,
+    "type": ".json"
+  },
+  {
+    "path": "data/expansion_spec.json",
+    "bytes": 5085,
+    "type": ".json"
+  },
+  {
+    "path": "data/game_content.json",
+    "bytes": 12752,
+    "type": ".json"
+  },
+  {
+    "path": "data/game_content_base.json",
+    "bytes": 12752,
+    "type": ".json"
+  },
+  {
+    "path": "data/verified_frames.template.json",
+    "bytes": 398,
+    "type": ".json"
+  },
+  {
+    "path": "package.json",
+    "bytes": 214,
+    "type": ".json"
+  },
+  {
+    "path": "references/basement_room_gameplay.png",
+    "bytes": 257504,
+    "type": ".png"
+  },
+  {
+    "path": "references/filip_boss_gameplay_reference.jpeg",
+    "bytes": 471901,
+    "type": ".jpeg"
+  },
+  {
+    "path": "references/golden_treasure_room.jpeg",
+    "bytes": 406721,
+    "type": ".jpeg"
+  },
+  {
+    "path": "references/old_mobile_ui_reference.png",
+    "bytes": 612191,
+    "type": ".png"
+  },
+  {
+    "path": "references/player_state_reference.jpeg",
+    "bytes": 234937,
+    "type": ".jpeg"
+  },
+  {
+    "path": "references/red_basement_room.jpeg",
+    "bytes": 268373,
+    "type": ".jpeg"
+  },
+  {
+    "path": "references/tutorial_room_reference.jpeg",
+    "bytes": 174311,
+    "type": ".jpeg"
+  },
+  {
+    "path": "src/asset_loader.js",
+    "bytes": 3423,
+    "type": ".js"
+  },
+  {
+    "path": "src/deal_system.js",
+    "bytes": 1847,
+    "type": ".js"
+  },
+  {
+    "path": "src/game_expansion.js",
+    "bytes": 4427,
+    "type": ".js"
+  },
+  {
+    "path": "src/hud_stats.js",
+    "bytes": 1843,
+    "type": ".js"
+  },
+  {
+    "path": "src/pedestal_contract.js",
+    "bytes": 2679,
+    "type": ".js"
+  },
+  {
+    "path": "src/postgame_map.js",
+    "bytes": 2505,
+    "type": ".js"
+  },
+  {
+    "path": "src/smoke_test.js",
+    "bytes": 925,
+    "type": ".js"
+  },
+  {
+    "path": "src/ui_overhaul.css",
+    "bytes": 2134,
+    "type": ".css"
+  },
+  {
+    "path": "src/ui_overhaul.js",
+    "bytes": 3033,
+    "type": ".js"
+  }
+]

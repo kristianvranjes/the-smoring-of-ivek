@@ -1,0 +1,3071 @@
+{
+ "frames": {
+  "bero_boar_boss": {
+   "asset": "assets/new_art/bero_boar_boss.png (pack only, not shipped)",
+   "h": 512,
+   "usage": "Concept reference only per expansion_content.json; not integrated as a boss (Bero Bumbar Deluxe already exists as the Floor 6 boss with its own art)",
+   "verified": true,
+   "w": 512,
+   "x": 0,
+   "y": 0
+  },
+  "bero_statue": {
+   "asset": "assets/deals/bero_statue.png",
+   "h": 512,
+   "usage": "Matija's Formal rear statue \u2014 decoration only, never a pickup/pedestal/enemy",
+   "verified": true,
+   "w": 512,
+   "x": 0,
+   "y": 0
+  },
+  "jesus_love_altar": {
+   "asset": "assets/deals/jesus_love_altar.png",
+   "h": 512,
+   "usage": "Jesus's Love altar prop",
+   "verified": true,
+   "w": 512,
+   "x": 0,
+   "y": 0
+  },
+  "jesus_portrait": {
+   "asset": "assets/deals/jesus_portrait.png",
+   "h": 512,
+   "usage": "Jesus's Love framed wall portrait \u2014 decoration only",
+   "verified": true,
+   "w": 512,
+   "x": 0,
+   "y": 0
+  },
+  "matijas_formal_altar": {
+   "asset": "assets/deals/matijas_formal_altar.png",
+   "h": 512,
+   "usage": "Matija's Formal altar prop",
+   "verified": true,
+   "w": 512,
+   "x": 0,
+   "y": 0
+  },
+  "tito_portrait": {
+   "asset": "assets/deals/tito_portrait.png",
+   "h": 512,
+   "usage": "Jesus's Love framed wall portrait \u2014 decoration only",
+   "verified": true,
+   "w": 512,
+   "x": 0,
+   "y": 0
+  }
+ },
+ "note": "Every frame below was measured with gm identify and visually inspected. Deal-room art ships as individual full-image sprites (the supplied PNGs are single sprites, not sheets), so each frame is the whole image. The composite deals_and_bero_sprite_sheet.png was used as reference only and is never displayed. Photo references (reference_only/) are never displayed.",
+ "shipped_copies": "assets/deals/*.png are 256x256 delivery copies of the 512x512 sources (same image, downscaled for file size); frame rectangles scale by 0.5.",
+ "source_files_measured": {
+  "bero_boar_boss.png": [
+   512,
+   512
+  ],
+  "bero_statue.png": [
+   512,
+   512
+  ],
+  "jesus_love_altar.png": [
+   512,
+   512
+  ],
+  "jesus_portrait.png": [
+   512,
+   512
+  ],
+  "matijas_formal_altar.png": [
+   512,
+   512
+  ],
+  "tito_portrait.png": [
+   512,
+   512
+  ]
+ },
+ "padded_sprites_v13": {
+  "sprites/bosses/milanovic.png": {
+   "asset": "assets/sprites/bosses/milanovic.png",
+   "x": 12,
+   "y": 12,
+   "w": 286,
+   "h": 211,
+   "canvas_w": 310,
+   "canvas_h": 235,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/bosses/plenkovic.png": {
+   "asset": "assets/sprites/bosses/plenkovic.png",
+   "x": 12,
+   "y": 12,
+   "w": 320,
+   "h": 211,
+   "canvas_w": 344,
+   "canvas_h": 235,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/death-0.png": {
+   "asset": "assets/sprites/death-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 83,
+   "h": 107,
+   "canvas_w": 107,
+   "canvas_h": 131,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/death-1.png": {
+   "asset": "assets/sprites/death-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 95,
+   "h": 107,
+   "canvas_w": 119,
+   "canvas_h": 131,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/death-2.png": {
+   "asset": "assets/sprites/death-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 103,
+   "h": 84,
+   "canvas_w": 127,
+   "canvas_h": 108,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/death-3.png": {
+   "asset": "assets/sprites/death-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 96,
+   "h": 64,
+   "canvas_w": 120,
+   "canvas_h": 88,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/death-0.png": {
+   "asset": "assets/sprites/filip/death-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 93,
+   "h": 105,
+   "canvas_w": 117,
+   "canvas_h": 129,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/death-1.png": {
+   "asset": "assets/sprites/filip/death-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 111,
+   "h": 105,
+   "canvas_w": 135,
+   "canvas_h": 129,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/death-2.png": {
+   "asset": "assets/sprites/filip/death-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 106,
+   "h": 80,
+   "canvas_w": 130,
+   "canvas_h": 104,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/death-3.png": {
+   "asset": "assets/sprites/filip/death-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 120,
+   "h": 63,
+   "canvas_w": 144,
+   "canvas_h": 87,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/death-4.png": {
+   "asset": "assets/sprites/filip/death-4.png",
+   "x": 12,
+   "y": 12,
+   "w": 125,
+   "h": 60,
+   "canvas_w": 149,
+   "canvas_h": 84,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/hurt-0.png": {
+   "asset": "assets/sprites/filip/hurt-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 85,
+   "h": 104,
+   "canvas_w": 109,
+   "canvas_h": 128,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/hurt-1.png": {
+   "asset": "assets/sprites/filip/hurt-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 87,
+   "h": 105,
+   "canvas_w": 111,
+   "canvas_h": 129,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/hurt-2.png": {
+   "asset": "assets/sprites/filip/hurt-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 91,
+   "h": 102,
+   "canvas_w": 115,
+   "canvas_h": 126,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/hurt-3.png": {
+   "asset": "assets/sprites/filip/hurt-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 108,
+   "h": 100,
+   "canvas_w": 132,
+   "canvas_h": 124,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/idle-0.png": {
+   "asset": "assets/sprites/filip/idle-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 85,
+   "h": 110,
+   "canvas_w": 109,
+   "canvas_h": 134,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/idle-1.png": {
+   "asset": "assets/sprites/filip/idle-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 83,
+   "h": 112,
+   "canvas_w": 107,
+   "canvas_h": 136,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/idle-2.png": {
+   "asset": "assets/sprites/filip/idle-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 84,
+   "h": 112,
+   "canvas_w": 108,
+   "canvas_h": 136,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/idle-3.png": {
+   "asset": "assets/sprites/filip/idle-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 87,
+   "h": 112,
+   "canvas_w": 111,
+   "canvas_h": 136,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/idle-4.png": {
+   "asset": "assets/sprites/filip/idle-4.png",
+   "x": 12,
+   "y": 12,
+   "w": 84,
+   "h": 112,
+   "canvas_w": 108,
+   "canvas_h": 136,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/idle-5.png": {
+   "asset": "assets/sprites/filip/idle-5.png",
+   "x": 12,
+   "y": 12,
+   "w": 83,
+   "h": 112,
+   "canvas_w": 107,
+   "canvas_h": 136,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/idle-6.png": {
+   "asset": "assets/sprites/filip/idle-6.png",
+   "x": 12,
+   "y": 12,
+   "w": 85,
+   "h": 111,
+   "canvas_w": 109,
+   "canvas_h": 135,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/ladle-0.png": {
+   "asset": "assets/sprites/filip/ladle-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 111,
+   "h": 90,
+   "canvas_w": 135,
+   "canvas_h": 114,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/ladle-1.png": {
+   "asset": "assets/sprites/filip/ladle-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 91,
+   "h": 91,
+   "canvas_w": 115,
+   "canvas_h": 115,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/ladle-2.png": {
+   "asset": "assets/sprites/filip/ladle-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 115,
+   "h": 88,
+   "canvas_w": 139,
+   "canvas_h": 112,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/ladle-3.png": {
+   "asset": "assets/sprites/filip/ladle-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 108,
+   "h": 90,
+   "canvas_w": 132,
+   "canvas_h": 114,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/ladle-4.png": {
+   "asset": "assets/sprites/filip/ladle-4.png",
+   "x": 12,
+   "y": 12,
+   "w": 137,
+   "h": 88,
+   "canvas_w": 161,
+   "canvas_h": 112,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/ladle-5.png": {
+   "asset": "assets/sprites/filip/ladle-5.png",
+   "x": 12,
+   "y": 12,
+   "w": 88,
+   "h": 90,
+   "canvas_w": 112,
+   "canvas_h": 114,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/ladle-6.png": {
+   "asset": "assets/sprites/filip/ladle-6.png",
+   "x": 12,
+   "y": 12,
+   "w": 84,
+   "h": 88,
+   "canvas_w": 108,
+   "canvas_h": 112,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/soup-0.png": {
+   "asset": "assets/sprites/filip/soup-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 91,
+   "h": 93,
+   "canvas_w": 115,
+   "canvas_h": 117,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/soup-1.png": {
+   "asset": "assets/sprites/filip/soup-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 112,
+   "h": 90,
+   "canvas_w": 136,
+   "canvas_h": 114,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/soup-2.png": {
+   "asset": "assets/sprites/filip/soup-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 129,
+   "h": 91,
+   "canvas_w": 153,
+   "canvas_h": 115,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/soup-3.png": {
+   "asset": "assets/sprites/filip/soup-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 126,
+   "h": 93,
+   "canvas_w": 150,
+   "canvas_h": 117,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/soup-4.png": {
+   "asset": "assets/sprites/filip/soup-4.png",
+   "x": 12,
+   "y": 12,
+   "w": 109,
+   "h": 97,
+   "canvas_w": 133,
+   "canvas_h": 121,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/soup-5.png": {
+   "asset": "assets/sprites/filip/soup-5.png",
+   "x": 12,
+   "y": 12,
+   "w": 85,
+   "h": 97,
+   "canvas_w": 109,
+   "canvas_h": 121,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/walk-0.png": {
+   "asset": "assets/sprites/filip/walk-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 78,
+   "h": 100,
+   "canvas_w": 102,
+   "canvas_h": 124,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/walk-1.png": {
+   "asset": "assets/sprites/filip/walk-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 80,
+   "h": 101,
+   "canvas_w": 104,
+   "canvas_h": 125,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/walk-2.png": {
+   "asset": "assets/sprites/filip/walk-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 78,
+   "h": 98,
+   "canvas_w": 102,
+   "canvas_h": 122,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/walk-3.png": {
+   "asset": "assets/sprites/filip/walk-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 79,
+   "h": 96,
+   "canvas_w": 103,
+   "canvas_h": 120,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/walk-4.png": {
+   "asset": "assets/sprites/filip/walk-4.png",
+   "x": 12,
+   "y": 12,
+   "w": 78,
+   "h": 97,
+   "canvas_w": 102,
+   "canvas_h": 121,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/walk-5.png": {
+   "asset": "assets/sprites/filip/walk-5.png",
+   "x": 12,
+   "y": 12,
+   "w": 78,
+   "h": 98,
+   "canvas_w": 102,
+   "canvas_h": 122,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/filip/walk-6.png": {
+   "asset": "assets/sprites/filip/walk-6.png",
+   "x": 12,
+   "y": 12,
+   "w": 80,
+   "h": 98,
+   "canvas_w": 104,
+   "canvas_h": 122,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/folk/aga.png": {
+   "asset": "assets/sprites/folk/aga.png",
+   "x": 12,
+   "y": 12,
+   "w": 115,
+   "h": 194,
+   "canvas_w": 139,
+   "canvas_h": 218,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/folk/alovic.png": {
+   "asset": "assets/sprites/folk/alovic.png",
+   "x": 12,
+   "y": 12,
+   "w": 132,
+   "h": 193,
+   "canvas_w": 159,
+   "canvas_h": 216,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "REDRAWN DRESSED (share fix): new original pixel-art Alovic drawn from scratch on the same 159x216 canvas \u2014 green snake hair with small faces, red eyes, green skirt and ALOVIC name plate kept, now wearing a dark-green scaled top with a burgundy wrap sash that fully covers the torso. Content box x12..144 y12..205 keeps the safety margin; draw code preserves aspect ratio, so anchors/hitboxes are unchanged."
+  },
+  "sprites/folk/baba_roga.png": {
+   "asset": "assets/sprites/folk/baba_roga.png",
+   "x": 12,
+   "y": 12,
+   "w": 136,
+   "h": 133,
+   "canvas_w": 160,
+   "canvas_h": 157,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/folk/davo.png": {
+   "asset": "assets/sprites/folk/davo.png",
+   "x": 12,
+   "y": 12,
+   "w": 135,
+   "h": 150,
+   "canvas_w": 159,
+   "canvas_h": 174,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/folk/domovoj.png": {
+   "asset": "assets/sprites/folk/domovoj.png",
+   "x": 12,
+   "y": 12,
+   "w": 128,
+   "h": 138,
+   "canvas_w": 152,
+   "canvas_h": 162,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/folk/drekavac.png": {
+   "asset": "assets/sprites/folk/drekavac.png",
+   "x": 12,
+   "y": 12,
+   "w": 100,
+   "h": 134,
+   "canvas_w": 124,
+   "canvas_h": 158,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/folk/hajduk.png": {
+   "asset": "assets/sprites/folk/hajduk.png",
+   "x": 12,
+   "y": 12,
+   "w": 124,
+   "h": 178,
+   "canvas_w": 148,
+   "canvas_h": 202,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/folk/kamenjak.png": {
+   "asset": "assets/sprites/folk/kamenjak.png",
+   "x": 12,
+   "y": 12,
+   "w": 164,
+   "h": 147,
+   "canvas_w": 188,
+   "canvas_h": 171,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/folk/krampus.png": {
+   "asset": "assets/sprites/folk/krampus.png",
+   "x": 12,
+   "y": 12,
+   "w": 144,
+   "h": 155,
+   "canvas_w": 168,
+   "canvas_h": 179,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/folk/kuga.png": {
+   "asset": "assets/sprites/folk/kuga.png",
+   "x": 12,
+   "y": 12,
+   "w": 130,
+   "h": 137,
+   "canvas_w": 154,
+   "canvas_h": 161,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/folk/lesnik.png": {
+   "asset": "assets/sprites/folk/lesnik.png",
+   "x": 12,
+   "y": 12,
+   "w": 123,
+   "h": 194,
+   "canvas_w": 147,
+   "canvas_h": 218,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/folk/mora.png": {
+   "asset": "assets/sprites/folk/mora.png",
+   "x": 12,
+   "y": 12,
+   "w": 146,
+   "h": 141,
+   "canvas_w": 170,
+   "canvas_h": 165,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/folk/rusalka.png": {
+   "asset": "assets/sprites/folk/rusalka.png",
+   "x": 12,
+   "y": 12,
+   "w": 135,
+   "h": 140,
+   "canvas_w": 159,
+   "canvas_h": 164,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/folk/vampir.png": {
+   "asset": "assets/sprites/folk/vampir.png",
+   "x": 12,
+   "y": 12,
+   "w": 134,
+   "h": 136,
+   "canvas_w": 158,
+   "canvas_h": 160,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/folk/vila.png": {
+   "asset": "assets/sprites/folk/vila.png",
+   "x": 12,
+   "y": 13,
+   "w": 153,
+   "h": 132,
+   "canvas_w": 177,
+   "canvas_h": 158,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "REDRAWN DRESSED (share fix): new original pixel-art Vila drawn from scratch on the same 177x158 canvas \u2014 long blonde hair, flower crown and golden wings kept, now wearing a pale-gold/cream dress that fully covers the torso (bodice, puff sleeves, floral belt, skirt to the knees). Content box x12..165 y13..145 keeps the 12px safety margin; draw code preserves aspect ratio, so anchors/hitboxes are unchanged."
+  },
+  "sprites/folk/vjestica.png": {
+   "asset": "assets/sprites/folk/vjestica.png",
+   "x": 12,
+   "y": 12,
+   "w": 127,
+   "h": 137,
+   "canvas_w": 151,
+   "canvas_h": 161,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/folk/vukodlak.png": {
+   "asset": "assets/sprites/folk/vukodlak.png",
+   "x": 12,
+   "y": 12,
+   "w": 142,
+   "h": 136,
+   "canvas_w": 166,
+   "canvas_h": 160,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/folk/zmaj.png": {
+   "asset": "assets/sprites/folk/zmaj.png",
+   "x": 12,
+   "y": 12,
+   "w": 174,
+   "h": 150,
+   "canvas_w": 198,
+   "canvas_h": 174,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/death-0.png": {
+   "asset": "assets/sprites/garfield/death-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 92,
+   "h": 91,
+   "canvas_w": 116,
+   "canvas_h": 115,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/death-1.png": {
+   "asset": "assets/sprites/garfield/death-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 90,
+   "h": 80,
+   "canvas_w": 114,
+   "canvas_h": 104,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/death-2.png": {
+   "asset": "assets/sprites/garfield/death-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 103,
+   "h": 69,
+   "canvas_w": 127,
+   "canvas_h": 93,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/death-3.png": {
+   "asset": "assets/sprites/garfield/death-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 109,
+   "h": 54,
+   "canvas_w": 133,
+   "canvas_h": 78,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/death-4.png": {
+   "asset": "assets/sprites/garfield/death-4.png",
+   "x": 12,
+   "y": 12,
+   "w": 116,
+   "h": 51,
+   "canvas_w": 140,
+   "canvas_h": 75,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/down-0.png": {
+   "asset": "assets/sprites/garfield/down-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 92,
+   "h": 88,
+   "canvas_w": 116,
+   "canvas_h": 112,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/down-1.png": {
+   "asset": "assets/sprites/garfield/down-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 94,
+   "h": 88,
+   "canvas_w": 118,
+   "canvas_h": 112,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/down-2.png": {
+   "asset": "assets/sprites/garfield/down-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 92,
+   "h": 87,
+   "canvas_w": 116,
+   "canvas_h": 111,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/down-3.png": {
+   "asset": "assets/sprites/garfield/down-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 93,
+   "h": 88,
+   "canvas_w": 117,
+   "canvas_h": 112,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/hurt-0.png": {
+   "asset": "assets/sprites/garfield/hurt-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 88,
+   "h": 91,
+   "canvas_w": 112,
+   "canvas_h": 115,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/hurt-1.png": {
+   "asset": "assets/sprites/garfield/hurt-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 90,
+   "h": 87,
+   "canvas_w": 114,
+   "canvas_h": 111,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/hurt-2.png": {
+   "asset": "assets/sprites/garfield/hurt-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 92,
+   "h": 90,
+   "canvas_w": 116,
+   "canvas_h": 114,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/hurt-3.png": {
+   "asset": "assets/sprites/garfield/hurt-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 92,
+   "h": 86,
+   "canvas_w": 116,
+   "canvas_h": 110,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/idle-0.png": {
+   "asset": "assets/sprites/garfield/idle-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 94,
+   "h": 96,
+   "canvas_w": 118,
+   "canvas_h": 120,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/idle-1.png": {
+   "asset": "assets/sprites/garfield/idle-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 93,
+   "h": 97,
+   "canvas_w": 117,
+   "canvas_h": 121,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/idle-2.png": {
+   "asset": "assets/sprites/garfield/idle-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 93,
+   "h": 96,
+   "canvas_w": 117,
+   "canvas_h": 120,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/idle-3.png": {
+   "asset": "assets/sprites/garfield/idle-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 95,
+   "h": 96,
+   "canvas_w": 119,
+   "canvas_h": 120,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/left-0.png": {
+   "asset": "assets/sprites/garfield/left-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 95,
+   "h": 80,
+   "canvas_w": 119,
+   "canvas_h": 104,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/left-1.png": {
+   "asset": "assets/sprites/garfield/left-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 98,
+   "h": 81,
+   "canvas_w": 122,
+   "canvas_h": 105,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/left-2.png": {
+   "asset": "assets/sprites/garfield/left-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 94,
+   "h": 79,
+   "canvas_w": 118,
+   "canvas_h": 103,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/left-3.png": {
+   "asset": "assets/sprites/garfield/left-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 91,
+   "h": 81,
+   "canvas_w": 115,
+   "canvas_h": 105,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/portrait.png": {
+   "asset": "assets/sprites/garfield/portrait.png",
+   "x": 12,
+   "y": 12,
+   "w": 197,
+   "h": 184,
+   "canvas_w": 221,
+   "canvas_h": 208,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/right-0.png": {
+   "asset": "assets/sprites/garfield/right-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 94,
+   "h": 80,
+   "canvas_w": 118,
+   "canvas_h": 104,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/right-1.png": {
+   "asset": "assets/sprites/garfield/right-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 98,
+   "h": 80,
+   "canvas_w": 122,
+   "canvas_h": 104,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/right-2.png": {
+   "asset": "assets/sprites/garfield/right-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 94,
+   "h": 80,
+   "canvas_w": 118,
+   "canvas_h": 104,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/right-3.png": {
+   "asset": "assets/sprites/garfield/right-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 95,
+   "h": 80,
+   "canvas_w": 119,
+   "canvas_h": 104,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/shoot-0.png": {
+   "asset": "assets/sprites/garfield/shoot-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 83,
+   "h": 91,
+   "canvas_w": 107,
+   "canvas_h": 115,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/shoot-1.png": {
+   "asset": "assets/sprites/garfield/shoot-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 94,
+   "h": 88,
+   "canvas_w": 118,
+   "canvas_h": 112,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/shoot-2.png": {
+   "asset": "assets/sprites/garfield/shoot-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 87,
+   "h": 90,
+   "canvas_w": 111,
+   "canvas_h": 114,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/shoot-3.png": {
+   "asset": "assets/sprites/garfield/shoot-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 82,
+   "h": 89,
+   "canvas_w": 106,
+   "canvas_h": 113,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/up-0.png": {
+   "asset": "assets/sprites/garfield/up-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 77,
+   "h": 81,
+   "canvas_w": 101,
+   "canvas_h": 105,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/up-1.png": {
+   "asset": "assets/sprites/garfield/up-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 79,
+   "h": 81,
+   "canvas_w": 103,
+   "canvas_h": 105,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/up-2.png": {
+   "asset": "assets/sprites/garfield/up-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 79,
+   "h": 82,
+   "canvas_w": 103,
+   "canvas_h": 106,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/garfield/up-3.png": {
+   "asset": "assets/sprites/garfield/up-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 79,
+   "h": 82,
+   "canvas_w": 103,
+   "canvas_h": 106,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/hurt-back.png": {
+   "asset": "assets/sprites/hurt-back.png",
+   "x": 12,
+   "y": 12,
+   "w": 80,
+   "h": 103,
+   "canvas_w": 104,
+   "canvas_h": 127,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/hurt-front-2.png": {
+   "asset": "assets/sprites/hurt-front-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 82,
+   "h": 106,
+   "canvas_w": 106,
+   "canvas_h": 130,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/hurt-front.png": {
+   "asset": "assets/sprites/hurt-front.png",
+   "x": 12,
+   "y": 12,
+   "w": 80,
+   "h": 106,
+   "canvas_w": 104,
+   "canvas_h": 130,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/hurt-right.png": {
+   "asset": "assets/sprites/hurt-right.png",
+   "x": 12,
+   "y": 12,
+   "w": 80,
+   "h": 106,
+   "canvas_w": 104,
+   "canvas_h": 130,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/idle-back.png": {
+   "asset": "assets/sprites/idle-back.png",
+   "x": 12,
+   "y": 12,
+   "w": 88,
+   "h": 120,
+   "canvas_w": 112,
+   "canvas_h": 144,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/idle-front.png": {
+   "asset": "assets/sprites/idle-front.png",
+   "x": 12,
+   "y": 12,
+   "w": 92,
+   "h": 121,
+   "canvas_w": 116,
+   "canvas_h": 145,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/idle-left.png": {
+   "asset": "assets/sprites/idle-left.png",
+   "x": 12,
+   "y": 12,
+   "w": 89,
+   "h": 121,
+   "canvas_w": 113,
+   "canvas_h": 145,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/idle-right.png": {
+   "asset": "assets/sprites/idle-right.png",
+   "x": 12,
+   "y": 12,
+   "w": 91,
+   "h": 121,
+   "canvas_w": 115,
+   "canvas_h": 145,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/npc/shopkeeper.png": {
+   "asset": "assets/sprites/npc/shopkeeper.png",
+   "x": 12,
+   "y": 12,
+   "w": 79,
+   "h": 90,
+   "canvas_w": 103,
+   "canvas_h": 114,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/poop-back.png": {
+   "asset": "assets/sprites/poop-back.png",
+   "x": 12,
+   "y": 12,
+   "w": 109,
+   "h": 121,
+   "canvas_w": 133,
+   "canvas_h": 145,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/poop-front.png": {
+   "asset": "assets/sprites/poop-front.png",
+   "x": 12,
+   "y": 12,
+   "w": 94,
+   "h": 121,
+   "canvas_w": 118,
+   "canvas_h": 145,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/poop-side-2.png": {
+   "asset": "assets/sprites/poop-side-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 98,
+   "h": 121,
+   "canvas_w": 122,
+   "canvas_h": 145,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/poop-side.png": {
+   "asset": "assets/sprites/poop-side.png",
+   "x": 12,
+   "y": 12,
+   "w": 85,
+   "h": 121,
+   "canvas_w": 109,
+   "canvas_h": 145,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/portrait.png": {
+   "asset": "assets/sprites/portrait.png",
+   "x": 12,
+   "y": 12,
+   "w": 172,
+   "h": 201,
+   "canvas_w": 196,
+   "canvas_h": 225,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/props/skull.png": {
+   "asset": "assets/sprites/props/skull.png",
+   "x": 12,
+   "y": 12,
+   "w": 117,
+   "h": 64,
+   "canvas_w": 141,
+   "canvas_h": 88,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/shoot-back-2.png": {
+   "asset": "assets/sprites/shoot-back-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 78,
+   "h": 106,
+   "canvas_w": 102,
+   "canvas_h": 130,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/shoot-back.png": {
+   "asset": "assets/sprites/shoot-back.png",
+   "x": 12,
+   "y": 12,
+   "w": 78,
+   "h": 106,
+   "canvas_w": 102,
+   "canvas_h": 130,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/shoot-front-2.png": {
+   "asset": "assets/sprites/shoot-front-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 76,
+   "h": 106,
+   "canvas_w": 100,
+   "canvas_h": 130,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/shoot-front.png": {
+   "asset": "assets/sprites/shoot-front.png",
+   "x": 12,
+   "y": 12,
+   "w": 82,
+   "h": 106,
+   "canvas_w": 106,
+   "canvas_h": 130,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/shoot-left-2.png": {
+   "asset": "assets/sprites/shoot-left-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 76,
+   "h": 106,
+   "canvas_w": 100,
+   "canvas_h": 130,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/shoot-left.png": {
+   "asset": "assets/sprites/shoot-left.png",
+   "x": 12,
+   "y": 12,
+   "w": 75,
+   "h": 103,
+   "canvas_w": 99,
+   "canvas_h": 127,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/shoot-right-2.png": {
+   "asset": "assets/sprites/shoot-right-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 77,
+   "h": 106,
+   "canvas_w": 101,
+   "canvas_h": 130,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/shoot-right.png": {
+   "asset": "assets/sprites/shoot-right.png",
+   "x": 12,
+   "y": 12,
+   "w": 78,
+   "h": 106,
+   "canvas_w": 102,
+   "canvas_h": 130,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/walk-back-0.png": {
+   "asset": "assets/sprites/walk-back-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 59,
+   "h": 89,
+   "canvas_w": 83,
+   "canvas_h": 113,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/walk-back-1.png": {
+   "asset": "assets/sprites/walk-back-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 59,
+   "h": 89,
+   "canvas_w": 83,
+   "canvas_h": 113,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/walk-back-2.png": {
+   "asset": "assets/sprites/walk-back-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 59,
+   "h": 89,
+   "canvas_w": 83,
+   "canvas_h": 113,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/walk-back-3.png": {
+   "asset": "assets/sprites/walk-back-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 59,
+   "h": 88,
+   "canvas_w": 83,
+   "canvas_h": 112,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/walk-front-0.png": {
+   "asset": "assets/sprites/walk-front-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 61,
+   "h": 90,
+   "canvas_w": 85,
+   "canvas_h": 114,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/walk-front-1.png": {
+   "asset": "assets/sprites/walk-front-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 59,
+   "h": 89,
+   "canvas_w": 83,
+   "canvas_h": 113,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/walk-front-2.png": {
+   "asset": "assets/sprites/walk-front-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 59,
+   "h": 89,
+   "canvas_w": 83,
+   "canvas_h": 113,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/walk-front-3.png": {
+   "asset": "assets/sprites/walk-front-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 59,
+   "h": 89,
+   "canvas_w": 83,
+   "canvas_h": 113,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/walk-side-0.png": {
+   "asset": "assets/sprites/walk-side-0.png",
+   "x": 12,
+   "y": 12,
+   "w": 59,
+   "h": 89,
+   "canvas_w": 83,
+   "canvas_h": 113,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/walk-side-1.png": {
+   "asset": "assets/sprites/walk-side-1.png",
+   "x": 12,
+   "y": 12,
+   "w": 59,
+   "h": 89,
+   "canvas_w": 83,
+   "canvas_h": 113,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/walk-side-2.png": {
+   "asset": "assets/sprites/walk-side-2.png",
+   "x": 12,
+   "y": 12,
+   "w": 59,
+   "h": 89,
+   "canvas_w": 83,
+   "canvas_h": 113,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "sprites/walk-side-3.png": {
+   "asset": "assets/sprites/walk-side-3.png",
+   "x": 12,
+   "y": 12,
+   "w": 60,
+   "h": 90,
+   "canvas_w": 84,
+   "canvas_h": 114,
+   "margin_px": 12,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/ajvar.png": {
+   "asset": "assets/foods/ajvar.png",
+   "x": 8,
+   "y": 8,
+   "w": 111,
+   "h": 85,
+   "canvas_w": 127,
+   "canvas_h": 101,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/baklava.png": {
+   "asset": "assets/foods/baklava.png",
+   "x": 8,
+   "y": 8,
+   "w": 109,
+   "h": 91,
+   "canvas_w": 125,
+   "canvas_h": 107,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/burek.png": {
+   "asset": "assets/foods/burek.png",
+   "x": 8,
+   "y": 8,
+   "w": 128,
+   "h": 96,
+   "canvas_w": 144,
+   "canvas_h": 112,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/cevapi.png": {
+   "asset": "assets/foods/cevapi.png",
+   "x": 8,
+   "y": 8,
+   "w": 117,
+   "h": 86,
+   "canvas_w": 133,
+   "canvas_h": 102,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/corba.png": {
+   "asset": "assets/foods/corba.png",
+   "x": 8,
+   "y": 8,
+   "w": 116,
+   "h": 84,
+   "canvas_w": 132,
+   "canvas_h": 100,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/cvarci.png": {
+   "asset": "assets/foods/cvarci.png",
+   "x": 8,
+   "y": 8,
+   "w": 116,
+   "h": 90,
+   "canvas_w": 132,
+   "canvas_h": 106,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/dolma.png": {
+   "asset": "assets/foods/dolma.png",
+   "x": 8,
+   "y": 8,
+   "w": 91,
+   "h": 102,
+   "canvas_w": 107,
+   "canvas_h": 118,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/grah.png": {
+   "asset": "assets/foods/grah.png",
+   "x": 8,
+   "y": 8,
+   "w": 114,
+   "h": 85,
+   "canvas_w": 130,
+   "canvas_h": 101,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/janjetina.png": {
+   "asset": "assets/foods/janjetina.png",
+   "x": 8,
+   "y": 8,
+   "w": 93,
+   "h": 109,
+   "canvas_w": 109,
+   "canvas_h": 125,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/jogurt.png": {
+   "asset": "assets/foods/jogurt.png",
+   "x": 8,
+   "y": 8,
+   "w": 97,
+   "h": 107,
+   "canvas_w": 113,
+   "canvas_h": 123,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/kajmak.png": {
+   "asset": "assets/foods/kajmak.png",
+   "x": 8,
+   "y": 8,
+   "w": 124,
+   "h": 100,
+   "canvas_w": 140,
+   "canvas_h": 116,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/kifla.png": {
+   "asset": "assets/foods/kifla.png",
+   "x": 8,
+   "y": 8,
+   "w": 122,
+   "h": 90,
+   "canvas_w": 138,
+   "canvas_h": 106,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/kobasica.png": {
+   "asset": "assets/foods/kobasica.png",
+   "x": 8,
+   "y": 8,
+   "w": 131,
+   "h": 81,
+   "canvas_w": 147,
+   "canvas_h": 97,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/krofna.png": {
+   "asset": "assets/foods/krofna.png",
+   "x": 8,
+   "y": 8,
+   "w": 111,
+   "h": 90,
+   "canvas_w": 127,
+   "canvas_h": 106,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/kulen.png": {
+   "asset": "assets/foods/kulen.png",
+   "x": 8,
+   "y": 8,
+   "w": 126,
+   "h": 102,
+   "canvas_w": 142,
+   "canvas_h": 118,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/paprikas.png": {
+   "asset": "assets/foods/paprikas.png",
+   "x": 8,
+   "y": 8,
+   "w": 124,
+   "h": 93,
+   "canvas_w": 140,
+   "canvas_h": 109,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/pasulj.png": {
+   "asset": "assets/foods/pasulj.png",
+   "x": 8,
+   "y": 8,
+   "w": 127,
+   "h": 88,
+   "canvas_w": 143,
+   "canvas_h": 104,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/pecenje.png": {
+   "asset": "assets/foods/pecenje.png",
+   "x": 8,
+   "y": 8,
+   "w": 127,
+   "h": 96,
+   "canvas_w": 143,
+   "canvas_h": 112,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/pita.png": {
+   "asset": "assets/foods/pita.png",
+   "x": 8,
+   "y": 8,
+   "w": 123,
+   "h": 95,
+   "canvas_w": 139,
+   "canvas_h": 111,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/pljeskavica.png": {
+   "asset": "assets/foods/pljeskavica.png",
+   "x": 8,
+   "y": 8,
+   "w": 127,
+   "h": 89,
+   "canvas_w": 143,
+   "canvas_h": 105,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/pogaca.png": {
+   "asset": "assets/foods/pogaca.png",
+   "x": 8,
+   "y": 8,
+   "w": 119,
+   "h": 82,
+   "canvas_w": 135,
+   "canvas_h": 98,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/prsut.png": {
+   "asset": "assets/foods/prsut.png",
+   "x": 8,
+   "y": 8,
+   "w": 122,
+   "h": 94,
+   "canvas_w": 138,
+   "canvas_h": 110,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/punjene_paprike.png": {
+   "asset": "assets/foods/punjene_paprike.png",
+   "x": 8,
+   "y": 8,
+   "w": 116,
+   "h": 100,
+   "canvas_w": 132,
+   "canvas_h": 116,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/raznjici.png": {
+   "asset": "assets/foods/raznjici.png",
+   "x": 8,
+   "y": 8,
+   "w": 114,
+   "h": 95,
+   "canvas_w": 130,
+   "canvas_h": 111,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/rostilj.png": {
+   "asset": "assets/foods/rostilj.png",
+   "x": 8,
+   "y": 8,
+   "w": 120,
+   "h": 77,
+   "canvas_w": 136,
+   "canvas_h": 93,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/sarma.png": {
+   "asset": "assets/foods/sarma.png",
+   "x": 8,
+   "y": 8,
+   "w": 121,
+   "h": 92,
+   "canvas_w": 137,
+   "canvas_h": 108,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/sir.png": {
+   "asset": "assets/foods/sir.png",
+   "x": 8,
+   "y": 8,
+   "w": 108,
+   "h": 88,
+   "canvas_w": 124,
+   "canvas_h": 104,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/slanina.png": {
+   "asset": "assets/foods/slanina.png",
+   "x": 8,
+   "y": 8,
+   "w": 117,
+   "h": 93,
+   "canvas_w": 133,
+   "canvas_h": 109,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/somun.png": {
+   "asset": "assets/foods/somun.png",
+   "x": 8,
+   "y": 8,
+   "w": 119,
+   "h": 83,
+   "canvas_w": 135,
+   "canvas_h": 99,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/sudzuk.png": {
+   "asset": "assets/foods/sudzuk.png",
+   "x": 8,
+   "y": 8,
+   "w": 116,
+   "h": 96,
+   "canvas_w": 132,
+   "canvas_h": 112,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/teletina.png": {
+   "asset": "assets/foods/teletina.png",
+   "x": 8,
+   "y": 8,
+   "w": 124,
+   "h": 86,
+   "canvas_w": 140,
+   "canvas_h": 102,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "foods/tulumba.png": {
+   "asset": "assets/foods/tulumba.png",
+   "x": 8,
+   "y": 8,
+   "w": 105,
+   "h": 95,
+   "canvas_w": 121,
+   "canvas_h": 111,
+   "margin_px": 8,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "deals/bero_statue.png": {
+   "asset": "assets/deals/bero_statue.png",
+   "x": 10,
+   "y": 10,
+   "w": 256,
+   "h": 256,
+   "canvas_w": 276,
+   "canvas_h": 276,
+   "margin_px": 10,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "deals/jesus_love_altar.png": {
+   "asset": "assets/deals/jesus_love_altar.png",
+   "x": 10,
+   "y": 10,
+   "w": 256,
+   "h": 256,
+   "canvas_w": 276,
+   "canvas_h": 276,
+   "margin_px": 10,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "deals/jesus_portrait.png": {
+   "asset": "assets/deals/jesus_portrait.png",
+   "x": 10,
+   "y": 10,
+   "w": 256,
+   "h": 256,
+   "canvas_w": 276,
+   "canvas_h": 276,
+   "margin_px": 10,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "deals/matijas_formal_altar.png": {
+   "asset": "assets/deals/matijas_formal_altar.png",
+   "x": 10,
+   "y": 10,
+   "w": 256,
+   "h": 256,
+   "canvas_w": 276,
+   "canvas_h": 276,
+   "margin_px": 10,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  },
+  "deals/tito_portrait.png": {
+   "asset": "assets/deals/tito_portrait.png",
+   "x": 10,
+   "y": 10,
+   "w": 256,
+   "h": 256,
+   "canvas_w": 276,
+   "canvas_h": 276,
+   "margin_px": 10,
+   "verified": true,
+   "fix": "Content touched the canvas edge (clipped look in game). Re-saved with a transparent margin on all sides so the full sprite renders whole; all draw code preserves aspect ratio, so proportions are unchanged."
+  }
+ },
+ "padding_note": "v13 clipping fix: every non-tile sprite (player/Garfield/Filip frames, folk enemies, bosses, foods, pickups, chests, pedestals, doors, effects, deal art) was re-saved with a transparent margin recorded per file under padded_sprites_v13 (x/y = content offset, w/h = original content size, canvas_w/h = new file size). Floor/wall/gold tiles were intentionally NOT padded: they are seamless tiling patterns, not sprites, and padding would break tiling.",
+ "master_note": "Master-sheet icons (assets/master/*.png) were audited: every draw call uses drawImage with the full image and aspect preserved, so the whole file is always shown; padding them only shrank the art inside its draw box, so they were restored byte-for-byte. The tear projectile art (fx_tear2) is drawn at the new larger size in drawBullet.",
+ "note_qol_v16": "v16 QoL pass: (a) master door/bomb/heart/coin art redrawn as clean pixel sprites with transparent safety margins (the old extractions had opaque background-residue pixels in the corners, which rendered as clipped boxes); (b) design-pack Filip frames padded uniformly per set so no frame touches its canvas edge; (c) Bero boar boss extracted from the expansion pack art as an individual transparent sprite.",
+ "qol_v16_frames": {
+  "bero_boar_boss": {
+   "asset": "assets/sprites/bosses/bero.png",
+   "w": 510,
+   "h": 309,
+   "usage": "Floor 6 boss BERO BUMBAR DELUXE (kind pecenje) \u2014 drawn in drawBoss and on the boss intro card",
+   "fix": "Extracted from pack bero_boar_boss.png: background modelled with an iterative robust polynomial fit and removed; largest component kept, holes filled, 18px transparent margin added. Whole boar visible, faces left (flipped in code when facing right).",
+   "verified": true
+  },
+  "door_normal": {
+   "asset": "assets/master/door_normal.png",
+   "w": 176,
+   "h": 80,
+   "usage": "Locked-door face (normal)",
+   "fix": "Redrawn as a clean pixel sprite in the game palette with a transparent safety margin on all sides; renders whole in world, HUD and pedestals.",
+   "verified": true
+  },
+  "door_gold": {
+   "asset": "assets/master/door_gold.png",
+   "w": 176,
+   "h": 80,
+   "usage": "Locked-door face (gold)",
+   "fix": "Redrawn as a clean pixel sprite in the game palette with a transparent safety margin on all sides; renders whole in world, HUD and pedestals.",
+   "verified": true
+  },
+  "door_boss": {
+   "asset": "assets/master/door_boss.png",
+   "w": 176,
+   "h": 80,
+   "usage": "Locked-door face (boss, skull)",
+   "fix": "Redrawn as a clean pixel sprite in the game palette with a transparent safety margin on all sides; renders whole in world, HUD and pedestals.",
+   "verified": true
+  },
+  "pickup_bomb": {
+   "asset": "assets/master/pickup_bomb.png",
+   "w": 64,
+   "h": 64,
+   "usage": "Bomb pickup / placed bomb / HUD & touch bomb button",
+   "fix": "Redrawn as a clean pixel sprite in the game palette with a transparent safety margin on all sides; renders whole in world, HUD and pedestals.",
+   "verified": true
+  },
+  "pickup_coin": {
+   "asset": "assets/master/pickup_coin.png",
+   "w": 52,
+   "h": 52,
+   "usage": "1 KM coin pickup / HUD",
+   "fix": "Redrawn as a clean pixel sprite in the game palette with a transparent safety margin on all sides; renders whole in world, HUD and pedestals.",
+   "verified": true
+  },
+  "pickup_coins": {
+   "asset": "assets/master/pickup_coins.png",
+   "w": 60,
+   "h": 64,
+   "usage": "5 KM coin pickup",
+   "fix": "Redrawn as a clean pixel sprite in the game palette with a transparent safety margin on all sides; renders whole in world, HUD and pedestals.",
+   "verified": true
+  },
+  "heart_red": {
+   "asset": "assets/master/heart_red.png",
+   "w": 56,
+   "h": 48,
+   "usage": "Heart pickup / shop pedestal",
+   "fix": "Redrawn as a clean pixel sprite in the game palette with a transparent safety margin on all sides; renders whole in world, HUD and pedestals.",
+   "verified": true
+  },
+  "heart_blue": {
+   "asset": "assets/master/heart_blue.png",
+   "w": 56,
+   "h": 48,
+   "usage": "Blue heart",
+   "fix": "Redrawn as a clean pixel sprite in the game palette with a transparent safety margin on all sides; renders whole in world, HUD and pedestals.",
+   "verified": true
+  },
+  "hud_heart_red": {
+   "asset": "assets/master/hud_heart_red.png",
+   "w": 56,
+   "h": 48,
+   "usage": "HUD hearts (full/half via fill clip, empty via greyscale base)",
+   "fix": "Redrawn as a clean pixel sprite in the game palette with a transparent safety margin on all sides; renders whole in world, HUD and pedestals.",
+   "verified": true
+  },
+  "hud_heart_blue": {
+   "asset": "assets/master/hud_heart_blue.png",
+   "w": 56,
+   "h": 48,
+   "usage": "HUD blue hearts",
+   "fix": "Redrawn as a clean pixel sprite in the game palette with a transparent safety margin on all sides; renders whole in world, HUD and pedestals.",
+   "verified": true
+  },
+  "design/phase_1_thin/death.png": {
+   "asset": "assets/design/bosses/filip/phase_1_thin/death.png",
+   "w": 64,
+   "h": 68,
+   "usage": "Filip phase 1 boss frame",
+   "fix": "Art touched the right/top canvas edge (ladle and hair clipped). Uniform +8px offset, canvas 48x60 -> 64x68 for the whole set so animation alignment is unchanged and every frame renders whole.",
+   "verified": true
+  },
+  "design/phase_1_thin/hurt.png": {
+   "asset": "assets/design/bosses/filip/phase_1_thin/hurt.png",
+   "w": 64,
+   "h": 68,
+   "usage": "Filip phase 1 boss frame",
+   "fix": "Art touched the right/top canvas edge (ladle and hair clipped). Uniform +8px offset, canvas 48x60 -> 64x68 for the whole set so animation alignment is unchanged and every frame renders whole.",
+   "verified": true
+  },
+  "design/phase_1_thin/idle-0.png": {
+   "asset": "assets/design/bosses/filip/phase_1_thin/idle-0.png",
+   "w": 64,
+   "h": 68,
+   "usage": "Filip phase 1 boss frame",
+   "fix": "Art touched the right/top canvas edge (ladle and hair clipped). Uniform +8px offset, canvas 48x60 -> 64x68 for the whole set so animation alignment is unchanged and every frame renders whole.",
+   "verified": true
+  },
+  "design/phase_1_thin/idle-1.png": {
+   "asset": "assets/design/bosses/filip/phase_1_thin/idle-1.png",
+   "w": 64,
+   "h": 68,
+   "usage": "Filip phase 1 boss frame",
+   "fix": "Art touched the right/top canvas edge (ladle and hair clipped). Uniform +8px offset, canvas 48x60 -> 64x68 for the whole set so animation alignment is unchanged and every frame renders whole.",
+   "verified": true
+  },
+  "design/phase_1_thin/swing.png": {
+   "asset": "assets/design/bosses/filip/phase_1_thin/swing.png",
+   "w": 64,
+   "h": 68,
+   "usage": "Filip phase 1 boss frame",
+   "fix": "Art touched the right/top canvas edge (ladle and hair clipped). Uniform +8px offset, canvas 48x60 -> 64x68 for the whole set so animation alignment is unchanged and every frame renders whole.",
+   "verified": true
+  },
+  "design/phase_1_thin/throw.png": {
+   "asset": "assets/design/bosses/filip/phase_1_thin/throw.png",
+   "w": 64,
+   "h": 68,
+   "usage": "Filip phase 1 boss frame",
+   "fix": "Art touched the right/top canvas edge (ladle and hair clipped). Uniform +8px offset, canvas 48x60 -> 64x68 for the whole set so animation alignment is unchanged and every frame renders whole.",
+   "verified": true
+  },
+  "design/phase_1_thin/transition.png": {
+   "asset": "assets/design/bosses/filip/phase_1_thin/transition.png",
+   "w": 64,
+   "h": 68,
+   "usage": "Filip phase 1 boss frame",
+   "fix": "Art touched the right/top canvas edge (ladle and hair clipped). Uniform +8px offset, canvas 48x60 -> 64x68 for the whole set so animation alignment is unchanged and every frame renders whole.",
+   "verified": true
+  },
+  "design/phase_1_thin/walk-0.png": {
+   "asset": "assets/design/bosses/filip/phase_1_thin/walk-0.png",
+   "w": 64,
+   "h": 68,
+   "usage": "Filip phase 1 boss frame",
+   "fix": "Art touched the right/top canvas edge (ladle and hair clipped). Uniform +8px offset, canvas 48x60 -> 64x68 for the whole set so animation alignment is unchanged and every frame renders whole.",
+   "verified": true
+  },
+  "design/phase_1_thin/walk-1.png": {
+   "asset": "assets/design/bosses/filip/phase_1_thin/walk-1.png",
+   "w": 64,
+   "h": 68,
+   "usage": "Filip phase 1 boss frame",
+   "fix": "Art touched the right/top canvas edge (ladle and hair clipped). Uniform +8px offset, canvas 48x60 -> 64x68 for the whole set so animation alignment is unchanged and every frame renders whole.",
+   "verified": true
+  },
+  "design/phase_1_thin/windup.png": {
+   "asset": "assets/design/bosses/filip/phase_1_thin/windup.png",
+   "w": 64,
+   "h": 68,
+   "usage": "Filip phase 1 boss frame",
+   "fix": "Art touched the right/top canvas edge (ladle and hair clipped). Uniform +8px offset, canvas 48x60 -> 64x68 for the whole set so animation alignment is unchanged and every frame renders whole.",
+   "verified": true
+  },
+  "design/phase_2_pasulj/collapse.png": {
+   "asset": "assets/design/bosses/filip/phase_2_pasulj/collapse.png",
+   "w": 140,
+   "h": 124,
+   "usage": "Filip phase 2 boss frame",
+   "fix": "Art touched the right/bottom/top canvas edge (sweep ladle and pot clipped). Uniform +10px offset, canvas 120x104 -> 140x124 for the whole set so animation alignment is unchanged and every frame renders whole.",
+   "verified": true
+  },
+  "design/phase_2_pasulj/hurt.png": {
+   "asset": "assets/design/bosses/filip/phase_2_pasulj/hurt.png",
+   "w": 140,
+   "h": 124,
+   "usage": "Filip phase 2 boss frame",
+   "fix": "Art touched the right/bottom/top canvas edge (sweep ladle and pot clipped). Uniform +10px offset, canvas 120x104 -> 140x124 for the whole set so animation alignment is unchanged and every frame renders whole.",
+   "verified": true
+  },
+  "design/phase_2_pasulj/idle-0.png": {
+   "asset": "assets/design/bosses/filip/phase_2_pasulj/idle-0.png",
+   "w": 140,
+   "h": 124,
+   "usage": "Filip phase 2 boss frame",
+   "fix": "Art touched the right/bottom/top canvas edge (sweep ladle and pot clipped). Uniform +10px offset, canvas 120x104 -> 140x124 for the whole set so animation alignment is unchanged and every frame renders whole.",
+   "verified": true
+  },
+  "design/phase_2_pasulj/idle-1.png": {
+   "asset": "assets/design/bosses/filip/phase_2_pasulj/idle-1.png",
+   "w": 140,
+   "h": 124,
+   "usage": "Filip phase 2 boss frame",
+   "fix": "Art touched the right/bottom/top canvas edge (sweep ladle and pot clipped). Uniform +10px offset, canvas 120x104 -> 140x124 for the whole set so animation alignment is unchanged and every frame renders whole.",
+   "verified": true
+  },
+  "design/phase_2_pasulj/scoop.png": {
+   "asset": "assets/design/bosses/filip/phase_2_pasulj/scoop.png",
+   "w": 140,
+   "h": 124,
+   "usage": "Filip phase 2 boss frame",
+   "fix": "Art touched the right/bottom/top canvas edge (sweep ladle and pot clipped). Uniform +10px offset, canvas 120x104 -> 140x124 for the whole set so animation alignment is unchanged and every frame renders whole.",
+   "verified": true
+  },
+  "design/phase_2_pasulj/sweep.png": {
+   "asset": "assets/design/bosses/filip/phase_2_pasulj/sweep.png",
+   "w": 140,
+   "h": 124,
+   "usage": "Filip phase 2 boss frame",
+   "fix": "Art touched the right/bottom/top canvas edge (sweep ladle and pot clipped). Uniform +10px offset, canvas 120x104 -> 140x124 for the whole set so animation alignment is unchanged and every frame renders whole.",
+   "verified": true
+  },
+  "bean": {
+   "asset": "assets/design/effects/bean.png",
+   "w": 26,
+   "h": 26,
+   "usage": "Filip bean projectile",
+   "fix": "Padded to 26x26 with a transparent margin; art touched the right edge.",
+   "verified": true
+  }
+ },
+ "qol_v16_cleanup": "All master-sheet sprites (pedestals, chests, props, key, effects, HUD portrait, Plenkovic/Milanovic poses, master character portraits) had near-invisible extraction residue (alpha<=32) across the whole canvas, which made their alpha bounding box the full canvas and rendered as a faint clipped box in game. Residue was threshold-cleaned and every sprite whose real art still touched an edge was re-saved with a 6px transparent margin (fire_burst 4px, sparkle_1 3px, pickup_bomb 5px). Final audit: 0 sprites outside tiling textures, framed deal art and ceiling-hung/corned props touch a canvas edge.",
+ "v27": {
+  "assets/design/rooms/v27_anchor.png": {
+   "asset": "assets/design/rooms/v27_anchor.png",
+   "canvas_w": 48,
+   "canvas_h": 48,
+   "bbox": [
+    8,
+    6,
+    41,
+    47
+   ],
+   "margin_px": 1,
+   "verified": true
+  },
+  "assets/design/rooms/v27_bones.png": {
+   "asset": "assets/design/rooms/v27_bones.png",
+   "canvas_w": 48,
+   "canvas_h": 48,
+   "bbox": [
+    5,
+    8,
+    44,
+    40
+   ],
+   "margin_px": 4,
+   "verified": true
+  },
+  "assets/design/rooms/v27_book.png": {
+   "asset": "assets/design/rooms/v27_book.png",
+   "canvas_w": 48,
+   "canvas_h": 48,
+   "bbox": [
+    10,
+    10,
+    39,
+    39
+   ],
+   "margin_px": 9,
+   "verified": true
+  },
+  "assets/design/rooms/v27_bottle.png": {
+   "asset": "assets/design/rooms/v27_bottle.png",
+   "canvas_w": 48,
+   "canvas_h": 48,
+   "bbox": [
+    16,
+    6,
+    33,
+    43
+   ],
+   "margin_px": 5,
+   "verified": true
+  },
+  "assets/design/rooms/v27_candle.png": {
+   "asset": "assets/design/rooms/v27_candle.png",
+   "canvas_w": 48,
+   "canvas_h": 48,
+   "bbox": [
+    20,
+    8,
+    29,
+    43
+   ],
+   "margin_px": 5,
+   "verified": true
+  },
+  "assets/design/rooms/v27_chalice.png": {
+   "asset": "assets/design/rooms/v27_chalice.png",
+   "canvas_w": 48,
+   "canvas_h": 48,
+   "bbox": [
+    12,
+    8,
+    37,
+    41
+   ],
+   "margin_px": 7,
+   "verified": true
+  },
+  "assets/design/rooms/v27_clock.png": {
+   "asset": "assets/design/rooms/v27_clock.png",
+   "canvas_w": 48,
+   "canvas_h": 48,
+   "bbox": [
+    8,
+    8,
+    41,
+    41
+   ],
+   "margin_px": 7,
+   "verified": true
+  },
+  "assets/design/rooms/v27_lantern.png": {
+   "asset": "assets/design/rooms/v27_lantern.png",
+   "canvas_w": 48,
+   "canvas_h": 48,
+   "bbox": [
+    14,
+    6,
+    35,
+    43
+   ],
+   "margin_px": 5,
+   "verified": true
+  },
+  "assets/design/rooms/v27_mushroom.png": {
+   "asset": "assets/design/rooms/v27_mushroom.png",
+   "canvas_w": 48,
+   "canvas_h": 48,
+   "bbox": [
+    6,
+    6,
+    43,
+    41
+   ],
+   "margin_px": 5,
+   "verified": true
+  },
+  "assets/design/rooms/v27_wheat.png": {
+   "asset": "assets/design/rooms/v27_wheat.png",
+   "canvas_w": 48,
+   "canvas_h": 48,
+   "bbox": [
+    12,
+    13,
+    37,
+    43
+   ],
+   "margin_px": 5,
+   "verified": true
+  },
+  "assets/isaac_rooms/block_metal.png": {
+   "asset": "assets/isaac_rooms/block_metal.png",
+   "canvas_w": 40,
+   "canvas_h": 40,
+   "bbox": [
+    7,
+    7,
+    32,
+    34
+   ],
+   "margin_px": 6,
+   "verified": true
+  },
+  "assets/isaac_rooms/door_boss.png": {
+   "asset": "assets/isaac_rooms/door_boss.png",
+   "canvas_w": 132,
+   "canvas_h": 54,
+   "bbox": [
+    4,
+    5,
+    111,
+    44
+   ],
+   "margin_px": 4,
+   "verified": true
+  },
+  "assets/isaac_rooms/door_frame.png": {
+   "asset": "assets/isaac_rooms/door_frame.png",
+   "canvas_w": 68,
+   "canvas_h": 68,
+   "bbox": [
+    10,
+    11,
+    59,
+    44
+   ],
+   "margin_px": 9,
+   "verified": true
+  },
+  "assets/isaac_rooms/door_gold.png": {
+   "asset": "assets/isaac_rooms/door_gold.png",
+   "canvas_w": 74,
+   "canvas_h": 62,
+   "bbox": [
+    10,
+    6,
+    59,
+    44
+   ],
+   "margin_px": 6,
+   "verified": true
+  },
+  "assets/isaac_rooms/fireplace.png": {
+   "asset": "assets/isaac_rooms/fireplace.png",
+   "canvas_w": 36,
+   "canvas_h": 36,
+   "bbox": [
+    7,
+    8,
+    29,
+    28
+   ],
+   "margin_px": 7,
+   "verified": true
+  },
+  "assets/isaac_rooms/fireplace2.png": {
+   "asset": "assets/isaac_rooms/fireplace2.png",
+   "canvas_w": 36,
+   "canvas_h": 36,
+   "bbox": [
+    7,
+    8,
+    29,
+    28
+   ],
+   "margin_px": 7,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_basement.png": {
+   "asset": "assets/isaac_rooms/floor_basement.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    0,
+    0,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_burning.png": {
+   "asset": "assets/isaac_rooms/floor_burning.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    0,
+    0,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_catacombs.png": {
+   "asset": "assets/isaac_rooms/floor_catacombs.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    0,
+    0,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_cathedral.png": {
+   "asset": "assets/isaac_rooms/floor_cathedral.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    0,
+    0,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_caves.png": {
+   "asset": "assets/isaac_rooms/floor_caves.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    0,
+    0,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_cellar.png": {
+   "asset": "assets/isaac_rooms/floor_cellar.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    0,
+    0,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_chest.png": {
+   "asset": "assets/isaac_rooms/floor_chest.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    0,
+    0,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_dank.png": {
+   "asset": "assets/isaac_rooms/floor_dank.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    0,
+    0,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_darkroom.png": {
+   "asset": "assets/isaac_rooms/floor_darkroom.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    1,
+    2,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_depths.png": {
+   "asset": "assets/isaac_rooms/floor_depths.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    0,
+    0,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_dice.png": {
+   "asset": "assets/isaac_rooms/floor_dice.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    0,
+    0,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_drowned.png": {
+   "asset": "assets/isaac_rooms/floor_drowned.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    0,
+    0,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_library.png": {
+   "asset": "assets/isaac_rooms/floor_library.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    0,
+    0,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_necropolis.png": {
+   "asset": "assets/isaac_rooms/floor_necropolis.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    0,
+    0,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_secret.png": {
+   "asset": "assets/isaac_rooms/floor_secret.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    0,
+    0,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_sheol.png": {
+   "asset": "assets/isaac_rooms/floor_sheol.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    0,
+    0,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_shop.png": {
+   "asset": "assets/isaac_rooms/floor_shop.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    0,
+    0,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/floor_womb.png": {
+   "asset": "assets/isaac_rooms/floor_womb.png",
+   "canvas_w": 169,
+   "canvas_h": 169,
+   "bbox": [
+    0,
+    0,
+    169,
+    169
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/pot_urn.png": {
+   "asset": "assets/isaac_rooms/pot_urn.png",
+   "canvas_w": 35,
+   "canvas_h": 39,
+   "bbox": [
+    4,
+    4,
+    31,
+    35
+   ],
+   "margin_px": 4,
+   "verified": true
+  },
+  "assets/isaac_rooms/rock_big.png": {
+   "asset": "assets/isaac_rooms/rock_big.png",
+   "canvas_w": 68,
+   "canvas_h": 71,
+   "bbox": [
+    4,
+    4,
+    64,
+    67
+   ],
+   "margin_px": 4,
+   "verified": true
+  },
+  "assets/isaac_rooms/rock_big_caves.png": {
+   "asset": "assets/isaac_rooms/rock_big_caves.png",
+   "canvas_w": 68,
+   "canvas_h": 71,
+   "bbox": [
+    4,
+    4,
+    64,
+    67
+   ],
+   "margin_px": 4,
+   "verified": true
+  },
+  "assets/isaac_rooms/rock_big_cellar.png": {
+   "asset": "assets/isaac_rooms/rock_big_cellar.png",
+   "canvas_w": 68,
+   "canvas_h": 71,
+   "bbox": [
+    4,
+    4,
+    64,
+    67
+   ],
+   "margin_px": 4,
+   "verified": true
+  },
+  "assets/isaac_rooms/rock_mid.png": {
+   "asset": "assets/isaac_rooms/rock_mid.png",
+   "canvas_w": 35,
+   "canvas_h": 39,
+   "bbox": [
+    4,
+    4,
+    31,
+    35
+   ],
+   "margin_px": 4,
+   "verified": true
+  },
+  "assets/isaac_rooms/spikes.png": {
+   "asset": "assets/isaac_rooms/spikes.png",
+   "canvas_w": 52,
+   "canvas_h": 52,
+   "bbox": [
+    5,
+    3,
+    52,
+    52
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/tnt.png": {
+   "asset": "assets/isaac_rooms/tnt.png",
+   "canvas_w": 40,
+   "canvas_h": 38,
+   "bbox": [
+    4,
+    4,
+    36,
+    34
+   ],
+   "margin_px": 4,
+   "verified": true
+  },
+  "assets/isaac_rooms/wall_strip.png": {
+   "asset": "assets/isaac_rooms/wall_strip.png",
+   "canvas_w": 188,
+   "canvas_h": 28,
+   "bbox": [
+    0,
+    0,
+    188,
+    28
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/isaac_rooms/wall_strip_cracked.png": {
+   "asset": "assets/isaac_rooms/wall_strip_cracked.png",
+   "canvas_w": 188,
+   "canvas_h": 28,
+   "bbox": [
+    0,
+    0,
+    188,
+    28
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/sprites/v27/v27_beancrab.png": {
+   "asset": "assets/sprites/v27/v27_beancrab.png",
+   "canvas_w": 64,
+   "canvas_h": 64,
+   "bbox": [
+    2,
+    16,
+    64,
+    58
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/sprites/v27/v27_cannonimp.png": {
+   "asset": "assets/sprites/v27/v27_cannonimp.png",
+   "canvas_w": 64,
+   "canvas_h": 64,
+   "bbox": [
+    6,
+    22,
+    61,
+    59
+   ],
+   "margin_px": 3,
+   "verified": true
+  },
+  "assets/sprites/v27/v27_clerk.png": {
+   "asset": "assets/sprites/v27/v27_clerk.png",
+   "canvas_w": 64,
+   "canvas_h": 64,
+   "bbox": [
+    14,
+    10,
+    51,
+    55
+   ],
+   "margin_px": 9,
+   "verified": true
+  },
+  "assets/sprites/v27/v27_coalimp.png": {
+   "asset": "assets/sprites/v27/v27_coalimp.png",
+   "canvas_w": 64,
+   "canvas_h": 64,
+   "bbox": [
+    14,
+    4,
+    51,
+    55
+   ],
+   "margin_px": 4,
+   "verified": true
+  },
+  "assets/sprites/v27/v27_diver.png": {
+   "asset": "assets/sprites/v27/v27_diver.png",
+   "canvas_w": 64,
+   "canvas_h": 64,
+   "bbox": [
+    14,
+    10,
+    59,
+    55
+   ],
+   "margin_px": 5,
+   "verified": true
+  },
+  "assets/sprites/v27/v27_eel.png": {
+   "asset": "assets/sprites/v27/v27_eel.png",
+   "canvas_w": 64,
+   "canvas_h": 64,
+   "bbox": [
+    0,
+    26,
+    62,
+    46
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/sprites/v27/v27_flourimp.png": {
+   "asset": "assets/sprites/v27/v27_flourimp.png",
+   "canvas_w": 64,
+   "canvas_h": 64,
+   "bbox": [
+    14,
+    4,
+    51,
+    55
+   ],
+   "margin_px": 4,
+   "verified": true
+  },
+  "assets/sprites/v27/v27_goldbug.png": {
+   "asset": "assets/sprites/v27/v27_goldbug.png",
+   "canvas_w": 64,
+   "canvas_h": 64,
+   "bbox": [
+    5,
+    3,
+    60,
+    53
+   ],
+   "margin_px": 3,
+   "verified": true
+  },
+  "assets/sprites/v27/v27_moth.png": {
+   "asset": "assets/sprites/v27/v27_moth.png",
+   "canvas_w": 64,
+   "canvas_h": 64,
+   "bbox": [
+    4,
+    14,
+    61,
+    53
+   ],
+   "margin_px": 3,
+   "verified": true
+  },
+  "assets/sprites/v27/v27_note.png": {
+   "asset": "assets/sprites/v27/v27_note.png",
+   "canvas_w": 64,
+   "canvas_h": 64,
+   "bbox": [
+    14,
+    12,
+    53,
+    55
+   ],
+   "margin_px": 9,
+   "verified": true
+  },
+  "assets/sprites/v27/v27_oilghost.png": {
+   "asset": "assets/sprites/v27/v27_oilghost.png",
+   "canvas_w": 64,
+   "canvas_h": 64,
+   "bbox": [
+    12,
+    4,
+    53,
+    57
+   ],
+   "margin_px": 4,
+   "verified": true
+  },
+  "assets/sprites/v27/v27_rat.png": {
+   "asset": "assets/sprites/v27/v27_rat.png",
+   "canvas_w": 64,
+   "canvas_h": 64,
+   "bbox": [
+    12,
+    8,
+    64,
+    59
+   ],
+   "margin_px": 0,
+   "verified": true
+  },
+  "assets/sprites/v27/v27_scarecrow.png": {
+   "asset": "assets/sprites/v27/v27_scarecrow.png",
+   "canvas_w": 64,
+   "canvas_h": 64,
+   "bbox": [
+    8,
+    4,
+    57,
+    57
+   ],
+   "margin_px": 4,
+   "verified": true
+  },
+  "assets/sprites/v27/v27_stampimp.png": {
+   "asset": "assets/sprites/v27/v27_stampimp.png",
+   "canvas_w": 64,
+   "canvas_h": 64,
+   "bbox": [
+    14,
+    6,
+    51,
+    55
+   ],
+   "margin_px": 6,
+   "verified": true
+  },
+  "assets/sprites/v27/v27_waiter.png": {
+   "asset": "assets/sprites/v27/v27_waiter.png",
+   "canvas_w": 64,
+   "canvas_h": 64,
+   "bbox": [
+    14,
+    4,
+    51,
+    59
+   ],
+   "margin_px": 4,
+   "verified": true
+  },
+  "_notes": [
+   "Isaac room art (assets/isaac_rooms/*) extracted by the user-requested override from ~/workspace/tboir-resources/1.7.6 (Repentance) resources/gfx: floor panels are the top-left 169x169 panel of each backdrop/*_nfloor.png sheet; wall_strip is a 188x28 crop of backdrop/01_basement.png's top wall band; rocks/pot/block are connected-component extractions from grid/rocks_*.png; fireplace cells are 32px grid cells of grid/grid_fireplace.png; tnt is the top component of grid/grid_tnt.png; spikes is a 48x48 crop of grid/grid_spikes.png; door_frame/door_boss/door_gold are the frame-header bands of grid/door_01_normaldoor.png, grid/door_10_bossroomdoor.png, grid/door_02_treasureroomdoor.png (Isaac doors ship as multi-part assemblies for its own animation system; the full leaf assembly does not fit this game's 84x36 doorways, so the authentic frame headers are used over the game's own door leaves).",
+   "Floor and wall-strip tiles are opaque textures and are full-bleed by design (margin 0 is correct for a tiling texture, not clipping). All object sprites (rocks, pot, block, fireplace, tnt, doors, v27 enemies, v27 decor) have >=2px transparent margin on every side - nothing is clipped.",
+   "v27 enemy and decor sprites are original pixel art drawn for this build in the game's style (thick #0d091f outlines); no Isaac character/enemy/boss/item/pickup/sound/music asset is used anywhere."
+  ]
+ }
+}

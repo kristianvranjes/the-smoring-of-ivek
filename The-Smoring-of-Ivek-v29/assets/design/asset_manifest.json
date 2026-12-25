@@ -1,0 +1,449 @@
+{
+  "pack": "ivek-jr visual design integration (v14)",
+  "palette_source": "design_tokens.json from ivek_jr_visual_design_only.zip",
+  "scaling": "nearest-neighbour only",
+  "note": "New design assets only. All original assets preserved untouched. Reference screenshots/sheets are NOT in the runtime assets and are never displayed.",
+  "assets": [
+    {
+      "file": "assets/design/bosses/filip/phase_1_thin/idle-0.png",
+      "category": "boss_phase_1",
+      "width": 48,
+      "height": 60,
+      "game_object": "pasuljFilip boss, phase 1",
+      "intended_use": "Pasulj Filip phase 1 (thin Filip) animation frame: idle0"
+    },
+    {
+      "file": "assets/design/bosses/filip/phase_1_thin/idle-1.png",
+      "category": "boss_phase_1",
+      "width": 48,
+      "height": 60,
+      "game_object": "pasuljFilip boss, phase 1",
+      "intended_use": "Pasulj Filip phase 1 (thin Filip) animation frame: idle1"
+    },
+    {
+      "file": "assets/design/bosses/filip/phase_1_thin/walk-0.png",
+      "category": "boss_phase_1",
+      "width": 48,
+      "height": 60,
+      "game_object": "pasuljFilip boss, phase 1",
+      "intended_use": "Pasulj Filip phase 1 (thin Filip) animation frame: walk0"
+    },
+    {
+      "file": "assets/design/bosses/filip/phase_1_thin/walk-1.png",
+      "category": "boss_phase_1",
+      "width": 48,
+      "height": 60,
+      "game_object": "pasuljFilip boss, phase 1",
+      "intended_use": "Pasulj Filip phase 1 (thin Filip) animation frame: walk1"
+    },
+    {
+      "file": "assets/design/bosses/filip/phase_1_thin/windup.png",
+      "category": "boss_phase_1",
+      "width": 48,
+      "height": 60,
+      "game_object": "pasuljFilip boss, phase 1",
+      "intended_use": "Pasulj Filip phase 1 (thin Filip) animation frame: windup"
+    },
+    {
+      "file": "assets/design/bosses/filip/phase_1_thin/swing.png",
+      "category": "boss_phase_1",
+      "width": 48,
+      "height": 60,
+      "game_object": "pasuljFilip boss, phase 1",
+      "intended_use": "Pasulj Filip phase 1 (thin Filip) animation frame: swing"
+    },
+    {
+      "file": "assets/design/bosses/filip/phase_1_thin/throw.png",
+      "category": "boss_phase_1",
+      "width": 48,
+      "height": 60,
+      "game_object": "pasuljFilip boss, phase 1",
+      "intended_use": "Pasulj Filip phase 1 (thin Filip) animation frame: throw"
+    },
+    {
+      "file": "assets/design/bosses/filip/phase_1_thin/hurt.png",
+      "category": "boss_phase_1",
+      "width": 48,
+      "height": 60,
+      "game_object": "pasuljFilip boss, phase 1",
+      "intended_use": "Pasulj Filip phase 1 (thin Filip) animation frame: hurt"
+    },
+    {
+      "file": "assets/design/bosses/filip/phase_1_thin/transition.png",
+      "category": "boss_phase_1",
+      "width": 48,
+      "height": 60,
+      "game_object": "pasuljFilip boss, phase 1",
+      "intended_use": "Pasulj Filip phase 1 (thin Filip) animation frame: transition"
+    },
+    {
+      "file": "assets/design/bosses/filip/phase_1_thin/death.png",
+      "category": "boss_phase_1",
+      "width": 48,
+      "height": 60,
+      "game_object": "pasuljFilip boss, phase 1",
+      "intended_use": "Pasulj Filip phase 1 (thin Filip) animation frame: death"
+    },
+    {
+      "file": "assets/design/bosses/filip/phase_2_pasulj/idle-0.png",
+      "category": "boss_phase_2",
+      "width": 120,
+      "height": 104,
+      "game_object": "pasuljFilip boss, phase 2",
+      "intended_use": "Pasulj Filip phase 2 (giant bean-pot form) animation frame: idle0"
+    },
+    {
+      "file": "assets/design/bosses/filip/phase_2_pasulj/idle-1.png",
+      "category": "boss_phase_2",
+      "width": 120,
+      "height": 104,
+      "game_object": "pasuljFilip boss, phase 2",
+      "intended_use": "Pasulj Filip phase 2 (giant bean-pot form) animation frame: idle1"
+    },
+    {
+      "file": "assets/design/bosses/filip/phase_2_pasulj/scoop.png",
+      "category": "boss_phase_2",
+      "width": 120,
+      "height": 104,
+      "game_object": "pasuljFilip boss, phase 2",
+      "intended_use": "Pasulj Filip phase 2 (giant bean-pot form) animation frame: scoop"
+    },
+    {
+      "file": "assets/design/bosses/filip/phase_2_pasulj/sweep.png",
+      "category": "boss_phase_2",
+      "width": 120,
+      "height": 104,
+      "game_object": "pasuljFilip boss, phase 2",
+      "intended_use": "Pasulj Filip phase 2 (giant bean-pot form) animation frame: sweep"
+    },
+    {
+      "file": "assets/design/bosses/filip/phase_2_pasulj/hurt.png",
+      "category": "boss_phase_2",
+      "width": 120,
+      "height": 104,
+      "game_object": "pasuljFilip boss, phase 2",
+      "intended_use": "Pasulj Filip phase 2 (giant bean-pot form) animation frame: hurt"
+    },
+    {
+      "file": "assets/design/bosses/filip/phase_2_pasulj/collapse.png",
+      "category": "boss_phase_2",
+      "width": 120,
+      "height": 104,
+      "game_object": "pasuljFilip boss, phase 2",
+      "intended_use": "Pasulj Filip phase 2 (giant bean-pot form) animation frame: collapse"
+    },
+    {
+      "file": "assets/design/effects/soup_glob.png",
+      "category": "projectile",
+      "width": 24,
+      "height": 24,
+      "game_object": "pasuljFilip projectile",
+      "intended_use": "Phase 1+2 soup-glob projectile (distinct from impact art)"
+    },
+    {
+      "file": "assets/design/effects/bean.png",
+      "category": "projectile",
+      "width": 18,
+      "height": 18,
+      "game_object": "pasuljFilip projectile",
+      "intended_use": "Phase 2 bean projectile"
+    },
+    {
+      "file": "assets/design/effects/splash_puddle.png",
+      "category": "effect_impact",
+      "width": 64,
+      "height": 36,
+      "game_object": "pasuljFilip hazard",
+      "intended_use": "Ground splash / lingering soup puddle \u2014 separate impact sprite, never a stretched projectile"
+    },
+    {
+      "file": "assets/design/effects/warning_marker.png",
+      "category": "effect_warning",
+      "width": 72,
+      "height": 72,
+      "game_object": "pasuljFilip hazard",
+      "intended_use": "Targeted floor-hazard warning marker shown before falling soup lands"
+    },
+    {
+      "file": "assets/design/effects/steam_plume.png",
+      "category": "effect_ambient",
+      "width": 48,
+      "height": 64,
+      "game_object": "pasuljFilip arena",
+      "intended_use": "Translucent steam plume for the boiling pot / kitchen arena (kept faint so attacks stay readable)"
+    },
+    {
+      "file": "assets/design/effects/pot_bubble.png",
+      "category": "effect_ambient",
+      "width": 20,
+      "height": 20,
+      "game_object": "pasuljFilip arena",
+      "intended_use": "Boiling-pot bubble particle for phase 2"
+    },
+    {
+      "file": "assets/design/effects/fire_burst.png",
+      "category": "effect_impact",
+      "width": 64,
+      "height": 48,
+      "game_object": "pasuljFilip arena",
+      "intended_use": "Fire burst around the pot base during phase 2 attacks"
+    },
+    {
+      "file": "assets/design/rooms/crest_gold.png",
+      "category": "room_room_feature",
+      "width": 84,
+      "height": 40,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: crest_gold (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/decal_blood.png",
+      "category": "room_decal",
+      "width": 60,
+      "height": 60,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: decal_blood (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/decal_crack.png",
+      "category": "room_decal",
+      "width": 60,
+      "height": 60,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: decal_crack (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/decal_damp.png",
+      "category": "room_decal",
+      "width": 60,
+      "height": 60,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: decal_damp (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/decal_grime.png",
+      "category": "room_decal",
+      "width": 60,
+      "height": 60,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: decal_grime (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/decal_scratch.png",
+      "category": "room_decal",
+      "width": 60,
+      "height": 60,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: decal_scratch (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/emblem_fleur.png",
+      "category": "room_room_feature",
+      "width": 240,
+      "height": 240,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: emblem_fleur (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/flag_bosnia.png",
+      "category": "room_room_feature",
+      "width": 84,
+      "height": 62,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: flag_bosnia (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/flame_0.png",
+      "category": "room_effect_animated",
+      "width": 28,
+      "height": 36,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: flame_0 (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/flame_1.png",
+      "category": "room_effect_animated",
+      "width": 28,
+      "height": 36,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: flame_1 (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/flame_2.png",
+      "category": "room_effect_animated",
+      "width": 28,
+      "height": 36,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: flame_2 (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/prop_barrel.png",
+      "category": "room_prop",
+      "width": 44,
+      "height": 48,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: prop_barrel (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/prop_bin.png",
+      "category": "room_prop",
+      "width": 30,
+      "height": 36,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: prop_bin (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/prop_bottle_shelf.png",
+      "category": "room_prop",
+      "width": 120,
+      "height": 64,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: prop_bottle_shelf (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/prop_cobweb.png",
+      "category": "room_prop",
+      "width": 56,
+      "height": 56,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: prop_cobweb (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/prop_crate.png",
+      "category": "room_prop",
+      "width": 40,
+      "height": 40,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: prop_crate (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/prop_fridge.png",
+      "category": "room_prop",
+      "width": 54,
+      "height": 76,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: prop_fridge (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/prop_hanging_meat.png",
+      "category": "room_prop",
+      "width": 28,
+      "height": 56,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: prop_hanging_meat (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/prop_lamp.png",
+      "category": "room_prop",
+      "width": 20,
+      "height": 40,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: prop_lamp (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/prop_magazine_rack.png",
+      "category": "room_prop",
+      "width": 48,
+      "height": 66,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: prop_magazine_rack (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/prop_tisak_sign.png",
+      "category": "room_prop",
+      "width": 380,
+      "height": 36,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: prop_tisak_sign (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/sparkle_0.png",
+      "category": "room_effect_animated",
+      "width": 18,
+      "height": 18,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: sparkle_0 (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/sparkle_1.png",
+      "category": "room_effect_animated",
+      "width": 18,
+      "height": 18,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: sparkle_1 (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/sparkle_2.png",
+      "category": "room_effect_animated",
+      "width": 18,
+      "height": 18,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: sparkle_2 (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/tile_floor_a.png",
+      "category": "room_tile",
+      "width": 60,
+      "height": 60,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: tile_floor_a (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/tile_floor_b.png",
+      "category": "room_tile",
+      "width": 60,
+      "height": 60,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: tile_floor_b (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/tile_floor_gold_a.png",
+      "category": "room_tile",
+      "width": 60,
+      "height": 60,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: tile_floor_gold_a (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/tile_floor_gold_b.png",
+      "category": "room_tile",
+      "width": 60,
+      "height": 60,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: tile_floor_gold_b (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/tile_threshold.png",
+      "category": "room_tile",
+      "width": 60,
+      "height": 60,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: tile_threshold (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/tile_wall_a.png",
+      "category": "room_tile",
+      "width": 60,
+      "height": 60,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: tile_wall_a (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/tile_wall_b.png",
+      "category": "room_tile",
+      "width": 60,
+      "height": 60,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: tile_wall_b (floors/rooms visual pack)"
+    },
+    {
+      "file": "assets/design/rooms/tile_wall_gold.png",
+      "category": "room_tile",
+      "width": 60,
+      "height": 60,
+      "game_object": "room environment",
+      "intended_use": "Modular room kit sprite: tile_wall_gold (floors/rooms visual pack)"
+    }
+  ],
+  "room_kit": "assets/design/rooms/ \u2014 modular tile kit (tiles, thresholds, decals, props, animated flames/sparkles); layered in drawRoom/drawProps with canvas fallbacks; reference image never displayed."
+}
