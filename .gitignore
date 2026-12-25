@@ -5,6 +5,7 @@
 !/alati-za-crtanje/
 __pycache__/
 !/testovi/
+!/.github/
 !/AGENTS.md
 !/CLAUDE.md
 /testovi/izlaz/

@@ -17,7 +17,7 @@ function load37(s){ /* a save can come from a pasted code */
   var r=fresh37(); if(!s||typeof s!=='object')return r;
   if(okPickup37(s.pocket)&&s.pocket.type!=='trk')r.pocket={type:s.pocket.type,id:s.pocket.id}; if(own37(TRK37,s.trk))r.trk=s.trk;
   if(Array.isArray(s.known))r.known=s.known.filter(function(c){return c>=0&&c<10&&c%1===0;}); if(s.mach&&typeof s.mach==='object')r.mach=s.mach;
-  if(typeof s.reveal==='number')r.reveal=s.reveal; if(typeof s.amnesia==='number')r.amnesia=s.amnesia; if(/^\d{4}-\d\d-\d\d$/.test(s.daily))r.daily=s.daily; return r;
+  if(typeof s.reveal==='number')r.reveal=s.reveal; if(typeof s.amnesia==='number')r.amnesia=s.amnesia; if(/^\d{4}-\d\d-\d\d$/.test(s.daily))r.daily=s.daily; r.xmas=s.xmas===true; return r;
 }
 
 /* ============ CARDS: poker deck, bela deck, the joker and the calendar card from the box ============ */
@@ -131,7 +131,7 @@ function updateWave37(dt){
   if(!wave37||enemies.length)return;
   if(wave37.n>=3){ wave37=null; for(var i=0;i<5;i++)pickups.push({type:'coin',val:1,x:W/2+(i-2)*26,y:H/2+60,t:0,drop:true}); drop37(rndPocket37(),W/2,H/2+100); onRoomCleared(); return; }
   wave37.t-=dt; if(wave37.t>0)return; wave37.t=0.9; wave37.n++; addText(W/2,H/2-90,'WAVE '+wave37.n+' / 3','#ffd94d',18);
-  enemyMix(Math.random,floorIdx,Math.min(6,2+wave37.n+Math.floor(floorIdx/5))).forEach(function(t){ var s=freeAway34(170,320), e=makeEnemy(t,s.x,s.y); e.noDrop=true; e.stunT=1; burst(s.x,s.y,'#c9a6ff',12); enemies.push(e); });
+  enemyMix(Math.random,floorIdx,run37.xmas?1+wave37.n:Math.min(6,2+wave37.n+Math.floor(floorIdx/5))).forEach(function(t){ var s=freeAway34(170,320), e=makeEnemy(t,s.x,s.y); e.noDrop=true; e.stunT=1; burst(s.x,s.y,'#c9a6ff',12); enemies.push(e); });
 }
 /* ---- arcade: bump into a machine to play ---- */
 var MACH37={slot:['APARAT','1 KM a pull. KM, hearts, keys, bombs, cards, or nothing. It can break.',1],klad:['KLADIONICA','Bet 5 KM on the evening match: 10 back, 25 if you guess the exact score, or nothing.',5],

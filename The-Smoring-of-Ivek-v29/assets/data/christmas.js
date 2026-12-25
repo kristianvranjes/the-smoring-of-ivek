@@ -1,7 +1,7 @@
 "use strict";
 /* ============ CHRISTMAS UPDATE — full spec expansion ============
    On top of v39 (Bozicni Ivek, Deda Mraz 3 phases, sobovi, kafana arena,
-   8 items, instant button): Floor 16 BOZICNA KAFANA with combat / treasure
+   8 items, menu button): Floor 16 BOZICNA KAFANA with combat / treasure
    / kafana shop / secret / challenge / final boss rooms, 4 more enemies
    (ljuti poklon, snjegovic, kuglica, mini Deda), 10 named items (18
    Christmas items total in the pool), character + boss animation frames,
@@ -111,7 +111,7 @@ function xmasBurst(x,y,n){
 (function(){
   var _win=winGame;
   winGame=function(){
-    if(!christmasDone&&christmasMode!=='instant'&&floorIdx===14){
+    if(!christmasDone&&floorIdx===14){
       christmasMode='floor';
       addText(W/2,H/2-110,'🎄 SNOW FALLS ON THE KAFANA… 🎄','#ffd94d',18);
       loadFloor(15,false);
@@ -301,7 +301,7 @@ document.addEventListener('DOMContentLoaded',function(){
   drawRoom=function(){
     if(isXmasFloor()||christmasMode){
       var d=roomDef(room.c,room.r);
-      var kind=christmasMode==='instant'?'boss':(d&&XIMG.room[d.t]?d.t:'combat');
+      var kind=d&&XIMG.room[d.t]?d.t:'combat';
       var im=XIMG.room[kind];
       if(xOk(im)){
         ctx.fillStyle='#140808'; ctx.fillRect(-20,-20,W+40,H+40);
