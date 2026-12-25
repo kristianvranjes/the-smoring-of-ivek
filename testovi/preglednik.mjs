@@ -17,7 +17,7 @@ try{
  const ev=async e=>{const r=await cmd('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true}); if(r.result?.exceptionDetails)throw Error('eval: '+(r.result.exceptionDetails.exception?.description||r.result.exceptionDetails.text)+'\n in '+e.slice(0,200)); return r.result?.result?.value;};
  const shot=async(n,clip)=>{const r=await cmd('Page.captureScreenshot',{format:'png',...(clip?{clip:{...clip,scale:1}}:{})}); fs.writeFileSync(path.join(out,n),Buffer.from(r.result.data,'base64'));};
  await cmd('Runtime.enable'); await cmd('Log.enable'); await cmd('Page.enable');
- await cmd('Page.navigate',{url:pathToFileURL(page).href}); for(let i=0;i<100;i++){ await sleep(200); if(await ev("document.readyState==='complete'&&typeof resumeSavedRun==='function'"))break; } await sleep(300);
+ await cmd('Page.navigate',{url:process.env.PAGE||pathToFileURL(page).href}); for(let i=0;i<100;i++){ await sleep(200); if(await ev("document.readyState==='complete'&&typeof resumeSavedRun==='function'"))break; } await sleep(300);
  const AF=Object.getPrototypeOf(async function(){}).constructor;
  await new AF('ev','shot','sleep','errors','cmd',fs.readFileSync(script,'utf8'))(ev,shot,sleep,errors,cmd);
 }catch(e){console.log('FAIL',e.message);code=1;}

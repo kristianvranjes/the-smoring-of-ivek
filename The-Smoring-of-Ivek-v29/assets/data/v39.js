@@ -4,7 +4,7 @@
    arena), sobovi (reindeer chargers), gift projectiles/pickups and 8 new
    items. Art: alati-za-crtanje/art_christmas.py (isaac_style helpers).
    Additive only: existing floors, saves and gameplay are untouched.
-   Deda Mraz is reachable instantly from the menu button, and in a full
+   The menu button starts a short Christmas run on Floor 16, and in a full
    campaign he waits after Veliki Gazda on Floor 15, before the win. */
 
 var CHRISTMAS39=['bozicnoPivo','poklonKafane','dedinaKapa','secernaTrska','zvoncic','rudolfovNos','vijenacSrece','vrecaPoklona'];
@@ -31,7 +31,7 @@ BOSSINFO.dedaMraz={name:'DEDA MRAZ',hp:1700,r:70,drop:null,
 if(typeof BOSS_SHORT!=='undefined')BOSS_SHORT.dedaMraz='DEDA MRAZ';
 EN34.sob=[9,17,46,'rusher']; /* wander, telegraph (!), charge — same family as ovan */
 
-var christmasMode=null;      /* null | 'instant' | 'campaign' */
+var christmasMode=null;      /* null | 'floor' | 'campaign' */
 var christmasDone=false;     /* Deda beaten this run: win may proceed */
 var gifts39=[];              /* flying gift projectiles */
 var snow39=[];
@@ -71,24 +71,20 @@ function setupArena39(hp){
   showRoomTag('🎄 KAFANA — DEDA MRAZ 🎄');
   updateBossBar(); updateHUD();
 }
+/* Menu button: a whole short run on Floor 16 (Bozicna Kafana). You start without a build, so
+   run37.xmas (kept in the saved run) makes everything there about as tough as Floor 2. */
+var XMAS_HP=(1+RUN_BALANCE.enemyFloorHpGrowth)/(1+15*RUN_BALANCE.enemyFloorHpGrowth), XMAS_BOSS_HP=450, XMAS_ROOM=3;
 function startChristmas39(){
-  CHAR='bozicni'; applyCharPortrait(); ac(); startMusic();
-  startGame(null,11); /* Floor 12 shell; we jump straight into its boss room */
-  christmasMode='instant'; christmasDone=false;
-  var F=curFloor(), bk=null;
-  Object.keys(F.rooms).forEach(function(k){ if(F.rooms[k].t==='boss')bk=k; });
-  if(bk){ var p=bk.split(',').map(Number); room={c:p[0],r:p[1]};
-    delete cleared[floorIdx+':'+bk]; spawnRoom(room.c,room.r); }
-  /* a fair instant kit: the Christmas items to try, full hearts */
+  CHAR='bozicni'; applyCharPortrait();
+  startGame(null,15); run37.xmas=true;
   ['bozicnoPivo','dedinaKapa','secernaTrska'].forEach(function(id){ applyItem(id,true); });
-  player.hp=player.maxHp; renderItemBar();
-  setupArena39(950);
+  player.maxHp+=2; player.hp=player.maxHp; renderItemBar(); updateHUD();
 }
 window.startChristmas39=startChristmas39;
 
 /* ---- Deda Mraz AI: 3 phases by HP ---- */
 function summonSob39(b,n){
-  for(var i=0;i<n&&enemies.length<5;i++){
+  for(var i=0;i<n&&enemies.length<(run37.xmas?2:5);i++){
     var sx=clamp(b.x+(i%2?120:-120),WALL+40,W-WALL-40), sy=clamp(b.y+70,WALL+50,H-WALL-50);
     var e=makeEnemy('sob',sx,sy); e.noDrop=true; e.rest=0.7; enemies.push(e);
     burst(sx,sy,'#ffffff',10);
@@ -96,6 +92,7 @@ function summonSob39(b,n){
   addText(b.x,b.y-b.r-22,'SOBOVI! 🦌','#ff9d8a',16); SFX.roar();
 }
 function throwGifts39(b,n){
+  if(run37.xmas)n=Math.ceil(n*0.6);
   for(var i=0;i<n;i++){
     var tx=i===0?player.x:clamp(player.x+(Math.random()-0.5)*340,WALL+46,W-WALL-46);
     var ty=i===0?player.y:clamp(player.y+(Math.random()-0.5)*260,WALL+46,H-WALL-46);
@@ -104,7 +101,7 @@ function throwGifts39(b,n){
   addText(b.x,b.y-b.r-22,'POKLONI! 🎁','#ffd94d',16); SFX.spit();
 }
 function updateDeda39(b,dt){
-  b.flash=Math.max(0,b.flash-dt); b.trot+=dt*8; b.t-=dt; b.atkCd-=dt;
+  b.flash=Math.max(0,b.flash-dt); b.trot+=dt*8; b.t-=dt; b.atkCd-=run37.xmas?dt*0.7:dt; /* longer breaks in the short run */
   if(b.poisonT===undefined)b.poisonT=0;
   var ang=Math.atan2(player.y-b.y,player.x-b.x), d=dist(b.x,b.y,player.x,player.y);
   b.dirX=player.x>=b.x?1:-1;
@@ -120,6 +117,7 @@ function updateDeda39(b,dt){
   }
   if(b.state==='idle'){
     var sp=b.phase===3?52:38;
+    if(b.back39>0){ b.back39-=dt; sp=130; ang=Math.atan2(H/2-b.y,W/2-b.x); if(dist(b.x,b.y,W/2,H/2)<8)sp=0; } /* steps back after a touch, so nobody gets pinned to a wall */
     b.x+=Math.cos(ang)*sp*dt; b.y+=Math.sin(ang)*sp*dt;
     if(b.atkCd<=0){
       if(b.phase===1){ b.state='summonWind'; b.t=0.6; }
@@ -144,14 +142,16 @@ function updateDeda39(b,dt){
       b.slamN39=(b.slamN39||0)+1;
       shake=Math.max(shake,15); SFX.slam(); SFX.explode();
       burst(b.x,b.y,'#ffffff',26); burst(b.x,b.y,'#c9a15c',16);
+      roomProps=roomProps.filter(function(p){return p.kind!=='isaac_rock'||dist(p.x,p.y,b.x,b.y)>100;}); /* the landing smashes coal */
       rings.push({x:b.x,y:b.y,r:24,max:225,hitDone:false}); /* fair ring: gap via openRing36 */
+      b.back39=0.6;
       if(dist(player.x,player.y,b.x,b.y)<86&&!canFly())hurtPlayer(1);
       if(b.phase===3&&b.slamN39%3===0)throwGifts39(b,3);
       b.state='idle'; b.atkCd=Math.max(0.55,1.25-b.slamN39*0.07);
     }
   }
   b.x=clamp(b.x,WALL+b.r*0.7,W-WALL-b.r*0.7); b.y=clamp(b.y,WALL+b.r*0.7,H-WALL-b.r*0.7);
-  if(b.state!=='slamAir'&&dist(b.x,b.y,player.x,player.y)<b.r*0.8+playerR()*0.85)hurtPlayer(1);
+  if(b.state!=='slamAir'&&dist(b.x,b.y,player.x,player.y)<b.r*0.8+playerR()*0.85){ hurtPlayer(1); b.back39=1; }
 }
 function updateGifts39(dt){
   for(var i=gifts39.length-1;i>=0;i--){ var g=gifts39[i]; g.t+=dt;
@@ -162,8 +162,9 @@ function updateGifts39(dt){
       rings.push({x:g.x,y:g.y,r:12,max:74,hitDone:true});
       if(dist(player.x,player.y,g.x,g.y)<64&&!canFly())hurtPlayer(1);
       var roll=Math.random();
-      if(roll<0.3){ roomProps.push({kind:'isaac_rock',x:g.x,y:g.y,r:19,hp:3}); addText(g.x,g.y-34,'UGALJ! 🪨','#c9c0b0',13); }
-      else if(roll<0.5)giftPickup39(g.x,g.y);
+      /* coal never lands next to the player and never piles up: it used to wall them into a corner */
+      if(roll<0.3&&dist(player.x,player.y,g.x,g.y)>110&&roomProps.filter(function(p){return p.kind==='isaac_rock';}).length<3){ roomProps.push({kind:'isaac_rock',x:g.x,y:g.y,r:19,hp:3}); addText(g.x,g.y-34,'UGALJ! 🪨','#c9c0b0',13); }
+      else if(roll>=0.3&&roll<0.5)giftPickup39(g.x,g.y);
     }
   }
 }
@@ -245,7 +246,7 @@ function drawSnow39(dt){
   };
   var _winGame=winGame;
   winGame=function(){
-    if(!christmasDone&&christmasMode!=='instant'&&floorIdx>=14){
+    if(!christmasDone&&floorIdx>=14){
       /* campaign: Deda Mraz after Veliki Gazda, before the win */
       christmasMode='campaign';
       addText(W/2,H/2-110,'🎄 NEŠTO SE ČUJE IZ KAFANE… 🎄','#ffd94d',18);
@@ -293,8 +294,13 @@ document.addEventListener('DOMContentLoaded',function(){
       burst(e.x,e.y,'#aee9ff',8); addText(e.x,e.y-e.r-18,'❄','#aee9ff',15);
     }
   };
+  var _makeEnemy=makeEnemy;
+  makeEnemy=function(type,x,y){ var e=_makeEnemy(type,x,y); if(run37.xmas){ e.hp*=XMAS_HP; e.maxHp=e.hp; } return e; };
+  var _makeBoss=makeBoss;
+  makeBoss=function(kind){ var b=_makeBoss(kind); if(run37.xmas)b.hp=b.maxHp=XMAS_BOSS_HP; return b; };
   var _spawnRoom=spawnRoom;
   spawnRoom=function(c,r){
+    var rd=roomDef(c,r); if(run37.xmas&&rd&&rd.e)rd.e=rd.e.slice(0,XMAS_ROOM);
     _spawnRoom(c,r);
     if(christmasMode){ /* keep the arena dressed on re-entry */
       roomProps=roomProps.filter(function(p){return p.kind!=='brazier';});

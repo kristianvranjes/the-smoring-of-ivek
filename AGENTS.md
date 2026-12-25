@@ -14,6 +14,7 @@ S vlasnikom razgovaraj na hrvatskom.
 | `The-Smoring-of-Ivek-v29/assets/` (ostalo) | Slike i fontovi |
 | `alati-za-crtanje/` | Python skripte (Pillow) koje crtaju slike |
 | `testovi/` | Testovi u pravom pregledniku |
+| `.github/workflows/pages.yml` | Objava igre na GitHub Pages |
 | `Christmas-Update-v30/`, `The-Descent/` | Stari ZIP paketi. Arhiva: ne uređuj ih i ne uzimaj kod iz njih. |
 
 Ostale mape u korijenu na vlasnikovu računalu (probe, stari `index.v*.html`, ZIP-ovi) namjerno su izvan gita. Ne diraj ih. `.gitignore` propušta samo ono što je u njemu navedeno, pa novu mapu u korijenu moraš dopisati.
@@ -24,6 +25,10 @@ Ostale mape u korijenu na vlasnikovu računalu (probe, stari `index.v*.html`, ZI
 - Redoslijed: `costumes34, v34, v35, v36, v37, v38, v39, christmas, mega, descent, odred-core, odred-ui`.
 - Dodaci dopunjuju jezgru na dva načina: jezgra zove njihove funkcije (sufiks je broj verzije, npr. `boss34`, `isTreas38`) ili dodatak omota postojeću funkciju (`var _update=update; update=function(dt){...}`). Prije promjene funkcije pretraži `index.html` i sve datoteke u `assets/data/`.
 - Za novi sadržaj prvo dopuni postojeću tablicu (npr. `ITEMDEF35` za predmete), a tek onda razmišljaj o novoj datoteci.
+
+### Božićni mod
+
+Gumb na početnom ekranu pokreće kratku igru na Katu 16 (`startChristmas39` u `v39.js`), od početne sobe do Deda Mraza. Oznaka `run37.xmas` olakšava samo taj mod, a ostaje i u spremljenoj igri. U običnoj igri na Kat 16 dolazi se nakon Kata 15, bez olakšanja.
 
 ### The Descent
 
@@ -49,13 +54,14 @@ python alati-za-crtanje/art38.py build The-Smoring-of-Ivek-v29
 python alati-za-crtanje/art38.py contact pregled.png
 python -P alati-za-crtanje/art_odred.py The-Smoring-of-Ivek-v29 pregled.png
 python -P alati-za-crtanje/art_bozicni.py The-Smoring-of-Ivek-v29 pregled.png
+python -P alati-za-crtanje/art_portret.py The-Smoring-of-Ivek-v29 pregled.png
 ```
 
 - `build` prepisuje slike u igri. Prvo pogledaj `contact` pregled, a nakon gradnje `git status`.
 - Slike mijenjaj kroz skriptu koja ih crta, inače će ih sljedeća gradnja pregaziti.
 - `art_odred.py` čita slike iz `assets/mega`, pa ide nakon `art_mega.py`. `art_bozicni.py` ispravlja Božićnog Iveka i ide nakon `art_christmas.py`.
 - Stil: mali pixel art, debeli tamni obrub, bez zaglađivanja. Glavni likovi su 44x48, bossovi 88x76. Lik mora biti okrenut u smjeru u kojem hoda.
-- `assets/deals/` sadrži vlasnikove portrete. Ne mijenjaj ih i ne šalji vanjskim servisima.
+- Slike u `assets/deals/` mijenjaj samo kad vlasnik to traži. Igra je javna, pa ne dodaji realistične portrete stvarnih ljudi.
 
 ## Testovi
 
@@ -63,6 +69,7 @@ Potrebni su Node 22+ i Microsoft Edge. Ako je Edge drugdje, putanju zadaj varija
 
 ```
 node testovi/preglednik.mjs testovi/glavna-igra.js     # glavna igra se učita i igra
+node testovi/preglednik.mjs testovi/bozicni.js         # božićni mod i njegova težina
 node testovi/preglednik.mjs testovi/odred-grad.js      # grad, zgrade, likovi, stara spremljena igra
 node testovi/preglednik.mjs testovi/odred-vodic.js     # vodič, miš, tipkovnica, stari Descent
 node testovi/preglednik.mjs testovi/odred-prolaz.js    # odigra poglavlja 0, 4 i 6
@@ -81,6 +88,13 @@ node testovi/odred-ravnoteza.cjs                       # postoci pobjeda po pogl
 - Tekst mora biti čitljiv na 1280x720 i na mobitelu uspravno (390x844) i položeno (844x390).
 - Font za hrvatski tekst mora imati č, ć, đ, š i ž. Titan One u `assets/fonts` ih ima.
 - U poteznom Descentu ikone su nacrtane slike, a ne emoji. Gumb kojem nije jasna svrha dobiva objašnjenje.
+
+## Objava
+
+Svaki push u `main` objavljuje mapu igre na https://kristianvranjes.github.io/the-smoring-of-ivek/. Repozitorij i stranica su javni.
+
+- Poslužitelj razlikuje velika i mala slova u imenima datoteka, a Windows ne. Putanja u kodu mora se točno podudarati s imenom.
+- Provjeri stranicu nakon objave: `PAGE=https://kristianvranjes.github.io/the-smoring-of-ivek/ node testovi/preglednik.mjs testovi/glavna-igra.js`
 
 ## Git
 
