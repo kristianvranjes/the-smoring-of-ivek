@@ -243,7 +243,17 @@ ICONS = [icon(*a) for a in (
  ('izlaz', ('l', (3, 3, 12, 12), W, 3), ('l', (12, 3, 3, 12), W, 3)),
  ('pomoc', ('l', (5, 4, 6, 2, 9, 2, 11, 4, 11, 6, 8, 8, 8, 10), W, 2), ('r', (7, 12, 9, 14), W)),
  ('meta', ('e', (2, 2, 13, 13), RD), ('e', (4, 4, 11, 11), W), ('e', (6, 6, 9, 9), RD)),
- ('tocno', ('l', (2, 8, 6, 12, 13, 3), GR, 3)))]
+ ('tocno', ('l', (2, 8, 6, 12, 13, 3), GR, 3)),
+ ('zeton', ('e', (1, 1, 14, 14), 'c1272e'), ('r', (7, 1, 8, 3), W), ('r', (7, 12, 8, 14), W), ('r', (1, 7, 3, 8), W), ('r', (12, 7, 14, 8), W), ('e', (4, 4, 11, 11), W), ('e', (5, 5, 10, 10), 'c1272e'), ('r', (7, 6, 8, 9), GD)),
+ ('recka', ('l', (2, 3, 2, 12), W), ('l', (5, 3, 5, 12), W), ('l', (8, 3, 8, 12), W), ('l', (11, 3, 11, 12), W), ('l', (1, 11, 13, 4), RD, 2)),
+ ('zvijezda', ('p', (7, 1, 8, 1, 10, 5, 14, 6, 11, 9, 12, 14, 8, 11, 7, 11, 3, 14, 4, 9, 1, 6, 5, 5), GD), ('d', (7, 4), 'fff0b0')),
+ ('tura', ('p', (2, 10, 3, 7, 5, 5, 7, 4, 8, 4, 10, 5, 12, 7, 13, 10), SI), ('r', (7, 1, 8, 3), GD), ('l', (4, 8, 6, 6), W), ('r', (1, 12, 14, 13), GD)))]
+# the lid and the tray of the "tura" screen, drawn at half their size on screen
+m = Image.new('RGBA', (56, 36)); d = ImageDraw.Draw(m)
+d.ellipse((25, 0, 31, 6), fill=K); d.ellipse((26, 1, 30, 5), fill=rgb(GD)); d.pieslice((2, 5, 53, 61), 180, 360, fill=K); d.pieslice((4, 7, 51, 59), 180, 360, fill=rgb('8c90a0')); d.pieslice((4, 7, 45, 59), 180, 360, fill=rgb(SI))
+d.line((12, 24, 14, 18, 19, 13), fill=rgb(W), width=2); d.rectangle((0, 31, 55, 35), fill=K); d.rectangle((1, 32, 54, 34), fill=rgb('d8dce6')); m.save(O('klos'))
+m = Image.new('RGBA', (72, 12)); d = ImageDraw.Draw(m)
+d.rounded_rectangle((0, 0, 71, 6), 3, fill=K); d.rounded_rectangle((1, 1, 70, 5), 2, fill=rgb(GD)); d.line((4, 2, 66, 2), fill=rgb('ffe08a')); d.polygon((12, 6, 59, 6, 50, 11, 21, 11), fill=K); d.polygon((15, 6, 56, 6, 49, 10, 22, 10), fill=rgb('c8862c')); m.save(O('pladanj'))
 
 # ---------- side-view backdrops 320x150; the floor starts at y=88 ----------
 BW, BH, FY = 320, 150, 88

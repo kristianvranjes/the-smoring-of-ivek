@@ -226,7 +226,7 @@ O.GIFTS={
 /* ---------- town: name, district, effect per level, price of each level, what the owner says ---------- */
 O.DIST={trg:'Trg',obrt:'Obrtnička ulica',rub:'Rub grada'};
 O.BUILD={
- kafana:['Kafana','trg','Regruti su jeftiniji za 10 % po razini.',[60,110,180],'Jedan za put? Uvijek jedan za put.'],
+ kafana:['Kafana','trg','Likovi za šankom su jeftiniji za 10 % po razini.',[60,110,180],'Jedan za put? Uvijek jedan za put.'],
  regruti:['Dvorana za regrute','trg','Novi likovi dolaze 1 razinu jači po razini zgrade.',[50,100,160],'Tražim hrabre. Ili barem žive.'],
  opcina:['Općina','trg','Gradnja je 8 % jeftinija po razini.',[60,100,150],'Sjećam se kad je ovdje bila samo kafana.'],
  zbirka:['Zbirka','trg','3 % više štete po razini neprijateljima koje si već pobijedio.',[50,90,150],'Imaš li što rijetko? Plaćam dobro.'],
@@ -266,7 +266,9 @@ O.TIPS=[
  'Specijal troši poroke koje skupljaš kartama. Bez skupljanja nema specijala.',
  'Bossov veliki napad gađa sve. Dobij sudar protiv njega ili digni obranu.',
  'Slabost neprijatelja piše pored njegova imena. Prava vrsta napada vrijedi više od jake karte.',
- 'KM ostaju tvoje i kad izgubiš. Poraz je samo skuplji trening.'
+ 'KM ostaju tvoje i kad izgubiš. Poraz je samo skuplji trening.',
+ 'Elite nose žetone. Teži put na karti brže puni pladanj.',
+ 'Isti gost dvaput nije propao: Željko upiše recke, a za njih biraš koga hoćeš.'
 ];
 
 /* ---------- maths ---------- */
@@ -401,7 +403,7 @@ P.endTurn=function(ev){ var B=this,all=B.heroes.concat(B.foes);
   ev.push(B.ev({e:'end'})); };
 
 /* ---------- expedition map: columns of nodes ---------- */
-O.NODE={borba:['Borba','Obična borba. Nagrada: KM i suvenir.'],elita:['Elita','Teža borba s jačim neprijateljem. Nagrada: puno KM i suvenir.'],dogadaj:['Događaj','Kratka priča s izborom. Može pomoći ili zaboljeti.'],blago:['Blago','Suvenir bez borbe.'],trgovina:['Trgovina','Potroši KM na suvenire i liječenje.'],kafana:['Kafana','Odmor: vrati život i digni pale.'],boss:['Boss','Zadnja borba poglavlja.']};
+O.NODE={borba:['Borba','Obična borba. Nagrada: KM i suvenir.'],elita:['Elita','Teža borba s jačim neprijateljem. Nagrada: puno KM, suvenir i 1 žeton.'],dogadaj:['Događaj','Kratka priča s izborom. Može pomoći ili zaboljeti.'],blago:['Blago','Suvenir bez borbe.'],trgovina:['Trgovina','Potroši KM na suvenire i liječenje.'],kafana:['Kafana','Odmor: vrati život i digni pale.'],boss:['Boss','Zadnja borba poglavlja. Nagrada: puno KM i 2 žetona, a prvi put još 3.']};
 O.makeMap=function(){ var col=function(a){ return a.map(function(t){ return {t:t}; }); };
   var M=[col(['borba']),col(shuffle(['borba','borba','dogadaj'])),col(shuffle(['blago','borba','dogadaj'])),col(shuffle(['elita','borba'])),col(shuffle(['kafana','trgovina','dogadaj'])),col(shuffle(['elita','borba','borba'])),col(['kafana','trgovina']),col(['boss'])];
   for(var c=0;c<M.length-1;c++){ var a=M[c],b=M[c+1]; a.forEach(function(n,i){ var pos=a.length>1?i/(a.length-1)*(b.length-1):(b.length-1)/2; n.to=[]; b.forEach(function(_,j){ if(a.length===1||b.length===1||Math.abs(j-pos)<=1)n.to.push(j); }); }); }
@@ -410,6 +412,21 @@ O.waves=function(ch,type,col){ var f=ch.foes,r=function(n){ var a=[]; for(var i=
   if(type==='boss')return [[ch.boss]]; if(type==='elita')return [[ch.elite].concat(r(1))]; return col<1?[r(3)]:[r(3),r(col<4?3:4)]; };
 O.reward=function(ci,type){ return Math.round({borba:26,elita:50,boss:120}[type]*(1+ci*.28)); };
 O.giftChoices=function(owned,n){ return shuffle(Object.keys(O.GIFTS).filter(function(g){ return owned.indexOf(g)<0; })).slice(0,n); };
+/* ---------- tura: new heroes under a lid ---------- */
+O.RAR={gost:['Gost',1,.68,1,4],stalni:['Stalni gost',2,.26,2,8],legenda:['Legenda',3,.06,5,20]}; /* name, stars, chance, recke for a duplicate, price in recke */
+O.PITY=20;
+var LEG=['zlatni','kralj','vampir','duh','zombi','stranac'],STA=['mafija','garfield','kockar','znanstvenik','kemicar','miner','vitez','svirac','mafijas','bozicni','kauboj','grobar'];
+var POOL=O.HERO_IDS.filter(function(id){ return O.HEROES[id].price; });
+POOL.forEach(function(id){ O.HEROES[id].rar=LEG.indexOf(id)>=0?'legenda':STA.indexOf(id)>=0?'stalni':'gost'; });
+O.QUOTE={mafija:'Ovo nije poziv. Ovo je obavijest.',garfield:'Je li tko rekao lazanje?',konobar:'Napokon netko nosi meni.',bozicni:'Poklon sam ja. Nema povrata.',vojnik:'Rat je gotov? Kad?',boksac:'Tko je zvonio?',doktor:'Boli li kad pritisnem? A sad?',svirac:'Imam samo jednu pjesmu, ali dugu.',gazda:'Tko pije, taj i plaća.',lovac:'Medo je pao. Zapravo, bio je grm.',vitez:'Prognali su me iz tri dvorca i jedne pizzerije.',trgovac:'Za tebe ista cijena, ali s osmijehom.',znanstvenik:'Eksplozija je bila planirana.',izbacivac:'Ulazim. Ostali čekaju.',vatrogasac:'Tko ovdje puši?',snjegolovac:'Mrkva im je slaba točka.',grobar:'Nemoj ustajati. Izmjerit ću te.',lopov:'Novčanik ti je kod mene, na sigurnom.',svecenik:'Mir s vama. I s vašim računom.',strazar:'Stoj! Dobro, prođi.',miner:'Ne diraj to. Ni to.',kockar:'Duplo ili ništa?',segrt:'Majstor kaže da sam skoro gotov.',stranac:'Nisi me vidio.',pijani:'Ja sam trijezan. Pod se miče.',bajker:'Parkirao sam na tvom autu.',poslovni:'Vrijeme je novac, a ti mi trošiš oboje.',farmer:'Prase čuva traktor.',kafanski:'Isto kao jučer.',zombi:'Mmm… čvarci.',vampir:'Bez češnjaka, molim.',kauboj:'Ova kafana je premala za obojicu.',zatvorenik:'Pustili su me ranije. Oni to još ne znaju.',mafijas:'Dao bih ti ponudu, ali bolje ti je ne znati.',kralj:'Klekni. Ili barem ustani od stola.',seljak:'Donio sam krumpire. Sve krumpire.',nogometas:'Sudac je bio kupljen.',ivboksac:'Zuba nemam, ali pitaj njega.',mehanicar:'Popravit ću. Imaš selotejp?',kemicar:'Formula je tajna. Uglavnom je rakija.',duh:'Bu. Oprosti, navika.',zlatni:'Ne diraj, ostaju otisci.'};
+function roll(){ var x=rnd(); return x<O.RAR.legenda[2]?'legenda':x<O.RAR.legenda[2]+O.RAR.stalni[2]?'stalni':'gost'; }
+function byRar(a,r){ return a.filter(function(id){ return O.HEROES[id].rar===r; }); }
+O.missing=function(own){ return POOL.filter(function(id){ return !own(id); }); };
+/* one draw; changes s.pity (draws since a legend) and s.dup (duplicates in a row). null = nobody is missing */
+O.draw=function(s,own){ var miss=O.missing(own),r=roll(); if(!miss.length)return null; if(s.pity>=O.PITY-1&&byRar(miss,'legenda').length)r='legenda';
+  var id=pick(byRar(POOL,r)); if(own(id)&&s.dup>=2){ var m=byRar(miss,r); id=pick(m.length?m:miss); r=O.HEROES[id].rar; }
+  var neu=!own(id); s.pity=r==='legenda'?0:s.pity+1; s.dup=neu?0:s.dup+1; return {id:id,r:r,neu:neu,rec:neu?0:O.RAR[r][3]}; };
+O.offer=function(own,n){ var miss=O.missing(own),out=[]; while(out.length<n&&miss.length){ var c=byRar(miss,roll()),id=pick(c.length?c:miss); out.push(id); miss.splice(miss.indexOf(id),1); } return out; };
 O.util={rnd:rnd,irnd:irnd,pick:pick,shuffle:shuffle,clamp:clamp};
 if(typeof module!=='undefined')module.exports=O; else G.ODRED_CORE=O;
 })(typeof window!=='undefined'?window:globalThis);

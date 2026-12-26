@@ -7,7 +7,7 @@ await ev(T+".speed(60)"); const out=[]; const seen={};
 /* clipped or overflowing text on the current screen */
 const clip=()=>ev(`(()=>{const r=[];const o=document.querySelector('#odred');if(o.scrollWidth>innerWidth+1)r.push('page wide '+o.scrollWidth);for(const e of o.querySelectorAll('button,.vd,.srow,.col,.plate,.ins,.sheet,p,h1,h2')){const b=e.getBoundingClientRect();if(!b.width||e.closest('.mapb,.float,#od-clash'))continue;if(e.scrollWidth>e.clientWidth+2&&e.clientWidth&&!e.matches('p,h1,h2'))r.push(e.className+' "'+e.textContent.slice(0,22)+'" '+e.scrollWidth+'>'+e.clientWidth);if(b.right>innerWidth+1||b.left<-1)r.push('off '+e.className+' '+e.textContent.slice(0,20)+' '+Math.round(b.left)+'..'+Math.round(b.right));}return [...new Set(r)].slice(0,8)})()`);
 const check=async n=>{ if(seen[n])return; seen[n]=1; await sleep(60); const c=await clip(); if(c.length)out.push(n+': '+c.join(' | ')); };
-await ev("document.fonts.ready");for(const t of ['grad','put','odred','knjiga']){ await ev(T+".act.tab('"+t+"')"); await check(t); }
+await ev("document.fonts.ready");for(const t of ['grad','put','odred','tura','knjiga']){ await ev(T+".act.tab('"+t+"')"); await check(t); }
 const t0=Date.now(); let bad=0;
 for(const ci of CHS){ await ev(`(()=>{const m=${T}.meta();m.run=null;m.C=0;m.km=60;for(const c of ${T}.C.CHAPTERS.slice(0,${ci}))m.done[c.id]=true;const lv=${T}.C.CHAPTERS[${ci}].lv+3;const H=[...${T}.C.HERO_IDS].sort(()=>Math.random()-.5);window.__h=(window.__h||H);m.team=window.__h.splice(0,4);${T}.C.HERO_IDS.forEach(i=>m.lv[i]=lv);for(const k in m.build)m.build[k]=${CHS.indexOf(ci)%2?3:1};m.hard=0;${T}.act.start(${ci});})()`); let steps=0,res='';
  while(steps++<900&&Date.now()-t0<62000){
