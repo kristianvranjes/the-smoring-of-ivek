@@ -9,7 +9,7 @@
 - **Town hub** — a home base with **12 upgradeable buildings** that support and strengthen your party between expeditions.
 - **Recruitment and lineup** — recruit companions and choose your lineup before setting out.
 - **One-way branching expeditions** — descend through **3 stages** along branching routes; once you commit to a path, there is no turning back.
-- **Archero-style combat** — move to dodge, then stop to shoot: your hero only attacks while standing still.
+- **Turn-based Limbus-style combat** - coin flips, clash, sanity, stagger, intentions.
 - **Stress and resources** — manage party stress and scarce resources as the descent deepens.
 - **8 playable heroes** and a **town economy** tying expeditions and the hub together.
 
