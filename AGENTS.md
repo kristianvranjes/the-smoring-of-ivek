@@ -39,7 +39,9 @@ Gumb na početnom ekranu pokreće kratku igru na Katu 16 (`startChristmas39` u `
 | `assets/odred/` | CSS i slike poteznog moda |
 | `descent.js`, `mega.js` | Stari Descent u stvarnom vremenu. Otvara se iz Priručnika. |
 
-Gumb na početnom ekranu otvara potezni mod. Novi lik ili zgrada traži podatke u `odred-core.js` i crtež u `art_odred.py`.
+Gumb na početnom ekranu otvara potezni mod. Novi lik ili zgrada traži podatke u `odred-core.js` i crtež u `art_odred.py`. Novi lik treba i rečenicu u `QUOTE`, a za rijetkost iznad Gosta i mjesto u popisu `STA` ili `LEG`.
+
+Novi likovi dolaze kroz **Turu**: žeton daje nasumičnog lika, a duplikat recke za lika po izboru. Uz to su za KM uvijek ponuđena samo tri lika. Šanse i cijene su u `RAR` i `PITY`. Rezultat se sprema prije animacije, da ponovno otvaranje ne mijenja ishod.
 
 ## Spremljene igre
 
@@ -72,12 +74,14 @@ node testovi/preglednik.mjs testovi/glavna-igra.js     # glavna igra se učita i
 node testovi/preglednik.mjs testovi/bozicni.js         # božićni mod i njegova težina
 node testovi/preglednik.mjs testovi/odred-grad.js      # grad, zgrade, likovi, stara spremljena igra
 node testovi/preglednik.mjs testovi/odred-vodic.js     # vodič, miš, tipkovnica, stari Descent
+node testovi/preglednik.mjs testovi/odred-tura.js      # šanse, žetoni, recke, ponuda za KM, mobitel
 node testovi/preglednik.mjs testovi/odred-prolaz.js    # odigra poglavlja 0, 4 i 6
 node testovi/odred-ravnoteza.cjs                       # postoci pobjeda po poglavlju
 ```
 
 - Prolaz završava s `page errors: 0` i izlaznim kodom 0. Pala provjera ispisuje `BAD` i vraća kod 2.
 - Slike ekrana idu u `testovi/izlaz/`. Nakon promjene sučelja pogledaj ih. Test ne vidi ružan raspored.
+- `bozicni.js` igra nasumične borbe pa rijetko padne bez promjene u kodu. Ponovi ga prije nego što tražiš grešku.
 - `odred-prolaz.js` prima varijable `W`, `H`, `CH` i `TAG`. Za mobitel: `W=390 H=844 CH='[2]' TAG=mob`.
 - Odjednom pokreni najviše tri testa u pregledniku.
 - Nakon svake promjene pokreni `glavna-igra.js`, jer dodaci dijele globalni prostor.
