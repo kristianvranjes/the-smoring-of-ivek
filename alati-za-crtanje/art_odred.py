@@ -318,6 +318,63 @@ d.polygon((160, 6, 134, 40, 146, 40, 124, 66, 142, 66, 118, FY, 202, FY, 178, 66
 for i, x in enumerate(range(0, BW, 13)): y = 6+int(5*math.sin(i*.9)**2); d.ellipse((x, y, x+3, y+4), fill=rgb(('e2483a', 'f0b83a', '5fbf5f', '6ab4ec')[i % 4]))
 for x, c in ((104, 'c1272e'), (206, '3a6ab0')): d.rectangle((x, 72, x+18, FY), fill=K); d.rectangle((x+1, 73, x+17, FY-1), fill=rgb(c)); d.rectangle((x+8, 73, x+10, FY-1), fill=rgb('f0b83a'))
 done(m, 'bozic')
+# later chapters
+m, d = back('ulica', '1c2036', '3a3a44')
+for y in range(0, FY, 4): d.rectangle((0, y, BW, y+3), fill=tuple(int(a+(b-a)*y/FY) for a, b in zip(rgb('10142a'), rgb('3c3a5c')))[:3]+(255,))
+for x, w, h, c in ((0, 46, 66, '2c2a3e'), (48, 38, 52, '3a3048'), (88, 52, 74, '28283c'), (142, 40, 58, '382e44'), (184, 56, 70, '2a2a40'), (242, 36, 50, '3a3048'), (280, 40, 64, '2c2a3e')): d.rectangle((x, FY-h, x+w, FY), fill=K); d.rectangle((x+1, FY-h+1, x+w-1, FY), fill=rgb(c)); [d.rectangle((a, b, a+4, b+6), fill=rgb('f0c45a' if random.random() < .35 else '1a1a2a')) for a in range(x+5, x+w-6, 9) for b in range(FY-h+6, FY-20, 12)]; d.rectangle((x+4, FY-14, x+w-4, FY), fill=rgb('5a2a2c' if x % 4 else '2c4a4a')); d.rectangle((x+4, FY-14, x+w-4, FY-11), fill=rgb('c8a05a'))
+for x in (66, 206): d.rectangle((x-1, 26, x+1, FY), fill=K); lamp(m, x, 28, 30)
+for y in (FY+20, FY+26, FY+44, FY+52): d.rectangle((0, y, BW, y+1), fill=rgb('8a8a96')); d.line((0, y+2, BW, y+2), fill=rgb('1c1c24'))
+[d.rectangle((x, FY+4, x+16, FY+10), outline=rgb('2c2c36')) for x in range(0, BW, 18)]; d.line((0, 12, BW, 18), fill=K); done(m, 'ulica')
+m, d = back('tavan', '4a3426', '5a4030'); planks(d, '3a281c', 0); [d.line((x, 0, x, FY), fill=rgb('3a281c')) for x in range(0, BW, 14)]
+for x in (0, 80, 160, 240, 320): d.rectangle((x-5, 0, x+5, FY), fill=K); d.rectangle((x-3, 0, x+3, FY), fill=rgb('6e4c32'))
+d.polygon((0, 0, 0, 44, 90, 0), fill=K); d.polygon((BW, 0, BW, 44, BW-90, 0), fill=K); d.polygon((0, 0, 0, 39, 80, 0), fill=rgb('2e2018')); d.polygon((BW, 0, BW, 39, BW-80, 0), fill=rgb('2e2018'))
+d.ellipse((142, 12, 178, 48), fill=K); d.ellipse((145, 15, 175, 45), fill=rgb('3a5a86')); d.ellipse((160, 19, 171, 30), fill=rgb('f4f1e8')); d.rectangle((159, 14, 161, 46), fill=K); d.rectangle((144, 31, 176, 33), fill=K)
+for x, y, w, h, c in ((26, 58, 34, 30, 'b08a56'), (34, 36, 26, 22, 'a07a48'), (92, 66, 28, 22, 'b08a56'), (200, 54, 32, 34, 'a07a48'), (262, 62, 36, 26, 'b08a56')): d.rectangle((x, y, x+w, y+h), fill=K); d.rectangle((x+1, y+1, x+w-1, y+h-1), fill=rgb(c)); d.rectangle((x+w//2-2, y+1, x+w//2+2, y+h-1), fill=rgb('d8c08a')); d.line((x+1, y+6, x+w-1, y+6), fill=rgb('80603a'))
+for x, y in ((80, 0), (240, 0)): [d.line((x, y, x+q, y+22-abs(q)//2), fill=rgb('a8a098')) for q in (-22, -10, 10, 22)]; [d.line((x-r, y+r, x+r, y+r), fill=rgb('a8a098')) for r in (6, 12)]
+done(m, 'tavan')
+m, d = back('kuhinja', 'b0bcb0', '9a5a40')
+for y in range(0, FY, 11): d.line((0, y, BW, y), fill=rgb('8e9c90')); [d.line((x, y, x, y+11), fill=rgb('8e9c90')) for x in range(0, BW, 11)]; [d.rectangle((x+1, y+1, x+10, y+10), fill=rgb('5a8a8a')) for x in range((y//11 % 2)*11, BW, 44) if y in (33, 44)]
+[d.rectangle(((x+(k % 2)*12), y, x+11+(k % 2)*12, y+9), fill=rgb('d0bc98')) for k, y in enumerate(range(FY, BH, 10)) for x in range(0, BW, 24)]
+d.rectangle((20, 10, 130, 13), fill=K)
+for x, r in ((34, 9), (60, 7), (84, 10), (112, 8)): d.line((x, 13, x, 24), fill=K, width=2); d.ellipse((x-r, 22, x+r, 22+2*r), fill=K); d.ellipse((x-r+2, 24, x+r-2, 20+2*r), fill=rgb('5a5a66')); d.ellipse((x-r+4, 26, x+1, 20+r), fill=rgb('8a8a98'))
+d.rectangle((160, 46, 250, FY), fill=K); d.rectangle((162, 48, 248, FY-1), fill=rgb('5a5e68')); d.rectangle((170, 60, 206, 82), fill=K); d.rectangle((173, 63, 203, 79), fill=rgb('ff8c30')); d.rectangle((214, 60, 242, 82), fill=rgb('484c56')); [d.ellipse((166+i*14, 50, 172+i*14, 56), fill=rgb('c1272e')) for i in range(6)]
+for x in (176, 222): d.rectangle((x-12, 28, x+12, 45), fill=K); d.rectangle((x-10, 30, x+10, 44), fill=rgb('a8b0bc')); d.rectangle((x-13, 26, x+13, 30), fill=K); [d.ellipse((x-6+i*5, 10+i*4, x+2+i*5, 18+i*4), fill=rgb('eef4ee')) for i in range(3)]
+d.rectangle((262, 22, 312, 26), fill=K); [d.rectangle((264+i*12, 8, 272+i*12, 21), fill=K) or d.rectangle((265+i*12, 11, 271+i*12, 20), fill=rgb(c)) for i, c in enumerate(('c1272e', 'f0b83a', '5a9a4a', 'a86a2c'))]
+d.rectangle((264, 50, 310, FY), fill=K); d.rectangle((266, 52, 308, FY-1), fill=rgb('e8e4dc')); d.line((266, 66, 308, 66), fill=K); d.rectangle((302, 56, 304, 62), fill=K); d.rectangle((302, 70, 304, 80), fill=K); done(m, 'kuhinja')
+m, d = back('salter', '8a987f', '7c7668'); d.rectangle((0, 52, BW, FY), fill=rgb('5e6e58')); d.rectangle((0, 50, BW, 52), fill=rgb('445042')); [d.line((x, FY, x-30, BH), fill=rgb('625c50')) for x in range(0, BW+40, 24)]; [d.line((0, y, BW, y), fill=rgb('625c50')) for y in (FY+14, FY+34)]
+for i, x in enumerate((24, 122, 220)): d.rectangle((x, 20, x+76, FY), fill=K); d.rectangle((x+2, 22, x+74, FY), fill=rgb('7a5a3c')); d.rectangle((x+8, 34, x+68, 64), fill=K); d.rectangle((x+10, 36, x+66, 62), fill=rgb(('3a4a56', '3a4a56', 'e8dca0')[i])); d.line((x+16, 40, x+30, 58), fill=rgb('8aa0b0')); d.rectangle((x+4, 66, x+72, 72), fill=rgb('a8845a')); d.rectangle((x+26, 8, x+50, 26), fill=K); d.rectangle((x+28, 10, x+48, 24), fill=rgb('24303a')); d.rectangle((x+34, 13, x+42, 21), fill=rgb(('c1272e', 'c1272e', '5fbf5f')[i])); i < 2 and d.rectangle((x+18, 44, x+58, 54), fill=rgb('e8e4dc'))
+for x in range(12, BW, 44): d.rectangle((x, FY-4, x+2, FY+16), fill=K); d.line((x+2, FY-1, x+23, FY+4), fill=rgb('8a2434'), width=2); d.line((x+23, FY+4, x+44, FY-1), fill=rgb('8a2434'), width=2)
+d.ellipse((104, 4, 118, 18), fill=K); d.ellipse((105, 5, 117, 17), fill=rgb(W)); d.line((111, 11, 111, 7), fill=K); d.line((111, 11, 114, 13), fill=K); done(m, 'salter')
+m, d = back('katedrala', '4a4658', '6a6474'); bricks(d, '4a4658', '3c384a', 11, 24)
+for x in (40, 120, 200, 280):
+    d.rectangle((x-15, 24, x+15, 74), fill=K); d.pieslice((x-15, 6, x+15, 42), 180, 360, fill=K); d.rectangle((x-12, 24, x+12, 71), fill=rgb('3a6ab0')); d.pieslice((x-12, 9, x+12, 39), 180, 360, fill=rgb('c1272e'))
+    [d.polygon((x+a, b, x+a+6, b+6, x+a, b+12, x+a-6, b+6), fill=rgb(c)) for a, b, c in ((0, 26, 'f0b83a'), (-6, 38, '5a9a4a'), (6, 38, 'c1272e'), (0, 50, 'f0b83a'), (-6, 58, '8a4ab0'), (6, 58, '5a9a4a'))]; d.line((x, 8, x, 71), fill=K); d.line((x-12, 32, x+12, 32), fill=K); d.line((x-12, 52, x+12, 52), fill=K)
+for x in (0, 80, 160, 240, 320): d.rectangle((x-9, 0, x+9, FY), fill=K); d.rectangle((x-7, 0, x+7, FY), fill=rgb('8a8496')); d.line((x-3, 0, x-3, FY), fill=rgb('a8a2b4')); d.line((x+4, 0, x+4, FY), fill=rgb('6a6478'))
+[d.line((0, y, BW, y), fill=rgb('544e60')) for y in (FY+10, FY+24, FY+42)]; d.polygon((130, FY, 190, FY, 224, BH, 96, BH), fill=rgb('7a1c28')); d.line((134, FY, 102, BH), fill=rgb('c8a05a')); d.line((186, FY, 218, BH), fill=rgb('c8a05a'))
+for x in (100, 220): d.rectangle((x-1, 64, x+1, FY+4), fill=K); d.rectangle((x-6, 62, x+6, 64), fill=rgb('c8a05a')); [d.rectangle((x+q, 55, x+q+2, 61), fill=rgb('f4f1e8')) or d.rectangle((x+q, 51, x+q+1, 54), fill=rgb('ffb43a')) for q in (-6, -1, 4)]
+done(m, 'katedrala')
+m, d = back('svemir', '0e1024', '7a7a8a'); [d.point((random.randrange(BW), random.randrange(FY)), fill=rgb(random.choice(('f4f1e8', '8aa0d0', 'f0dc9a')))) for _ in range(190)]
+[d.rectangle((x, y-2, x, y+2), fill=rgb('f4f1e8')) or d.rectangle((x-2, y, x+2, y), fill=rgb('f4f1e8')) for x, y in ((40, 20), (130, 12), (214, 40), (300, 16), (92, 52))]
+d.ellipse((228, 10, 284, 66), fill=K); d.ellipse((230, 12, 282, 64), fill=rgb('3a7ab8')); [d.ellipse(q, fill=rgb('5a9a4a')) for q in ((238, 20, 258, 34), (256, 34, 276, 52), (240, 44, 252, 56))]; d.ellipse((60, 14, 84, 38), fill=rgb('c86a3a')); d.line((50, 32, 94, 20), fill=rgb('f0c890'), width=2)
+d.polygon((0, FY, 0, 72, 40, 80, 84, 70, 130, 82, 190, 74, 240, 83, 320, 70, 320, FY), fill=rgb('5a5a6a'))
+for x, y, r in ((40, 104, 16), (120, 126, 22), (208, 100, 14), (274, 122, 20), (170, 142, 12)): d.ellipse((x-r, y-r//3, x+r, y+r//3), fill=rgb('50505e')); d.ellipse((x-r+3, y-r//3+2, x+r-1, y+r//3), fill=rgb('686878'))
+d.rectangle((150, 50, 152, FY+2), fill=rgb('d8dce6')); d.rectangle((153, 51, 176, 65), fill=rgb('f4f1e8')); [d.rectangle((153+a*6, 51+b*5, 158+a*6, 55+b*5), fill=rgb('c1272e')) for a in range(4) for b in range(3) if (a+b) % 2]; done(m, 'svemir')
+m, d = back('tvrdava', '6a5a7a', '7a7a58')
+for y in range(0, FY, 4): d.rectangle((0, y, BW, y+3), fill=tuple(int(a+(b-a)*y/FY) for a, b in zip(rgb('3a3a6a'), rgb('e89a6a')))[:3]+(255,))
+d.ellipse((30, 40, 62, 72), fill=rgb('ffd07a')); d.polygon((0, FY, 0, 66, 50, 58, 110, 70, 180, 60, 250, 70, 320, 58, 320, FY), fill=rgb('5a4a6a'))
+d.rectangle((0, 58, BW, FY), fill=K); d.rectangle((0, 60, BW, FY), fill=rgb('8a7a68')); [d.line((0, y, BW, y), fill=rgb('6e6054')) for y in range(60, FY, 7)]; [d.line((x+(k % 2)*8, y, x+(k % 2)*8, y+7), fill=rgb('6e6054')) for k, y in enumerate(range(60, FY, 7)) for x in range(0, BW, 16)]
+for x in range(0, BW, 20): d.rectangle((x, 48, x+11, 60), fill=K); d.rectangle((x+1, 50, x+10, 60), fill=rgb('8a7a68'))
+for x in (84, 250): d.rectangle((x-22, 24, x+22, FY), fill=K); d.rectangle((x-20, 26, x+20, FY), fill=rgb('a08e78')); [d.line((x-20, y, x+20, y), fill=rgb('80705e')) for y in range(34, FY, 8)]; [d.rectangle((x+q, 15, x+q+9, 26), fill=K) or d.rectangle((x+q+1, 17, x+q+8, 26), fill=rgb('a08e78')) for q in (-22, -5, 12)]; d.rectangle((x-4, 42, x+4, 58), fill=rgb('2c2230')); d.line((x, 0, x, 15), fill=K, width=2); d.polygon((x+1, 0, x+20, 4, x+1, 9), fill=rgb('c1272e'))
+d.rectangle((158, 22, 172, FY), fill=K); d.rectangle((160, 24, 170, FY), fill=rgb('d8ccb4')); d.line((163, 24, 163, FY), fill=rgb('b0a48c')); d.rectangle((153, 17, 177, 23), fill=K); d.rectangle((155, 18, 175, 22), fill=rgb('d8ccb4')); d.rectangle((150, FY-10, 180, FY), fill=K); d.rectangle((152, FY-8, 178, FY), fill=rgb('b8ac94'))
+[d.line((x, y, x, y-3), fill=rgb(c)) for _ in range(150) for x, y, c in [(random.randrange(BW), random.randrange(FY+8, BH), random.choice(('5a6a3e', '96966a')))]]; done(m, 'tvrdava')
+m, d = back('zadnja', '3a1420', '4a2a20'); planks(d, '341c16', 0); [d.rectangle((x, 0, x+5, FY), fill=rgb('461a28')) for x in range(0, BW, 12)]
+d.rectangle((96, 14, 224, FY), fill=K); d.rectangle((98, 16, 222, FY), fill=rgb('1c0a14')); [d.polygon((x, 16, x+12, 16, x+10, FY, x+2, FY), fill=rgb('a81c2c' if (x//12) % 2 else '8a1424')) for q in (98, 186) for x in range(q, q+36, 12)]; [d.pieslice((x, 6, x+26, 30), 0, 180, fill=rgb('c8283a')) for x in range(97, 200, 25)]; d.rectangle((94, 10, 226, 17), fill=rgb('c8a05a'))
+d.rectangle((158, 40, 161, FY), fill=rgb('8a8a98')); d.ellipse((155, 34, 164, 44), fill=rgb('c8c8d4')); d.rectangle((140, FY-6, 180, FY), fill=K); d.rectangle((141, FY-5, 179, FY-1), fill=rgb('7a4a26'))
+for x in (18, 246): d.rectangle((x, 26, x+56, 30), fill=K); d.rectangle((x, 48, x+56, 52), fill=K); [d.rectangle((x+3+i*9, 16+j*22, x+8+i*9, 25+j*22), fill=rgb(random.choice(('3f7a4a', 'a86a2c', '8a2434', 'c8a05a')))) or d.rectangle((x+5+i*9, 12+j*22, x+6+i*9, 16+j*22), fill=rgb('c8a05a')) for i in range(6) for j in range(2)]
+barrel(d, 30, 62); barrel(d, 54, 62); barrel(d, 262, 62)
+for x in (48, 160, 272): lamp(m, x, 12 if x != 160 else 28, 30)
+for x in (60, 262): d.ellipse((x-30, 112, x+30, 128), fill=K); d.ellipse((x-28, 113, x+28, 126), fill=rgb('8a2434')); d.ellipse((x-8, 114, x, 119), fill=rgb('f4f1e8')); d.rectangle((x+8, 108, x+11, 117), fill=rgb('3f7a4a'))
+done(m, 'zadnja')
 
 if len(sys.argv) > 2:
     s = Image.new('RGB', (1680, 1000), (52, 66, 52))

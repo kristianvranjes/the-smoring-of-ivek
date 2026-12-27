@@ -22,7 +22,7 @@ Ostale mape u korijenu na vlasnikovu računalu (probe, stari `index.v*.html`, ZI
 ## Kako je kod složen
 
 - Sve su skripte obične, bez modula, i dijele globalni prostor. Redoslijed `<script>` oznaka u `index.html` je bitan: neke se dodatne datoteke učitavaju prije kraja jezgre.
-- Redoslijed: `costumes34, v34, v35, v36, v37, v38, v39, christmas, mega, descent, odred-core, odred-ui`.
+- Redoslijed: `costumes34, v34, v35, v36, v37, v38, v39, christmas, mega, descent, odred-core, odred-tura, odred-ui`.
 - Dodaci dopunjuju jezgru na dva načina: jezgra zove njihove funkcije (sufiks je broj verzije, npr. `boss34`, `isTreas38`) ili dodatak omota postojeću funkciju (`var _update=update; update=function(dt){...}`). Prije promjene funkcije pretraži `index.html` i sve datoteke u `assets/data/`.
 - Za novi sadržaj prvo dopuni postojeću tablicu (npr. `ITEMDEF35` za predmete), a tek onda razmišljaj o novoj datoteci.
 
@@ -35,13 +35,20 @@ Gumb na početnom ekranu pokreće kratku igru na Katu 16 (`startChristmas39` u `
 | Datoteka | Uloga |
 | --- | --- |
 | `odred-core.js` | Potezni mod: podaci (likovi, zgrade, poglavlja) i pravila borbe. Bez DOM-a, radi i u Nodeu. |
+| `odred-tura.js` | Scena otvaranja lika ispod poklopca (canvas). Samo prikaz, ishod je već spremljen. |
 | `odred-ui.js` | Sučelje, spremanje i tijek ekspedicije. `ODRED._t` služi samo testovima. |
 | `assets/odred/` | CSS i slike poteznog moda |
 | `descent.js`, `mega.js` | Stari Descent u stvarnom vremenu. Otvara se iz Priručnika. |
 
-Gumb na početnom ekranu otvara potezni mod. Novi lik ili zgrada traži podatke u `odred-core.js` i crtež u `art_odred.py`. Novi lik treba i rečenicu u `QUOTE`, a za rijetkost iznad Gosta i mjesto u popisu `STA` ili `LEG`.
+Gumb na početnom ekranu otvara potezni mod. Novi lik ili zgrada traži podatke u `odred-core.js` i crtež u `art_odred.py`. Novi lik treba i rečenicu u `QUOTE`, a za rijetkost iznad Gosta i mjesto u popisu `TIER`.
 
-Novi likovi dolaze kroz **Turu**: žeton daje nasumičnog lika, a duplikat recke za lika po izboru. Uz to su za KM uvijek ponuđena samo tri lika. Šanse i cijene su u `RAR` i `PITY`. Rezultat se sprema prije animacije, da ponovno otvaranje ne mijenja ishod.
+Novi likovi dolaze kroz **Turu**: žeton daje nasumičnog lika, a duplikat recke za lika po izboru. Uz to su za KM uvijek ponuđena samo tri lika. Pet razina rijetkosti (Gost, Stalni gost, Faca, Meraklija, Legenda), šanse, cijene i boje su u `RAR`, a zajamčena Legenda u `PITY`. Rezultat se sprema prije animacije, da ponovno otvaranje ne mijenja ishod.
+
+Poglavlja su u `CHAPTERS`. Novo dodaj **na kraj** popisa, jer spremljena ekspedicija pamti redni broj. Svako traži i pozadinu `bg_<id>.png` iz `art_odred.py`. Popis `alt` su bossovi koji se nasumično pojavljuju kad je poglavlje već prijeđeno.
+
+**Bez fajronta** je borba bez kraja s već pobijeđenim bossovima (`faj…` funkcije u `odred-ui.js`, stanje u `meta.run.fa`, rekord u `meta.rek`). `O.fit` i `O.fajront` prilagođavaju jačinu bossa mjestu, pa novi boss ne treba posebno podešavanje.
+
+U `odred.css` sve klase dijele isti prostor. Prije nove klase provjeri postoji li već to ime.
 
 ## Spremljene igre
 
@@ -75,6 +82,7 @@ node testovi/preglednik.mjs testovi/bozicni.js         # božićni mod i njegova
 node testovi/preglednik.mjs testovi/odred-grad.js      # grad, zgrade, likovi, stara spremljena igra
 node testovi/preglednik.mjs testovi/odred-vodic.js     # vodič, miš, tipkovnica, stari Descent
 node testovi/preglednik.mjs testovi/odred-tura.js      # šanse, žetoni, recke, ponuda za KM, mobitel
+node testovi/preglednik.mjs testovi/odred-fajront.js   # nova poglavlja, nasumični bossovi, Bez fajronta
 node testovi/preglednik.mjs testovi/odred-prolaz.js    # odigra poglavlja 0, 4 i 6
 node testovi/odred-ravnoteza.cjs                       # postoci pobjeda po poglavlju
 ```
@@ -83,6 +91,7 @@ node testovi/odred-ravnoteza.cjs                       # postoci pobjeda po pogl
 - Slike ekrana idu u `testovi/izlaz/`. Nakon promjene sučelja pogledaj ih. Test ne vidi ružan raspored.
 - `bozicni.js` igra nasumične borbe pa rijetko padne bez promjene u kodu. Ponovi ga prije nego što tražiš grešku.
 - `odred-prolaz.js` prima varijable `W`, `H`, `CH` i `TAG`. Za mobitel: `W=390 H=844 CH='[2]' TAG=mob`.
+- `odred-ravnoteza.cjs` prima broj pokušaja i dio posla, npr. `60 7,8,9` za ta poglavlja ili `60 fajront`, pa se dijelovi mogu pokrenuti istodobno.
 - Odjednom pokreni najviše tri testa u pregledniku.
 - Nakon svake promjene pokreni `glavna-igra.js`, jer dodaci dijele globalni prostor.
 - Kad mijenjaš brojeve likova ili neprijatelja, usporedi `odred-ravnoteza.cjs` prije i poslije.

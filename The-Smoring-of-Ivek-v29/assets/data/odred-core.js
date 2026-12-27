@@ -187,17 +187,97 @@ O.ENEMIES={
  bMost:E('Čuvar Starog mosta',BS+'mostGuardian',700,[1,4],{udarac:1.3,rez:.7},[S('Kamena šaka','inat','udarac',8,6,2),S('Mostarina','sevdah','ubod',7,4,3,{own:{stit:15}}),S('Rušenje luka','merak','udarac',14,7,3,{aoe:true,big:true})],{boss:true,slots:3}),
  bVrag:E('Vrag osobno',BS+'vrag',830,[4,7],{udarac:1.2,rez:.8},[S('Trozubac','inat','ubod',9,5,3,{fx:{krv:3}}),S('Sitna slova','sevdah','rez',9,7,2,{fx:{vatra:4}}),S('Račun je na stolu','inat','ubod',16,7,3,{aoe:true,fx:{vatra:5},big:true})],{boss:true,slots:3}),
  bGazda:E('Veliki Gazda',BS+'velikiGazda',960,[3,7],{rez:1.2,ubod:.9},[S('Vilica i nož','inat','ubod',11,6,3,{fx:{krv:3}}),S('Još jedna tura','rakija','udarac',12,7,2,{fx:{pijan:3}}),S('Kuća više ne časti','rakija','udarac',20,8,3,{aoe:true,fx:{pijan:2,vatra:4},big:true})],{boss:true,slots:4}),
- bMraz:E('Deda Mraz',BS+'dedaMraz',480,[3,6],{ubod:1.3,udarac:.9},[S('Krigla','rakija','udarac',5,5,2,{fx:{pijan:1}}),S('Pokloni meće','merak','ubod',5,4,3,{fx:{vatra:2}}),S('Skače po tebi','inat','udarac',10,6,3,{aoe:true,fx:{pijan:2},big:true})],{boss:true,slots:3})
+ bMraz:E('Deda Mraz',BS+'dedaMraz',480,[3,6],{ubod:1.3,udarac:.9},[S('Krigla','rakija','udarac',5,5,2,{fx:{pijan:1}}),S('Pokloni meće','merak','ubod',5,4,3,{fx:{vatra:2}}),S('Skače po tebi','inat','udarac',10,6,3,{aoe:true,fx:{pijan:2},big:true})],{boss:true,slots:3}),
+ /* later chapters; many reuse a picture under a new name */
+ cistac:E('Čistač ulica',V+'usisavac',98,[2,5],{ubod:1.4,udarac:.8},[S('Četka','dim','udarac',7,5,2),S('Mlaz vode','sevdah','ubod',7,4,3,{fx:{pijan:1}})]),
+ nocniStakor:E('Noćni štakor',V+'v27_rat',84,[5,8],{rez:1.4},[S('Ugriz u petu','inat','ubod',7,4,2,{fx:{krv:2}}),S('Bijeg s kebabom','merak','rez',7,5,2)]),
+ kontrolor:E('Kontrolor karata',V+'inkasator',100,[3,6],{rez:1.4},[S('Kartu, molim','sevdah','ubod',7,5,2),S('Prijava','inat','rez',6,4,3,{fx:{krv:2}})]),
+ bljuzga:E('Bljuzga',V+'mutljag',108,[1,4],{udarac:.7,ubod:1.4},[S('Do gležnja','merak','udarac',7,4,2,{fx:{pijan:1}}),S('Prskanje','dim','udarac',8,5,2)]),
+ susjed:E('Susjed s bušilicom',V+'susjed',290,[3,6],{ubod:1.3,udarac:.8},[S('Nedjelja u sedam','inat','ubod',9,5,3,{fx:{krv:2}}),S('Još samo jedna rupa','inat','ubod',10,6,2,{own:{snaga:1}})]),
+ stiropor:E('Stiropor',V+'stiropor',102,[2,5],{rez:1.5,udarac:.7},[S('Škripanje','sevdah','rez',7,5,2),S('Mrvice posvuda','dim','udarac',6,4,3)]),
+ lutak:E('Lutak iz čarape',V+'lutak',92,[4,7],{rez:1.4},[S('Tuđa ruka','sevdah','udarac',7,5,2,{fx:{pijan:2}}),S('Gugutanje','merak','ubod',7,4,3)]),
+ staraPrasina:E('Prašina iz osamdesetih',V+'prasina',86,[5,8],{udarac:.6,rez:1.3},[S('Kihavica','dim','udarac',6,4,3,{fx:{pijan:1}}),S('Alergija','dim','ubod',8,5,2)]),
+ zahrdjale:E('Zahrđale škare',V+'skare',90,[4,7],{udarac:1.5,rez:.6},[S('Tetanus','inat','rez',7,4,3,{fx:{krv:3}}),S('Šnjir','inat','rez',8,6,2)]),
+ tavanski:E('Tavanski domovoj',V+'domovoj',300,[4,7],{rez:1.3,udarac:.8},[S('Metla s tavana','merak','udarac',9,5,3),S('Tko je tu?','sevdah','ubod',10,6,2,{own:{stit:18}})]),
+ kriska:E('Kriška',V+'kriska',88,[4,7],{rez:1.5},[S('Koštica u oko','merak','ubod',7,4,3),S('Ljepljive ruke','merak','udarac',8,5,2)]),
+ lonac:E('Ljuti lonac',V+'kotlic',106,[2,5],{ubod:1.4,udarac:.8},[S('Para','dim','udarac',7,5,2,{fx:{vatra:3}}),S('Prekipilo je opet','inat','udarac',7,4,3,{fx:{vatra:2}})]),
+ ulje:E('Boca ulja',V+'boca',92,[3,6],{udarac:1.5,ubod:.7},[S('Vrelo ulje','rakija','udarac',7,5,2,{fx:{vatra:3}}),S('Sklisko','merak','ubod',8,5,2)]),
+ zacin:E('Žohar iz začina',V+'zohar',82,[5,8],{udarac:1.5},[S('Papar','inat','ubod',6,3,4),S('Zalet preko daske','dim','udarac',8,6,2)]),
+ prezrela:E('Prezrela lubenica',V+'lubenica',310,[2,5],{rez:1.4,udarac:.8},[S('Salva koštica','merak','ubod',8,4,4),S('Kotrljanje','inat','udarac',11,7,2)]),
+ ovrsitelj:E('Ovršitelj',V+'inkasator',104,[3,6],{rez:1.4},[S('Zadnja opomena','sevdah','ubod',8,5,2),S('Pljenidba','inat','rez',7,4,3,{fx:{krv:2}})]),
+ klijent:E('Klijent od 1987.',V+'kost',108,[1,4],{udarac:1.5,ubod:.6},[S('Ja sam bio prije vas','inat','udarac',7,5,2),S('Čekanje','sevdah','rez',7,4,3,{fx:{pijan:2}})]),
+ pismonosa:E('Golub pismonoša',V+'golub',86,[5,8],{ubod:1.4},[S('Preporučeno','merak','udarac',7,4,3),S('Kljun','inat','ubod',8,6,2,{fx:{krv:2}})]),
+ paket:E('Zaboravljeni paket',X+'ljutiPoklon',94,[3,6],{rez:1.5},[S('Uz povratnicu','sevdah','rez',7,5,2),S('Otvara se samo','inat','udarac',9,9,1,{fx:{vatra:3}})]),
+ sefica:E('Šefica šaltera',V+'teta',320,[3,5],{rez:1.3,udarac:.8},[S('Zatvoreno','inat','udarac',10,5,3),S('Fali vam prilog B','sevdah','ubod',10,6,2,{fx:{pijan:3},own:{stit:16}})]),
+ svijecnjak:E('Svijećnjak',V+'svijecnjak',90,[3,6],{udarac:1.4,rez:.8},[S('Vosak','merak','ubod',7,5,2,{fx:{vatra:3}}),S('Plamičak','inat','rez',7,4,3,{fx:{vatra:2}})]),
+ zvonar:E('Golub sa zvonika',V+'golub',88,[5,8],{ubod:1.4},[S('S visine','merak','udarac',7,4,3),S('Kljun','inat','ubod',8,6,2)]),
+ bezPlace:E('Grobar bez plaće',V+'kuga',104,[3,6],{ubod:1.3},[S('Lopata','inat','udarac',8,5,2),S('Zadnji računi','sevdah','rez',7,4,3,{fx:{krv:2}})]),
+ jauk:E('Jauk iz kripte',V+'drekavac',96,[4,7],{udarac:1.3},[S('Jauk','sevdah','udarac',7,4,3,{fx:{pijan:2}}),S('Propuh','dim','rez',8,6,2)]),
+ svetac:E('Kameni svetac',V+'kip',330,[2,4],{udarac:1.4,rez:.6},[S('Blagoslov šakom','merak','udarac',10,6,2,{own:{stit:18}}),S('Pokora','sevdah','ubod',9,5,3)]),
+ marsovac:E('Marsovac',V+'marsovac',98,[4,7],{rez:1.4},[S('Zraka','sevdah','ubod',7,5,2,{fx:{vatra:2}}),S('Pokus','dim','rez',7,4,3)]),
+ meteor:E('Meteor',V+'meteor',116,[2,5],{ubod:1.4,rez:.6},[S('Pad','inat','udarac',9,9,1,{fx:{vatra:3}}),S('Krhotine','merak','udarac',7,4,3)]),
+ satelit:E('Satelit',V+'satelit',90,[3,6],{udarac:1.5},[S('Nema signala','sevdah','ubod',7,5,2,{fx:{pijan:2}}),S('Solarna ploča','inat','rez',8,5,2)]),
+ iskra:E('Sunčeva iskra',V+'plamenko',88,[4,8],{udarac:1.3,rez:.6},[S('Opeklina','inat','ubod',7,4,3,{fx:{vatra:3}}),S('Bljesak','dim','udarac',8,6,2)]),
+ kapetan:E('Kapetan marsovaca',V+'marsovac',320,[4,7],{rez:1.3,udarac:.9},[S('Vodite me za šank','merak','ubod',10,5,3),S('Otmica','sevdah','udarac',11,6,2,{fx:{pijan:3}})]),
+ vucja:E('Vučja straža',V+'vukodlak',104,[5,8],{ubod:1.4},[S('Pandže','inat','rez',7,4,3,{fx:{krv:3}}),S('Zavijanje na tvrđavi','sevdah','udarac',8,6,2,{own:{snaga:1}})]),
+ bojni:E('Bojni ovan',V+'ovan',112,[3,6],{ubod:1.4,udarac:.7},[S('Rogovi','inat','udarac',8,5,2),S('Proboj vrata','inat','udarac',9,10,1)]),
+ zaboravljen:E('Zaboravljeni vojnik',V+'kost',100,[2,5],{udarac:1.5,ubod:.6},[S('Bajuneta','merak','ubod',8,5,2),S('Juriš bez zapovijedi','inat','rez',7,4,3)]),
+ nocna:E('Noćna straža',V+'drekavac',98,[4,7],{udarac:1.3},[S('Stoj! Tko ide?','sevdah','udarac',7,4,3),S('Iz mraka','dim','rez',9,6,2)]),
+ kula:E('Živa kula',V+'kamenjak',350,[1,3],{udarac:1.4,rez:.6,ubod:.8},[S('Topovska kugla','inat','udarac',12,9,1),S('Odron','merak','udarac',9,5,3,{own:{stit:14}})]),
+ zadnjaBoca:E('Zadnja boca',V+'boca',100,[3,6],{udarac:1.5,ubod:.7},[S('Na dušak','rakija','udarac',8,5,2,{fx:{pijan:2}}),S('Krhotina','inat','rez',7,5,2,{fx:{krv:3}})]),
+ prolivena:E('Prolivena rakija',V+'mutljag',114,[1,4],{udarac:.7,rez:1.4},[S('Pali se','rakija','ubod',7,5,2,{fx:{vatra:4}}),S('Mrlja na košulji','merak','udarac',8,5,2)]),
+ sankerica:E('Ukleta šankerica',V+'vjestica',100,[3,6],{rez:1.4},[S('Miješano piće','rakija','ubod',7,5,2,{fx:{pijan:3}}),S('Račun s kamatom','sevdah','udarac',8,4,3)]),
+ vrazjiKonobar:E('Vražji konobar',V+'vrazic',98,[4,7],{udarac:1.3},[S('Pladanj u glavu','inat','udarac',8,5,2),S('Vilica','merak','ubod',7,4,3,{fx:{krv:2}})]),
+ izbKrampus:E('Krampus na vratima',V+'krampus',360,[4,7],{ubod:1.3,udarac:.8},[S('Ne možeš ovako unutra','inat','udarac',11,6,2),S('Šiba','inat','rez',9,5,3,{fx:{krv:3}})]),
+ bTramvaj:E('Noćni tramvaj',BS+'tramvaj',1000,[4,8],{ubod:1.3,udarac:.8},[S('Zatvaraju se vrata','inat','udarac',11,6,2),S('Zvonce','sevdah','ubod',9,5,3,{fx:{pijan:2}}),S('Zadnja stanica','inat','udarac',18,8,3,{aoe:true,fx:{krv:2},big:true})],{boss:true,slots:4}),
+ bTelevizor:E('Stari televizor',BS+'televizor',1020,[3,6],{udarac:1.3,ubod:.8},[S('Snijeg na ekranu','sevdah','ubod',9,5,3,{fx:{pijan:2}}),S('Antena','inat','rez',11,6,2),S('Dnevnik u pola osam','sevdah','udarac',18,8,3,{aoe:true,fx:{pijan:3},big:true})],{boss:true,slots:4}),
+ bPecenje:E('Bero Bumbar Deluxe',BS+'pecenje',1050,[3,6],{rez:1.3,udarac:.8},[S('Vrela mast','merak','ubod',10,5,3,{fx:{vatra:3}}),S('Kljove','inat','ubod',11,7,2,{fx:{krv:2}}),S('Cijela na ražnju','merak','udarac',19,8,3,{aoe:true,fx:{vatra:3},big:true})],{boss:true,slots:4}),
+ bSalter:E('Čuvar reda',BS+'queueWarden',1080,[3,6],{rez:1.2,ubod:.9},[S('Pečat','inat','udarac',12,7,2),S('Uzmite broj','sevdah','ubod',10,5,3,{own:{stit:18}}),S('Pauza do daljnjega','sevdah','udarac',19,8,3,{aoe:true,fx:{pijan:3},big:true})],{boss:true,slots:4}),
+ bArkandeo:E('Arkanđeo',BS+'arkandeo',1100,[4,7],{udarac:1.2,rez:.8},[S('Popis pojedenog','sevdah','rez',10,5,3),S('Ognjeni mač','inat','rez',12,7,2,{fx:{vatra:4}}),S('Sudnji stol','merak','ubod',20,8,3,{aoe:true,fx:{vatra:4},big:true})],{boss:true,slots:4}),
+ bPeka:E('Leteća peka',BS+'letecaPeka',1120,[4,8],{ubod:1.3,rez:.7},[S('Žar odozgo','dim','ubod',10,5,3,{fx:{vatra:3}}),S('Otmica janjetine','merak','udarac',12,7,2),S('Ispod peke','dim','udarac',20,8,3,{aoe:true,fx:{vatra:4},big:true})],{boss:true,slots:4}),
+ bPobednik:E('Pobednik',BS+'pobednik',1160,[3,7],{ubod:1.2,rez:.8},[S('Brončani mač','inat','rez',12,7,2,{fx:{krv:3}}),S('Lovorov vijenac','merak','ubod',10,5,3,{own:{snaga:1}}),S('Silazak sa stupa','inat','udarac',21,8,3,{aoe:true,big:true})],{boss:true,slots:4}),
+ bKafanaKing:E('Kralj kafane',BS+'kafanaKing',1220,[3,7],{udarac:1.2,ubod:.9},[S('Violina uz uho','sevdah','rez',11,5,3,{fx:{pijan:2}}),S('Plati ili pjevaj','rakija','udarac',13,7,2,{fx:{vatra:3}}),S('Još jednom, svi!','sevdah','udarac',22,8,3,{aoe:true,fx:{pijan:4},big:true})],{boss:true,slots:4}),
+ bKutijas:E('Kutijaš',BS+'kutijas',600,[2,5],{rez:1.4,udarac:.8},[S('Skok','inat','udarac',7,6,2),S('Selotejp','merak','rez',6,4,3),S('Krhko! Ne bacaj!','inat','udarac',11,7,3,{aoe:true,big:true})],{boss:true,slots:3}),
+ bJogurt:E('Jogurt Titan',BS+'jogurt',600,[2,5],{rez:1.3,udarac:.8},[S('Kiseli val','merak','udarac',7,5,2,{fx:{pijan:1}}),S('Žlica','inat','ubod',6,4,3),S('Rok trajanja','merak','ubod',11,7,3,{aoe:true,fx:{pijan:2},big:true})],{boss:true,slots:3}),
+ bMasnoca:E('Masna santa',BS+'masnoca',620,[1,4],{ubod:1.4,udarac:.7},[S('Povlačenje','merak','udarac',7,5,2),S('Čep u odvodu','dim','udarac',6,4,3,{own:{stit:10}}),S('Sve što si prolio','merak','udarac',11,7,3,{aoe:true,fx:{pijan:2},big:true})],{boss:true,slots:3}),
+ bSarma:E('Kralj sarme',BS+'sarmaBoss',600,[2,5],{rez:1.4,udarac:.9},[S('Kotrljanje','inat','udarac',7,6,2),S('List po list','merak','rez',6,4,3),S('Sedmi dan je najbolja','merak','udarac',11,7,3,{aoe:true,fx:{pijan:2},big:true})],{boss:true,slots:3}),
+ bKrofna:E('Kraljica krofna',BS+'krofna',580,[4,7],{ubod:1.3,udarac:.8},[S('Odskok','merak','udarac',7,5,2),S('Ljepljiva glazura','sevdah','ubod',6,4,3,{fx:{pijan:1}}),S('Šećerni šok','merak','ubod',11,7,3,{aoe:true,fx:{vatra:2},big:true})],{boss:true,slots:3}),
+ bZmaj:E('Zmaj s mosta',BS+'zmajLj',600,[4,7],{ubod:1.3,rez:.8},[S('Rep','inat','udarac',7,6,2),S('Vatreni dah','dim','ubod',6,4,3,{fx:{vatra:3}}),S('Promjena zraka','dim','udarac',11,7,3,{aoe:true,fx:{vatra:4},big:true})],{boss:true,slots:3}),
+ bKotao:E('Pakleni kotao',BS+'kotao',620,[2,5],{ubod:1.3,udarac:.8},[S('Mjehur','dim','udarac',7,5,2,{fx:{vatra:3}}),S('Prskanje','inat','ubod',6,4,3,{fx:{vatra:2}}),S('Kipi!','dim','udarac',11,7,3,{aoe:true,fx:{vatra:5},big:true})],{boss:true,slots:3}),
+ bKerber:E('Tornjak Kerber',BS+'kerber',600,[5,8],{udarac:1.3,ubod:.8},[S('Tri ugriza','inat','ubod',6,4,3,{fx:{krv:2}}),S('Šapa','inat','udarac',7,6,2),S('Dobar pas, loš dan','inat','rez',11,7,3,{aoe:true,fx:{krv:4},big:true})],{boss:true,slots:3}),
+ bAndeo:E('Kameni anđeo',BS+'andeo',620,[2,5],{udarac:1.4,rez:.7},[S('Krilo','merak','rez',7,6,2),S('Pogled u stranu','sevdah','ubod',6,4,3,{own:{stit:14}}),S('Ne trepći','sevdah','udarac',11,7,3,{aoe:true,fx:{pijan:3},big:true})],{boss:true,slots:3}),
+ bInspektor:E('Sanitarni inspektor',BS+'inspektor',580,[3,6],{ubod:1.3,udarac:.9},[S('Dlaka u juhi','sevdah','ubod',6,4,3),S('Sprej','dim','udarac',7,5,2,{fx:{pijan:2}}),S('Zatvara se objekt','inat','rez',11,7,3,{aoe:true,fx:{krv:3},big:true})],{boss:true,slots:3}),
+ bLutka:E('Lutka iz kutije',BS+'lutka',560,[5,9],{rez:1.3,ubod:.8},[S('Opruga','inat','udarac',7,6,2),S('Smijeh','sevdah','ubod',6,4,3,{fx:{pijan:2}}),S('Okreni ručicu','sevdah','udarac',11,7,3,{aoe:true,fx:{krv:3},big:true})],{boss:true,slots:3}),
+ bBurek:E('Kralj Burek',BS+'burek',600,[3,6],{rez:1.4,udarac:.8},[S('Spirala','merak','udarac',7,5,2),S('Masni papir','merak','ubod',6,4,3,{fx:{vatra:2}}),S('Burek je samo s mesom','inat','udarac',11,7,3,{aoe:true,big:true})],{boss:true,slots:3}),
+ bCevap:E('Div ćevap',BS+'cevap',620,[3,6],{rez:1.4,ubod:.9},[S('Zalet s roštilja','inat','udarac',7,6,2,{fx:{vatra:2}}),S('Luk u oko','merak','ubod',6,4,3),S('Deset u pola','inat','udarac',11,7,3,{aoe:true,fx:{vatra:3},big:true})],{boss:true,slots:3}),
+ bAjvar:E('Ajvar golem',BS+'ajvar',600,[2,5],{udarac:1.4,ubod:.8},[S('Ljuta šaka','inat','udarac',7,5,2,{fx:{vatra:3}}),S('Poklopac','merak','rez',6,4,3),S('Zimnica','inat','ubod',11,7,3,{aoe:true,fx:{vatra:5},big:true})],{boss:true,slots:3}),
+ bZvono:E('Veliko zvono',BS+'zvono',640,[1,4],{ubod:1.4,udarac:.7},[S('Bim','sevdah','udarac',7,6,2),S('Bam','sevdah','udarac',6,4,3,{fx:{pijan:2}}),S('Zvoni tebi','sevdah','udarac',11,7,3,{aoe:true,fx:{pijan:4},big:true})],{boss:true,slots:3}),
+ bMjesec:E('Mjesec kifla',BS+'mjesec',600,[3,7],{udarac:1.3,rez:.8},[S('Srp','inat','rez',7,5,2,{fx:{krv:2}}),S('Mrvice u orbiti','merak','ubod',6,4,3),S('Puni mjesec','sevdah','udarac',11,7,3,{aoe:true,own:{snaga:1},big:true})],{boss:true,slots:3})
 };
 O.CHAPTERS=[
- {id:'podrum',n:'Podrum ispod kafane',lv:1,pow:2,hp:1.3,foes:['stakor','boca','mutljag','zohar'],elite:'kotlic',boss:'bStakor',d:'Netko jede zalihe. Siđi i vidi tko.'},
- {id:'sava',n:'Potopljena Sava',lv:3,pow:2,hp:1.15,foes:['zaba','rusalka','lubenica','krokodil'],elite:'krokodil',boss:'bSom',d:'Voda je došla do prvog kata, a som do pregovora.'},
- {id:'bozic',n:'Božićna kafana',lv:4,pow:2,hp:1,foes:['sob','snjegovic','kuglica','ljutiPoklon'],elite:'miniDeda',boss:'bMraz',d:'Deda Mraz je popio pola šanka i ne ide kući.'},
- {id:'kuca',n:'Bakina kuća',lv:5,pow:2,hp:.95,foes:['prasina','papucica','usisavac','skare'],elite:'teta',boss:'bBaka',d:'Izuj se. Odmah.'},
- {id:'most',n:'Stari most',lv:7,pow:1,hp:1,foes:['kamenjak','ovan','golub','inkasator'],elite:'kip',boss:'bMost',d:'Mostarina se plaća. U krvi ili u kovanicama.'},
- {id:'pakao',n:'Pakao',lv:9,pow:0,hp:0.85,foes:['vrazic','plamenko','kost','kuga'],elite:'krampus',boss:'bVrag',d:'Stol je rezerviran na tvoje ime.'},
- {id:'nebo',n:'Nebeski stol',lv:11,pow:-2,hp:.72,foes:['vukodlak','vjestica','drekavac','kuga'],elite:'domovoj',boss:'bGazda',d:'Veliki Gazda čeka. Račun plaća onaj tko izgubi.'}
+ {id:'podrum',n:'Podrum ispod kafane',lv:1,pow:2,hp:1.3,foes:['stakor','boca','mutljag','zohar'],elite:'kotlic',boss:'bStakor',alt:['bKutijas','bJogurt'],d:'Netko jede zalihe. Siđi i vidi tko.'},
+ {id:'sava',n:'Potopljena Sava',lv:3,pow:2,hp:1.15,foes:['zaba','rusalka','lubenica','krokodil'],elite:'krokodil',boss:'bSom',alt:['bMasnoca'],d:'Voda je došla do prvog kata, a som do pregovora.'},
+ {id:'bozic',n:'Božićna kafana',lv:4,pow:2,hp:1,foes:['sob','snjegovic','kuglica','ljutiPoklon'],elite:'miniDeda',boss:'bMraz',alt:['bSarma'],d:'Deda Mraz je popio pola šanka i ne ide kući.'},
+ {id:'kuca',n:'Bakina kuća',lv:5,pow:2,hp:.95,foes:['prasina','papucica','usisavac','skare'],elite:'teta',boss:'bBaka',alt:['bKrofna'],d:'Izuj se. Odmah.'},
+ {id:'most',n:'Stari most',lv:7,pow:1,hp:1,foes:['kamenjak','ovan','golub','inkasator'],elite:'kip',boss:'bMost',alt:['bZmaj'],d:'Mostarina se plaća. U krvi ili u kovanicama.'},
+ {id:'pakao',n:'Pakao',lv:9,pow:0,hp:0.85,foes:['vrazic','plamenko','kost','kuga'],elite:'krampus',boss:'bVrag',alt:['bKotao','bKerber'],d:'Stol je rezerviran na tvoje ime.'},
+ {id:'nebo',n:'Nebeski stol',lv:11,pow:-2,hp:.72,foes:['vukodlak','vjestica','drekavac','kuga'],elite:'domovoj',boss:'bGazda',alt:['bAndeo'],d:'Veliki Gazda čeka. Račun plaća onaj tko izgubi.'},
+ {id:'ulica',n:'Zadnji tramvaj',lv:12,pow:-1,hp:.8,foes:['cistac','nocniStakor','kontrolor','bljuzga'],elite:'susjed',boss:'bTramvaj',alt:['bInspektor'],d:'Tri su ujutro. Sljedeći tramvaj vozi ravno na tebe.'},
+ {id:'tavan',n:'Tavan',lv:13,pow:0,hp:.85,foes:['stiropor','lutak','staraPrasina','zahrdjale'],elite:'tavanski',boss:'bTelevizor',alt:['bLutka'],d:'Netko je gore ostavio upaljen televizor. Prije trideset godina.'},
+ {id:'kuhinja',n:'Velika kuhinja',lv:14,pow:-1,hp:.9,foes:['kriska','lonac','ulje','zacin'],elite:'prezrela',boss:'bPecenje',alt:['bBurek','bCevap','bAjvar'],d:'Nedjeljni ručak se predomislio i sad on jede goste.'},
+ {id:'salter',n:'Šalter broj 3',lv:15,pow:0,hp:.8,foes:['ovrsitelj','klijent','pismonosa','paket'],elite:'sefica',boss:'bSalter',d:'Imaš broj 8.412. Trenutno je na redu 11.'},
+ {id:'katedrala',n:'Katedrala',lv:16,pow:0,hp:.8,foes:['svijecnjak','zvonar','bezPlace','jauk'],elite:'svetac',boss:'bArkandeo',alt:['bZvono'],d:'Gore imaju popis svega što si pojeo. Dug je.'},
+ {id:'svemir',n:'Janjetina u orbiti',lv:17,pow:0,hp:.95,foes:['marsovac','meteor','satelit','iskra'],elite:'kapetan',boss:'bPeka',alt:['bMjesec'],d:'Selo je izgubilo janje. Ti si izgubio tlo pod nogama.'},
+ {id:'tvrdava',n:'Stara tvrđava',lv:18,pow:0,hp:.9,foes:['vucja','bojni','zaboravljen','nocna'],elite:'kula',boss:'bPobednik',d:'Spomenik je sišao sa stupa i traži protivnika.'},
+ {id:'zadnja',n:'Zadnja kafana',lv:20,pow:1,hp:.85,foes:['zadnjaBoca','prolivena','sankerica','vrazjiKonobar'],elite:'izbKrampus',boss:'bKafanaKing',d:'Iza nje nema ničega. Zato svi ostaju do jutra.'}
 ];
+/* every boss and the chapter it lives in; a boss can be met anywhere, so its strength is fitted to the place */
+O.HOME={}; O.CHAPTERS.forEach(function(c,i){ [c.boss].concat(c.alt||[]).forEach(function(b){ O.HOME[b]=i; }); });
+function might(e){ return (e.sk[0].b+e.sk[1].b+(e.sk[0].c*e.sk[0].k+e.sk[1].c*e.sk[1].k)/2)/2; }
+O.fit=function(ch,id){ var m=O.ENEMIES[ch.boss],e=O.ENEMIES[id]; return {elv:ch.lv+1,epow:ch.pow+Math.round(might(m)-might(e)),ehp:ch.hp*m.hp/e.hp,slots:m.slots}; };
+/* "Bez fajronta": boss after boss, each one level up; past the last chapter they also hit harder */
+O.fajStart=function(rec){ return Math.max(1,Math.floor(rec*.6)); }; /* rec: level of the hardest finished chapter */
+O.fajront=function(id,lv){ var ch=O.CHAPTERS.filter(function(c){ return c.lv<=lv; }).sort(function(a,b){ return b.lv-a.lv; })[0],over=lv-ch.lv,f=O.fit(ch,id); f.elv+=over; f.epow+=Math.floor(over/2); return f; };
 
 /* ---------- souvenirs (found on the way, last one expedition) ---------- */
 O.GIFTS={
@@ -273,7 +353,7 @@ O.TIPS=[
 
 /* ---------- maths ---------- */
 O.lvHp=function(l){ return 1+.07*(l-1); }; O.lvDmg=function(l){ return 1+.05*(l-1); }; O.lvPow=function(l){ return Math.floor((l-1)/2); };
-O.lvCost=function(l){ return 18+8*(l-1); }; O.MAXLV=15; O.BIG=110;
+O.lvCost=function(l){ return 18+8*(l-1); }; O.MAXLV=20; O.BIG=110;
 O.hpMul=function(town,gifts){ return 1+.03*(town.farma||0)+gifts.reduce(function(s,g){ return s+(O.GIFTS[g][3].hp||0); },0); };
 function binom(k,p){ var d=[1]; for(var i=0;i<k;i++){ var n=[]; for(var j=0;j<=d.length;j++) n[j]=(d[j]||0)*(1-p)+(j?d[j-1]*p:0); d=n; } return d; }
 /* chance that A wins the whole clash */
@@ -294,7 +374,7 @@ O.Battle=function(o){ /* o: team [{id,lv,hp,nerv}], waves [[enemyId]], elv, gift
   for(var q=0;q<(B.t.alkemicar||0);q++)B.res[pick(Object.keys(O.VICES))]++;
   B.heroes=o.team.map(function(t){ var h=newUnit(t.id,'h',O.HEROES[t.id],t.lv,{hp:O.hpMul(B.t,B.gifts)}); h.hp=clamp(t.hp===undefined?h.max:Math.round(t.hp*h.max),1,h.max); h.nerv=t.nerv||0; h.bag=[]; h.hand=[draw(h),draw(h)]; return h; });
   B.heroes.forEach(function(h){ h.nerv=clamp(h.nerv+B.g('startNerv')+B.pas('startNerv'),-30,30); var ss=B.g('startShield')+5*(B.t.straza||0); if(ss)h.st.stit=ss; if(B.g('startPow'))h.st.snaga=B.g('startPow'); });
-  B.keepShield=true; B.spawn(); };
+  B.slots=o.slots||0; B.keepShield=true; B.spawn(); };
 function draw(h){ if(!h.bag.length)h.bag=shuffle([0,0,0,1,1,2]); return h.bag.pop(); }
 var P=O.Battle.prototype;
 P.g=function(k){ return this.gifts.reduce(function(s,id){ return s+(O.GIFTS[id][3][k]||0); },0); };
@@ -314,7 +394,7 @@ P.startTurn=function(){ var B=this,ev=[]; B.turn++; B.orderList=[];
   B.alive('e').forEach(function(e){ if(fire&&e.st.vatra)e.st.vatra+=fire; });
   B.heroes.concat(B.foes).forEach(function(u){ if(!u.dead&&u.nerv<=-30){ u.nerv=0; u.stag=Math.max(u.stag,1); ev.push(B.ev({e:'panic',a:u.id})); } });
   var pool=[];
-  B.alive('e').forEach(function(e){ e.slots=[]; if(e.stag)return; var n=e.def.slots||1; if(e.def.boss&&e.hp<e.max*.34)n++;
+  B.alive('e').forEach(function(e){ e.slots=[]; if(e.stag)return; var n=(e.def.boss&&B.slots)||e.def.slots||1; if(e.def.boss&&e.hp<e.max*.34)n++;
     for(var i=0;i<n;i++){ if(!pool.length)pool=shuffle(B.alive('h').slice()); var t=pool.pop();
       var sk=e.def.sk[e.def.boss?(i===0&&B.turn%3===0?2:irnd(0,1)):(rnd()<.6?0:1)];
       e.slots.push({u:e.id,i:i,spd:irnd(e.def.spd[0],e.def.spd[1]),sk:sk,t:t.id}); } });
@@ -413,13 +493,13 @@ O.waves=function(ch,type,col){ var f=ch.foes,r=function(n){ var a=[]; for(var i=
 O.reward=function(ci,type){ return Math.round({borba:26,elita:50,boss:120}[type]*(1+ci*.28)); };
 O.giftChoices=function(owned,n){ return shuffle(Object.keys(O.GIFTS).filter(function(g){ return owned.indexOf(g)<0; })).slice(0,n); };
 /* ---------- tura: new heroes under a lid ---------- */
-O.RAR={gost:['Gost',1,.68,1,4],stalni:['Stalni gost',2,.26,2,8],legenda:['Legenda',3,.06,5,20]}; /* name, stars, chance, recke for a duplicate, price in recke */
+O.RAR={gost:['Gost',1,.46,1,4,'#cdb08a'],stalni:['Stalni gost',2,.28,2,7,'#7fd46f'],faca:['Faca',3,.15,3,11,'#6ab8ff'],meraklija:['Meraklija',4,.08,5,16,'#cf8dff'],legenda:['Legenda',5,.03,8,24,'#ffd23a']}; /* common to legendary: name, stars, chance, recke for a duplicate, price in recke, colour */
 O.PITY=20;
-var LEG=['zlatni','kralj','vampir','duh','zombi','stranac'],STA=['mafija','garfield','kockar','znanstvenik','kemicar','miner','vitez','svirac','mafijas','bozicni','kauboj','grobar'];
+var TIER={stalni:['gazda','snjegolovac','strazar','doktor','izbacivac','svecenik','poslovni','ivboksac','boksac','vojnik'],faca:['mafija','mafijas','kockar','kemicar','miner','grobar','kauboj','bozicni'],meraklija:['garfield','vitez','svirac','znanstvenik','stranac','zombi'],legenda:['zlatni','kralj','vampir','duh']}; /* everyone else is a gost */
 var POOL=O.HERO_IDS.filter(function(id){ return O.HEROES[id].price; });
-POOL.forEach(function(id){ O.HEROES[id].rar=LEG.indexOf(id)>=0?'legenda':STA.indexOf(id)>=0?'stalni':'gost'; });
+POOL.forEach(function(id){ O.HEROES[id].rar='gost'; }); for(var tr in TIER)TIER[tr].forEach(function(id){ O.HEROES[id].rar=tr; });
 O.QUOTE={mafija:'Ovo nije poziv. Ovo je obavijest.',garfield:'Je li tko rekao lazanje?',konobar:'Napokon netko nosi meni.',bozicni:'Poklon sam ja. Nema povrata.',vojnik:'Rat je gotov? Kad?',boksac:'Tko je zvonio?',doktor:'Boli li kad pritisnem? A sad?',svirac:'Imam samo jednu pjesmu, ali dugu.',gazda:'Tko pije, taj i plaća.',lovac:'Medo je pao. Zapravo, bio je grm.',vitez:'Prognali su me iz tri dvorca i jedne pizzerije.',trgovac:'Za tebe ista cijena, ali s osmijehom.',znanstvenik:'Eksplozija je bila planirana.',izbacivac:'Ulazim. Ostali čekaju.',vatrogasac:'Tko ovdje puši?',snjegolovac:'Mrkva im je slaba točka.',grobar:'Nemoj ustajati. Izmjerit ću te.',lopov:'Novčanik ti je kod mene, na sigurnom.',svecenik:'Mir s vama. I s vašim računom.',strazar:'Stoj! Dobro, prođi.',miner:'Ne diraj to. Ni to.',kockar:'Duplo ili ništa?',segrt:'Majstor kaže da sam skoro gotov.',stranac:'Nisi me vidio.',pijani:'Ja sam trijezan. Pod se miče.',bajker:'Parkirao sam na tvom autu.',poslovni:'Vrijeme je novac, a ti mi trošiš oboje.',farmer:'Prase čuva traktor.',kafanski:'Isto kao jučer.',zombi:'Mmm… čvarci.',vampir:'Bez češnjaka, molim.',kauboj:'Ova kafana je premala za obojicu.',zatvorenik:'Pustili su me ranije. Oni to još ne znaju.',mafijas:'Dao bih ti ponudu, ali bolje ti je ne znati.',kralj:'Klekni. Ili barem ustani od stola.',seljak:'Donio sam krumpire. Sve krumpire.',nogometas:'Sudac je bio kupljen.',ivboksac:'Zuba nemam, ali pitaj njega.',mehanicar:'Popravit ću. Imaš selotejp?',kemicar:'Formula je tajna. Uglavnom je rakija.',duh:'Bu. Oprosti, navika.',zlatni:'Ne diraj, ostaju otisci.'};
-function roll(){ var x=rnd(); return x<O.RAR.legenda[2]?'legenda':x<O.RAR.legenda[2]+O.RAR.stalni[2]?'stalni':'gost'; }
+function roll(){ var x=rnd(),k; for(k in O.RAR)if((x-=O.RAR[k][2])<0)return k; return 'gost'; }
 function byRar(a,r){ return a.filter(function(id){ return O.HEROES[id].rar===r; }); }
 O.missing=function(own){ return POOL.filter(function(id){ return !own(id); }); };
 /* one draw; changes s.pity (draws since a legend) and s.dup (duplicates in a row). null = nobody is missing */
