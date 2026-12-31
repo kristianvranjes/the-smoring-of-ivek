@@ -18,7 +18,7 @@ function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 function d2(ax,ay,bx,by){ var dx=ax-bx, dy=ay-by; return dx*dx+dy*dy; }
 var IMG_CACHE={};
 function img(src){ if(!IMG_CACHE[src]){ var i=new Image(); i.src=src; IMG_CACHE[src]=i; } return IMG_CACHE[src]; }
-function fmtTime(s){ var m=Math.floor(s/60), ss=Math.floor(s%60); return m+':'+(ss<10?'0':'')+ss; }
+function fmtTime(s){ s=Math.max(0,s||0); var m=Math.floor(s/60), ss=Math.floor(s%60); return m+':'+(ss<10?'0':'')+ss; }
 
 /* ---------- oruzja i pasivi (max lv 5) ---------- */
 var WEAPONS = {
@@ -119,12 +119,12 @@ var CHARACTERS = {
   zlatni:  {name:'ZLATNI IVEK', cls:'Legenda', spr:'assets/surviving/h_zlatni.png', port:'assets/surviving/p_zlatni.png', weapon:'laser', hp:20, spd:1.05, dmg:1.25, trait:'Laser, +25% damage, +novci.', unlock:{wins:3}}
 };
 var MAPS = {
-  kafana:  {name:'ZADNJA KAFANA', bg:'assets/surviving/bg_zadnja.png', floor:['#2a1c26','#211521'], diff:1, coin:1, xp:1, boss:'assets/mega/boss_dragonOfKafana_0.png', bossName:'ZMAJ IZ KAFANE', bias:['pijani','konobar_e','kockar','izbacivac'], unlock:null, desc:'Klasik. Balansirana horda.'},
-  bozic:   {name:'BOŽIĆNA KAFANA', bg:'assets/surviving/bg_bozic.png', floor:['#1c2a33','#16222b'], diff:1.15, coin:1.15, xp:1.1, boss:'assets/mega/boss_dedaMraz_0.png', bossName:'DEDA MRAZ', bias:['sob','snjegolovac','krampus','zohar'], unlock:{coins:100}, desc:'Snijeg, sobovi, pokloni.'},
-  kuhinja: {name:'FILIPOVA KUHINJA', bg:'assets/surviving/bg_kuhinja.png', floor:['#33241c','#2a1d16'], diff:1.3, coin:1.25, xp:1.15, boss:'assets/mega/boss_frozenButcher_0.png', bossName:'SMRZNUTI MESAR', bias:['lubenica','kuga','farmer','seljak'], unlock:{time:600}, desc:'Hrana te napada. Brza horda.'},
-  sava:    {name:'FLOODED SAVA', bg:'assets/surviving/bg_sava.png', floor:['#16262e','#101d24'], diff:1.5, coin:1.4, xp:1.25, boss:'assets/mega/boss_forestMonster_0.png', bossName:'SAVA SOM', bias:['duh','vjestica','lovac','stranac'], unlock:{wins:1}, desc:'Mocvara, duhovi, teleporterke.'},
-  pakao:   {name:'PAKAO', bg:'assets/surviving/bg_pakao.png', floor:['#331414','#281010'], diff:1.8, coin:1.7, xp:1.4, boss:'assets/mega/boss_kafanaDevil_0.png', bossName:'KAFANSKI ĐAVO', bias:['krampus','drekavac','vampir_e','grobar'], unlock:{wins:2}, desc:'Vatra i eksploderi.'},
-  svemir:  {name:'SVEMIR', bg:'assets/surviving/bg_svemir.png', floor:['#141426','#0f0f1e'], diff:2.2, coin:2.2, xp:1.7, boss:'assets/mega/boss_finalUnknown_0.png', bossName:'NEPOZNATI', bias:['znanstvenik','kemicar','duh','zombi'], unlock:{wins:3}, desc:'Krajnji powerscaling test.'}
+  kafana:  {size:[4200,3200], accent:'#e8a33d',name:'ZADNJA KAFANA', bg:'assets/surviving/bg_zadnja.png', floor:['#2a1c26','#211521'], diff:1, coin:1, xp:1, boss:'assets/mega/boss_dragonOfKafana_0.png', bossName:'ZMAJ IZ KAFANE', bias:['pijani','konobar_e','kockar','izbacivac'], unlock:null, desc:'Klasik. Balansirana horda.'},
+  bozic:   {size:[4000,3400], accent:'#9fd8ff',name:'BOŽIĆNA KAFANA', bg:'assets/surviving/bg_bozic.png', floor:['#1c2a33','#16222b'], diff:1.15, coin:1.15, xp:1.1, boss:'assets/mega/boss_dedaMraz_0.png', bossName:'DEDA MRAZ', bias:['sob','snjegolovac','krampus','zohar'], unlock:{coins:100}, desc:'Snijeg, sobovi, pokloni.'},
+  kuhinja: {size:[3800,3000], accent:'#ffb35e',name:'FILIPOVA KUHINJA', bg:'assets/surviving/bg_kuhinja.png', floor:['#33241c','#2a1d16'], diff:1.3, coin:1.25, xp:1.15, boss:'assets/mega/boss_frozenButcher_0.png', bossName:'SMRZNUTI MESAR', bias:['lubenica','kuga','farmer','seljak'], unlock:{time:600}, desc:'Hrana te napada. Brza horda.'},
+  sava:    {size:[4600,3000], accent:'#4fc3d8',name:'FLOODED SAVA', bg:'assets/surviving/bg_sava.png', floor:['#16262e','#101d24'], diff:1.5, coin:1.4, xp:1.25, boss:'assets/mega/boss_forestMonster_0.png', bossName:'SAVA SOM', bias:['duh','vjestica','lovac','stranac'], unlock:{wins:1}, desc:'Mocvara, duhovi, teleporterke.'},
+  pakao:   {size:[4200,3600], accent:'#ff6a2a',name:'PAKAO', bg:'assets/surviving/bg_pakao.png', floor:['#331414','#281010'], diff:1.8, coin:1.7, xp:1.4, boss:'assets/mega/boss_kafanaDevil_0.png', bossName:'KAFANSKI ĐAVO', bias:['krampus','drekavac','vampir_e','grobar'], unlock:{wins:2}, desc:'Vatra i eksploderi.'},
+  svemir:  {size:[4400,3600], accent:'#b45eff',name:'SVEMIR', bg:'assets/surviving/bg_svemir.png', floor:['#141426','#0f0f1e'], diff:2.2, coin:2.2, xp:1.7, boss:'assets/mega/boss_finalUnknown_0.png', bossName:'NEPOZNATI', bias:['znanstvenik','kemicar','duh','zombi'], unlock:{wins:3}, desc:'Krajnji powerscaling test.'}
 };
 var DIFFS = {
   normal:{name:'NORMAL', hp:1, dmg:1, spd:1, count:1, coin:1, xp:1, unlock:null},
@@ -211,7 +211,9 @@ var PHASES = [
   {t:300, name:'KAOS'}, {t:420, name:'APOKALIPSA'}, {t:600, name:'PAKAO'},
   {t:900, name:'DUBLJI PAKAO'}, {t:1200, name:'SMRT'}, {t:1500, name:'KRAJ SVIJETA'}
 ];
-var ARENA = 2400;
+function AW(){ return curMap().size?curMap().size[0]:4200; }
+function AH(){ return curMap().size?curMap().size[1]:3200; }
+var ARENA = 4200; /* legacy, ne koristi se za granice */
 
 var root=null, cv=null, ctx=null, raf=0, lastT=0, openFlag=false;
 var keys={}, joy={active:false,id:null,ox:0,oy:0,dx:0,dy:0};
@@ -228,13 +230,135 @@ function saveBest(){
 function phaseName(t){ var n=PHASES[0].name; PHASES.forEach(function(p){ if(t>=p.t)n=p.name; }); return n; }
 function diffScale(t){ return (1 + t/60*0.32 + Math.pow(t/300,2)*0.9) * curMap().diff * curDiff().hp; }
 
+
+/* ===== mape: zone, namjestaj, opasnosti (logicne, vece) ===== */
+function seededRand(seed){ var t=seed>>>0; return function(){ t+=0x6D2B79F5; var r=Math.imul(t^t>>>15,1|t);
+  r^=r+Math.imul(r^r>>>7,61|r); return ((r^r>>>14)>>>0)/4294967296; }; }
+function buildLayout(mapId){
+  var W=AW(),H=AH(),R=seededRand(mapId.length*7919+W+H);
+  var L={zones:[],solids:[],hazards:[],slows:[],decor:[],lights:[],label:''};
+  function zone(x,y,w,h,type,label){ L.zones.push({x:x*W,y:y*H,w:w*W,h:h*H,type:type,label:label||''}); }
+  function solid(x,y,r,spr,w,h,kind){ L.solids.push({x:x*W,y:y*H,r:r,spr:spr||'',w:w||r*2.4,h:h||r*2.4,kind:kind||'prop'}); }
+  function light(x,y,color,r){ L.lights.push({x:x*W,y:y*H,color:color,r:r||260}); }
+  var i,j;
+  if(mapId==='kafana'){
+    L.label='Šank gore · stolovi sa strane · bina dolje';
+    zone(.30,.30,.40,.42,'rug','PLESNI POD'); zone(.06,.06,.88,.16,'bar','ŠANK');
+    zone(.04,.30,.20,.46,'tables','STOLOVI'); zone(.76,.30,.20,.46,'tables','STOLOVI');
+    zone(.32,.82,.36,.13,'stage','BINA'); zone(.42,.72,.16,.10,'path','');
+    for(i=0;i<7;i++)solid(.14+i*.12,.155,46,'assets/design/rooms/prop_bottle_shelf.png',150,80,'counter');
+    for(i=0;i<3;i++)for(j=0;j<4;j++){ solid(.095+i*.055,.36+j*.105,42,'',96,96,'table');
+      solid(.815+i*.055,.36+j*.105,42,'',96,96,'table'); }
+    solid(.50,.875,54,'assets/surviving/b_kafana_3.png',300,150,'stage');
+    [.08,.92].forEach(function(x){[.26,.80].forEach(function(y){
+      solid(x,y,34,'assets/design/rooms/prop_barrel.png',76,86,'barrel'); light(x,y,'255,170,80',300); });});
+    for(i=0;i<5;i++)light(.2+i*.15,.5,'255,180,90',320);
+  } else if(mapId==='bozic'){
+    L.label='Kafana gore · trg u sredini · ledeno jezero dolje desno';
+    zone(.28,.05,.44,.20,'building','BOŽIĆNA KAFANA'); zone(.22,.34,.56,.36,'plaza','TRG');
+    zone(.465,.25,.07,.62,'path',''); zone(.08,.74,.34,.18,'snowfield','');
+    zone(.60,.72,.32,.20,'ice','LEDENO JEZERO');
+    solid(.50,.14,95,'assets/surviving/b_kafana_3.png',560,300,'building');
+    for(i=0;i<26;i++){ var tx=.05+R()*.9, ty=.28+R()*.66;
+      if(tx>.4&&tx<.6)continue; if(tx>.58&&ty>.7)continue;
+      solid(tx,ty,30,'',86,150,'pine'); }
+    for(i=0;i<6;i++)solid(.16+i*.14,.31,22,'',54,54,'gift');
+    for(i=0;i<7;i++)light(.14+i*.12,.30,'255,210,120',280);
+    L.slows.push({x:.76*W,y:.82*H,r:.15*W,f:0.55,type:'ice'});
+  } else if(mapId==='kuhinja'){
+    L.label='Štednjaci gore · radni stolovi u sredini · smočnica desno';
+    zone(.05,.05,.62,.17,'counters','ŠTEDNJACI'); zone(.72,.05,.23,.55,'pantry','SMOČNICA');
+    zone(.08,.34,.56,.40,'prep','PRIPREMA'); zone(.08,.82,.84,.12,'path','POSLUŽIVANJE');
+    for(i=0;i<5;i++){ solid(.13+i*.12,.13,48,'',150,110,'stove');
+      L.hazards.push({x:(.13+i*.12)*W,y:.205*H,r:52,type:'hot',dps:7}); light(.13+i*.12,.13,'255,130,60',240); }
+    for(i=0;i<3;i++)for(j=0;j<3;j++)solid(.17+i*.19,.42+j*.14,46,'',210,92,'prep-table');
+    for(i=0;i<4;i++){ solid(.80,.14+i*.12,40,'assets/design/rooms/prop_fridge.png',96,128,'shelf');
+      solid(.90,.14+i*.12,36,'assets/design/rooms/prop_crate.png',84,84,'crate'); }
+    for(i=0;i<6;i++)solid(.12+i*.15,.88,30,'assets/design/rooms/prop_barrel.png',70,80,'barrel');
+  } else if(mapId==='sava'){
+    L.label='Sava teče sredinom · most u sredini · obale gore i dolje';
+    zone(0,.40,1,.20,'river','RIJEKA SAVA'); zone(.4775,.34,.045,.32,'bridge','MOST');
+    zone(0,.335,1,.065,'bank',''); zone(0,.60,1,.065,'bank','');
+    zone(.06,.06,.34,.22,'meadow','LIVADA'); zone(.62,.06,.32,.22,'forest','ŠUMA');
+    zone(.08,.72,.36,.20,'village','SELO'); zone(.64,.72,.30,.20,'meadow','POLJE');
+    L.slows.push({x:.2325*W,y:.50*H,w:.465*W,h:.20*H,f:0.42,type:'water'});
+    L.slows.push({x:.7675*W,y:.50*H,w:.465*W,h:.20*H,f:0.42,type:'water'});
+    for(i=0;i<30;i++){ var fx=.04+R()*.92, fy=R()<.5?.06+R()*.24:.70+R()*.24;
+      if(fx>.43&&fx<.57)continue; solid(fx,fy,30,'',88,150,'tree'); }
+    for(i=0;i<10;i++)solid(.08+i*.09,.355,20,'',52,52,'rock');
+    for(i=0;i<10;i++)solid(.08+i*.09,.645,20,'',52,52,'rock');
+    solid(.20,.80,60,'assets/surviving/b_farma_3.png',260,190,'building');
+    solid(.82,.16,60,'assets/surviving/b_farma_2.png',260,190,'building');
+    light(.50,.50,'160,220,255',360);
+  } else if(mapId==='pakao'){
+    L.label='Lava bazeni · obsidijanske staze · vrata gore';
+    zone(.40,0,.20,1,'path',''); zone(0,.42,1,.16,'path','');
+    zone(.36,.04,.28,.16,'gate','VRATA PAKLA'); zone(.36,.80,.28,.15,'altar','ŽRTVENIK');
+    [[.18,.22,210],[.82,.22,240],[.18,.78,240],[.82,.78,210],[.50,.50,150]].forEach(function(z){
+      L.hazards.push({x:z[0]*W,y:z[1]*H,r:z[2],type:'lava',dps:13});
+      light(z[0],z[1],'255,90,30',z[2]*2.2); });
+    for(i=0;i<22;i++){ var px=.05+R()*.9, py=.05+R()*.9;
+      if(Math.abs(px-.5)<.13||Math.abs(py-.5)<.11)continue;
+      solid(px,py,34,'',84,150,'pillar'); }
+    solid(.50,.115,70,'assets/surviving/b_groblje_3.png',340,220,'building');
+    solid(.50,.875,54,'',220,110,'altar');
+  } else { /* svemir */
+    L.label='Platforme u praznini · asteroidi · kristali';
+    zone(.34,.34,.32,.32,'platform','GLAVNA PLATFORMA');
+    zone(.05,.08,.26,.24,'platform',''); zone(.69,.08,.26,.24,'platform','');
+    zone(.05,.68,.26,.24,'platform',''); zone(.69,.68,.26,.24,'platform','');
+    zone(.44,.20,.12,.60,'path',''); zone(.20,.44,.60,.12,'path','');
+    for(i=0;i<26;i++){ var ax=.04+R()*.92, ay=.04+R()*.92;
+      if(Math.abs(ax-.5)<.18&&Math.abs(ay-.5)<.18)continue;
+      solid(ax,ay,34,'',96,96,'asteroid'); }
+    for(i=0;i<8;i++){ var cx=.12+R()*.76, cy=.12+R()*.76;
+      solid(cx,cy,24,'',54,110,'crystal'); light(cx,cy,'180,110,255',300); }
+    light(.5,.5,'140,170,255',520);
+  }
+  for(i=0;i<420;i++)L.decor.push({x:R()*W,y:R()*H,r:1+R()*3.2,a:.12+R()*.4,seed:R()*9});
+  return L;
+}
+function zoneSlow(x,y){
+  if(!S||!S.layout)return 1;
+  var f=1;
+  S.layout.slows.forEach(function(z){
+    var inside=z.w? (Math.abs(x-z.x)<z.w/2&&Math.abs(y-z.y)<z.h/2)
+                   : d2(x,y,z.x,z.y)<z.r*z.r;
+    if(inside)f=Math.min(f,z.f);
+  });
+  return f;
+}
+function resolveSolids(ent,rad){
+  if(!S||!S.layout)return;
+  S.layout.solids.forEach(function(sol){
+    var dx=ent.x-sol.x, dy=ent.y-sol.y, rr=sol.r+rad, d=Math.sqrt(dx*dx+dy*dy);
+    if(d<rr&&d>0.01){ ent.x=sol.x+dx/d*rr; ent.y=sol.y+dy/d*rr; }
+    else if(d<=0.01){ ent.x=sol.x+rr; }
+  });
+  ent.x=clamp(ent.x,34,AW()-34); ent.y=clamp(ent.y,34,AH()-34);
+}
+function pointBlocked(x,y,pad){
+  if(!S||!S.layout)return false;
+  pad=pad||30;
+  for(var i=0;i<S.layout.solids.length;i++){ var sol=S.layout.solids[i];
+    if(d2(x,y,sol.x,sol.y)<(sol.r+pad)*(sol.r+pad))return true; }
+  for(var j=0;j<S.layout.hazards.length;j++){ var hz=S.layout.hazards[j];
+    if(d2(x,y,hz.x,hz.y)<(hz.r+pad)*(hz.r+pad))return true; }
+  return zoneSlow(x,y)<0.6;
+}
+function freePoint(x,y){
+  for(var i=0;i<24&&pointBlocked(x,y,36);i++){ x+=rnd(-180,180); y+=rnd(-180,180);
+    x=clamp(x,90,AW()-90); y=clamp(y,90,AH()-90); }
+  return {x:x,y:y};
+}
+
 function newRun(){
   S={ time:0, kills:0, level:1, xp:0, xpFrac:0, xpNext:5, coins:0, streak:0, streakT:0, bestStreak:0,
     rerolls:1+power('reroll'), banishes:1, revives:power('uskrs'), banked:false, frozenT:0,
     paused:false, over:false, won:false, endless:false, pendingLevels:0,
-    p:{x:ARENA/2,y:ARENA/2,vx:0,vy:0,r:18,hp:100+10*power('srce'),maxhp:100+10*power('srce'),spd:215,face:1,fx:1,fy:0,
+    p:{x:AW()/2,y:AH()/2,vx:0,vy:0,r:18,hp:100+10*power('srce'),maxhp:100+10*power('srce'),spd:215,face:1,fx:1,fy:0,
        dashCd:0,dashT:0,invuln:0,walkT:0,moving:false},
-    char:meta.sel.char, map:meta.sel.map, diff:meta.sel.diff, shields:0, shieldT:0, formT:50,
+    char:meta.sel.char, map:meta.sel.map, diff:meta.sel.diff, shields:0, shieldT:0, formT:50, layout:buildLayout(meta.sel.map), hazardT:0,
     weapons:{}, passives:{}, stageBonus:{}, evolved:{}, arcanas:{}, cds:{dim:0,burek:0,rakija:0,lopta:0,zvono:0,noz:0,gusle:0,laser:0,papuca:0,kuhaca:0,mreza:0,petarda:0},
     enemies:[], projs:[], eprojs:[], gems:[], drops:[], pools:[], parts:[], nums:[], chests:[],
     braziers:[], stageItems:[],
@@ -249,25 +373,24 @@ function newRun(){
   if(meta.sel.char==='vampir')S.passives.vampir=1;
   if(meta.sel.char==='zlatni')S.passives.pohlepa=1;
   if(meta.sel.char==='bozicni')S.passives.sreca=1;
-  S.props=[];
-  var propPool=['b_kafana_2','b_kovac_2','b_trznica_2','b_farma_2','b_groblje_2','b_pivovara_2','b_radionica_2','b_staja_2'];
-  for(var pi=0;pi<14;pi++){ var px=rnd(140,ARENA-140), py=rnd(140,ARENA-140);
-    if(d2(px,py,ARENA/2,ARENA/2)<260*260){pi--;continue;}
-    S.props.push({x:px,y:py,spr:'assets/surviving/'+pick(propPool)+'.png'}); }
+  S.props=[]; /* namjestaj je sad u layout.solids */
   /* stage itemi na podu arene (3 pasiva, i preko 6 slotova) */
   var stagePool=Object.keys(PASSIVES);
   for(var si=0;si<3;si++){
     var sid=stagePool.splice(Math.floor(Math.random()*stagePool.length),1)[0];
-    var ang=si*(Math.PI*2/3)+rnd(-0.4,0.4), dist=rnd(650,900);
-    S.stageItems.push({id:sid,x:clamp(ARENA/2+Math.cos(ang)*dist,90,ARENA-90),
-      y:clamp(ARENA/2+Math.sin(ang)*dist,90,ARENA-90)});
+    var ang=si*(Math.PI*2/3)+rnd(-0.4,0.4), dist=rnd(950,1450);
+    S.stageItems.push({id:sid,x:clamp(AW()/2+Math.cos(ang)*dist,90,AW()-90),
+      y:clamp(AH()/2+Math.sin(ang)*dist,90,AH()-90)});
   }
   /* baklje / svijećnjaci po areni */
-  for(var bi=0;bi<26;bi++){
-    var bx=rnd(120,ARENA-120), by=rnd(120,ARENA-120);
-    if(d2(bx,by,ARENA/2,ARENA/2)<200*200){ bi--; continue; }
+  for(var bi=0;bi<44;bi++){
+    var bx=rnd(120,AW()-120), by=rnd(120,AH()-120);
+    if(d2(bx,by,AW()/2,AH()/2)<200*200){ bi--; continue; }
     S.braziers.push({x:bx,y:by,hp:30,seed:rnd(0,9)});
   }
+  S.stageItems.forEach(function(si){ var fp=freePoint(si.x,si.y); si.x=fp.x; si.y=fp.y; });
+  S.braziers.forEach(function(br){ var fp=freePoint(br.x,br.y); br.x=fp.x; br.y=fp.y; });
+  resolveSolids(S.p,S.p.r);
 }
 function stat(k){ return (S.passives[k]||0)+(S.stageBonus[k]||0); }
 function evo(k){ return S.evolved[k]?1:0; }
@@ -301,23 +424,23 @@ function ensureRoot(){
   st.textContent='#survRoot{position:fixed;inset:0;z-index:10000;background:#100c14;color:#f2e8d8;font-family:inherit;display:none;overflow:hidden}'
     +'#survRoot canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}'
     +'.survHud{position:absolute;left:0;right:0;top:0;pointer-events:none;padding:6px 10px;box-sizing:border-box}'
-    +'.survBar{height:12px;background:rgba(0,0,0,.55);border:1px solid #d4af37;border-radius:6px;overflow:hidden}'
-    +'.survBar i{display:block;height:100%;background:#7ec8e3;transition:width .15s}'
-    +'.survBar.hp{height:16px;margin-top:4px}.survBar.hp i{background:#c1272e}'
+    +'.survBar{height:12px;background:rgba(10,8,16,.62);border:1px solid rgba(212,175,55,.75);border-radius:99px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);backdrop-filter:blur(6px)}'
+    +'.survBar i{display:block;height:100%;background:linear-gradient(90deg,#4fc3d8,#9be7ff,#ffe97a);transition:width .15s;border-radius:99px}'
+    +'.survBar.hp{height:16px;margin-top:4px}.survBar.hp i{background:linear-gradient(90deg,#8f1420,#e33,#ff8a5e)}'
     +'.survRow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;font-weight:800;text-shadow:0 2px 3px #000;font-size:15px;flex-wrap:wrap}'
-    +'.survBtn{pointer-events:auto;background:#1f2129;color:#f2e8d8;border:2px solid #d4af37;border-radius:10px;padding:7px 14px;font-weight:800;font-family:inherit;cursor:pointer}'
-    +'.survBtn.gold{background:#d4af37;color:#14101e}'
+    +'.survBtn{pointer-events:auto;background:linear-gradient(180deg,rgba(48,50,66,.92),rgba(24,25,36,.92));color:#f2e8d8;border:1px solid rgba(212,175,55,.85);border-radius:12px;padding:8px 15px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}'
+    +'.survBtn.gold{background:linear-gradient(180deg,#ffe97a,#d4af37 55%,#a97f1f);color:#14101e}'
     +'#survBuild{position:absolute;left:8px;bottom:8px;display:flex;gap:4px;flex-wrap:wrap;max-width:62vw;pointer-events:none}'
-    +'.survSlot{background:rgba(0,0,0,.6);border:1px solid #d4af37;border-radius:8px;padding:2px 4px;font-size:11px;font-weight:800;text-align:center}'
+    +'.survSlot{background:rgba(12,10,20,.68);border:1px solid rgba(212,175,55,.7);border-radius:10px;padding:2px 4px;font-size:11px;font-weight:800;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.4);backdrop-filter:blur(4px)}'
     +'.survSlot img{width:26px;height:26px;object-fit:contain;display:block;image-rendering:pixelated}'
     +'#survDash{position:absolute;right:18px;bottom:26px;width:74px;height:74px;border-radius:50%;font-size:13px;z-index:5}'
     +'#survJoy{position:absolute;width:110px;height:110px;border-radius:50%;border:2px solid rgba(212,175,55,.7);background:rgba(0,0,0,.3);display:none;pointer-events:none;z-index:4}'
     +'#survJoy i{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:rgba(212,175,55,.8)}'
-    +'.survPanel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;background:rgba(8,6,12,.78);z-index:8;padding:16px;box-sizing:border-box;text-align:center;overflow:auto}'
+    +'.survPanel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;background:radial-gradient(ellipse at 50% 38%,rgba(64,48,24,.55),rgba(8,6,12,.86) 72%);z-index:8;padding:16px;box-sizing:border-box;text-align:center;overflow:auto}'
     +'.survPanel h2{margin:0;font-size:34px;letter-spacing:1px;color:#e8cf8a}'
     +'.survCards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:760px}'
-    +'.survCard{background:#15161b;border:2px solid #d4af37;border-radius:14px;padding:16px 12px;width:190px;max-width:82vw;cursor:pointer;color:#f2e8d8;font-family:inherit}'
-    +'.survCard:hover{background:#1f2129}.survCard img{width:56px;height:56px;object-fit:contain;image-rendering:pixelated}'
+    +'.survCard{background:linear-gradient(180deg,rgba(38,40,54,.96),rgba(18,19,28,.96));border:1px solid rgba(212,175,55,.8);border-radius:18px;padding:16px 12px;width:190px;max-width:82vw;cursor:pointer;color:#f2e8d8;font-family:inherit;box-shadow:0 12px 34px rgba(0,0,0,.5);transition:transform .12s}'
+    +'.survCard:hover{transform:translateY(-3px);background:linear-gradient(180deg,rgba(52,54,72,.97),rgba(24,25,38,.97))}.survCard img{width:56px;height:56px;object-fit:contain;image-rendering:pixelated}'
     +'.survCard b{display:block;font-size:16px;margin:8px 0 2px}.survCard span{font-size:13px;opacity:.9}'
     +'.survCard .lv{color:#e8cf8a;font-weight:800}';
   document.head.appendChild(st);
@@ -381,7 +504,8 @@ function showIntro(){
     +'Mini-boss svakih 2:30 · boss 10:00 i 20:00 · ljubičaste arkane 11:00 i 21:00 · <b>finalni boss 25:00</b><br>'
     +'Zeljanica/sirnica/burek = XP · oružje Lv8 + pasiv + boss škrinja = EVOLUCIJA!</div>'
     +'<div>🏆 Best: '+fmtTime(best.time)+' · 💀 '+best.kills+' killova · Lv '+best.level+(best.wins?' · 👑 '+best.wins+' pobjeda':'')+'</div>'
-    +'<div>Lik: <b>'+curChar().name+'</b> · Mapa: <b>'+curMap().name+'</b> · Tezina: <b>'+curDiff().name+'</b></div>'
+    +'<div>Lik: <b>'+curChar().name+'</b> · Mapa: <b>'+curMap().name+'</b> ('+AW()+'x'+AH()+') · Tezina: <b>'+curDiff().name+'</b></div>'
+    +'<div style="font-size:13px;opacity:.9">'+(S.layout?S.layout.label:'')+'</div>'
     +'<div>🪙 Bankirano: <b>'+meta.coins+'</b> novčića za PowerUps</div>'
     +'<button class="survBtn gold" id="survStart" type="button" style="font-size:20px;padding:12px 34px">▶ KRENI</button>'
     +'<button class="survBtn" id="survPowerBtn" type="button">⬆ POWERUPS (trajni upgradeovi)</button>'
@@ -473,7 +597,7 @@ function togglePause(){
 /* ---------- spawn ---------- */
 function spawnPos(){
   var p=S.p, a=rnd(0,Math.PI*2), d=rnd(520,680);
-  return {x:clamp(p.x+Math.cos(a)*d,30,ARENA-30), y:clamp(p.y+Math.sin(a)*d,30,ARENA-30)};
+  return {x:clamp(p.x+Math.cos(a)*d,30,AW()-30), y:clamp(p.y+Math.sin(a)*d,30,AH()-30)};
 }
 function spawnEnemy(type,elite,bossDef){
   var t=ENEMY_TYPES[type], pos=spawnPos(), sc=diffScale(S.time);
@@ -490,7 +614,7 @@ function spawnEnemy(type,elite,bossDef){
     e.shootT=2.4; e.chargeT=4;
     S.boss=e; toast('⚠ '+bossDef.name+' ⚠'); S.shake=Math.max(S.shake,8);
   }
-  S.enemies.push(e); return e;
+  resolveSolids(e,Math.min(e.r,30)); S.enemies.push(e); return e;
 }
 function spawnWave(dt){
   S.spawnT-=dt;
@@ -512,12 +636,12 @@ function spawnWave(dt){
     var fn=form==='swarm'?26:16, fa=rnd(0,6.28);
     for(var fi=0;fi<fn&&S.enemies.length<230;fi++){
       var fe=spawnEnemy(form==='swarm'?'zohar':pick(pool),false);
-      if(form==='ring'){ fe.x=clamp(S.p.x+Math.cos(fa+fi/fn*6.28)*460,30,ARENA-30);
-        fe.y=clamp(S.p.y+Math.sin(fa+fi/fn*6.28)*460,30,ARENA-30); }
-      else if(form==='line'){ fe.x=clamp(S.p.x+Math.cos(fa)*520-Math.sin(fa)*(fi-fn/2)*44,30,ARENA-30);
-        fe.y=clamp(S.p.y+Math.sin(fa)*520+Math.cos(fa)*(fi-fn/2)*44,30,ARENA-30); }
-      else { fe.x=clamp(S.p.x+Math.cos(fa)*560+rnd(-90,90),30,ARENA-30);
-        fe.y=clamp(S.p.y+Math.sin(fa)*560+rnd(-90,90),30,ARENA-30); }
+      if(form==='ring'){ fe.x=clamp(S.p.x+Math.cos(fa+fi/fn*6.28)*460,30,AW()-30);
+        fe.y=clamp(S.p.y+Math.sin(fa+fi/fn*6.28)*460,30,AH()-30); }
+      else if(form==='line'){ fe.x=clamp(S.p.x+Math.cos(fa)*520-Math.sin(fa)*(fi-fn/2)*44,30,AW()-30);
+        fe.y=clamp(S.p.y+Math.sin(fa)*520+Math.cos(fa)*(fi-fn/2)*44,30,AH()-30); }
+      else { fe.x=clamp(S.p.x+Math.cos(fa)*560+rnd(-90,90),30,AW()-30);
+        fe.y=clamp(S.p.y+Math.sin(fa)*560+rnd(-90,90),30,AH()-30); }
     } }
   if(t>S.eliteT){ S.eliteT=t+rnd(55,80); spawnEnemy(pick(pool),true); toast('⭐ ELITA!'); }
   if(t>S.miniT){ S.miniT=t+150;
@@ -537,11 +661,11 @@ function spawnWave(dt){
     spawnEnemy('krampus',false,{spr:'assets/mega/boss_finalUnknown_0.png',
       name:'GAZDA TAME — OPET',hp:5200*diffScale(t)/diffScale(600),dmg:34,spd:72,r:56,xp:400,bossChest:true}); }
   if(t>S.chestT){ S.chestT=t+rnd(45,65);
-    var pos=spawnPos(); pos.x=clamp(S.p.x+rnd(-420,420),60,ARENA-60); pos.y=clamp(S.p.y+rnd(-420,420),60,ARENA-60);
-    S.chests.push({x:pos.x,y:pos.y,kind:'chest',cost:12+Math.floor(t/28),warnT:0}); toast('🧰 Škrinja se pojavila!'); }
+    var pos=spawnPos(); pos.x=clamp(S.p.x+rnd(-520,520),60,AW()-60); pos.y=clamp(S.p.y+rnd(-520,520),60,AH()-60);
+    pos=freePoint(pos.x,pos.y); S.chests.push({x:pos.x,y:pos.y,kind:'chest',cost:12+Math.floor(t/28),warnT:0}); toast('🧰 Škrinja se pojavila!'); }
   if(t>S.shrineT){ S.shrineT=t+rnd(85,115);
-    var pos2={x:clamp(S.p.x+rnd(-420,420),60,ARENA-60),y:clamp(S.p.y+rnd(-420,420),60,ARENA-60)};
-    S.chests.push({x:pos2.x,y:pos2.y,kind:pick(['vacuum','heal','curse','xp']),cost:0,warnT:0}); toast('✨ Svetište se pojavilo!'); }
+    var pos2={x:clamp(S.p.x+rnd(-520,520),60,AW()-60),y:clamp(S.p.y+rnd(-520,520),60,AH()-60)};
+    pos2=freePoint(pos2.x,pos2.y); S.chests.push({x:pos2.x,y:pos2.y,kind:pick(['vacuum','heal','curse','xp']),cost:0,warnT:0}); toast('✨ Svetište se pojavilo!'); }
 }
 
 /* ---------- borba ---------- */
@@ -749,7 +873,7 @@ function fireWeapons(dt){
 /* ---------- update ---------- */
 function update(dt){
   var p=S.p;
-  S.time+=dt;
+  S.time=Math.max(0,S.time+dt);
   if(S.toastT>0)S.toastT-=dt;
   if(S.streakT>0){ S.streakT-=dt; if(S.streakT<=0)S.streak=0; }
   S.shake=Math.max(0,S.shake-dt*26);
@@ -761,8 +885,16 @@ function update(dt){
   p.moving=mm>0.12;
   if(p.moving){ mx/=Math.max(mm,1); my/=Math.max(mm,1); p.fx=mx; p.fy=my; if(mx)p.face=mx>0?1:-1; p.walkT+=dt*9; }
   var spd=p.spd*(1+0.10*stat('brzina')+0.03*power('brzina')+(S.arcanas.brzina2?0.25:0))*(p.dashT>0?3.1:1);
-  p.x=clamp(p.x+mx*spd*dt,34,ARENA-34);
-  p.y=clamp(p.y+my*spd*dt,34,ARENA-34);
+  p.x=clamp(p.x+mx*spd*dt*zoneSlow(p.x,p.y),34,AW()-34);
+  p.y=clamp(p.y+my*spd*dt*zoneSlow(p.x,p.y),34,AH()-34);
+  resolveSolids(p,p.r);
+  S.hazardT-=dt;
+  S.layout.hazards.forEach(function(hz){
+    if(d2(p.x,p.y,hz.x,hz.y)<hz.r*hz.r){
+      if(Math.random()<0.4)S.parts.push({x:p.x+rnd(-16,16),y:p.y-rnd(0,30),vx:0,vy:-60,t:0.45,color:'#ff9a3e',r:5});
+      if(S.hazardT<=0){ S.hazardT=0.5; p.invuln=0; hurtPlayer(hz.dps*0.5);
+        toast(hz.type==='lava'?'🔥 LAVA! Makni se!':'♨ Vruće!'); }
+    } });
   if(p.dashT>0){ p.dashT-=dt; S.parts.push({x:p.x,y:p.y,vx:0,vy:0,t:0.25,color:'#e8cf8a',r:14,ghost:true,face:p.face}); }
   p.dashCd-=dt; p.invuln-=dt;
   p.hp=Math.min(p.maxhp,p.hp+(0.6*stat('regen')+(S.arcanas.deka?1:0))*dt);
@@ -801,8 +933,9 @@ function update(dt){
         for(var i=0;i<n;i++){ var a=off+i/n*Math.PI*2;
           S.eprojs.push({x:e.x,y:e.y-20,vx:Math.cos(a)*205,vy:Math.sin(a)*205,dmg:e.dmg*0.7,r:11,t:3.6}); } }
     }
-    e.x=clamp(e.x+(vx+e.kx)*dt,24,ARENA-24);
-    e.y=clamp(e.y+(vy+e.ky)*dt,24,ARENA-24);
+    e.x=clamp(e.x+(vx*zoneSlow(e.x,e.y)+e.kx)*dt,24,AW()-24);
+    e.y=clamp(e.y+(vy*zoneSlow(e.x,e.y)+e.ky)*dt,24,AH()-24);
+    resolveSolids(e,Math.min(e.r,30));
     e.kx*=Math.pow(0.0018,dt); e.ky*=Math.pow(0.0018,dt);
     e.specT-=dt;
     if(e.kind==='exploder'&&d<86&&e.specT<=0){ e.hp=0; burst(e.x,e.y,'#ff9a3e',30);
@@ -815,7 +948,7 @@ function update(dt){
         mn.x=e.x+rnd(-50,50); mn.y=e.y+rnd(-50,50); } burst(e.x,e.y-20,'#d8a0ff',14); }
     if(e.kind==='teleporter'&&e.specT<=0&&d>240){ e.specT=rnd(3.5,5.5);
       burst(e.x,e.y,'#b45eff',14); var ta=rnd(0,6.28);
-      e.x=clamp(p.x+Math.cos(ta)*170,30,ARENA-30); e.y=clamp(p.y+Math.sin(ta)*170,30,ARENA-30); }
+      e.x=clamp(p.x+Math.cos(ta)*170,30,AW()-30); e.y=clamp(p.y+Math.sin(ta)*170,30,AH()-30); }
     if(e.kind==='burrower'){ e.buried=(Math.sin(S.time*1.4+e.seed)>0.25)?1:0; if(e.buried){vx*=1.7;vy*=1.7;} }
     if(d<e.r+p.r-4&&e.touchCd<=0&&!e.buried){ e.touchCd=0.7; hurtPlayer(e.dmg);
       if(stat('trnje'))damageEnemy(e,6*stat('trnje'),Math.atan2(e.y-p.y,e.x-p.x),200); }
@@ -865,6 +998,9 @@ function update(dt){
       return;
     }
     pr.t-=dt; pr.x+=pr.vx*dt; pr.y+=pr.vy*dt;
+    if((pr.kind==='dim'||pr.kind==='noz'||pr.kind==='lopta')&&S.parts.length<420)
+      S.parts.push({x:pr.x,y:pr.y,vx:-pr.vx*0.05,vy:-pr.vy*0.05,t:0.28,
+        color:pr.kind==='dim'?'rgba(220,220,230,0.8)':'#ffe97a',r:pr.kind==='dim'?7:3});
     if(pr.kind==='lopta'){ Object.keys(pr.hitCd).forEach(function(k){ pr.hitCd[k]-=dt; }); }
     for(var i=0;i<S.enemies.length;i++){ var e=S.enemies[i]; if(e.hp<=0)continue;
       if(d2(pr.x,pr.y,e.x,e.y)<(pr.r+e.r)*(pr.r+e.r)){
@@ -903,6 +1039,9 @@ function update(dt){
   /* neprijateljski projektili */
   S.eprojs.forEach(function(pr){
     pr.t-=dt; pr.x+=pr.vx*dt; pr.y+=pr.vy*dt;
+    if((pr.kind==='dim'||pr.kind==='noz'||pr.kind==='lopta')&&S.parts.length<420)
+      S.parts.push({x:pr.x,y:pr.y,vx:-pr.vx*0.05,vy:-pr.vy*0.05,t:0.28,
+        color:pr.kind==='dim'?'rgba(220,220,230,0.8)':'#ffe97a',r:pr.kind==='dim'?7:3});
     if(d2(pr.x,pr.y,p.x,p.y-10)<(pr.r+p.r)*(pr.r+p.r)){ pr.dead=true; hurtPlayer(pr.dmg); }
     if(pr.t<=0)pr.dead=true;
   });
@@ -1193,33 +1332,236 @@ function drawIvek(x,y,face,back,moving,walkT){
   ctx.drawImage(im,(back?2:0)*44,0,44,48,-36,-100+bob,72,79);
   ctx.restore();
 }
+
+var ZONE_STYLE={
+  rug:['#4a2333','#5c2b3e'],bar:['#3a281c','#46301f'],tables:['#2e2018','#38271c'],
+  stage:['#241a30','#2e2140'],path:['#3d3226','#473a2c'],building:['#26343e','#2f404c'],
+  plaza:['#33424e','#3d4f5c'],snowfield:['#2c3e4c','#364c5e'],ice:['#3d6a86','#4d82a4'],
+  counters:['#40342a','#4c3e30'],pantry:['#382a1e','#443322'],prep:['#4a3a2a','#55422f'],
+  river:['#14506e','#1a6488'],bridge:['#5a4028','#6b4c30'],bank:['#5c5138','#6a5e42'],
+  meadow:['#24402a','#2c4e33'],forest:['#1a3322','#21402a'],village:['#3a3324','#463e2c'],
+  gate:['#3a1616','#471b1b'],altar:['#2c1a2e','#37223a'],platform:['#23233e','#2b2b4a']
+};
+function roundRectPath(x,y,w,h,r){ r=Math.min(r,w/2,h/2); ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function drawMapGround(camX,camY,vw,vh){
+  var map=curMap(), L=S.layout, W=AW(), H=AH();
+  /* izvan arene: zatamnjena pozadina mape */
+  var bgIm=img(map.bg);
+  ctx.fillStyle='#0a0810'; ctx.fillRect(camX-80,camY-80,vw+160,vh+160);
+  if(bgIm.complete&&bgIm.naturalWidth){ ctx.globalAlpha=0.30; ctx.imageSmoothingEnabled=false;
+    for(var bx=camX-((camX%800)+800)%800;bx<camX+vw+800;bx+=800)
+      for(var by=camY-((camY%375)+375)%375;by<camY+vh+375;by+=375)
+        ctx.drawImage(bgIm,bx,by,800,375);
+    ctx.globalAlpha=1; ctx.fillStyle='rgba(6,4,10,0.55)';
+    ctx.fillRect(camX-80,camY-80,vw+160,vh+160); }
+  /* osnovni pod: suptilne ploce */
+  var tile=160, x0=Math.max(0,Math.floor(camX/tile)*tile), y0=Math.max(0,Math.floor(camY/tile)*tile);
+  for(var x=x0;x<Math.min(W,camX+vw+tile);x+=tile)
+    for(var y=y0;y<Math.min(H,camY+vh+tile);y+=tile){
+      ctx.fillStyle=((x/tile+y/tile)%2===0)?map.floor[0]:map.floor[1];
+      ctx.fillRect(x,y,tile,tile);
+    }
+  /* zone */
+  L.zones.forEach(function(z){
+    if(z.x+z.w<camX||z.y+z.h<camY||z.x>camX+vw||z.y>camY+vh)return;
+    var st=ZONE_STYLE[z.type]||['#333','#3a3a3a'];
+    var grad=ctx.createLinearGradient(z.x,z.y,z.x,z.y+z.h);
+    grad.addColorStop(0,st[1]); grad.addColorStop(1,st[0]);
+    ctx.fillStyle=grad; roundRectPath(z.x,z.y,z.w,z.h,26); ctx.fill();
+    ctx.save(); roundRectPath(z.x,z.y,z.w,z.h,26); ctx.clip();
+    ctx.strokeStyle='rgba(255,255,255,0.055)'; ctx.lineWidth=2;
+    var step=(z.type==='river'||z.type==='ice')?54:72, gx,gy;
+    if(z.type==='bar'||z.type==='tables'||z.type==='stage'||z.type==='bridge'||z.type==='path'){
+      for(gy=z.y+step;gy<z.y+z.h;gy+=step){ ctx.beginPath(); ctx.moveTo(z.x,gy); ctx.lineTo(z.x+z.w,gy); ctx.stroke(); }
+    } else {
+      for(gx=z.x+step;gx<z.x+z.w;gx+=step){ ctx.beginPath(); ctx.moveTo(gx,z.y); ctx.lineTo(gx,z.y+z.h); ctx.stroke(); }
+      for(gy=z.y+step;gy<z.y+z.h;gy+=step){ ctx.beginPath(); ctx.moveTo(z.x,gy); ctx.lineTo(z.x+z.w,gy); ctx.stroke(); }
+    }
+    if(z.type==='river'||z.type==='ice'){
+      ctx.strokeStyle=z.type==='river'?'rgba(170,230,255,0.35)':'rgba(230,250,255,0.4)';
+      ctx.lineWidth=3;
+      for(var wi=0;wi<Math.floor(z.w/130);wi++){
+        var wx=z.x+40+wi*130+((S.time*36+wi*47)%70), wy=z.y+z.h*(0.25+0.5*((wi*37)%10)/10);
+        ctx.beginPath(); ctx.arc(wx,wy,22,0.15*Math.PI,0.85*Math.PI); ctx.stroke(); }
+    }
+    if(z.type==='bridge'){
+      ctx.fillStyle='rgba(0,0,0,0.28)';
+      ctx.fillRect(z.x,z.y,10,z.h); ctx.fillRect(z.x+z.w-10,z.y,10,z.h);
+      ctx.fillStyle='#8a6a42';
+      for(gy=z.y+8;gy<z.y+z.h;gy+=46)ctx.fillRect(z.x+4,gy,z.w-8,7);
+      ctx.fillStyle='#4a3220';
+      for(gy=z.y+16;gy<z.y+z.h;gy+=92){ ctx.fillRect(z.x-4,gy,16,26); ctx.fillRect(z.x+z.w-12,gy,16,26); }
+    }
+    if(z.type==='rug'){
+      ctx.strokeStyle='rgba(212,175,55,0.5)'; ctx.lineWidth=5;
+      roundRectPath(z.x+22,z.y+22,z.w-44,z.h-44,20); ctx.stroke();
+      ctx.strokeStyle='rgba(212,175,55,0.22)'; ctx.lineWidth=3;
+      roundRectPath(z.x+52,z.y+52,z.w-104,z.h-104,16); ctx.stroke();
+    }
+    if(z.type==='rug'||z.type==='plaza'||z.type==='platform'){
+      ctx.strokeStyle='rgba(255,233,160,0.07)'; ctx.lineWidth=3;
+      for(var di=-2;di<8;di++){ ctx.beginPath();
+        ctx.moveTo(z.x+di*260,z.y+z.h); ctx.lineTo(z.x+di*260+z.h*0.7,z.y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(z.x+di*260,z.y); ctx.lineTo(z.x+di*260+z.h*0.7,z.y+z.h); ctx.stroke(); } }
+    if(z.type==='meadow'||z.type==='forest'||z.type==='snowfield'||z.type==='plaza'){
+      ctx.fillStyle='rgba(255,255,255,0.20)';
+      for(var si2=0;si2<Math.floor(z.w*z.h/26000);si2++){
+        var sx3=z.x+((si2*197)%Math.max(60,z.w-40))+20, sy3=z.y+((si2*131)%Math.max(60,z.h-40))+20;
+        ctx.beginPath(); ctx.arc(sx3,sy3,2.6,0,6.29); ctx.fill(); } }
+    ctx.restore();
+    ctx.strokeStyle='rgba(212,175,55,0.28)'; ctx.lineWidth=3;
+    roundRectPath(z.x,z.y,z.w,z.h,26); ctx.stroke();
+    if(z.label&&z.w>240){ ctx.fillStyle='rgba(242,232,216,0.5)';
+      ctx.font='900 25px sans-serif'; ctx.textAlign='center';
+      ctx.fillText(z.label,z.x+z.w/2,z.y+38); }
+  });
+  /* decor tockice (snijeg/trava/zvijezde/pukotine) */
+  L.decor.forEach(function(d){
+    if(d.x<camX-10||d.y<camY-10||d.x>camX+vw+10||d.y>camY+vh+10)return;
+    var tw=0.65+0.35*Math.sin(S.time*2.4+d.seed*7);
+    ctx.fillStyle='rgba(255,246,220,'+(d.a*tw)+')';
+    ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.29); ctx.fill();
+  });
+  /* opasnosti: lava / vruce ploce */
+  L.hazards.forEach(function(hz){
+    if(hz.x+hz.r<camX||hz.y+hz.r<camY||hz.x-hz.r>camX+vw||hz.y-hz.r>camY+vh)return;
+    var pulse=0.85+0.15*Math.sin(S.time*5+hz.x*0.01);
+    var g=ctx.createRadialGradient(hz.x,hz.y,hz.r*0.1,hz.x,hz.y,hz.r);
+    if(hz.type==='lava'){ g.addColorStop(0,'rgba(255,220,110,0.95)');
+      g.addColorStop(0.45,'rgba(255,110,30,0.92)'); g.addColorStop(0.85,'rgba(170,30,10,0.9)');
+      g.addColorStop(1,'rgba(90,12,6,0.55)'); }
+    else { g.addColorStop(0,'rgba(255,170,80,0.75)'); g.addColorStop(1,'rgba(255,90,30,0.12)'); }
+    ctx.fillStyle=g; ctx.beginPath();
+    ctx.ellipse(hz.x,hz.y,hz.r*pulse,hz.r*0.78*pulse,0,0,6.29); ctx.fill();
+    ctx.strokeStyle='rgba(255,190,90,'+(0.55+0.3*Math.sin(S.time*7+hz.y))+')'; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.ellipse(hz.x,hz.y,hz.r,hz.r*0.78,0,0,6.29); ctx.stroke();
+    if(hz.type==='lava'){ ctx.fillStyle='rgba(40,10,6,0.55)';
+      for(var li=0;li<5;li++){ var la=li*1.7+hz.x*0.001;
+        ctx.beginPath(); ctx.ellipse(hz.x+Math.cos(la)*hz.r*0.5,hz.y+Math.sin(la)*hz.r*0.34,
+          hz.r*0.16,hz.r*0.09,la,0,6.29); ctx.fill(); } }
+  });
+  /* namjestaj / cvrsti objekti sa sjenom */
+  var solids=L.solids.slice().sort(function(a,b){ return a.y-b.y; });
+  solids.forEach(function(sol){
+    if(sol.x+sol.w<camX||sol.y+sol.h<camY||sol.x-sol.w>camX+vw||sol.y-sol.h>camY+vh)return;
+    ctx.fillStyle='rgba(0,0,0,0.42)';
+    ctx.beginPath(); ctx.ellipse(sol.x,sol.y+sol.h*0.30,sol.w*0.46,sol.h*0.14,0,0,6.29); ctx.fill();
+    if(sol.kind==='table'){
+      ctx.fillStyle='#5a3d26'; ctx.beginPath(); ctx.arc(sol.x,sol.y-14,46,0,6.29); ctx.fill();
+      ctx.fillStyle='#77522f'; ctx.beginPath(); ctx.arc(sol.x,sol.y-20,42,0,6.29); ctx.fill();
+      ctx.strokeStyle='rgba(212,175,55,0.55)'; ctx.lineWidth=3; ctx.stroke();
+      drawSprite('assets/foods/burek.png',sol.x,sol.y+2,46,36,0,1,false);
+      drawSprite('assets/descent/i_rakija.png',sol.x+24,sol.y-8,30,30,0,1,false);
+    } else if(sol.kind==='pine'||sol.kind==='tree'){
+      ctx.fillStyle='#4a3220'; ctx.fillRect(sol.x-7,sol.y-16,14,34);
+      var cols=sol.kind==='pine'?['#173d2a','#1f5238','#2a6a48']:['#1d4426','#2a5c33','#387544'];
+      for(var ti=0;ti<3;ti++){ ctx.fillStyle=cols[ti];
+        ctx.beginPath(); ctx.moveTo(sol.x,sol.y-138+ti*36);
+        ctx.lineTo(sol.x-44+ti*9,sol.y-44+ti*30); ctx.lineTo(sol.x+44-ti*9,sol.y-44+ti*30);
+        ctx.closePath(); ctx.fill(); }
+      if(sol.kind==='pine'){ ctx.fillStyle='rgba(240,250,255,0.85)';
+        ctx.beginPath(); ctx.moveTo(sol.x,sol.y-138); ctx.lineTo(sol.x-15,sol.y-104);
+        ctx.lineTo(sol.x+15,sol.y-104); ctx.closePath(); ctx.fill(); }
+    } else if(sol.kind==='gift'){
+      ctx.fillStyle=pickGiftColor(sol.x); roundRectPath(sol.x-26,sol.y-52,52,52,7); ctx.fill();
+      ctx.fillStyle='rgba(255,233,122,0.95)';
+      ctx.fillRect(sol.x-4,sol.y-52,8,52); ctx.fillRect(sol.x-26,sol.y-30,52,8);
+    } else if(sol.kind==='stove'){
+      ctx.fillStyle='#2c2c34'; roundRectPath(sol.x-72,sol.y-72,144,104,12); ctx.fill();
+      ctx.strokeStyle='#55555f'; ctx.lineWidth=3; ctx.stroke();
+      [-38,38].forEach(function(off){ ctx.fillStyle='#17171c';
+        ctx.beginPath(); ctx.arc(sol.x+off,sol.y-38,27,0,6.29); ctx.fill();
+        ctx.strokeStyle='rgba(255,120,50,'+(0.6+0.4*Math.sin(S.time*8+sol.x))+')';
+        ctx.lineWidth=4; ctx.beginPath(); ctx.arc(sol.x+off,sol.y-38,19,0,6.29); ctx.stroke(); });
+      drawSprite('assets/foods/pasulj.png',sol.x-38,sol.y-6,52,42,0,1,false);
+    } else if(sol.kind==='prep-table'||sol.kind==='counter'||sol.kind==='altar'){
+      ctx.fillStyle=sol.kind==='altar'?'#3a2438':'#5a4028';
+      roundRectPath(sol.x-sol.w/2,sol.y-sol.h/2,sol.w,sol.h,12); ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,0.10)';
+      roundRectPath(sol.x-sol.w/2,sol.y-sol.h/2,sol.w,sol.h*0.42,12); ctx.fill();
+      ctx.strokeStyle='rgba(212,175,55,0.45)'; ctx.lineWidth=3;
+      roundRectPath(sol.x-sol.w/2,sol.y-sol.h/2,sol.w,sol.h,12); ctx.stroke();
+      if(sol.kind==='counter')for(var ci=0;ci<4;ci++)
+        drawSprite('assets/descent/i_rakija.png',sol.x-54+ci*36,sol.y+2,32,32,0,1,false);
+      if(sol.kind==='altar')drawSprite('assets/items/jesusCross.png',sol.x,sol.y+6,58,58,0,1,false);
+    } else if(sol.kind==='pillar'||sol.kind==='asteroid'||sol.kind==='rock'){
+      ctx.fillStyle=sol.kind==='pillar'?'#2e1c22':(sol.kind==='asteroid'?'#3c3c52':'#4c4c4c');
+      ctx.beginPath();
+      var pts=sol.kind==='pillar'?[[-.32,.42],[-.22,-.5],[.05,-.62],[.3,-.34],[.36,.42]]
+                                 :[[-.48,.3],[-.34,-.34],[.05,-.5],[.46,-.18],[.4,.38]];
+      pts.forEach(function(pt,pi){ var px2=sol.x+pt[0]*sol.w, py2=sol.y+pt[1]*sol.h;
+        if(pi===0)ctx.moveTo(px2,py2); else ctx.lineTo(px2,py2); });
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle=sol.kind==='pillar'?'rgba(255,110,50,0.65)':'rgba(200,210,255,0.4)';
+      ctx.lineWidth=3; ctx.stroke();
+      if(sol.kind==='pillar'){ ctx.strokeStyle='rgba(255,140,50,0.8)'; ctx.lineWidth=2;
+        ctx.beginPath(); ctx.moveTo(sol.x-8,sol.y-70); ctx.lineTo(sol.x+6,sol.y-10);
+        ctx.lineTo(sol.x-4,sol.y+40); ctx.stroke(); }
+    } else if(sol.kind==='crystal'){
+      ctx.fillStyle='rgba(180,110,255,0.9)';
+      ctx.beginPath(); ctx.moveTo(sol.x,sol.y-104); ctx.lineTo(sol.x-24,sol.y-20);
+      ctx.lineTo(sol.x+24,sol.y-20); ctx.closePath(); ctx.fill();
+      ctx.fillStyle='rgba(235,210,255,0.9)';
+      ctx.beginPath(); ctx.moveTo(sol.x,sol.y-104); ctx.lineTo(sol.x-9,sol.y-20);
+      ctx.lineTo(sol.x+10,sol.y-20); ctx.closePath(); ctx.fill();
+    } else if(sol.spr){
+      drawSprite(sol.spr,sol.x,sol.y+sol.h*0.34,sol.w,sol.h,0,1,false);
+    }
+  });
+  /* svjetlosni bazeni */
+  ctx.save(); ctx.globalCompositeOperation='lighter';
+  L.lights.forEach(function(li){
+    if(li.x+li.r<camX||li.y+li.r<camY||li.x-li.r>camX+vw||li.y-li.r>camY+vh)return;
+    var g2=ctx.createRadialGradient(li.x,li.y,8,li.x,li.y,li.r);
+    g2.addColorStop(0,'rgba('+li.color+',0.20)'); g2.addColorStop(1,'rgba('+li.color+',0)');
+    ctx.fillStyle=g2; ctx.beginPath(); ctx.arc(li.x,li.y,li.r,0,6.29); ctx.fill();
+  });
+  ctx.restore();
+  /* granica arene po temi */
+  ctx.strokeStyle=map.accent||'#d4af37'; ctx.lineWidth=7;
+  ctx.shadowColor=map.accent||'#d4af37'; ctx.shadowBlur=18;
+  ctx.strokeRect(4,4,W-8,H-8); ctx.shadowBlur=0;
+}
+function pickGiftColor(x){ var cols=['#c1272e','#1f7a4d','#274b9f','#7a2a8f'];
+  return cols[Math.abs(Math.floor(x/37))%cols.length]; }
+function drawMinimap(W,H){
+  if(!S||!S.layout)return;
+  var mw=W<560?104:158, mh=mw*AH()/AW();
+  var mx=W-mw-10, my=W<560?176:118;
+  ctx.save();
+  ctx.fillStyle='rgba(10,8,16,0.66)'; roundRectPath(mx-5,my-5,mw+10,mh+10,12); ctx.fill();
+  ctx.strokeStyle='rgba(212,175,55,0.65)'; ctx.lineWidth=1.5; ctx.stroke();
+  ctx.beginPath(); roundRectPath(mx,my,mw,mh,8); ctx.clip();
+  ctx.fillStyle=curMap().floor[0]; ctx.fillRect(mx,my,mw,mh);
+  S.layout.zones.forEach(function(z){ var st=ZONE_STYLE[z.type];
+    ctx.fillStyle=st?st[1]:'#444';
+    ctx.fillRect(mx+z.x/AW()*mw,my+z.y/AH()*mh,Math.max(2,z.w/AW()*mw),Math.max(2,z.h/AH()*mh)); });
+  S.layout.hazards.forEach(function(hz){ ctx.fillStyle='#ff6a2a';
+    ctx.beginPath(); ctx.arc(mx+hz.x/AW()*mw,my+hz.y/AH()*mh,Math.max(2.5,hz.r/AW()*mw),0,6.29); ctx.fill(); });
+  S.stageItems.forEach(function(si){ ctx.fillStyle='#ffe97a';
+    ctx.beginPath(); ctx.arc(mx+si.x/AW()*mw,my+si.y/AH()*mh,3.4,0,6.29); ctx.fill(); });
+  if(S.boss){ ctx.fillStyle='#ff4040';
+    ctx.beginPath(); ctx.arc(mx+S.boss.x/AW()*mw,my+S.boss.y/AH()*mh,4.4,0,6.29); ctx.fill(); }
+  ctx.fillStyle='#fff'; ctx.strokeStyle='#14101e'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.arc(mx+S.p.x/AW()*mw,my+S.p.y/AH()*mh,4.6,0,6.29); ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+
 function draw(){
   if(!S||!ctx)return;
   var W=cv.width,H=cv.height,p=S.p;
   var scale=clamp(Math.min(W,H)/620,0.62,1.25);
-  var camX=clamp(p.x-W/2/scale,0,Math.max(0,ARENA-W/scale));
-  var camY=clamp(p.y-H/2/scale,0,Math.max(0,ARENA-H/scale));
-  if(ARENA<W/scale)camX=(ARENA-W/scale)/2;
-  if(ARENA<H/scale)camY=(ARENA-H/scale)/2;
+  var camX=clamp(p.x-W/2/scale,0,Math.max(0,AW()-W/scale));
+  var camY=clamp(p.y-H/2/scale,0,Math.max(0,AH()-H/scale));
+  if(AW()<W/scale)camX=(AW()-W/scale)/2;
+  if(AH()<H/scale)camY=(AH()-H/scale)/2;
   ctx.fillStyle='#100c14'; ctx.fillRect(0,0,W,H);
   ctx.save();
   if(S.shake>0)ctx.translate(rnd(-S.shake,S.shake),rnd(-S.shake,S.shake));
   ctx.scale(scale,scale); ctx.translate(-camX,-camY);
-  /* pod mape + pozadina mape (odred bg) kao zidne ploce */
-  var tile=120, x0=Math.max(0,Math.floor(camX/tile)*tile), y0=Math.max(0,Math.floor(camY/tile)*tile);
-  for(var x=x0;x<Math.min(ARENA,camX+W/scale+tile);x+=tile)
-    for(var y=y0;y<Math.min(ARENA,camY+H/scale+tile);y+=tile){
-      ctx.fillStyle=((x/tile+y/tile)%2===0)?curMap().floor[0]:curMap().floor[1];
-      ctx.fillRect(x,y,tile,tile);
-    }
-  var bgIm=img(curMap().bg);
-  if(bgIm.complete&&bgIm.naturalWidth){ ctx.globalAlpha=0.34; ctx.imageSmoothingEnabled=false;
-    for(var bx2=0;bx2<ARENA;bx2+=640)for(var by2=0;by2<ARENA;by2+=300)
-      ctx.drawImage(bgIm,bx2,by2,640,300);
-    ctx.globalAlpha=1; }
-  if(S.props)S.props.forEach(function(pr2){
-    drawSprite(pr2.spr,pr2.x,pr2.y+30,110,110,0,1,false); });
-  ctx.strokeStyle='#d4af37'; ctx.lineWidth=6; ctx.strokeRect(0,0,ARENA,ARENA);
+  drawMapGround(camX,camY,W/scale,H/scale);
   /* lokve */
   S.pools.forEach(function(pool){
     ctx.fillStyle='rgba(255,110,40,'+(0.35+0.2*Math.sin(S.time*9+pool.x))+')';
@@ -1269,6 +1611,8 @@ function draw(){
   S.gems.forEach(function(g){
     var tier=g.tier||gemTier(g.v);
     var gs=tier==='burek'?54:(tier==='sirnica'?42:32);
+    ctx.fillStyle='rgba(255,233,122,'+(0.16+0.08*Math.sin(S.time*6+g.x))+')';
+    ctx.beginPath(); ctx.arc(g.x,g.y-12,gs*0.62,0,6.29); ctx.fill();
     if(tier==='burek'){ ctx.fillStyle='rgba(255,210,62,0.35)';
       ctx.beginPath(); ctx.arc(g.x,g.y-14,30,0,6.29); ctx.fill(); }
     drawSprite('assets/items/'+tier+'.png',g.x,g.y+8+Math.sin(S.time*6+g.x)*2,gs,gs*0.82,0,1,false);
@@ -1417,6 +1761,14 @@ function draw(){
     ctx.restore();
   });
   if(S.frozenT>0){ ctx.fillStyle='rgba(140,210,255,0.13)'; ctx.fillRect(0,0,W,H); }
+  var vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.42,W/2,H/2,Math.max(W,H)*0.78);
+  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(4,2,8,0.52)');
+  ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
+  if(S.p.hp<S.p.maxhp*0.3&&!S.over){ var lp=0.16+0.10*Math.sin(S.time*7);
+    var lg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.36,W/2,H/2,Math.max(W,H)*0.72);
+    lg.addColorStop(0,'rgba(200,20,30,0)'); lg.addColorStop(1,'rgba(200,20,30,'+lp+')');
+    ctx.fillStyle=lg; ctx.fillRect(0,0,W,H); }
+  drawMinimap(W,H);
   updateHud();
 }
 function updateHud(){
@@ -1442,7 +1794,7 @@ function updateHud(){
 }
 function loop(t){
   if(!openFlag)return;
-  var dt=Math.min(0.05,(t-lastT)/1000||0.016); lastT=t;
+  var dt=clamp((t-lastT)/1000,0,0.05); if(!isFinite(dt))dt=0.016; lastT=t;
   if(S&&!S.paused&&!S.over)update(dt);
   draw();
   raf=requestAnimationFrame(loop);
@@ -1464,6 +1816,6 @@ return {open:open,close:close,_test:{
   EVOLUTIONS:EVOLUTIONS, ARCANAS:ARCANAS, POWERUPS:POWERUPS,
   getMeta:function(){ return meta; }, setMetaCoins:function(n){ meta.coins=n; saveMeta(); },
   hurtPlayer:hurtPlayer, killEnemy:killEnemy, CHARACTERS:CHARACTERS, MAPS:MAPS, DIFFS:DIFFS,
-  ENEMY_TYPES:ENEMY_TYPES, showSelect:showSelect, diffScale:diffScale
+  ENEMY_TYPES:ENEMY_TYPES, showSelect:showSelect, diffScale:diffScale, AW:AW, AH:AH, buildLayout:buildLayout, fmtTime:fmtTime
 }};
 })();
