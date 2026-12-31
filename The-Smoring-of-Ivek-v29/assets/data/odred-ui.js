@@ -34,6 +34,44 @@ function banner(txt,cls){ if(!root)return; var host=$('.scene')||root,old=host.q
 function shakeScene(big){ if(calm||opts().lessShake||!root)return; var sc=$('.scene'); if(!sc)return;
   sc.classList.remove('odShake','odShakeBig'); void sc.offsetWidth; sc.classList.add(big?'odShakeBig':'odShake');
   setTimeout(function(){ sc.classList.remove('odShake','odShakeBig'); },big?420:260); }
+var ambT=0;
+function ambience(host,kind){ if(!host||calm||opts().lessShake)return; var box=document.createElement('div'); box.className='amb amb-'+kind; box.setAttribute('aria-hidden','true');
+  box.innerHTML='<i class="amb-lamp" style="left:6%"></i><i class="amb-lamp" style="left:90%"></i><i class="amb-flag" style="left:16%"></i><i class="amb-flag f2" style="left:80%"></i><i class="amb-smoke" style="left:30%"></i><i class="amb-smoke s2" style="left:66%"></i>';
+  host.appendChild(box); clearInterval(ambT);
+  ambT=setInterval(function(){ if(!box.isConnected){ clearInterval(ambT); return; } if(document.hidden||box.childElementCount>26)return;
+    var d=document.createElement('i'); d.className='amb-dust'; d.style.left=(4+Math.random()*92)+'%'; d.style.top=(55+Math.random()*40)+'%';
+    d.style.animationDuration=(2.6+Math.random()*2.4)+'s'; box.appendChild(d); setTimeout(function(){ d.remove(); },5200); },420); }
+/* VFX stilova napada (art_attack_vfx.py): skill -> stil; custom lik nosi svoj */
+function atkStyleFor(aId,sk){
+  var h=C.HEROES[aId];
+  if(h&&h.attack)return h.attack;
+  if(sk){
+    if(sk.fx&&sk.fx.vatra)return 'vatreni';
+    if(sk.fx&&sk.fx.krv)return 'divlji';
+    if(sk.fx&&sk.fx.pijan)return 'otrovni';
+    if((sk.team&&sk.team.hp)||(sk.own&&sk.own.hp))return 'sveti';
+    if((sk.own&&sk.own.stit)||(sk.team&&sk.team.stit))return 'teski';
+    if(sk.aoe)return 'magijski';
+    if(sk.t==='rez')return 'macevacki';
+    if(sk.t==='ubod')return 'brzi';
+  }
+  return 'boksacki';
+}
+function atkFxAt(id,style,big){
+  if(!root||!id)return;
+  var u=$('#u-'+id); if(!u)return;
+  var live=root.querySelectorAll('.od-atkfx');
+  if(live.length>=6)live[0].remove(); /* cap */
+  var d=document.createElement('span');
+  d.className='od-atkfx'+(big?' big':'')+(calm?' calm':'');
+  d.setAttribute('aria-hidden','true');
+  d.style.backgroundImage='url(assets/anim-surviving/atk_'+style+'.png)';
+  u.appendChild(d);
+  setTimeout(function(){ d.remove(); },calm?360:540);
+}
+function burstAt(el,n,cls){ if(!el||calm||opts().lessShake)return; for(var i=0;i<(n||10);i++){ var d=document.createElement('i'); d.className='burst '+(cls||'');
+  d.style.setProperty('--dx',Math.round((Math.random()-.5)*150)+'px'); d.style.setProperty('--dy',Math.round(-30-Math.random()*90)+'px');
+  d.style.animationDelay=(Math.random()*.12)+'s'; el.appendChild(d); (function(x){ setTimeout(function(){ x.remove(); },950); })(d); } }
 function captureRecap(win,cause){ var R=meta.run; if(!R)return;
   lastRecap={win:!!win,cause:cause||'',chapter:R.fa?'Bez fajronta':C.CHAPTERS[R.ci].n,
     room:R.fa?(R.fa.n+' bossova srušeno'):('Soba '+(Math.min(R.col+1,8))+' od 8'),km:R.km||0,tok:R.tok||0,
@@ -68,9 +106,21 @@ function ic(n,cls,tip){ return '<img class="ic '+(cls||'')+'" src="'+A+'odred/i_
 function km(n){ return '<span class="km">'+ic('km')+n+'</span>'; }
 function tk(n){ return '<span class="km">'+ic('zeton')+n+'</span>'; }
 function spr(img,f,cls){ return '<span class="spr '+(cls||'')+'" style="background-image:url('+A+img+'.png);background-size:'+f*100+'% 100%;--p1:'+(f>1?100/(f-1):0)+'%"></span>'; }
-function heroSpr(id,cls){ return spr('odred/h_'+id,3,cls); }
-function face(id,cls){ return '<img class="face '+(cls||'')+'" src="'+A+'odred/p_'+id+'.png" alt="">'; }
-function foeSpr(e,cls){ return spr(e.spr,e.boss?4:2,(e.boss?'bos ':'')+(cls||'')); }
+function heroSpr(id,cls){
+  if(String(id).indexOf('custom_')===0&&window.SMORING_EXPANSION&&SMORING_EXPANSION.customImg){
+    var u=SMORING_EXPANSION.customImg(id,'anim');
+    if(u)return '<span class="spr '+(cls||'')+'" style="background-image:url('+u+');background-size:600% 100%;--p1:20%"></span>';
+  }
+  return spr('anim-descent/hero_'+id,6,cls);
+}
+function face(id,cls){
+  if(String(id).indexOf('custom_')===0&&window.SMORING_EXPANSION&&SMORING_EXPANSION.customImg){
+    var u=SMORING_EXPANSION.customImg(id,'port');
+    if(u)return '<img class="face '+(cls||'')+'" src="'+u+'" alt="">';
+  }
+  return '<img class="face '+(cls||'')+'" src="'+A+'odred/p_'+id+'.png" alt="">';
+}
+function foeSpr(e,cls){ var base=e.spr.split('/').pop(); return spr('anim-descent/'+(e.boss?base:'foe_'+base),6,(e.boss?'bos ':'')+(cls||'')); }
 function coins(k){ var s=''; for(var i=0;i<k;i++)s+=ic('glava','coin'); return s; }
 function list(o){ return Object.keys(o).map(function(k){ return NAMES[k]+' '+(o[k]>0?'+':'')+o[k]; }).join(', '); }
 function fxText(sk){ var t=[]; if(sk.fx)t.push('Meta: '+list(sk.fx)+'.'); if(sk.own)t.push('Sebi: '+list(sk.own)+'.'); if(sk.team)t.push('Cijelom odredu: '+list(sk.team)+'.'); if(sk.aoe)t.push('Pogađa i sve ostale, s pola štete.'); if(sk.vs)t.push('Snaga +'+sk.vs[1]+' ako meta ima '+({vatra:'vatru',krv:'krvarenje',pijan:'pijanstvo'})[sk.vs[0]]+'.'); return t.join(' ')||'Bez dodatnog učinka.'; }
@@ -120,7 +170,7 @@ function hub(){ var ci=nextCh(),ch=C.CHAPTERS[ci],boss=C.ENEMIES[ch.boss],names=
   var info;
   if(infoB){ var b=C.BUILD[infoB],lv=meta.build[infoB],c=bcost(infoB); info='<h2>'+b[0]+'</h2><p>'+b[2]+'</p><p class="quote">„'+b[4]+'“</p><p class="pips">'+[0,1,2].map(function(i){ return '<i class="'+(i<lv?'on':'')+'"></i>'; }).join('')+' Razina '+lv+' od 3</p>'+(c?btn('up',infoB,(lv?'Nadogradi':'Izgradi')+' '+km(c),'gold',meta.km<c)+(meta.km<c?'<small class="miss">Fali ti još '+(c-meta.km)+' KM. Zaradi ih u ekspediciji.</small>':''):'<p>Najviša razina.</p>')+(infoB==='kafana'?btn('tab','tura','Naruči turu','ghost'):''); }
   else info='<h2>Kako se igra</h2><ol class="how"><li>'+ic('odred','',false)+'<span><b>Složi odred.</b> Izaberi 4 od '+C.HERO_IDS.length+' likova, svaki ima svoje karte.</span></li><li>'+ic('put','',false)+'<span><b>Kreni u ekspediciju.</b> Biraš put od borbe do bossa.</span></li><li>'+ic('grad','',false)+'<span><b>Potroši zarađeno.</b> KM diže razine i zgrade, a za žetone dolaze novi likovi.</span></li></ol>'+btn('tab','knjiga','Otvori priručnik','ghost');
-  shell('<div class="hub"><div class="town">'+t+'</div><section class="next"><div class="nboss">'+foeSpr(boss)+'</div><div><h2>'+(meta.run?'Ekspedicija u tijeku':meta.done[ch.id]?'Sva poglavlja su gotova':'Sljedeće: '+ch.n)+'</h2><p>'+(meta.run?(meta.run.fa?'Bez fajronta, na redu je '+(meta.run.fa.n+1)+'. boss.':C.CHAPTERS[meta.run.ci].n+', soba '+(meta.run.col+1)+' od 8.'):ch.d)+'</p><p class="lvl">Preporučena razina <b>'+ch.lv+'</b>, tvoj odred <b class="'+(avgLv()<ch.lv?'bad':'good')+'">'+avgLv()+'</b></p>'+btn(meta.run?'tab':'chapter',meta.run?'put':ci,meta.run?'Nastavi':'Pripremi se','red')+'</div></section><section class="info">'+info+'</section>'+tipLine()+megaBar()+seenHint('hub','<b>Prvi put ovdje?</b> Složi odred, pa kreni u Ekspedicije. KM i žetoni ostaju tvoji i kad padneš.')+'</div>','s-hub'); bindMega(hub); }
+  shell('<div class="hub"><div class="town">'+t+'<div class="town-npcs" aria-hidden="true">'+['konobar','baba','ivek'].map(function(id,i){ return '<span class="npc n'+i+'">'+heroSpr(id,'idle')+'</span>'; }).join('')+'</div></div><section class="next"><div class="nboss">'+foeSpr(boss)+'</div><div><h2>'+(meta.run?'Ekspedicija u tijeku':meta.done[ch.id]?'Sva poglavlja su gotova':'Sljedeće: '+ch.n)+'</h2><p>'+(meta.run?(meta.run.fa?'Bez fajronta, na redu je '+(meta.run.fa.n+1)+'. boss.':C.CHAPTERS[meta.run.ci].n+', soba '+(meta.run.col+1)+' od 8.'):ch.d)+'</p><p class="lvl">Preporučena razina <b>'+ch.lv+'</b>, tvoj odred <b class="'+(avgLv()<ch.lv?'bad':'good')+'">'+avgLv()+'</b></p>'+btn(meta.run?'tab':'chapter',meta.run?'put':ci,meta.run?'Nastavi':'Pripremi se','red')+'</div></section><section class="info">'+info+'</section>'+tipLine()+megaBar()+seenHint('hub','<b>Prvi put ovdje?</b> Složi odred, pa kreni u Ekspedicije. KM i žetoni ostaju tvoji i kad padneš.')+'</div>','s-hub'); bindMega(hub); ambience($('.town'),'town'); }
 
 /* ---------- chapters ---------- */
 function chapters(){ if(selCh===null)selCh=nextCh(); if(selCh==='fa')return fajInfo(); var ch=C.CHAPTERS[selCh],boss=C.ENEMIES[ch.boss],ok=open(selCh);
@@ -212,10 +262,15 @@ function fight(t){ var R=meta.run,ch=C.CHAPTERS[R.ci],bs=t==='boss'?R.boss||ch.b
   var assist=opts().assist; B=new C.Battle({team:R.st.filter(function(s){ return s.hp>0; }).map(function(s){ return {id:s.id,lv:meta.lv[s.id],hp:s.hp,nerv:s.nerv}; }),waves:bs?[[bs]]:C.waves(ch,t,R.col),elv:F.elv,epow:Math.max(0,F.epow+(R.hard||0)-(assist?1:0)),ehp:F.ehp*(1+.18*(R.hard||0))*(assist?.9:1),slots:F.slots,gifts:R.gifts,dmg:1+.05*meta.build.kovac+.01*meta.build.trofeji*Object.keys(meta.done).length,town:meta.build,known:meta.known,nazar:R.nazar&&R.gifts.indexOf('nazar')>=0});
   B.type=t; tutAt=meta.tut?-1:0;
   root.className='od s-battle'+optCls(); root.innerHTML='<header class="btop"><div class="bt"><h1>'+(R.fa?'Boss '+(R.fa.n+1):ch.n)+'</h1><span id="od-turn"></span></div><div class="vices" id="od-res"></div><div class="bbtn"><button type="button" class="sq" data-a="speed" id="od-speed" title="Brzina prikaza"></button><button type="button" class="sq" data-a="help" title="Pomoć">'+ic('pomoc','',false)+'</button><button type="button" class="sq" data-a="quit" title="Odustani od ekspedicije">'+ic('izlaz','',false)+'</button></div></header><div class="scene" style="background-image:url('+A+'odred/bg_'+ch.id+'.png)"><svg class="lines" aria-hidden="true"></svg><div id="od-units"></div><div id="od-clash"></div><div id="od-msg" role="status"></div></div><div class="ins" id="od-ins"></div><div class="dash" id="od-dash"></div>';
-  $('#od-speed').textContent='×'+speed; units(); turn(); if(t==='boss')banner('BOSS — '+(C.ENEMIES[bs]?C.ENEMIES[bs].n:''),'boss'); else if(t==='elite')banner('ELITA — nosi žeton','elite'); }
+  $('#od-speed').textContent='×'+speed; units(); ambience($('.scene'),'scene'); turn(); if(t==='boss'){ banner('BOSS — '+(C.ENEMIES[bs]?C.ENEMIES[bs].n:''),'boss'); var bu=$('.u.boss'); if(bu){ bu.classList.add('boss-in'); burstAt(bu,16,'gold'); setTimeout(function(){ bu.classList.remove('boss-in'); },1100); } shakeScene(true); } else if(t==='elite')banner('ELITA — nosi žeton','elite'); }
 function units(){ var put=function(u,p,i){ return '<div class="u '+u.side+(u.side==='e'?' f'+i:'')+(u.def.boss?' boss':'')+'" id="u-'+u.id+'" style="left:'+p[0]+'%;top:'+p[1]+'%;z-index:'+Math.round(p[1])+'"><div class="sl"></div><button type="button" class="ub" data-a="unit" data-v="'+u.id+'" data-ins="u:'+u.id+'" aria-label="'+u.n+'">'+(u.side==='h'?heroSpr(u.id,'idle'):foeSpr(u.def,'idle'))+'</button><div class="ubar"><b>'+u.n+'</b><span class="bar"><i></i>'+u.thr.map(function(t){ return '<em style="left:'+t*100+'%"></em>'; }).join('')+'</span><span class="ust"></span></div></div>'; };
-  var hx=HEROX,fx=B.foes.length===1?[[74,92]]:FOEX; $('#od-units').innerHTML=B.heroes.map(function(h,i){ return put(h,hx[i],i); }).join('')+B.foes.map(function(f,i){ return put(f,fx[i],i); }).join('')+(B.t.zmajevi?'<div class="pet">'+spr('odred/z_'+B.t.zmajevi,2)+'</div>':''); snap(null); }
-function snap(s){ B.heroes.concat(B.foes).forEach(function(u){ var x=s?s[u.id]:u,el=$('#u-'+u.id); if(!x||!el)return; el.classList.toggle('dead',!!x.dead); el.classList.toggle('stag',x.stag>0&&!x.dead); el.querySelector('.bar i').style.width=x.hp/u.max*100+'%';
+  var hx=HEROX,fx=B.foes.length===1?[[74,92]]:FOEX; $('#od-units').innerHTML=B.heroes.map(function(h,i){ return put(h,hx[i],i); }).join('')+B.foes.map(function(f,i){ return put(f,fx[i],i); }).join('')+(B.t.zmajevi?'<div class="pet">'+spr('odred/z_'+B.t.zmajevi,2)+'</div>':''); snap(null); $$('.u').forEach(function(u,i){ u.classList.add('enter'); u.style.animationDelay=(i*70)+'ms'; }); }
+function snap(s){ B.heroes.concat(B.foes).forEach(function(u){ var x=s?s[u.id]:u,el=$('#u-'+u.id); if(!x||!el)return; el.classList.toggle('dead',!!x.dead); el.classList.toggle('stag',x.stag>0&&!x.dead);
+    if(u.def&&u.def.boss&&!x.dead){ var frac=x.hp/u.max,prev=parseFloat(el.dataset.frac||'1');
+      if((prev>.66&&frac<=.66)||(prev>.33&&frac<=.33)){ el.classList.remove('boss-phase'); void el.offsetWidth; el.classList.add('boss-phase');
+        banner(frac<=.33?'BOSS JE BIJESAN!':'Boss mijenja ritam','boss'); burstAt(el,14,'red'); shakeScene(true);
+        setTimeout(function(){ el.classList.remove('boss-phase'); },1200); }
+      el.dataset.frac=frac; } el.querySelector('.bar i').style.width=x.hp/u.max*100+'%';
     var st='<span class="fx">'+ic('zivot')+x.hp+'</span><span class="fx">'+ic('nervi')+(x.nerv>0?'+':'')+x.nerv+'</span>'; for(var k in x.st)if(x.st[k])st+='<span class="fx st">'+ic(k)+x.st[k]+'</span>'; if(x.stag>0)st+='<span class="fx st">'+ic('osamucen')+'</span>'; el.querySelector('.ust').innerHTML=st; }); }
 function res(r){ $('#od-res').innerHTML=Object.keys(C.VICES).map(function(v){ return '<span class="fx">'+ic(v)+(r||B.res)[v]+'</span>'; }).join(''); }
 function turn(){ var ev=B.startTurn(); busy=false; active=null; snap(null); $('#od-turn').textContent='Potez '+B.turn+(B.waves.length>1?', val '+(B.wave+1)+' od '+B.waves.length:''); var f=B.alive('h').filter(function(h){ return !h.stag; })[0]; active=f?f.id:null; draw(); if(ev.length)say('Panika! Netko preskače potez.');
@@ -225,7 +280,9 @@ function cardBtn(h,k,i){ var sk=k==='sp'?h.def.sp:h.def.sk[h.hand[i]],o=B.orderL
   if(k==='sp')return '<button type="button" class="alt sp v-'+sk.v+(o?' on':'')+'" data-a="card" data-v="'+h.id+':sp:0" data-ins="s:'+h.id+':sp:0"'+(ok&&!busy&&!h.stag?'':' disabled')+'><b>'+sk.n+'</b><span>'+(v?'<span class="vd '+v.c+'">'+v.t+'</span>':cost(sk))+'</span></button>';
   return '<button type="button" class="card v-'+sk.v+(o?' on':'')+'" data-a="card" data-v="'+h.id+':sk:'+i+'" data-ins="s:'+h.id+':sk:'+i+'"'+(busy||h.stag?' disabled':'')+'><span class="ct">'+ic(sk.v)+ic(sk.t,'lt')+'<b>'+sk.n+'</b></span><span class="cn">'+pw(sk,h.lv,sl)+'</span><span class="ce">'+fxIcons(sk)+'</span><span class="cv">'+(v?'<span class="vd '+v.c+'">'+v.t+'</span>':'')+'</span></button>'; }
 function draw(){ if(!B)return; res(); $('.scene').classList.toggle('busy',busy);
-  B.foes.concat(B.heroes).forEach(function(u){ var el=$('#u-'+u.id); if(!el)return; el.classList.toggle('act',u.id===active&&!busy); if(u.side==='e')el.querySelector('.sl').innerHTML=(u.slots||[]).map(function(s,i){ var o=B.orderList.filter(function(x){ return x.u===u.id&&x.s===i&&x.k!=='gard'; }),c=o.filter(function(x){ return x.clash; })[0],me=B.orderList.filter(function(x){ return x.h===active&&x.u===u.id&&x.s===i; })[0]; return '<button type="button" class="chip'+(s.sk.big?' bigatk':'')+(c?' met':'')+(me?' me':'')+'" data-a="slot" data-v="'+u.id+':'+i+'" data-ins="e:'+u.id+':'+i+'"'+(busy?' disabled':'')+' aria-label="'+s.sk.n+', gađa '+C.HEROES[s.t].n+'">'+ic(s.sk.t)+'<b>'+Math.max(0,B.power(u,s.sk))+'</b><i>+'+s.sk.c+'</i><span class="cc">×'+s.sk.k+'</span>'+(s.sk.aoe?'<span class="all">SVI</span>':face(s.t))+'</button>'; }).join(''); });
+  var targeted={}; B.alive('e').forEach(function(e){ (e.slots||[]).forEach(function(sl){ targeted[sl.t]=1; }); });
+  B.foes.concat(B.heroes).forEach(function(u){ var el=$('#u-'+u.id); if(!el)return; el.classList.toggle('act',u.id===active&&!busy);
+    el.classList.toggle('targeted',!!targeted[u.id]&&!busy&&!u.dead); if(u.side==='e')el.querySelector('.sl').innerHTML=(u.slots||[]).map(function(s,i){ var o=B.orderList.filter(function(x){ return x.u===u.id&&x.s===i&&x.k!=='gard'; }),c=o.filter(function(x){ return x.clash; })[0],me=B.orderList.filter(function(x){ return x.h===active&&x.u===u.id&&x.s===i; })[0]; return '<button type="button" class="chip'+(s.sk.big?' bigatk':'')+(c?' met':'')+(me?' me':'')+'" data-a="slot" data-v="'+u.id+':'+i+'" data-ins="e:'+u.id+':'+i+'"'+(busy?' disabled':'')+' aria-label="'+s.sk.n+', gađa '+C.HEROES[s.t].n+'">'+ic(s.sk.t)+'<b>'+Math.max(0,B.power(u,s.sk))+'</b><i>+'+s.sk.c+'</i><span class="cc">×'+s.sk.k+'</span>'+(s.sk.aoe?'<span class="all">SVI</span>':face(s.t))+'</button>'; }).join(''); });
   $('#od-dash').innerHTML='<div class="cols">'+B.heroes.map(function(h){ var g=B.orderList.filter(function(o){ return o.h===h.id&&o.k==='gard'; })[0]; return '<div class="col'+(h.id===active&&!busy?' act':'')+(h.dead?' dead':'')+'"><button type="button" class="who" data-a="who" data-v="'+h.id+'" data-ins="u:'+h.id+'"'+(h.dead?' disabled':'')+'>'+face(h.id)+'<b>'+h.n+'</b>'+(h.dead?'':'<span class="fx">'+ic('brzina')+h.spd+'</span>')+'</button>'+(h.dead?'<p class="off">Izvan borbe</p>':h.stag?'<p class="off">'+ic('osamucen')+'Ošamućen, preskače potez</p>':'<div class="hand">'+cardBtn(h,'sk',0)+cardBtn(h,'sk',1)+'</div><div class="alts"><button type="button" class="alt'+(g?' on':'')+'" data-a="gard" data-v="'+h.id+'" data-ins="g"'+(busy?' disabled':'')+'>'+ic('stit','',false)+'<b>Obrana</b></button>'+cardBtn(h,'sp',0)+'</div>')+'</div>'; }).join('')+'</div><div class="go"><button type="button" class="btn wood" data-a="suggest"'+(busy?' disabled':'')+'>Predloži<kbd>P</kbd></button><button type="button" class="btn red kreni" data-a="go"'+(busy?' disabled':'')+'>Kreni<kbd>Enter</kbd></button></div>';
   if(!busy)inspect(''); lines(); coach(); }
 function lines(){ var s=$('.lines'),sc=$('.scene'); if(!s||!B)return; if(busy){ s.innerHTML=''; return; } var R=sc.getBoundingClientRect(),mid=function(el,y){ var r=el.getBoundingClientRect(); return [r.left+r.width/2-R.left,r.top+r.height*(y||.5)-R.top]; },out='',taken=B.plan();
@@ -245,22 +302,22 @@ function inspect(k){ var el=$('#od-ins'); if(!el)return; var p=k.split(':'),t=''
 function say(t){ var m=$('#od-msg'); if(!m)return; m.textContent=t; m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); }
 function wait(ms){ return new Promise(function(r){ setTimeout(r,ms/speed); }); }
 function floatN(id,t,c){ var u=$('#u-'+id); if(!u)return; var f=document.createElement('span'); f.className='float '+(c||''); f.textContent=t; f.style.left=30+Math.random()*40+'%'; u.appendChild(f); setTimeout(function(){ f.remove(); },900); }
-function pose(id,c,ms){ var u=$('#u-'+id); if(!u)return; u.classList.add(c); setTimeout(function(){ u.classList.remove(c); },ms/speed); }
+function pose(id,c,ms){ var u=$('#u-'+id); if(!u)return; var cs=c.split(' '); cs.forEach(function(x){ u.classList.add(x); }); setTimeout(function(){ cs.forEach(function(x){ u.classList.remove(x); }); },ms/speed); }
 function meet(a,b,on){ if(calm)return; var sc=$('.scene').getBoundingClientRect(); [[a,b?.42:.5],[b,.6]].forEach(function(p){ var u=p[0]&&$('#u-'+p[0]); if(!u)return; if(!on){ u.style.transform=''; u.classList.remove('front'); return; } var r=u.getBoundingClientRect(),x=sc.width*p[1]-(r.left-sc.left+r.width/2); u.classList.add('front'); u.style.transform='translate(-50%,-100%) translateX('+x+'px)'; }); }
-function side(sk,p,fl,cls){ return '<div class="cs '+cls+'"><small>'+sk.n+'</small><b>'+p+'</b><span>'+fl.map(function(h){ return ic(h?'glava':'pismo','coin',false); }).join('')+'</span></div>'; }
+function side(sk,p,fl,cls){ return '<div class="cs '+cls+'"><small>'+sk.n+'</small><b>'+p+'</b><span>'+fl.map(function(h,i){ return '<i class="coinflip" style="animation-delay:'+(i*90)+'ms">'+ic(h?'glava':'pismo','coin',false)+'</i>'; }).join('')+'</span></div>'; }
 function play(ev){ var i=0; return new Promise(function(done){ (function nx(){ if(!B||!shown)return done(); if(i>=ev.length)return done(); var e=ev[i++],p=wait(0); var up=function(){ snap(e.snap); res(e.res); };
-  if(e.e==='clash'){ var c=$('#od-clash'),heroA=true; meet(e.a,e.b,true); p=wait(260); e.rounds.slice(-5).forEach(function(r){ p=p.then(function(){ c.innerHTML=side(e.ska,r.pa,r.fa,r.pa>r.pb?'w':r.pa<r.pb?'l':'')+'<i>:</i>'+side(e.skb,r.pb,r.fb,r.pb>r.pa?'w':r.pb<r.pa?'l':''); pose(e.a,'atk',200); pose(e.b,'atk',200); sfx('swing'); return wait(430); }); }); p=p.then(function(){ say(e.win?'Sudar dobiven':'Sudar izgubljen'); if(e.win)banner('Sudar dobiven','clash'); up(); return wait(260); }).then(function(){ c.innerHTML=''; }); }
-  else if(e.e==='hit'){ if(e.i===0&&!($('#u-'+e.a)||{classList:{contains:function(){}}}).classList.contains('front'))meet(e.a,e.b,true); p=wait(e.i===0?220:60).then(function(){ pose(e.a,'atk',220); pose(e.b,'ouch hitflash',260); up(); floatN(e.b,e.d||(e.sh?'štit':'0'),(e.weak>1?'weak':e.head?'head':'')+(e.d>=30?' big':'')); if(e.d>=18)shakeScene(e.d>=34); sfx('hit'); return wait(250); }).then(function(){ if(e.i===e.of-1||(ev[i]&&ev[i].e!=='hit'))return wait(80); }); }
-  else if(e.e==='splash'||e.e==='bleed'||e.e==='burn'){ p=wait(40).then(function(){ pose(e.b||e.a,'ouch',200); up(); floatN(e.b||e.a,e.d||'štit',e.e); return wait(e.e==='splash'?90:240); }); }
+  if(e.e==='clash'){ var c=$('#od-clash'),heroA=true; meet(e.a,e.b,true); $('.scene').classList.add('combo'); p=wait(260); e.rounds.slice(-5).forEach(function(r){ p=p.then(function(){ c.innerHTML=side(e.ska,r.pa,r.fa,r.pa>r.pb?'w':r.pa<r.pb?'l':'')+'<i>:</i>'+side(e.skb,r.pb,r.fb,r.pb>r.pa?'w':r.pb<r.pa?'l':''); pose(e.a,'atk',200); pose(e.b,'atk',200); sfx('swing'); return wait(430); }); }); p=p.then(function(){ $('.scene').classList.remove('combo'); say(e.win?'Sudar dobiven':'Sudar izgubljen'); if(e.win){burstAt($('#u-'+e.a),10,'gold'); atkFxAt(e.b,atkStyleFor(e.a,e.ska),true);} if(e.win)banner('Sudar dobiven','clash'); up(); return wait(260); }).then(function(){ c.innerHTML=''; }); }
+  else if(e.e==='hit'){ if(e.i===0&&!($('#u-'+e.a)||{classList:{contains:function(){}}}).classList.contains('front'))meet(e.a,e.b,true); p=wait(e.i===0?220:60).then(function(){ pose(e.a,'atk',220); pose(e.b,'ouch hitflash',260); if(e.of>1||e.i>0){ pose(e.a,'combo-hit',260); } burstAt($('#u-'+e.b),e.d>=18?12:6,e.weak>1?'gold':'red'); atkFxAt(e.b,atkStyleFor(e.a,e.sk),e.d>=18); up(); floatN(e.b,e.d||(e.sh?'štit':'0'),(e.weak>1?'weak':e.head?'head':'')+(e.d>=30?' big':'')); if(e.d>=18)shakeScene(e.d>=34); sfx('hit'); return wait(250); }).then(function(){ if(e.i===e.of-1||(ev[i]&&ev[i].e!=='hit'))return wait(80); }); }
+  else if(e.e==='splash'||e.e==='bleed'||e.e==='burn'){ p=wait(40).then(function(){ pose(e.b||e.a,'ouch',200); atkFxAt(e.b||e.a,e.e==='burn'?'vatreni':e.e==='bleed'?'divlji':'teski',false); up(); floatN(e.b||e.a,e.d||'štit',e.e); return wait(e.e==='splash'?90:240); }); }
   else if(e.e==='gard'){ up(); floatN(e.a,'štit +'+e.n,'good'); p=wait(170); }
-  else if(e.e==='die'){ up(); sfx('kill'); var du=B.unit(e.a||e.b); if(du&&du.def&&du.def.boss){ banner('BOSS JE PAO','win'); shakeScene(true); } else if(du&&du.side==='h')banner(du.n+' je pao','lose'); p=wait(280); }
-  else if(e.e==='stagger'){ up(); floatN(e.a,'Ošamućen!','weak'); pose(e.a,'hitflash',300); shakeScene(false); sfx('slam'); p=wait(420); }
+  else if(e.e==='die'){ up(); sfx('kill'); var du=B.unit(e.a||e.b),del=$('#u-'+(e.a||e.b)); if(del){ del.classList.add('dying'); burstAt(del,du&&du.def&&du.def.boss?26:12,du&&du.side==='h'?'red':'gold'); } if(du&&du.def&&du.def.boss){ banner('BOSS JE PAO','win'); shakeScene(true); if(del)del.classList.add('boss-die'); } else if(du&&du.side==='h')banner(du.n+' je pao','lose'); p=wait(du&&du.def&&du.def.boss?900:420); }
+  else if(e.e==='stagger'){ up(); floatN(e.a,'Ošamućen!','weak'); pose(e.a,'hitflash stag-pop',420); burstAt($('#u-'+e.a),8,'gold'); shakeScene(false); sfx('slam'); p=wait(420); }
   else if(e.e==='dodge'){ meet(e.a,e.b,true); up(); floatN(e.b,'Promašaj','good'); sfx('swing'); p=wait(420); }
   else if(e.e==='dragon'){ var z=$('.pet'); if(z){ z.classList.add('atk'); setTimeout(function(){ z.classList.remove('atk'); },320/speed); } pose(e.b,'ouch',200); up(); floatN(e.b,e.d||'štit','burn'); sfx('roar'); p=wait(360); }
   else if(e.e==='rose'){ up(); floatN(e.a,'Ustaje!','good'); p=wait(500); }
   else if(e.e==='saved'){ up(); say('Nazar je puknuo i spasio suborca'); p=wait(700); }
   else if(e.e==='after'){ up(); meet(e.a,null,false); $$('.front').forEach(function(u){ u.style.transform=''; u.classList.remove('front'); }); p=wait(130); }
-  else if(e.e==='wave'){ $$('.front').forEach(function(u){ u.style.transform=''; u.classList.remove('front'); }); say('Stižu novi!'); units(); p=wait(700); }
+  else if(e.e==='wave'){ $$('.front').forEach(function(u){ u.style.transform=''; u.classList.remove('front'); }); say('Stižu novi!'); units(); $$('.u.e').forEach(function(u){ u.classList.add('enter'); }); p=wait(700); }
   else up();
   var n=ev[i]; p.then(function(){ if((!n||(n.e!=='hit'&&n.e!=='splash'&&n.e!=='die'&&n.e!=='stagger'&&n.e!=='after'&&n.e!=='bleed'&&n.e!=='saved'))&&root)$$('.front').forEach(function(u){ u.style.transform=''; u.classList.remove('front'); }); nx(); }); })(); }); }
 function go(){ if(!B)return; hideTip(); var me=B; busy=true; if(tutAt>=0&&tutAt<TUT.length-1){ tutAt=TUT.length-1; } var ev=B.run(); draw(); $('#od-ins').innerHTML='<div>Potez se odigrava…</div>'; play(ev).then(function(){ if(B!==me||!shown)return; if(B.over)return finish(); turn(); }); }
@@ -286,7 +343,7 @@ function fajAfter(R,b,win){ var e=C.ENEMIES[R.boss]; if(!win){ sfx('over'); retu
   var ref=C.CHAPTERS.reduce(function(m,c,i){ return c.lv<=R.fa.L+R.fa.n?i:m; },0),pay=Math.round(C.reward(ref,'boss')*.5*(1+.1*meta.build.pivovara+teamPas('km')+.12*meta.build.ceh+(R.gifts.indexOf('karta')>=0?.25:0))),z=++R.fa.n%2===0?1:0;
   meta.km+=pay; R.km+=pay; meta.tok+=z; R.tok=(R.tok||0)+z; meta.wins++; statBump(function(d){ d.fightWins++; d.bosses++; }); mastery(12,meta.team[0],'Bez fajronta: boss pao'); meta.rek=Math.max(meta.rek,R.fa.n); heal(.04*meta.build.ambulanta+(R.gifts.indexOf('krunica')>=0?.1:0)); sfx('win'); R.offer=null; R.room='fajgift'; R.gt=['Pobjeda: '+e.n,'Zaradili ste '+km(pay)+(z?' i '+tk(1):'')+'.']; save(); map(); }
 var ROOM={fajront:fajScreen,fajgift:fajGift,blago:giftScreen,trgovina:shop,kafana:rest,dogadaj:event,next:step};
-function end(title,a,b,ci,win){ selCh=null; shell('<div class="room" style="background-image:url('+A+'odred/bg_'+C.CHAPTERS[ci].id+'.png)"><section class="sheet end"><h2>'+title+'</h2><div class="endrow">'+meta.team.map(function(id){ return heroSpr(id,win?'idle':'fallen'); }).join('')+'</div><p>'+a+'</p>'+(b?'<p><b>'+b+'</b></p>':'')+recapHtml()+'<div class="opts row">'+btn('tab','grad','U grad','red')+btn('tab','odred','Odred i razine','wood')+(meta.tok?btn('tab','tura','Naruči turu '+tk(meta.tok),'gold'):'')+'</div>'+tipLine()+'</section></div>','s-room'); }
+function end(title,a,b,ci,win){ selCh=null; shell('<div class="room" style="background-image:url('+A+'odred/bg_'+C.CHAPTERS[ci].id+'.png)"><section class="sheet end"><h2>'+title+'</h2><div class="endrow">'+meta.team.map(function(id){ return heroSpr(id,win?'idle victory':'fallen'); }).join('')+'</div><p>'+a+'</p>'+(b?'<p><b>'+b+'</b></p>':'')+recapHtml()+'<div class="opts row">'+btn('tab','grad','U grad','red')+btn('tab','odred','Odred i razine','wood')+(meta.tok?btn('tab','tura','Naruči turu '+tk(meta.tok),'gold'):'')+'</div>'+tipLine()+'</section></div>','s-room'); }
 
 /* ---------- first-battle guide ---------- */
 var TUT=[
@@ -341,5 +398,5 @@ function openMode(){ if(!root)build(); load(); rev=film=null; shown=true; root.s
 function close(){ shown=false; B=null; if(root)root.style.display='none'; document.body.classList.remove('od-open'); }
 function init(){ var b=document.getElementById('descentBtn'); if(b)b.onclick=openMode; }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
-window.ODRED={open:openMode,close:close,_t:{meta:function(){ return meta; },battle:function(){ return B; },busy:function(){ return busy; },act:ACT,show:show,speed:function(n){ speed=n; },end:end,enter:enter,finish:finish,film:function(){ return film; },C:C}};
+window.ODRED={open:openMode,close:close,_t:{meta:function(){ return meta; },battle:function(){ return B; },busy:function(){ return busy; },act:ACT,show:show,atkStyleFor:atkStyleFor,atkFxAt:atkFxAt,speed:function(n){ speed=n; },end:end,enter:enter,finish:finish,film:function(){ return film; },C:C}};
 })();

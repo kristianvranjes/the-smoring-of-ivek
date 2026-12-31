@@ -12,6 +12,12 @@ function clamp(v,a,b){ return v<a?a:v>b?b:v; }
 function S(n,v,t,b,c,k,x){ x=x||{}; return {n:n,v:v,t:t,b:b,c:c,k:k,fx:x.fx,own:x.own,team:x.team,aoe:x.aoe,vs:x.vs,cost:x.cost,big:x.big}; }
 
 O.VICES={dim:'Dim',rakija:'Rakija',inat:'Inat',merak:'Merak',sevdah:'Sevdah'};
+/* Animation sheet layout (assets/anim-descent, derived by art_anim_descent.py
+   from the real 44x48 hero/foe and 88x76 boss sheets). Pure metadata:
+   odred-ui.js maps these frame indices to CSS, descent.js to canvas. */
+O.ANIM={frames:['idleA','idleB','windup','atk','hurt','death'],
+  hero:{w:44,h:48,dir:'anim-descent/hero_'},foe:{w:44,h:48,dir:'anim-descent/foe_'},
+  boss:{w:88,h:76,dir:'anim-descent/'},staggerAt:[0.66,0.33]};
 O.TYPES={udarac:'Udarac',rez:'Rez',ubod:'Ubod'};
 O.STATUS={
   vatra:['Vatra','Na kraju poteza skida života koliko ima vatre, pa se prepolovi.'],

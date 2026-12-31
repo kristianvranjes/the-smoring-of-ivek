@@ -22,6 +22,21 @@ function dStat(fn){ try{ var s={}; try{ s=JSON.parse(localStorage.getItem('smori
   if(!s.descentOld)s.descentOld={runs:0,wins:0,deaths:0,kills:0,bosses:0,events:0,risks:0,bestStreak:0};
   fn(s.descentOld,s); s.descentOld.updated=Date.now(); localStorage.setItem('smoring-stats',JSON.stringify(s)); }catch(e){} }
 function dBanner(txt){ if(fight)fight.banner={txt:txt,t:1.6}; }
+/* --- MEGA VISUAL OVERHAUL C: canvas animation helpers (anim-descent sheets) --- */
+function dCalm(){ return dOpts().lessShake||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches); }
+function dFrame(src,fr,fw,fh,x,y,w,h){ var im=img(src); if(!im.width)return; ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(im,fr*fw,0,fw,fh,Math.round(x),Math.round(y),w,h); }
+var STATUS_FR={burn:0,poison:1,charm:2,shield:3,stagger:4,freeze:5,slow:5};
+function dStatus(kind,x,y,t){ var fr=STATUS_FR[kind]; if(fr===undefined)return;
+  dFrame('assets/anim-descent/status.png',fr,16,16,x-9,y-9+(dCalm()?0:Math.round(Math.sin(t*6+x)*2)),18,18); }
+function dIntent(e,x,y,t){ var fr=e.boss?3:(e.intent==='shooter'||e.intent==='sniper')?1:e.intent==='teleport'?2:0;
+  var s=dCalm()?22:22+Math.round(Math.sin(t*10)*3);
+  dFrame('assets/anim-descent/intent.png',fr,16,16,x-s/2,y-s/2,s,s); }
+var townParts=[],townT=0;
+function dEnv(parts,dt,W,H,rate){ if(dCalm())return; if(Math.random()<rate)parts.push({x:rnd(10,W-10),y:H-6,vx:rnd(-9,14),vy:rnd(-34,-18),t:rnd(2.2,4),r:rnd(1.6,3.4)});
+  for(var i=parts.length-1;i>=0;i--){ var q=parts[i]; q.t-=dt; q.x+=q.vx*dt; q.y+=q.vy*dt; if(q.t<=0)parts.splice(i,1); } }
+function dEnvDraw(parts){ ctx.save(); parts.forEach(function(q){ ctx.globalAlpha=clamp(q.t,0,.85);
+  ctx.fillStyle='#ffe9a8'; ctx.fillRect(Math.round(q.x),Math.round(q.y),Math.round(q.r),Math.round(q.r)); }); ctx.restore(); }
 var UPG_SYN={crit:['dmgUp','haste'],dmgUp:['crit','rakijaDmg'],haste:['multi','dmgUp'],multi:['haste','ricochet'],
  ricochet:['multi','bounce'],bounce:['ricochet','multi'],vamp:['heart','thorn'],heart:['vamp','shield'],
  shield:['heart','cigCalm'],rakijaDmg:['dmgUp','crit'],cigCalm:['shield','luck'],luck:['goldRush','magnet'],
@@ -371,24 +386,38 @@ function showTown(){
 function townLoop(t){
   if(screen!=='town') return;
   var dt=Math.max(0,Math.min(0.05,(t-lastT)/1000)); lastT=t;
+  townT+=dt; ctx.imageSmoothingEnabled=false;
   var bg=img('assets/descent/town.png'); ctx.drawImage(bg,0,-120,720,540);
+  if(!dCalm()){ /* lamps flicker, flags wave, chimneys smoke */
+    [54,346,638].forEach(function(lx,i){ dFrame('assets/anim-descent/lamp.png',Math.floor(townT*3+i)%2,16,32,lx,196,32,64); });
+    [120,560].forEach(function(fx,i){ dFrame('assets/anim-descent/flag.png',Math.floor(townT*4+i)%3,24,24,fx,86,48,48); });
+    [210,470].forEach(function(sx,i){ var ph=(townT*.32+i*.5)%1;
+      ctx.save(); ctx.globalAlpha=.75*(1-ph); dFrame('assets/anim-descent/smoke.png',Math.min(2,Math.floor(ph*3)),24,24,sx+ph*22,128-ph*64,44,44); ctx.restore(); });
+  }
   var plots=Object.keys(BUILDINGS);
   plots.forEach(function(k,i){ var lv=meta.buildings[k]; if(!lv)return;
     var x=30+(i%6)*112, y=150+Math.floor(i/6)*95;
-    ctx.drawImage(img(buildingSpr(k,lv)),x,y,84,84); });
+    var bob=dCalm()?0:Math.round(Math.sin(townT*2.2+i*1.3)*1.5);
+    ctx.drawImage(img(buildingSpr(k,lv)),x,y+bob,84,84);
+    if(!dCalm()&&lv>=2){ ctx.save(); ctx.globalAlpha=.16+.12*Math.sin(townT*5+i*2);
+      ctx.fillStyle='#ffcf57'; ctx.fillRect(x+30,y+34+bob,24,18); ctx.restore(); } });
   if(meta.gingerbread){ ctx.drawImage(img('assets/descent/gingerbread.png'),596,196,96,84);
     ctx.drawImage(img('assets/descent/candy.png'),560,240,40,40); }
   /* zivotinjice s bozicnim kapicama lutaju gradom */
   critters.forEach(function(cr){ cr.t-=dt; if(cr.t<0){cr.t=rnd(1,3); cr.vx=rnd(-30,30);}
     cr.x+=cr.vx*dt; if(cr.x<30||cr.x>680) cr.vx*=-1;
-    ctx.drawImage(cr.spr,cr.x,cr.y,36,39);
-    ctx.drawImage(img('assets/descent/santa_hat.png'),cr.x+2,cr.y-14,32,24); });
+    var cbob=dCalm()?0:Math.abs(Math.sin(townT*7+cr.x*.05))*-4;
+    ctx.drawImage(cr.spr,cr.x,cr.y+cbob,36,39);
+    ctx.drawImage(img('assets/descent/santa_hat.png'),cr.x+2,cr.y-14+cbob,32,24); });
   if(M){ if(!townLoop.npcs){ townLoop.npcs=M.NPCS.slice(0,8).map(function(n,i){
       return {x:60+i*80,y:262+(i%2)*22,vx:(i%2?18:-18),spr:img(n.spr)}; }); }
     townLoop.npcs.forEach(function(n){ n.x+=n.vx*dt; if(n.x<40||n.x>660)n.vx*=-1;
-      ctx.drawImage(n.spr,n.x,n.y,34,37); });
+      var nbob=dCalm()?0:Math.abs(Math.sin(townT*6+n.x*.04))*-5;
+      ctx.save(); if(n.vx<0){ ctx.translate(n.x+34,0); ctx.scale(-1,1); ctx.drawImage(n.spr,0,n.y+nbob,34,37); }
+      else ctx.drawImage(n.spr,n.x,n.y+nbob,34,37); ctx.restore(); });
     for(var di=0;di<Math.min(10,meta.decorations);di++)
       ctx.drawImage(img('assets/descent/santa_hat.png'),50+di*68,132,30,22); }
+  dEnv(townParts,dt,720,300,.35); dEnvDraw(townParts);
   raf=requestAnimationFrame(townLoop);
 }
 
@@ -987,7 +1016,7 @@ function startCombat(kind){
   var lead=meta.lineup[0];
   fight={kind:kind,t:0,wave:0,waves:(kind==='boss'||kind==='miniboss'||kind==='hiddenBoss')?1:(kind==='elite'||kind==='challenge'?3:irnd(2,3)),
     px:360,py:430,pvx:0,pvy:0,fireT:0,dashT:0,dashCd:0,bombCd:0,invuln:0,
-    enemies:[],shots:[],eshots:[],parts:[],pickups:[],boss:null,
+    enemies:[],shots:[],eshots:[],parts:[],pickups:[],boss:null,ghosts:[],env:[],victoryT:0,
     comps:run.companions.map(function(id,i){ var st=charStats(id);
       return {id:id,x:320+i*80,y:470,hp:st.hp,maxhp:st.hp,dmg:st.dmg,rate:st.rate,t:0,
         spr:img(CHARS[id].spr),role:CHARS[id].role}; }),
@@ -1009,7 +1038,7 @@ function startCombat(kind){
     var b=spawnEnemy('kostur',false,true);
     b.name=bd.name; b.spr=img(bd.spr); b.frames=bd.frames?bd.frames.map(img):null;
     b.def=bd.def||null; b.hp=b.maxhp=((bd.def?bd.def.hp:650)+run.stage*350)*run.ex.mult*(run.ngMul||1); b.dmg=(bd.def?bd.def.dmg:18)+run.stage*4; b.spd=62;
-    b.x=360;b.y=150;b.r=52;b.phase=1; b.atkT=2;
+    b.x=360;b.y=150;b.r=52;b.phase=1; b.atkT=2; b.enterT=dCalm()?0:0.9; b.prevPhase=1;
     fight.boss=b; fight.enemies.push(b); meta.collection.bosses[bd.name]=true; saveMeta();
   } else nextWave();
   /* touch joystick: povuci = kretanje */
@@ -1024,6 +1053,7 @@ function startCombat(kind){
   lastT=performance.now(); raf=requestAnimationFrame(combatLoop);
 }
 function nextWave(){
+  fight.victoryT=0;
   fight.wave++;
   var n=3+fight.wave+run.stage*2+(fight.kind==='elite'||fight.kind==='challenge'?2:0);
   var types=Object.keys(ENEMY_TYPES);
@@ -1108,10 +1138,12 @@ function applyConsumable(c){
 }
 function hurtEnemy(e,dmg,crit){
   if(e.mod==='oklopni'&&!crit) dmg*=0.55;
-  e.hp-=dmg; e.flash=0.12;
+  e.hp-=dmg; e.flash=0.12; if(fight&&!dCalm()){ var ka=Math.atan2(e.y-fight.py,e.x-fight.px); e.kx=(e.kx||0)+Math.cos(ka)*(crit?46:26); e.ky=(e.ky||0)+Math.sin(ka)*(crit?46:26); }
   fight.parts.push({x:e.x,y:e.y-24,vx:rnd(-20,20),vy:crit?-95:-60,t:crit?0.85:0.6,col:crit?'#ffe14d':'#fff',r:crit?7:3,txt:(crit?'CRIT ':'')+Math.round(dmg)});
   if(crit&&!dOpts().lessShake)fight.shake=Math.max(fight.shake||0,3);
   if(e.hp<=0&&!e.dead){ e.dead=true; run.kills++; meta.kills++;
+    if(fight&&fight.ghosts)fight.ghosts.push({x:e.x,y:e.y,spr:e.spr,frames:e.frames,boss:!!e.boss,elite:!!e.elite,t:0,dir:Math.random()<.5?-1:1});
+    if(e.boss&&fight){ fight.shake=dCalm()?0:9; burst(e.x,e.y,'#ffe97a',34,260); }
     run.streak++; run.bestStreak=Math.max(run.bestStreak,run.streak);
     if(run.streak===5||run.streak===10||run.streak===20)dBanner('STREAK x'+run.streak);
     if(e.boss)dBanner('BOSS JE PAO');
@@ -1168,7 +1200,7 @@ function stepCombat(dt){
         var boss=spawnEnemy('kostur',false,true); boss.name=bd.name; boss.spr=img(bd.spr);
         boss.frames=bd.frames?bd.frames.map(img):null; boss.def=bd; boss.hp=boss.maxhp=(bd.hp+run.survivalT*0.45)*run.ngMul;
         boss.dmg=bd.dmg+Math.floor(run.survivalT/240); boss.spd=65; boss.r=54; boss.x=360; boss.y=145;
-        boss.phase=1; boss.atkT=1.5; f.boss=boss; f.enemies.push(boss); run.survivalBossIndex++;
+        boss.phase=1; boss.atkT=1.5; boss.enterT=dCalm()?0:0.9; boss.prevPhase=1; f.boss=boss; f.enemies.push(boss); run.survivalBossIndex++;
         run.survivalBossAt+=300; }
     }
     if(run.survivalT>=run.survivalDuration){ endRun(true,'PREŽIVIO SI 20 MINUTA HORDE!'); return; }
@@ -1266,6 +1298,8 @@ function stepCombat(dt){
   /* neprijatelji + namjere (telegraph) */
   alive.forEach(function(e){
     e.flash=Math.max(0,e.flash-dt);
+    if(e.kx||e.ky){ e.x=clamp(e.x+e.kx*dt,56,664); e.y=clamp(e.y+e.ky*dt,72,492); e.kx*=Math.pow(.0018,dt); e.ky*=Math.pow(.0018,dt); if(Math.abs(e.kx)<2)e.kx=0; if(Math.abs(e.ky)<2)e.ky=0; }
+    if(e.enterT>0)e.enterT-=dt;
     if(e.burn>0){ e.burn-=dt; e.hp-=run.dmg*0.5*dt*2; if(e.hp<=0&&!e.dead)hurtEnemy(e,0.01); }
     if(e.poison>0){ e.poison-=dt; e.hp-=run.dmg*0.35*dt*2; if(e.hp<=0&&!e.dead)hurtEnemy(e,0.01); }
     if(e.charm>0){ e.charm-=dt;
@@ -1332,11 +1366,17 @@ function stepCombat(dt){
     }
     return p.t<14; });
   f.parts=f.parts.filter(function(p){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.t-=dt; return p.t>0; });
+  if(f.env)dEnv(f.env,dt,720,540,.22);
+  if(f.ghosts)f.ghosts=f.ghosts.filter(function(g){ g.t+=dt; return g.t<(g.boss?1.25:.7); });
   /* stres */
   var stressRate=(run.hp<run.maxhp*0.3?1.6:0.35)*(run.upgrades.cigCalm?0.5:1)+(run.upgrades.rakijaDmg?0.25:0);
   run.stress=clamp(run.stress+stressRate*dt,0,100);
   if(run.stress>=100){ run.stress=70; run.hp-=10; alert('😖 PANIKA! Stres te slomio: -10 HP.'); }
-  /* kraj sobe */
+  /* kraj sobe: kratki victory bounce prije prijelaza */
+  if(!f.enemies.length&&screen==='combat'&&run.mode!=='survival'&&!dCalm()&&f.victoryT<0.85){
+    f.victoryT+=dt; f.parts=f.parts.filter(function(p){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.t-=dt; return p.t>0; });
+    if(Math.random()<.5)burst(f.px+rnd(-60,60),f.py-40,'#ffe97a',3,90);
+    return; }
   if(!f.enemies.length&&screen==='combat'){
     if(run.mode==='survival'){
       f.wave++; run.streak=Math.max(0,run.streak); 
@@ -1358,6 +1398,10 @@ function stepBoss(e,dt,d,dx,dy){
   var f=fight;
   var frac=e.hp/e.maxhp;
   e.phase=frac>0.66?1:(frac>0.33?2:3);
+  if(e.prevPhase&&e.phase!==e.prevPhase){ e.prevPhase=e.phase; e.phaseT=.8;
+    dBanner(e.phase===3?'BOSS JE BIJESAN!':'BOSS — FAZA '+e.phase);
+    burst(e.x,e.y,e.phase===3?'#ff4a3a':'#ffe97a',26,230); if(!dCalm())fight.shake=Math.max(fight.shake||0,7); }
+  if(e.phaseT>0)e.phaseT-=dt;
   e.atkT-=dt;
   if(e.wind>0){ e.wind-=dt;
     if(e.wind<=0){ /* napad po fazi + pattern iz mega tablice */
@@ -1399,7 +1443,14 @@ function drawCombat(){
   var f=fight; if(!f)return;
   ctx.save();
   if(f.shake>0&&!dOpts().lessShake){ ctx.translate(rnd(-f.shake,f.shake),rnd(-f.shake,f.shake)); f.shake*=0.82; if(f.shake<0.4)f.shake=0; }
+  ctx.imageSmoothingEnabled=false;
   ctx.drawImage(img(run.ex.bg||('assets/descent/arena'+run.stage+'.png')),-12,-12,744,564);
+  if(f.env)dEnvDraw(f.env);
+  if(f.ghosts)f.ghosts.forEach(function(g){ var sz=g.boss?150:(g.elite?72:54),dur=g.boss?1.25:.7,pr=clamp(g.t/dur,0,1);
+    ctx.save(); ctx.globalAlpha=1-pr; ctx.translate(g.x,g.y+pr*22); ctx.rotate(g.dir*pr*1.25); ctx.scale(1,1-pr*.45);
+    var gs=g.frames?g.frames[0]:g.spr,gcw=gs.height===76?88:gs.height===48&&gs.width===88?44:gs.width;
+    if(gcw)ctx.drawImage(gs,0,0,gcw,gs.height,-sz/2,-sz/2,sz,sz*(g.boss?.86:1.09)); ctx.restore();
+    if(g.boss&&!dCalm())dFrame('assets/anim-descent/ring.png',pr<.5?0:1,64,32,g.x-70,g.y+34,140,70); });
   /* ambient critter s kapicom */
   f.critters.forEach(function(cr){ cr.x+=cr.vx*0.016; if(cr.x<70||cr.x>640)cr.vx*=-1;
     ctx.drawImage(cr.spr,cr.x,cr.y,32,35); ctx.drawImage(img('assets/descent/santa_hat.png'),cr.x+1,cr.y-12,30,22); });
@@ -1424,13 +1475,16 @@ function drawCombat(){
   });
   f.enemies.forEach(function(e){
     var sz=e.boss?150:(e.elite?72:54);
-    if(e.wind>0){ /* namjera: ikona + telegraph */
-      ctx.strokeStyle='rgba(255,70,70,.8)'; ctx.lineWidth=3;
-      ctx.beginPath(); ctx.arc(e.x,e.y,(e.r||26)+14+Math.sin(f.t*14)*4,0,7); ctx.stroke();
-      if(e.kind==='charge'||e.intent==='boss3'){ ctx.beginPath(); ctx.moveTo(e.x,e.y);
-        ctx.lineTo(f.px,f.py); ctx.stroke(); }
-      ctx.font='24px serif'; ctx.textAlign='center';
-      ctx.fillText(e.intent==='shooter'?'🎯':e.intent==='teleport'?'🌀':e.boss?'💢':'⚡',e.x,e.y-sz/2-16); }
+    if(e.wind>0){ /* namjera: pulsirajuci telegraph + ikona */
+      var pulse=dCalm()?0:Math.sin(f.t*14)*5, urg=1-clamp(e.wind/.8,0,1);
+      ctx.strokeStyle='rgba(255,'+Math.round(90-urg*50)+',60,'+(.55+urg*.45)+')'; ctx.lineWidth=3+urg*3;
+      ctx.beginPath(); ctx.arc(e.x,e.y,(e.r||26)+14+pulse,0,7); ctx.stroke();
+      ctx.strokeStyle='rgba(255,221,70,.75)'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.arc(e.x,e.y,(e.r||26)+22-pulse,0,7); ctx.stroke();
+      if(e.kind==='charge'||e.intent==='boss3'||e.state==='charging'){ ctx.strokeStyle='rgba(255,70,70,.85)';
+        ctx.setLineDash([7,7]); ctx.lineDashOffset=dCalm()?0:-f.t*46;
+        ctx.beginPath(); ctx.moveTo(e.x,e.y); ctx.lineTo(f.px,f.py); ctx.stroke(); ctx.setLineDash([]); }
+      dIntent(e,e.x,e.y-sz/2-22,f.t); }
     ctx.fillStyle='rgba(0,0,0,.35)'; ctx.beginPath();
     ctx.ellipse(e.x,e.y+sz/2-4,sz*0.36,sz*0.12,0,0,7); ctx.fill();
     var spr=e.frames?e.frames[e.wind>0?2:(e.state==='charging'?3:Math.floor(f.t*2)%2)]
@@ -1438,9 +1492,19 @@ function drawCombat(){
     ctx.save(); if(e.flash>0)ctx.globalAlpha=0.55;
     if(e.freeze>0)ctx.globalAlpha=0.7;
     var cw=spr.height===76?88:spr.height===48&&spr.width===88?44:spr.width; /* sprite sheets: one frame at a time */
-    if(cw)ctx.drawImage(spr,cw*(Math.floor(f.t*3)%Math.min(2,spr.width/cw)),0,cw,spr.height,e.x-sz/2,e.y-sz/2,sz,sz*(e.boss?0.86:1.09)); ctx.restore();
-    if(e.burn>0){ ctx.font='18px serif'; ctx.fillText('🔥',e.x+20,e.y-24); }
-    if(e.freeze>0){ ctx.font='18px serif'; ctx.fillText('❄',e.x-20,e.y-24); }
+    /* idle breathing / windup lean / charge lunge / stagger wobble / boss entrance+phase */
+    var stag=e.freeze>0||e.slow>0, breathe=dCalm()?1:1+Math.sin(f.t*(e.boss?3.4:5.2)+e.x*.03)*.035;
+    var leanA=e.wind>0?.12:(e.state==='charging'?.22:stag&&!dCalm()?Math.sin(f.t*11+e.x)*.16:0);
+    var enterY=e.enterT>0?-Math.round(e.enterT*130):0, enterS=e.enterT>0?1+e.enterT*.35:1;
+    var phaseS=e.phaseT>0?1+Math.sin(clamp(e.phaseT/.8,0,1)*Math.PI)*.14:1;
+    ctx.translate(e.x,e.y+sz/2+enterY); ctx.rotate(leanA*(f.px>=e.x?1:-1)); ctx.scale(enterS*phaseS,enterS*phaseS*breathe);
+    if(cw)ctx.drawImage(spr,cw*(Math.floor(f.t*3)%Math.min(2,spr.width/cw)),0,cw,spr.height,-sz/2,-sz,sz,sz*(e.boss?0.86:1.09));
+    ctx.restore();
+    if(e.enterT>0&&!dCalm())dFrame('assets/anim-descent/ring.png',e.enterT>.45?0:1,64,32,e.x-70,e.y+sz/2-16,140,70);
+    if(e.phaseT>0){ ctx.save(); ctx.strokeStyle='rgba(255,74,58,.85)'; ctx.lineWidth=4;
+      ctx.beginPath(); ctx.arc(e.x,e.y,(e.r||40)+26+Math.sin(f.t*16)*5,0,7); ctx.stroke(); ctx.restore(); }
+    var stx=e.x-24; ['burn','poison','charm','freeze','slow'].forEach(function(k){ if(e[k]>0){ dStatus(k,stx,e.y-sz/2-2,f.t); stx+=20; } });
+    if(stag)dStatus('stagger',e.x,e.y-sz/2-20,f.t);
     /* HP bar */
     ctx.fillStyle='#100c1c'; ctx.fillRect(e.x-26,e.y-sz/2-12,52,7);
     ctx.fillStyle=e.elite?'#c44dff':'#e04848';
@@ -1448,14 +1512,15 @@ function drawCombat(){
     if(e.mod){ ctx.font='11px sans-serif'; ctx.fillStyle='#e8cf8a'; ctx.textAlign='center';
       ctx.fillText(e.mod,e.x,e.y+sz/2+14); }
   });
-  f.comps.forEach(function(cp){ drawHero(cp.id,cp.spr,cp.x,cp.y,48,54,cp.dir||0,cp.moving,!cp.moving&&cp.t>0.6/cp.rate);
+  f.comps.forEach(function(cp,i){ var vb=f.victoryT&&!f.enemies.length&&!dCalm()?-Math.abs(Math.sin(f.t*9+i*1.4))*13:0; drawHero(cp.id,cp.spr,cp.x,cp.y+vb,48,54,cp.dir||0,cp.moving,!cp.moving&&cp.t>0.6/cp.rate);
     if(meta.costumeOn[cp.id])ctx.drawImage(img('assets/descent/santa_hat.png'),cp.x-20,cp.y-44,40,30); });
   ctx.fillStyle='rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(f.px,f.py+28,24,8,0,0,7); ctx.fill();
   ctx.save(); if(f.invuln>0&&Math.floor(f.t*16)%2)ctx.globalAlpha=0.5;
   var leadDef=CHARS[meta.lineup[0]], leadSpr=f.leadSpr;
   if(leadDef.frames){ var movingNow=(keys['w']||keys['a']||keys['s']||keys['d']||joyVec);
     leadSpr=img(f.invuln>0.45?leadDef.frames.hurt:movingNow?leadDef.frames.walk:leadDef.frames.shoot); }
-  drawHero(meta.lineup[0],leadSpr,f.px,f.py,54,60,f.dir||0,f.moving,!f.moving&&f.fireT>0.6/run.rate); ctx.restore();
+  var lvb=f.victoryT&&!f.enemies.length&&!dCalm()?-Math.abs(Math.sin(f.t*9.5))*15:0; drawHero(meta.lineup[0],leadSpr,f.px,f.py+lvb,54,60,f.dir||0,f.moving,!f.moving&&f.fireT>0.6/run.rate); ctx.restore();
+  if(f.victoryT&&!f.enemies.length)dStatus('stagger',f.px,f.py-52,f.t);
   if(meta.costumeOn[meta.lineup[0]])ctx.drawImage(img('assets/descent/santa_hat.png'),f.px-22,f.py-50,44,33);
   if(run.shield){ ctx.strokeStyle='rgba(140,200,255,.9)'; ctx.lineWidth=3;
     ctx.beginPath(); ctx.arc(f.px,f.py,38,0,7); ctx.stroke(); }

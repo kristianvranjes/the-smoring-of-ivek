@@ -252,19 +252,32 @@ function weekly(){
   return {week:d.getFullYear()+'-W'+wk,mut:pool[wk%pool.length]};
 }
 
-/* ---------- 11. CHARACTER MAKER ---------- */
+/* ---------- 11. CHARACTER MAKER (rebuild na TRENUTNIM likovima) ----------
+   Slojevi: assets/maker/*.png, generator alati-za-crtanje/art_maker_current.py,
+   izrezani iz trenutnih assets/odred/h_*.png (== surviving h_*, 44x48
+   template). Isti obrub/paleta/proporcije kao Ivek/Gazda/Baba. Bez starih
+   v31 spriteova i bez vektora. Kategorije/brojevi po Matijinoj referenci:
+   koža 7, boja kose 12, frizure 12, brada/brkovi 8, oči/izrazi 7,
+   torzo 11 (+boja), hlače 8 (+boja), obuća 7, kape 12, dodaci 12,
+   stil napada 10 (utječe na oružje/statove/trag u igri). */
 var MAKER={
-  skin:['#f2c79b','#e0a878','#c68642','#8d5524','#ffe0bd'],
-  hairStyle:['kratka','duga','celava','mohawk','rep','kovrcava'],
-  hairColor:['#3a2415','#000000','#6b4423','#b5651d','#d9d9d9','#c0392b','#2e5aa8'],
-  face:['normal','brkovi','brada','osmijeh','ljut','naocale','sunce'],
-  shirt:['majica','trenirka','dres','nosnja','gazda','kuhar','sako','bozicna'],
-  shirtColor:['#d9a441','#222222','#c0392b','#2471a3','#229954','#7d3c98','#f5f5f5','#e67e22'],
-  pants:['hlace','trenirka','kratke','suknja','traperice'],
-  pantsColor:['#222222','#2e4053','#6e2c00','#145a32','#7d6608'],
-  shoes:['cipele','papuce','tenisice','cizme','bos'],
-  accessory:['nista','lanac','kapa','kruna','kuharska','sal','medalja','cvijet']
+  skin:['#ffe0bd','#f2c79b','#e2b2a0','#e0a878','#c68642','#8d5524','#5c3a21'],
+  hairColor:['#523022','#3a2415','#14100e','#6b4423','#b5651d','#d9a441','#d9d9d9','#c0392b','#e67e22','#e84393','#7d3c98','#2e5aa8'],
+  hairStyle:['kratka','duga','ćelava','mohawk','rep','kovrčava','valovita','zalizana','gusta','bodljikava','vampirska','poslovna'],
+  beard:['bez brade','brkovi','brada','kratka brada','kozja bradica','brkovi + brada','duga brada','sijeda brada'],
+  eyes:['normalne','osmijeh','ljute','naočale','sunčane','zatvorene','XX'],
+  shirt:['majica','trenirka','dres','nošnja','gazda','kuhar','sako','božićna','oklop','plašt','kuta'],
+  shirtColor:['#c98a2d','#222222','#c0392b','#2471a3','#229954','#7d3c98','#f5f5f5','#e67e22'],
+  pants:['hlače','trenirka','kratke','suknja','traperice','oklopne','svečane','seljačke'],
+  pantsColor:['#2e4053','#222222','#6e2c00','#145a32','#7d6608'],
+  shoes:['cipele','papuče','tenisice','čizme','bos','oklopne','zlatne'],
+  hat:['bez kape','božićna kapa','kruna','kaciga','slamnati šešir','kaubojski','cilindar','lovačka','majstorska','vojna','stražarska','vatrogasna'],
+  accessory:['ništa','lanac','šal','medalja','cvijet','naušnica','cigareta','pivo','lopta','torba','mač','štap']
 };
+var MAKER_LABELS={skin:'BOJE KOŽE',hairColor:'BOJE KOSE',hairStyle:'FRIZURE',
+  beard:'BRADA / BRKOVI',eyes:'OČI / IZRAZI',shirt:'ODJEĆA (TORZO)',
+  shirtColor:'BOJA MAJICE',pants:'HLAČE',pantsColor:'BOJA HLAČA',
+  shoes:'OBUĆA',hat:'KAPE / POKRIVALA',accessory:'DODACI'};
 var ARCHETYPES={
   heroj:{name:'Kafanski heroj',weapon:'dim',hp:0,spd:1,dmg:1,role:'Damage',desc:'Balansiran'},
   tank:{name:'Tank',weapon:'burek',hp:35,spd:0.92,dmg:1,role:'Tank',desc:'+HP, sporiji'},
@@ -273,90 +286,306 @@ var ARCHETYPES={
   gazda:{name:'Gazda',weapon:'zvono',hp:25,spd:0.94,dmg:1.15,role:'Specialist',desc:'+damage'},
   podrska:{name:'Podrška',weapon:'papuca',hp:5,spd:1,dmg:0.95,role:'Support',desc:'Regen trait'}
 };
-function defaultLook(){return {skin:0,hairStyle:0,hairColor:0,face:0,shirt:0,shirtColor:0,pants:0,pantsColor:0,shoes:0,accessory:0};}
-function drawLook(ctx,look,x,y,s,anim,t){
-  /* s = visina u px; anim: idle|walk|attack|hurt; t sekunde */
-  var u=s/48,bob=anim==='walk'?Math.abs(Math.sin(t*10))*2*u:Math.sin(t*2)*0.7*u;
-  var lean=anim==='attack'?3*u:anim==='hurt'?-3*u:0;
-  ctx.save();ctx.translate(x+lean,y-bob);
-  function R(cx,cy,w,h,col){ctx.fillStyle=col;ctx.fillRect((cx-w/2)*u,-cy*u,w*u,h*u);}
-  function O(cx,cy,w,h,col){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(cx*u,-(cy-h/2)*u,w*u/2,h*u/2,0,0,7);ctx.fill();}
-  var skin=MAKER.skin[look.skin],hc=MAKER.hairColor[look.hairColor],
-      sc=MAKER.shirtColor[look.shirtColor],pc=MAKER.pantsColor[look.pantsColor];
-  var legSwing=anim==='walk'?Math.sin(t*10)*3:0;
-  /* noge + cipele */
-  R(-4+legSwing,14,6,14,pc);R(4-legSwing,14,6,14,pc);
-  var shoeCol=look.shoes===1?'#8b5a2b':look.shoes===2?'#f5f5f5':look.shoes===3?'#4a2c14':skin;
-  if(look.shoes!==4){R(-4+legSwing,3,7,3,shoeCol);R(4-legSwing,3,7,3,shoeCol);}
-  /* torzo po stilu majice */
-  R(0,32,20,19,sc);
-  if(look.shirt===1){R(-8,32,3,19,'#f5f5f5');R(8,32,3,19,'#f5f5f5');} /* trenirka pruge */
-  if(look.shirt===2){R(0,30,20,5,'#f5f5f5');} /* dres */
-  if(look.shirt===3){R(0,32,20,19,'#f5f0e0');R(0,26,20,4,'#c0392b');R(-6,32,3,12,'#c0392b');R(6,32,3,12,'#c0392b');} /* nosnja */
-  if(look.shirt===4){R(0,32,20,19,'#1a1a2e');R(0,28,6,12,'#f5f5f5');R(0,26,3,8,'#c0392b');} /* gazda sako+kravata */
-  if(look.shirt===5){R(0,32,20,19,'#f5f5f5');R(0,24,14,8,'#d9d9d9');} /* kuhar */
-  if(look.shirt===7){R(0,32,20,19,'#a93226');R(0,27,20,4,'#229954');} /* bozicna */
-  /* ruke */
-  var armY=anim==='attack'?34:28;
-  R(-12,armY,5,13,sc);R(12,anim==='attack'?38:28,5,13,sc);
-  O(-12,armY-13,5,5,skin);O(12,(anim==='attack'?38:28)-13,5,5,skin);
-  /* glava */
-  O(0,46,19,17,skin);
-  /* kosa */
-  var hs=MAKER.hairStyle[look.hairStyle];
-  if(hs==='kratka')O(0,48.5,19,8,hc);
-  if(hs==='duga'){O(0,48.5,20,9,hc);R(-10,42,4,16,hc);R(10,42,4,16,hc);}
-  if(hs==='mohawk')R(0,52,5,8,hc);
-  if(hs==='rep'){O(0,48.5,19,8,hc);R(11,44,4,14,hc);}
-  if(hs==='kovrcava'){[-7,-3,1,5].forEach(function(cx){O(cx,49,7,7,hc);});}
-  /* lice */
-  var fc=MAKER.face[look.face];
-  if(fc==='naocale'||fc==='sunce'){R(-4.5,43,7,4,fc==='sunce'?'#111':'rgba(180,220,255,.8)');R(4.5,43,7,4,fc==='sunce'?'#111':'rgba(180,220,255,.8)');}
-  else{O(-4,42.5,3.4,4.4,'#1a1a1a');O(4,42.5,3.4,4.4,'#1a1a1a');}
-  if(fc==='brkovi')R(0,38.5,11,2.6,hc);
-  if(fc==='brada'){O(0,37,15,9,hc);R(0,39.5,6,2,skin);}
-  if(fc==='osmijeh')R(0,37.8,7,1.8,'#7b241c');
-  if(fc==='ljut'){R(-4,45,6,1.6,'#1a1a1a');R(4,45,6,1.6,'#1a1a1a');R(0,37.8,6,1.6,'#7b241c');}
-  if(anim==='hurt'){O(-4,42.5,3.6,2,'#c0392b');O(4,42.5,3.6,2,'#c0392b');}
-  /* dodaci */
-  var acc=MAKER.accessory[look.accessory];
-  if(acc==='lanac'){ctx.strokeStyle='#f7dc6f';ctx.lineWidth=2*u;ctx.beginPath();ctx.arc(0,-31*u,6*u,0.2,Math.PI-0.2);ctx.stroke();O(0,24,4,4,'#f7dc6f');}
-  if(acc==='kapa'){O(0,49,19,7,'#2471a3');R(0,46.5,22,2.4,'#1a5276');}
-  if(acc==='kruna'){R(0,51,14,5,'#f7dc6f');[-6,0,6].forEach(function(cx){R(cx,54,3,4,'#f7dc6f');});}
-  if(acc==='kuharska'){R(0,52,15,7,'#f5f5f5');O(0,54,17,7,'#ffffff');}
-  if(acc==='sal')R(0,34.5,17,4,'#c0392b');
-  if(acc==='medalja'){R(0,27,4,5,'#f7dc6f');}
-  if(acc==='cvijet')O(9,47,5,5,'#e91e63');
+/* stil napada: oružje + statovi + boja traga (Surviving), donor karata
+   za Descent odred, dmg/spd mnozitelji za Campaign */
+var ATTACK_STYLES={
+  macevacki:{name:'Mačevački',icon:'⚔',weapon:'noz',hp:0,spd:1.02,dmg:1.12,trail:'#cfd8ff',vfx:'atk_macevacki',role:'Napadač',donor:'ivek',desc:'Noževi, +12% damage'},
+  boksacki:{name:'Boksački',icon:'🥊',weapon:'gusle',hp:15,spd:1.08,dmg:1.15,trail:'#ff5a3c',vfx:'atk_boksacki',role:'Štit',donor:'ivboksac',desc:'Valovi, +HP i damage'},
+  brzi:{name:'Brzi',icon:'💨',weapon:'noz',hp:-10,spd:1.18,dmg:1.05,trail:'#7ae0ff',vfx:'atk_brzi',role:'Napadač',donor:'bajker',desc:'+18% brzina, krhak'},
+  teski:{name:'Teški',icon:'🪨',weapon:'burek',hp:40,spd:0.9,dmg:1.2,trail:'#ffb35e',vfx:'atk_teski',role:'Štit',donor:'filip',desc:'Orbitalni bureci, tank'},
+  magijski:{name:'Magijski',icon:'🔮',weapon:'zvono',hp:0,spd:1,dmg:1.15,trail:'#b45eff',vfx:'atk_magijski',role:'Ometač',donor:'znanstvenik',desc:'Munje, +15% damage'},
+  vatreni:{name:'Vatreni',icon:'🔥',weapon:'rakija',hp:0,spd:1,dmg:1.12,trail:'#ff6a2a',vfx:'atk_vatreni',role:'Napadač',donor:'ivek',desc:'Rakija molotov, vatra'},
+  ledeni:{name:'Ledeni',icon:'❄',weapon:'mreza',hp:5,spd:1.03,dmg:1.02,trail:'#9fe8ff',vfx:'atk_ledeni',role:'Ometač',donor:'duh',desc:'Mreže usporavaju hordu'},
+  otrovni:{name:'Otrovni',icon:'☠',weapon:'ajvar',hp:0,spd:1.04,dmg:1.08,trail:'#7ae05a',vfx:'atk_otrovni',role:'Ometač',donor:'kemicar',desc:'Ajvar aura, otrov'},
+  sveti:{name:'Sveti',icon:'✝',weapon:'svijeca',hp:15,spd:0.98,dmg:1.05,trail:'#ffe97a',vfx:'atk_sveti',role:'Iscjelitelj',donor:'svecenik',desc:'Homing plamenovi, +HP'},
+  divlji:{name:'Divlji',icon:'🐾',weapon:'cevapi',hp:10,spd:1.1,dmg:1.18,trail:'#ff3c6e',vfx:'atk_divlji',role:'Napadač',donor:'vampir',desc:'Ćevapi na ražnju, bijes'}
+};
+function attackOf(c){return ATTACK_STYLES[c&&c.attack]||ATTACK_STYLES.macevacki;}
+/* VFX stilova napada: originalni stripovi 8 okvira 128px
+   (alati-za-crtanje/art_attack_vfx.py -> assets/anim-surviving/atk_*.png).
+   Dijele ih Maker preview, Surviving (VFX tablica), Campaign i Descent odred. */
+var ATK_VFX={frames:8,fps:18,dir:'assets/anim-surviving/',
+  upright:{teski:1,ledeni:1,otrovni:1,sveti:1,magijski:1}};
+var atkVfxImgs={};
+var ATK_REDUCED=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function attackVfxImg(style){
+  if(!ATTACK_STYLES[style])style='macevacki';
+  if(!atkVfxImgs[style]){var im=new Image();
+    im.src=ATK_VFX.dir+'atk_'+style+'.png';atkVfxImgs[style]=im;}
+  return atkVfxImgs[style];
+}
+/* crta jedan okvir stila additive; (x,y)=centar, size=promjer, rot=samo
+   usmjereni stilovi (ostali stoje uspravno). Vraca false dok se ne ucita. */
+function drawAttackVfx(ctx,style,x,y,size,frame,rot,alpha){
+  var im=attackVfxImg(style);
+  if(!im.complete||!im.naturalWidth)return false;
+  var f=Math.max(0,Math.min(ATK_VFX.frames-1,frame|0));
+  ctx.save();
+  ctx.translate(x,y);
+  if(rot&&!ATK_VFX.upright[style])ctx.rotate(rot);
+  ctx.globalCompositeOperation='lighter';
+  ctx.globalAlpha=alpha===undefined?1:alpha;
+  ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(im,f*128,0,128,128,-size/2,-size/2,size,size);
+  ctx.restore();
+  return true;
+}
+function defaultLook(){return {v:2,skin:2,hairColor:0,hairStyle:0,beard:0,eyes:0,
+  shirt:0,shirtColor:0,pants:0,pantsColor:0,shoes:0,hat:0,accessory:0};}
+/* stari look (v1: face/accessory s kapama) -> v2, indeksi se mapiraju */
+function migrateLook(look){
+  if(!look||typeof look!=='object')return defaultLook();
+  if(look.v===2){var d=defaultLook();Object.keys(d).forEach(function(k){
+    if(typeof look[k]==='number')d[k]=look[k];});return clampLook(d);}
+  var skinMap=[1,3,4,5,0],hairMap=[1,2,3,4,6,7,11];
+  var faceBeard=[0,1,2,0,0,0,0],faceEyes=[0,0,0,1,2,3,4];
+  var accHat=[0,0,1,2,3,0,0,0],accAcc=[0,1,0,0,0,2,3,4];
+  return clampLook({v:2,
+    skin:skinMap[look.skin]!==undefined?skinMap[look.skin]:2,
+    hairColor:hairMap[look.hairColor]!==undefined?hairMap[look.hairColor]:0,
+    hairStyle:look.hairStyle||0,
+    beard:faceBeard[look.face]||0,eyes:faceEyes[look.face]||0,
+    shirt:look.shirt||0,shirtColor:look.shirtColor||0,
+    pants:look.pants||0,pantsColor:look.pantsColor||0,
+    shoes:look.shoes||0,
+    hat:accHat[look.accessory]||0,accessory:accAcc[look.accessory]||0});
+}
+function clampLook(look){
+  Object.keys(MAKER).forEach(function(k){
+    var v=Math.floor(look[k]||0);
+    look[k]=((v%MAKER[k].length)+MAKER[k].length)%MAKER[k].length;});
+  look.v=2;return look;
+}
+var MAKER_SHEETS={
+  skin:'assets/maker/maker_skin.png',
+  hair:'assets/maker/maker_hair.png',
+  beard:'assets/maker/maker_beard.png',
+  eyes:'assets/maker/maker_eyes.png',
+  shirt:'assets/maker/maker_shirt.png',
+  pants:'assets/maker/maker_pants.png',
+  shoes:'assets/maker/maker_shoes.png',
+  hat:'assets/maker/maker_hat.png',
+  acc:'assets/maker/maker_acc.png'
+};
+var makerImgs={},makerReady=false,refImgs={};
+function loadMakerImgs(cb){
+  if(makerReady){if(cb)cb();return;}
+  var pending=0;
+  Object.keys(MAKER_SHEETS).forEach(function(k){
+    if(makerImgs[k])return;
+    pending++;
+    var im=new Image();
+    im.onload=function(){ if(--pending<=0)makerLoaded(cb); };
+    im.onerror=function(){ if(--pending<=0)makerLoaded(cb); };
+    im.src=MAKER_SHEETS[k]; makerImgs[k]=im;
+  });
+  ['ivek','gazda','baba'].forEach(function(id){
+    if(refImgs[id])return;
+    var im=new Image(); im.src='assets/odred/h_'+id+'.png'; refImgs[id]=im;
+  });
+  if(!pending)makerLoaded(cb);
+}
+function makerLoaded(cb){
+  if(makerReady){if(cb)cb();return;}
+  makerReady=true; lookCache={}; thumbCache={};
+  var changed=false;
+  save.customChars.forEach(function(c){
+    c.look=migrateLook(c.look);
+    if(!c.attack)c.attack='macevacki';
+    c.img=lookDataUrl(c.look); changed=true;
+  });
+  if(changed)persist();
+  injectCustomChars();
+  if(cb)cb();
+  if(curTab==='maker'&&ov.classList.contains('on'))renderMaker();
+}
+var ANIM_FRAMES=[
+  [0,0,1.00,1.00,0,0,null,0,0,1],[0,0,1.01,0.98,0,0,null,0,0,1],
+  [0,-2,1.00,1.02,3,-1,null,0,0,1],[0,0,1.04,0.94,1,0,null,0,0,1],
+  [0,-2,1.00,1.02,3,-1,null,0,0,1],[0,0,1.04,0.94,1,0,null,0,0,1],
+  [-2,0,0.96,1.03,-7,-2,null,0,0,1],[3,0,1.09,0.93,11,-2,null,0,0,1],
+  [2,0,1.20,0.87,17,-3,null,0,0,1],[-3,0,0.97,0.95,-13,2,'220,40,40',0.38,0,1],
+  [0,0,1.10,0.82,6,1,null,0,0,1],[0,-8,0.97,1.06,-5,-1,'255,210,80',0.16,0,1],
+  [0,-2,1.06,0.91,5,1,'255,210,80',0.16,0,1],[10,0,1.00,1.00,-52,0,null,0,0.45,1],
+  [20,1,1.02,0.96,-84,0,null,0,0.72,0.96]
+];
+var lookCache={},thumbCache={};
+function lookKey(look){look=migrateLook(look);
+  return [look.skin,look.hairColor,look.hairStyle,look.beard,look.eyes,
+  look.shirt,look.shirtColor,look.pants,look.pantsColor,look.shoes,
+  look.hat,look.accessory].join(',');}
+function compositeLook(look){
+  look=migrateLook(look);
+  var key='c:'+lookKey(look);
+  if(lookCache[key])return lookCache[key];
+  var c=document.createElement('canvas'); c.width=44; c.height=48;
+  var x=c.getContext('2d'); x.imageSmoothingEnabled=false;
+  function cell(sheet,col,row){
+    var im=makerImgs[sheet];
+    if(!im||!im.complete||!im.naturalWidth)return;
+    x.drawImage(im,col*44,row*48,44,48,0,0,44,48);
+  }
+  cell('pants',look.pantsColor,look.pants);
+  cell('shoes',look.shoes,0);
+  cell('shirt',look.shirtColor,look.shirt);
+  cell('skin',look.skin,0);
+  cell('hair',look.hairColor,look.hairStyle);
+  cell('beard',look.hairColor,look.beard);
+  cell('eyes',look.eyes,0);
+  cell('hat',look.hat,0);
+  cell('acc',look.accessory,0);
+  if(makerReady)lookCache[key]=c;
+  return c;
+}
+function lookFrameCanvas(look,frame){
+  var key='f:'+lookKey(look)+':'+frame;
+  if(lookCache[key])return lookCache[key];
+  var spec=ANIM_FRAMES[frame]||ANIM_FRAMES[0];
+  var comp=compositeLook(look);
+  var c=document.createElement('canvas'); c.width=56; c.height=56;
+  var x=c.getContext('2d'); x.imageSmoothingEnabled=false;
+  x.translate(28,52);
+  x.rotate(spec[4]*Math.PI/180);
+  if(spec[8]){ try{ x.filter='grayscale('+spec[8]+')'; }catch(e){} }
+  var dx=spec[0],dy=spec[1],sx=spec[2],sy=spec[3],top=spec[5];
+  x.drawImage(comp,0,22,44,26,dx-22*sx,dy-26*sy,44*sx,26*sy);
+  x.drawImage(comp,0,0,44,22,dx+top-22*sx,dy-48*sy,44*sx,22*sy);
+  try{ x.filter='none'; }catch(e){}
+  if(spec[6]&&spec[7]){
+    x.globalCompositeOperation='source-atop';
+    x.fillStyle='rgba('+spec[6]+','+spec[7]+')';
+    x.fillRect(-56,-56,112,112);
+    x.globalCompositeOperation='source-over';
+  }
+  if(makerReady)lookCache[key]=c;
+  return c;
+}
+/* crta custom lika tocno kao u igri: size = velicina celije 56, (x,y) = dno */
+function drawLookFrame(ctx,look,x,y,size,frame,flip){
+  loadMakerImgs();
+  var spec=ANIM_FRAMES[frame]||ANIM_FRAMES[0];
+  var cv=lookFrameCanvas(look,frame);
+  ctx.save();
+  ctx.translate(x,y);
+  if(flip)ctx.scale(-1,1);
+  ctx.globalAlpha=spec[9];
+  ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(cv,-size/2,-size,size,size);
   ctx.restore();
 }
+function animFrameFor(anim,t){
+  if(anim==='walk')return 2+(Math.floor(t*7)%4);
+  if(anim==='attack')return (t%0.55)<0.24?6:7;
+  if(anim==='dash')return 8;
+  if(anim==='hurt')return 9;
+  if(anim==='pickup')return (t%0.8)<0.45?10:0;
+  if(anim==='victory')return Math.floor(t*5)%2?11:12;
+  if(anim==='death')return (t%1.6)<0.5?13:14;
+  return (t%3.4)<0.16?1:0;
+}
+function drawLook(ctx,look,x,y,s,anim,t){
+  drawLookFrame(ctx,look,x,y,s*56/48,animFrameFor(anim,t||0),false);
+}
+/* portret 144x144 (lik 132x144 centriran) — select kartice ne rezu */
 function lookDataUrl(look){
-  var c=document.createElement('canvas');c.width=96;c.height=112;
-  var x=c.getContext('2d');drawLook(x,look,48,106,96,'idle',0);
+  var c=document.createElement('canvas'); c.width=144; c.height=144;
+  var x=c.getContext('2d'); x.imageSmoothingEnabled=false;
+  x.drawImage(compositeLook(look),6,0,132,144);
   return c.toDataURL('image/png');
+}
+/* 6 okvira 44x48 za Descent odred (idle,blink,windup,atk,hurt,death) */
+function lookAnimDataUrl(look){
+  var c=document.createElement('canvas'); c.width=264; c.height=48;
+  var x=c.getContext('2d'); x.imageSmoothingEnabled=false;
+  [0,1,6,7,9,14].forEach(function(fr,i){
+    x.drawImage(lookFrameCanvas(look,fr),6,4,44,48,i*44,0,44,48);
+  });
+  return c.toDataURL('image/png');
+}
+function customById(id){
+  return save.customChars.filter(function(c){return c.id===id;})[0]||null;
+}
+function customImg(id,kind){
+  var c=customById(id); if(!c)return '';
+  return kind==='anim'?lookAnimDataUrl(c.look):lookDataUrl(c.look);
 }
 var PRESET_NAMES=['Gazda Mile','Baba Kata','Konobar Pero','Mafijaš Đuro','Kuhar Stipe','Dresić Luka','Trenirka Aco','Nošnja Mara','Kralj Burek','Vampir Vlado','Boksač Ivo','Božićni Deda','Seljak Jovo','Student Tin','Ribar Ante','Pjevač Željko','Bakica Ruža','Lovac Franjo','DJ Merak','Zlatni Gazda'];
 function presets(){
   return PRESET_NAMES.map(function(name,i){
     var look=defaultLook(),keys=Object.keys(MAKER);
     keys.forEach(function(k,j){look[k]=(i*(j+3)+j)%MAKER[k].length;});
-    return {name:name,look:look,archetype:Object.keys(ARCHETYPES)[i%6]};
+    look.hat=i%3?look.hat:0;
+    var atk=Object.keys(ATTACK_STYLES);
+    return {name:name,look:look,archetype:Object.keys(ARCHETYPES)[i%6],
+      attack:atk[i%atk.length]};
   });
 }
+function grantOdred(id){
+  /* custom lik postaje regrut u Descent odredu (vlasnistvo razina 1) */
+  try{
+    var raw=localStorage.getItem('smoringOdredV1');
+    if(!raw)return;
+    var meta=JSON.parse(raw);
+    if(!meta||meta.v!==1)return;
+    if(!meta.lv)meta.lv={};
+    if(!meta.lv[id]){meta.lv[id]=1;
+      localStorage.setItem('smoringOdredV1',JSON.stringify(meta));}
+  }catch(e){}
+}
 function injectCustomChars(){
+  var alive={};
+  save.customChars.forEach(function(c){alive[c.id]=true;c.look=migrateLook(c.look);});
   try{var T=SURVIVING._test;
+    Object.keys(T.CHARACTERS).forEach(function(id){
+      if(id.indexOf('custom_')===0&&!alive[id])delete T.CHARACTERS[id];});
     save.customChars.forEach(function(c){
-      var a=ARCHETYPES[c.archetype]||ARCHETYPES.heroj;
-      T.CHARACTERS[c.id]={name:c.name.toUpperCase(),cls:'Custom · '+a.name,spr:c.img,port:c.img,
-        weapon:a.weapon,hp:a.hp,spd:a.spd,dmg:a.dmg,trait:a.desc+' (Character Maker)',unlock:null};
+      var a=attackOf(c);
+      T.CHARACTERS[c.id]={name:c.name.toUpperCase(),cls:'Custom · '+a.name,
+        spr:c.img,port:c.img,look:c.look,custom:true,attack:c.attack,
+        weapon:a.weapon,hp:a.hp,spd:a.spd,dmg:a.dmg,
+        trait:a.desc+' (Character Maker)',unlock:null};
     });}catch(e){}
   try{var D=window.DESCENT&&DESCENT._test;
-    if(D&&D.CHARS)save.customChars.forEach(function(c){
-      var a=ARCHETYPES[c.archetype]||ARCHETYPES.heroj;
-      D.CHARS[c.id]={name:c.name.toUpperCase(),role:a.role,spr:c.img,hp:100+a.hp,dmg:12*a.dmg,
-        spd:175*a.spd,rate:2.4,trait:a.desc,cost:0};
-    });}catch(e){}
+    if(D&&D.CHARS){
+      Object.keys(D.CHARS).forEach(function(id){
+        if(id.indexOf('custom_')===0&&!alive[id])delete D.CHARS[id];});
+      save.customChars.forEach(function(c){
+        var a=attackOf(c);
+        D.CHARS[c.id]={name:c.name.toUpperCase(),role:a.role,spr:c.img,
+          look:c.look,hp:100+a.hp,dmg:12*a.dmg,spd:175*a.spd,rate:2.4,
+          trait:a.desc,cost:0};
+      });}}catch(e){}
+  try{var C=window.ODRED_CORE;
+    if(C&&C.HEROES){
+      Object.keys(C.HEROES).forEach(function(id){
+        if(id.indexOf('custom_')===0&&!alive[id])delete C.HEROES[id];});
+      save.customChars.forEach(function(c){
+        var a=attackOf(c),donor=C.HEROES[a.donor]||C.HEROES.ivek;
+        C.HEROES[c.id]={n:c.name,role:a.role,grp:'kafana',rar:'gost',price:0,
+          use:'Custom lik iz Character Makera. Stil napada: '+a.name+'.',
+          hp:Math.round(donor.hp*(1+a.hp/200)),spd:donor.spd.slice(),
+          pas:donor.pas,pasn:donor.pasn,past:donor.past,
+          sk:donor.sk,sp:donor.sp,custom:true,attack:c.attack};
+        grantOdred(c.id);
+      });
+      C.HERO_IDS=Object.keys(C.HEROES);
+    }}catch(e){}
+  /* ODRED.open ucitava meta iz localStoragea: grant prije otvaranja */
+  try{
+    if(window.ODRED&&!window.ODRED.__makerWrapped){
+      var origOpen=window.ODRED.open;
+      window.ODRED.open=function(){
+        save.customChars.forEach(function(c){grantOdred(c.id);});
+        var r=origOpen.apply(this,arguments);
+        try{var m=window.ODRED._t.meta();
+          save.customChars.forEach(function(c){if(m&&m.lv&&!m.lv[c.id])m.lv[c.id]=1;});
+        }catch(e2){}
+        return r;
+      };
+      window.ODRED.__makerWrapped=true;
+    }
+  }catch(e){}
 }
-
 /* ---------- UI overlay (gothic, mobile scroll) ---------- */
 var css='.expOv{position:fixed;inset:0;z-index:9998;background:rgba(8,4,10,.88);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(14px + env(safe-area-inset-top,0px)) 12px calc(20px + env(safe-area-inset-bottom,0px))}'
 +'.expOv.on{display:block}.expBox{max-width:760px;margin:0 auto;background:linear-gradient(180deg,#24101c,#150a12);border:2px solid #d4af37;border-radius:18px;padding:16px;color:#f0ddbb;font:15px system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.7)}'
@@ -375,7 +604,35 @@ var css='.expOv{position:fixed;inset:0;z-index:9998;background:rgba(8,4,10,.88);
 +'.expSel{background:#2a1420;color:#ffe9b8;border:1px solid rgba(212,175,55,.6);border-radius:8px;padding:8px;font:700 13px system-ui;min-height:42px}'
 +'.expIn{background:#120810;color:#ffe9b8;border:1px solid #d4af37;border-radius:8px;padding:10px;font:700 15px system-ui;width:min(280px,90%)}'
 +'.expFog{position:fixed;inset:0;z-index:60;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 32%,rgba(190,200,215,.55) 78%);display:none}'
-+'.expUlt{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(196px + env(safe-area-inset-bottom,0px));z-index:70;width:74px;height:74px;border-radius:50%;border:3px solid #ffe97a;background:radial-gradient(circle,#6b1f3a,#2a0f1c);color:#ffe97a;font:900 12px system-ui;display:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.6)}';
++'.expUlt{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(196px + env(safe-area-inset-bottom,0px));z-index:70;width:74px;height:74px;border-radius:50%;border:3px solid #ffe97a;background:radial-gradient(circle,#6b1f3a,#2a0f1c);color:#ffe97a;font:900 12px system-ui;display:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.6)}'
++'.mkTitle{text-align:center;color:#ffe97a;font:900 22px system-ui;letter-spacing:.08em;margin:2px 0 10px;text-shadow:0 2px 0 #6b1f3a}'
++'.mkWrap{display:grid;grid-template-columns:236px minmax(0,1fr);gap:10px;align-items:start}'
++'@media(max-width:640px){.mkWrap{grid-template-columns:1fr}.mkPreview{margin:0 auto}}'
++'.mkPreview{background:linear-gradient(180deg,#24101c,#150a12);border:2px solid #d4af37;border-radius:14px;padding:10px;text-align:center}'
++'.mkPreview canvas{max-width:100%;height:auto;image-rendering:pixelated}'
++'.mkNameRow{display:flex;gap:6px;align-items:center;justify-content:center;margin:6px 0}'
++'.mkNameRow .expIn{width:130px;text-align:center}'
++'.mkSave{width:100%;font-size:16px}'
++'.mkHint{font-size:12px;opacity:.85;margin-top:6px}'
++'.mkCats{display:grid;gap:8px;min-width:0}'
++'.mkTwo{display:grid;grid-template-columns:1fr 1fr;gap:8px}'
++'@media(max-width:640px){.mkTwo{grid-template-columns:1fr}}'
++'.mkPanel{background:#1d0f18;border:2px solid rgba(212,175,55,.65);border-radius:12px;padding:8px 10px}'
++'.mkPanel h4{margin:2px 0 6px;color:#ffe97a;font-size:13px;letter-spacing:.05em}'
++'.mkVal{color:#f0ddbb;font-weight:600;letter-spacing:0}'
++'.mkOpts{display:flex;flex-wrap:wrap;gap:5px}'
++'.mkSw{width:34px;height:34px;border-radius:8px;border:2px solid rgba(212,175,55,.45);cursor:pointer;padding:0}'
++'.mkSw.on{border-color:#ffe97a;box-shadow:0 0 0 2px #6b1f3a,0 0 10px rgba(255,233,122,.7)}'
++'.mkOpt{background:#2a1420;border:2px solid rgba(212,175,55,.4);border-radius:9px;cursor:pointer;padding:3px;min-width:44px;min-height:44px;color:#f0ddbb;font:700 11px system-ui}'
++'.mkOpt img{display:block;margin:0 auto;image-rendering:pixelated;max-height:52px}'
++'.mkOpt.on{border-color:#ffe97a;background:#4a2a10;box-shadow:0 0 10px rgba(255,233,122,.55)}'
++'.mkAttack{margin-top:10px}'
++'.mkAtkRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}'
++'.mkAtk{background:#2a1420;color:#f0ddbb;border:2px solid rgba(212,175,55,.5);border-radius:11px;padding:8px 5px;cursor:pointer;font:700 12px system-ui}'
++'.mkAtk small{display:block;font-weight:500;opacity:.85;margin-top:2px}'
++'.mkAtkIcon{display:block;font-size:22px}'
++'.mkAtk.on{border-color:#ffe97a;background:#4a2a10;color:#ffe97a;box-shadow:0 0 12px rgba(255,233,122,.5)}'
+
 var styleEl=document.createElement('style');styleEl.textContent=css;document.head.appendChild(styleEl);
 var ov=document.createElement('div');ov.className='expOv';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Expansion');
 ov.innerHTML='<div class="expBox" id="expBox"></div>';document.body.appendChild(ov);
@@ -475,94 +732,284 @@ function bindOv(box){
   var c=document.getElementById('expClose');if(c)c.onclick=closeOv;
 }
 
-/* ---------- Character Maker UI ---------- */
-var maker={look:defaultLook(),name:'Moj Lik',archetype:'heroj',anim:'idle',undo:[],redo:[],raf:0};
-function makerPush(){maker.undo.push(JSON.stringify(maker.look));if(maker.undo.length>40)maker.undo.shift();maker.redo=[];}
+/* ---------- Character Maker UI (gothic zlatni paneli, referenca) ----------
+   Lijevo preview "Moj Lik" + usporedba s Ivek/Gazda/Baba u istoj skali,
+   desno kategorije s thumbnailima/swatchevima, dolje stil napada.
+   Promjena opcije NE renderira sve ponovno (scroll/fokus ostaju). */
+var maker={look:defaultLook(),name:'Moj Lik',archetype:'heroj',
+  attack:'macevacki',anim:'idle',undo:[],redo:[],raf:0,presetIdx:-1};
+function makerState(){return JSON.stringify({look:maker.look,name:maker.name,
+  archetype:maker.archetype,attack:maker.attack});}
+function makerApply(s){var o=JSON.parse(s);maker.look=migrateLook(o.look);
+  maker.name=o.name;maker.archetype=o.archetype;maker.attack=o.attack;}
+function makerPush(){maker.undo.push(makerState());
+  if(maker.undo.length>40)maker.undo.shift();maker.redo=[];}
+var THUMB_CROP={hairStyle:[4,0,36,34],beard:[10,12,30,24],eyes:[14,10,28,26],
+  shirt:[10,29,24,15],pants:[10,37,24,11],shoes:[10,37,24,11],
+  hat:[2,0,40,30],accessory:[0,0,44,48]};
+function thumbFor(key,i){
+  var ck=key+':'+i+':'+lookKey(maker.look);
+  if(thumbCache[ck])return thumbCache[ck];
+  if(!makerReady)return '';
+  var look=JSON.parse(JSON.stringify(maker.look));look[key]=i;
+  var comp=compositeLook(look),crop=THUMB_CROP[key]||[0,0,44,48];
+  var c=document.createElement('canvas');
+  c.width=crop[2]*2;c.height=crop[3]*2;
+  var x=c.getContext('2d');x.imageSmoothingEnabled=false;
+  x.drawImage(comp,crop[0],crop[1],crop[2],crop[3],0,0,c.width,c.height);
+  var url=c.toDataURL('image/png');
+  thumbCache[ck]=url;return url;
+}
+function swatchRow(key){
+  return '<div class="mkOpts" data-mkrow="'+key+'">'+MAKER[key].map(function(v,i){
+    return '<button type="button" class="mkSw'+(maker.look[key]===i?' on':'')
+      +'" data-mkopt="'+key+':'+i+'" title="'+esc(MAKER_LABELS[key])+' '+(i+1)
+      +'" aria-label="'+esc(MAKER_LABELS[key])+' '+(i+1)
+      +'" style="background:'+v+'"></button>';}).join('')+'</div>';
+}
+function thumbRow(key){
+  return '<div class="mkOpts" data-mkrow="'+key+'">'+MAKER[key].map(function(v,i){
+    var t=thumbFor(key,i);
+    return '<button type="button" class="mkOpt'+(maker.look[key]===i?' on':'')
+      +'" data-mkopt="'+key+':'+i+'" title="'+esc(v)+'" aria-label="'
+      +esc(MAKER_LABELS[key])+': '+esc(v)+'">'
+      +(t?'<img alt="" src="'+t+'">':'<span>'+esc(v)+'</span>')+'</button>';
+  }).join('')+'</div>';
+}
+function mkPanel(key,inner,extra){
+  return '<section class="mkPanel"><h4>'+esc(MAKER_LABELS[key])
+    +' <span class="mkVal" data-mkval="'+key+'"></span></h4>'+inner+(extra||'')+'</section>';
+}
 function renderMaker(){
   var host=document.getElementById('expMaker');if(!host)return;
-  var h='<p style="text-align:center">Složi vlastitog lika — izgled je odvojen od statova (arhetip). Igra u Survivingu, Descentu i Campaignu.</p>'
-    +'<div class="expRow"><canvas id="mkCv" width="220" height="240" style="background:radial-gradient(circle,#3a1626,#150a12);border:2px solid #d4af37;border-radius:16px"></canvas></div>'
-    +'<div class="expRow">'+['idle','walk','attack','hurt'].map(function(a){
-      return '<button type="button" class="expTab'+(maker.anim===a?' on':'')+'" data-mkanim="'+a+'">'+a+'</button>';}).join('')+'</div>'
-    +'<div class="expRow"><input class="expIn" id="mkName" maxlength="24" value="'+esc(maker.name)+'" aria-label="Ime lika">'
-    +'<select class="expSel" id="mkArch">'+Object.keys(ARCHETYPES).map(function(k){
-      return '<option value="'+k+'"'+(maker.archetype===k?' selected':'')+'>'+ARCHETYPES[k].name+' — '+ARCHETYPES[k].desc+'</option>';}).join('')+'</select></div>'
-    +'<div class="expGrid">';
-  Object.keys(MAKER).forEach(function(k){
-    h+='<label class="expCard" style="text-align:left"><b>'+k+'</b><br><select class="expSel" data-mk="'+k+'" style="width:100%">'
-      +MAKER[k].map(function(v,i){
-        var label=(k==='skin'||k.indexOf('Color')>=0)?'Boja '+(i+1):v;
-        return '<option value="'+i+'"'+(maker.look[k]===i?' selected':'')+'>'+esc(label)+'</option>';}).join('')
-      +'</select>'+((k==='skin'||k.indexOf('Color')>=0)?'<div style="height:14px;border-radius:6px;margin-top:6px;background:'+MAKER[k][maker.look[k]]+'"></div>':'')+'</label>';
-  });
-  h+='</div><div class="expRow">'
+  loadMakerImgs();
+  var h='<div class="mkTitle">👑 CHARACTER MAKER 👑</div>'
+    +'<div class="mkWrap">'
+    +'<div class="mkPreview">'
+    +'<canvas id="mkCv" width="220" height="252"></canvas>'
+    +'<div class="mkNameRow"><button type="button" class="expTab" id="mkPrevPreset" aria-label="Prethodni preset">◀</button>'
+    +'<input class="expIn" id="mkName" maxlength="24" value="'+esc(maker.name)+'" aria-label="Ime lika">'
+    +'<button type="button" class="expTab" id="mkNextPreset" aria-label="Sljedeći preset">▶</button></div>'
+    +'<canvas id="mkRef" width="220" height="86" aria-label="Usporedba s Ivekom, Gazdom i Babom"></canvas>'
+    +'<div class="expRow">'+['idle','walk','attack','dash','hurt','pickup','victory','death'].map(function(a){
+      return '<button type="button" class="expTab mkAnim'+(maker.anim===a?' on':'')+'" data-mkanim="'+a+'">'+a+'</button>';}).join('')+'</div>'
+    +'<div class="expRow">'
     +'<button type="button" class="expBtn" id="mkRand">🎲 Random</button>'
     +'<button type="button" class="expBtn" id="mkUndo">↩ Undo</button>'
     +'<button type="button" class="expBtn" id="mkRedo">↪ Redo</button>'
-    +'<button type="button" class="expBtn" id="mkReset">Reset</button>'
-    +'<button type="button" class="expBtn" id="mkSave">💾 Spremi lika</button></div>'
+    +'<button type="button" class="expBtn" id="mkReset">Reset</button></div>'
+    +'<button type="button" class="expBtn mkSave" id="mkSave">💾 Spremi lika</button>'
+    +'<div class="mkHint">Izgled je odvojen od statova — stil napada dolje određuje oružje, statove i trag. Lik igra u Survivingu, Descent odredu i Campaignu.</div>'
+    +'</div>'
+    +'<div class="mkCats">'
+    +'<div class="mkTwo">'+mkPanel('skin',swatchRow('skin'))
+    +mkPanel('hairColor',swatchRow('hairColor'))+'</div>'
+    +mkPanel('hairStyle',thumbRow('hairStyle'))
+    +'<div class="mkTwo">'+mkPanel('beard',thumbRow('beard'))
+    +mkPanel('eyes',thumbRow('eyes'))+'</div>'
+    +mkPanel('shirt',thumbRow('shirt'),
+      '<h4>'+esc(MAKER_LABELS.shirtColor)+' <span class="mkVal" data-mkval="shirtColor"></span></h4>'+swatchRow('shirtColor'))
+    +'<div class="mkTwo">'+mkPanel('pants',thumbRow('pants'),
+      '<h4>'+esc(MAKER_LABELS.pantsColor)+' <span class="mkVal" data-mkval="pantsColor"></span></h4>'+swatchRow('pantsColor'))
+    +mkPanel('shoes',thumbRow('shoes'))+'</div>'
+    +mkPanel('hat',thumbRow('hat'))
+    +mkPanel('accessory',thumbRow('accessory'))
+    +'</div></div>'
+    +'<section class="mkPanel mkAttack"><h4>⚔ STIL NAPADA</h4><div class="mkAtkRow">'
+    +Object.keys(ATTACK_STYLES).map(function(k){var a=ATTACK_STYLES[k];
+      return '<button type="button" class="mkAtk'+(maker.attack===k?' on':'')
+        +'" data-mkatk="'+k+'"><span class="mkAtkIcon">'+a.icon+'</span>'
+        +'<b>'+esc(a.name)+'</b><small>'+esc(a.desc)+'</small></button>';}).join('')
+    +'</div></section>'
     +'<h3 style="color:#ffe97a">Preseti (20)</h3><div class="expRow">'
     +presets().map(function(p,i){return '<button type="button" class="expTab" data-mkpreset="'+i+'">'+esc(p.name)+'</button>';}).join('')+'</div>'
-    +'<h3 style="color:#ffe97a">Moji likovi ('+save.customChars.length+')</h3><div class="expGrid">'
-    +save.customChars.map(function(c){
-      return '<div class="expCard"><img alt="" src="'+c.img+'"><div><b>'+esc(c.name)+'</b></div><div style="font-size:12px">'
-        +esc((ARCHETYPES[c.archetype]||{}).name||c.archetype)+' · '+rankName(c.id)+'</div>'
-        +'<div class="expRow"><button type="button" class="expTab" data-mkplay="'+c.id+'">▶ Surviving</button>'
-        +'<button type="button" class="expTab" data-mkdup="'+c.id+'">Dupliciraj</button>'
-        +'<button type="button" class="expTab" data-mkdel="'+c.id+'">Obriši</button></div></div>';}).join('')
-    +'</div>';
+    +'<h3 style="color:#ffe97a">Moji likovi ('+save.customChars.length+')</h3>'
+    +'<div class="expGrid" id="mkSaved"></div>';
   host.innerHTML=h;
-  Array.prototype.forEach.call(host.querySelectorAll('[data-mk]'),function(sel){
-    sel.onchange=function(){makerPush();maker.look[sel.getAttribute('data-mk')]=+sel.value;renderMaker();};});
+  renderSaved();
+  Array.prototype.forEach.call(host.querySelectorAll('[data-mkopt]'),function(b){
+    b.onclick=function(){
+      var parts=b.getAttribute('data-mkopt').split(':');
+      if(maker.look[parts[0]]===+parts[1])return;
+      makerPush();maker.look[parts[0]]=+parts[1];updateMakerUI();};});
+  Array.prototype.forEach.call(host.querySelectorAll('[data-mkatk]'),function(b){
+    b.onclick=function(){
+      if(maker.attack===b.getAttribute('data-mkatk'))return;
+      makerPush();maker.attack=b.getAttribute('data-mkatk');
+      maker.anim='attack';updateMakerUI();};});
   Array.prototype.forEach.call(host.querySelectorAll('[data-mkanim]'),function(b){
-    b.onclick=function(){maker.anim=b.getAttribute('data-mkanim');renderMaker();};});
+    b.onclick=function(){maker.anim=b.getAttribute('data-mkanim');updateMakerUI();};});
   Array.prototype.forEach.call(host.querySelectorAll('[data-mkpreset]'),function(b){
-    b.onclick=function(){var p=presets()[+b.getAttribute('data-mkpreset')];makerPush();
-      maker.look=JSON.parse(JSON.stringify(p.look));maker.name=p.name;maker.archetype=p.archetype;renderMaker();};});
+    b.onclick=function(){loadPreset(+b.getAttribute('data-mkpreset'));};});
+  document.getElementById('mkPrevPreset').onclick=function(){cyclePreset(-1);};
+  document.getElementById('mkNextPreset').onclick=function(){cyclePreset(1);};
   document.getElementById('mkName').oninput=function(e){maker.name=e.target.value;};
-  document.getElementById('mkArch').onchange=function(e){maker.archetype=e.target.value;};
   document.getElementById('mkRand').onclick=function(){makerPush();
-    Object.keys(MAKER).forEach(function(k){maker.look[k]=Math.floor(Math.random()*MAKER[k].length);});renderMaker();};
-  document.getElementById('mkUndo').onclick=function(){if(!maker.undo.length)return;
-    maker.redo.push(JSON.stringify(maker.look));maker.look=JSON.parse(maker.undo.pop());renderMaker();};
-  document.getElementById('mkRedo').onclick=function(){if(!maker.redo.length)return;
-    maker.undo.push(JSON.stringify(maker.look));maker.look=JSON.parse(maker.redo.pop());renderMaker();};
-  document.getElementById('mkReset').onclick=function(){makerPush();maker.look=defaultLook();renderMaker();};
+    Object.keys(MAKER).forEach(function(k){
+      maker.look[k]=Math.floor(Math.random()*MAKER[k].length);});
+    var atk=Object.keys(ATTACK_STYLES);
+    maker.attack=atk[Math.floor(Math.random()*atk.length)];
+    thumbCache={};renderMaker();};
+  document.getElementById('mkUndo').onclick=function(){
+    if(!maker.undo.length)return;
+    maker.redo.push(makerState());makerApply(maker.undo.pop());
+    thumbCache={};renderMaker();};
+  document.getElementById('mkRedo').onclick=function(){
+    if(!maker.redo.length)return;
+    maker.undo.push(makerState());makerApply(maker.redo.pop());
+    thumbCache={};renderMaker();};
+  document.getElementById('mkReset').onclick=function(){makerPush();
+    maker.look=defaultLook();maker.name='Moj Lik';maker.attack='macevacki';
+    thumbCache={};renderMaker();};
   document.getElementById('mkSave').onclick=function(){
     var name=(maker.name||'Moj Lik').trim()||'Moj Lik';
     var id='custom_'+Date.now().toString(36);
-    save.customChars.push({id:id,name:name,look:JSON.parse(JSON.stringify(maker.look)),
-      archetype:maker.archetype,img:lookDataUrl(maker.look)});
+    save.customChars.push({id:id,name:name,
+      look:JSON.parse(JSON.stringify(maker.look)),
+      archetype:maker.archetype,attack:maker.attack,
+      img:lookDataUrl(maker.look)});
     persist();injectCustomChars();awardXp(id,10,'maker:'+id,'Character Maker');
-    toast('🎨 Lik spremljen: '+name+' — dostupan u Survivingu, Descentu i Campaignu (mastery/questovi)');
+    toast('🎨 Lik spremljen: '+name+' — Surviving, Descent odred i Campaign');
     renderMaker();};
+  updateMakerUI();
+  startMakerAnim();
+}
+function loadPreset(i){
+  var p=presets()[i];if(!p)return;
+  makerPush();maker.presetIdx=i;
+  maker.look=JSON.parse(JSON.stringify(p.look));
+  maker.name=p.name;maker.archetype=p.archetype;maker.attack=p.attack;
+  thumbCache={};renderMaker();
+}
+function cyclePreset(dir){
+  var all=presets().concat(save.customChars.map(function(c){
+    return {name:c.name,look:c.look,archetype:c.archetype,attack:c.attack};}));
+  if(!all.length)return;
+  maker.presetIdx=((maker.presetIdx+dir)%all.length+all.length)%all.length;
+  var p=all[maker.presetIdx];
+  makerPush();
+  maker.look=migrateLook(JSON.parse(JSON.stringify(p.look)));
+  maker.name=p.name;maker.archetype=p.archetype||'heroj';
+  maker.attack=p.attack||'macevacki';
+  thumbCache={};renderMaker();
+}
+function renderSaved(){
+  var host=document.getElementById('mkSaved');if(!host)return;
+  host.innerHTML=save.customChars.map(function(c){
+    var a=attackOf(c);
+    return '<div class="expCard"><img alt="" src="'+c.img+'"><div><b>'+esc(c.name)
+      +'</b></div><div style="font-size:12px">'+a.icon+' '+esc(a.name)+' · '
+      +rankName(c.id)+'</div>'
+      +'<div class="expRow">'
+      +'<button type="button" class="expTab" data-mkload="'+c.id+'">✏ Učitaj</button>'
+      +'<button type="button" class="expTab" data-mkplay="'+c.id+'">▶ Surviving</button>'
+      +'<button type="button" class="expTab" data-mkcamp="'+c.id+'">▶ Campaign</button>'
+      +'<button type="button" class="expTab" data-mkdescent="'+c.id+'">▶ Descent</button>'
+      +'<button type="button" class="expTab" data-mkdup="'+c.id+'">Dupliciraj</button>'
+      +'<button type="button" class="expTab" data-mkdel="'+c.id+'">Obriši</button>'
+      +'</div></div>';}).join('')
+    ||'<p>Još nema spremljenih likova — složi ga i klikni Spremi lika.</p>';
+  Array.prototype.forEach.call(host.querySelectorAll('[data-mkload]'),function(b){
+    b.onclick=function(){var c=customById(b.getAttribute('data-mkload'));if(!c)return;
+      makerPush();maker.look=migrateLook(JSON.parse(JSON.stringify(c.look)));
+      maker.name=c.name;maker.archetype=c.archetype||'heroj';
+      maker.attack=c.attack||'macevacki';thumbCache={};renderMaker();
+      toast('✏ Učitan lik: '+c.name);};});
   Array.prototype.forEach.call(host.querySelectorAll('[data-mkplay]'),function(b){
     b.onclick=function(){var id=b.getAttribute('data-mkplay');
       try{var meta=SURVIVING._test.getMeta();meta.sel.char=id;
         localStorage.setItem('smoring-surviving-meta',JSON.stringify(meta));}catch(e){}
       closeOv();try{SURVIVING.open();}catch(e){}};});
+  Array.prototype.forEach.call(host.querySelectorAll('[data-mkcamp]'),function(b){
+    b.onclick=function(){var id=b.getAttribute('data-mkcamp');
+      closeOv();
+      try{if(window.openCharSelect)openCharSelect();
+        if(window.pickChar)pickChar(id);}catch(e){}};});
+  Array.prototype.forEach.call(host.querySelectorAll('[data-mkdescent]'),function(b){
+    b.onclick=function(){var id=b.getAttribute('data-mkdescent');
+      injectCustomChars();grantOdred(id);closeOv();
+      try{if(window.ODRED)ODRED.open();}catch(e){}};});
   Array.prototype.forEach.call(host.querySelectorAll('[data-mkdup]'),function(b){
-    b.onclick=function(){var c=save.customChars.filter(function(x){return x.id===b.getAttribute('data-mkdup');})[0];
-      if(!c)return;var copy=JSON.parse(JSON.stringify(c));copy.id='custom_'+Date.now().toString(36);
-      copy.name=c.name+' kopija';save.customChars.push(copy);persist();injectCustomChars();renderMaker();};});
+    b.onclick=function(){var c=customById(b.getAttribute('data-mkdup'));if(!c)return;
+      var copy=JSON.parse(JSON.stringify(c));
+      copy.id='custom_'+Date.now().toString(36);
+      copy.name=c.name+' kopija';
+      save.customChars.push(copy);persist();injectCustomChars();renderMaker();};});
   Array.prototype.forEach.call(host.querySelectorAll('[data-mkdel]'),function(b){
-    b.onclick=function(){save.customChars=save.customChars.filter(function(x){return x.id!==b.getAttribute('data-mkdel');});
-      persist();renderMaker();};});
-  startMakerAnim();
+    b.onclick=function(){
+      save.customChars=save.customChars.filter(function(x){
+        return x.id!==b.getAttribute('data-mkdel');});
+      persist();injectCustomChars();renderMaker();};});
+}
+function updateMakerUI(){
+  var host=document.getElementById('expMaker');if(!host)return;
+  Array.prototype.forEach.call(host.querySelectorAll('[data-mkopt]'),function(b){
+    var parts=b.getAttribute('data-mkopt').split(':');
+    b.classList.toggle('on',maker.look[parts[0]]===+parts[1]);});
+  Array.prototype.forEach.call(host.querySelectorAll('[data-mkatk]'),function(b){
+    b.classList.toggle('on',maker.attack===b.getAttribute('data-mkatk'));});
+  Array.prototype.forEach.call(host.querySelectorAll('[data-mkanim]'),function(b){
+    b.classList.toggle('on',maker.anim===b.getAttribute('data-mkanim'));});
+  Array.prototype.forEach.call(host.querySelectorAll('[data-mkval]'),function(el){
+    var k=el.getAttribute('data-mkval');
+    var v=MAKER[k][maker.look[k]]||'';
+    el.textContent='— '+(v.charAt(0)==='#'?'boja '+(maker.look[k]+1):v);});
+  var u=document.getElementById('mkUndo'),r=document.getElementById('mkRedo');
+  if(u)u.disabled=!maker.undo.length;
+  if(r)r.disabled=!maker.redo.length;
+  var nm=document.getElementById('mkName');
+  if(nm&&document.activeElement!==nm)nm.value=maker.name;
 }
 function startMakerAnim(){
   stopMakerAnim();var t0=performance.now();
   function frame(now){
     var cv=document.getElementById('mkCv');if(!cv)return;
-    var x=cv.getContext('2d');x.clearRect(0,0,220,240);
-    x.fillStyle='rgba(212,175,55,.25)';x.beginPath();x.ellipse(110,222,58,12,0,0,7);x.fill();
-    drawLook(x,maker.look,110,224,190,maker.anim,(now-t0)/1000);
+    var t=(now-t0)/1000;
+    var x=cv.getContext('2d');x.clearRect(0,0,220,252);
+    /* gothic luk + podij */
+    var g=x.createRadialGradient(110,110,20,110,120,150);
+    g.addColorStop(0,'#3a1626');g.addColorStop(1,'#150a12');
+    x.fillStyle=g;x.fillRect(0,0,220,252);
+    x.strokeStyle='rgba(212,175,55,.5)';x.lineWidth=3;
+    x.beginPath();x.arc(110,118,86,Math.PI,0);x.stroke();
+    x.fillStyle='rgba(212,175,55,.22)';
+    x.beginPath();x.ellipse(110,208,64,13,0,0,7);x.fill();
+    x.strokeStyle='#d4af37';x.lineWidth=2;
+    x.beginPath();x.ellipse(110,208,64,13,0,0,7);x.stroke();
+    /* lik u istoj skali kao u igri: 44x48 x3 = 132x144 */
+    drawLook(x,maker.look,110,210,144,maker.anim,t);
+    if(maker.anim==='attack'){
+      var _af=ATK_REDUCED?4:Math.floor((t%0.8)/0.1);
+      drawAttackVfx(x,maker.attack,150,142,158,_af,0,0.95);
+    }
+    var a=ATTACK_STYLES[maker.attack];
+    x.fillStyle='#ffe97a';x.font='800 15px system-ui';x.textAlign='center';
+    x.fillText((maker.name||'Moj Lik').slice(0,24),110,232);
+    x.font='700 12px system-ui';x.fillStyle=a.trail;
+    x.fillText(a.icon+' '+a.name+' · '+a.desc,110,248);
+    /* usporedba: custom vs Ivek/Gazda/Baba, svi 44x48 u istoj skali */
+    var rc=document.getElementById('mkRef');
+    if(rc){
+      var rx=rc.getContext('2d');rx.clearRect(0,0,220,86);
+      rx.fillStyle='#150a12';rx.fillRect(0,0,220,86);
+      rx.imageSmoothingEnabled=false;
+      var labels=['TI','IVEK','GAZDA','BABA'];
+      rx.drawImage(compositeLook(maker.look),8,4,44,48);
+      ['ivek','gazda','baba'].forEach(function(id,i){
+        var im=refImgs[id];
+        if(im&&im.complete&&im.naturalWidth)
+          rx.drawImage(im,0,0,44,48,62+i*54,4,44,48);
+      });
+      rx.fillStyle='#ffe97a';rx.font='700 10px system-ui';rx.textAlign='center';
+      labels.forEach(function(lb,i){rx.fillText(lb,30+i*54,66);});
+      rx.fillStyle='rgba(240,221,187,.75)';rx.font='10px system-ui';
+      rx.fillText('ista skala kao likovi u igri (44x48)',110,80);
+    }
     maker.raf=requestAnimationFrame(frame);
   }
   maker.raf=requestAnimationFrame(frame);
 }
 function stopMakerAnim(){if(maker.raf)cancelAnimationFrame(maker.raf);maker.raf=0;}
-
 /* ---------- gameplay tick: SURVIVING ---------- */
 var sv={lastKills:0,lastWave:0,env:null,envNext:75,ultCd:0,fusionCd:0,treasureWave:0,
         invasionNext:420,rematchSeen:{},overSeen:false,goldenSeen:{},streakMark:0,endlessMark:0};
@@ -571,6 +1018,17 @@ function survTick(dt){
   var S=survState();var root=document.getElementById('survRoot');
   var open=root&&root.style.display!=='none'&&S&&!S.over&&!S.paused;
   ultBtn.style.display=open?'block':'none';
+  /* trag + VFX stila napada custom lika (cap: cooldown + mjesto u S.vfx) */
+  try{var _cc=customById(S.char);
+    if(open&&_cc&&S.p.moving)SURVIVING._test.burst(S.p.x,S.p.y+10,attackOf(_cc).trail,3);
+    sv.atkCd=(sv.atkCd||0)-dt;
+    if(open&&_cc&&sv.atkCd<=0&&(S.p.moving||(S.p.atkT||0)>0)
+       &&(!S.vfx||S.vfx.length<30)){
+      sv.atkCd=ATK_REDUCED?2.4:1.15;
+      SURVIVING._test.spawnVfx(attackOf(_cc).vfx,
+        S.p.x+(S.p.fx||S.p.face||1)*36,S.p.y-36,205,
+        Math.atan2(S.p.fy||0,S.p.fx||S.p.face||1));
+    }}catch(e){}
   if(!open){fog.style.display='none';return;}
   var T=SURVIVING._test;
   /* ultimate po liku */
@@ -597,6 +1055,7 @@ function survTick(dt){
         S.weapons[f.id]=8;S.evolved[f.id]=true;S.cds[f.id]=0;
         save.fusion[f.id]=Date.now();persist();
         toast('🔀 WEAPON FUSION: '+f.name+'! '+f.desc);
+        try{T.spawnVfx({balkan_inferno:'fusion_inferno',carska_gozba:'fusion_gozba',thunder_strike:'fusion_thunder',babina_oluja:'fusion_oluja',somagedon:'fusion_oluja',apokalipsa:'fusion_inferno',vatromet_pakla:'fusion_inferno',legenda_kafane:'fusion_gozba'}[f.id]||'evo_burst',S.p.x,S.p.y-40,460);}catch(e){}
         awardXp(S.char,30,'fusion:'+f.id+':'+S.seedCode,'Fusion '+f.name);
       }});}
   /* fusion damage aura (framework: damageEnemy) */
@@ -612,6 +1071,7 @@ function survTick(dt){
     var prev=(save.pets[S.pet.id]&&save.pets[S.pet.id].stage)||0;
     if(stage>prev){save.pets[S.pet.id]={stage:stage};persist();
       toast('🐾 PET EVOLUCIJA: '+PET_EVO[S.pet.id][stage]+'!');
+      try{T.spawnVfx('pet_evo',S.pet.x,S.pet.y-26,340);}catch(e){}
       S.pet.lv+=0;S.p.hp=Math.min(S.p.maxhp,S.p.hp+20);}
     if(stage===2&&Math.random()<dt*0.05){ /* legendary ultimate */
       S.enemies.slice(0,8).forEach(function(e){T.damageEnemy(e,90,0,300);});
@@ -821,6 +1281,7 @@ function descentTick(dt){
 
 /* ---------- menu gumb + init ---------- */
 function init(){
+  loadMakerImgs();
   injectFusions();injectCustomChars();checkQuests();
   var ovStart=document.getElementById('ovStart');
   if(ovStart&&!document.getElementById('expBtn')){
@@ -844,7 +1305,10 @@ return {__v:1,save:save,ASSETS:ASSETS,RANKS:RANKS,charXp:charXp,rankName:rankNam
   collectionEntries:collectionEntries,collectionPct:collectionPct,
   FUSIONS:FUSIONS,PET_EVO:PET_EVO,ENV_EVENTS:ENV_EVENTS,RARE_EVENTS:RARE_EVENTS,
   COMBOS:COMBOS,relVal:relVal,relAdd:relAdd,relName:relName,weekly:weekly,
-  MAKER:MAKER,ARCHETYPES:ARCHETYPES,drawLook:drawLook,lookDataUrl:lookDataUrl,
+  MAKER:MAKER,MAKER_LABELS:MAKER_LABELS,ARCHETYPES:ARCHETYPES,ATTACK_STYLES:ATTACK_STYLES,attackOf:attackOf,
+  ATK_VFX:ATK_VFX,attackVfxImg:attackVfxImg,drawAttackVfx:drawAttackVfx,migrateLook:migrateLook,defaultLook:defaultLook,customById:customById,customImg:customImg,customChars:function(){return save.customChars;},drawLook:drawLook,drawLookFrame:drawLookFrame,
+  ANIM_FRAMES:ANIM_FRAMES,animFrameFor:animFrameFor,compositeLook:compositeLook,
+  loadMakerImgs:loadMakerImgs,makerReady:function(){return makerReady;},lookDataUrl:lookDataUrl,
   presets:presets,open:openOv,close:closeOv,
   _test:{survTick:survTick,campTick:campTick,descentTick:descentTick,renderOv:renderOv,
     maker:maker,sv:sv,injectCustomChars:injectCustomChars}};
