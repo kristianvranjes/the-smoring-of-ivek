@@ -1214,7 +1214,8 @@ function campTick(dt){
         if(tgt&&bd<340){
           if(window.damageEnemy)damageEnemy(tgt,2,0,null);
           else tgt.hp-=2;
-          toast('👤 '+sdef.name+': '+sdef.ability+'!');
+          campStand.attT=0.34; campStand.finT=0.62;
+          toast('👤 '+sdef.name+': SMORSMOR! '+sdef.ability+'!');
           if(window.parts)for(var spi=0;spi<14;spi++)
             parts.push({x:tgt.x+(Math.random()-0.5)*36,y:tgt.y-20+(Math.random()-0.5)*36,
               vx:(Math.random()-0.5)*90,vy:-40-Math.random()*60,life:0.6,t:0,
@@ -1340,7 +1341,7 @@ function selStandDef(){
   }catch(e){}
 })();
 /* stand familiar u campaignu: lebdi iza igraca, povremeno udara */
-var campStand={x:0,y:0,cd:3,img:null,sheet:''};
+var campStand={x:0,y:0,cd:3,img:null,sheet:'',attT:0,finT:0};
 (function wrapDrawPlayer(){
   try{
     if(typeof drawPlayer!=='function'||drawPlayer._standWrapped)return;
@@ -1358,9 +1359,18 @@ var campStand={x:0,y:0,cd:3,img:null,sheet:''};
         var im=campStand.img;
         if(im&&im.complete&&im.naturalWidth){
           var fw=def.frameW||48,fh=def.frameH||56;
-          var fr=Math.floor(Date.now()/160)%(def.frames||6);
+          var nowMs=Date.now();
+          if(campStand.attT>0)campStand.attT-=1/60;
+          if(campStand.finT>0)campStand.finT-=1/60;
+          var srow2=0,fr=Math.floor(nowMs/160)%(def.frames||6),sc2=1;
+          if(campStand.finT>0&&campStand.finT<0.28){srow2=5;fr=7;sc2=1.18;}
+          else if(campStand.attT>0){srow2=3;fr=Math.floor(nowMs/38)%8;}
           ctx.save();ctx.globalAlpha=0.92;ctx.imageSmoothingEnabled=false;
-          ctx.drawImage(im,fr*fw,0,fw,fh,campStand.x-30,campStand.y-52,60,70);
+          if(campStand.attT>0||srow2===5){ctx.strokeStyle=def.color||'#b45eff';
+            ctx.globalAlpha=0.75;ctx.lineWidth=3;ctx.beginPath();
+            ctx.ellipse(campStand.x,campStand.y+16,34*sc2,12*sc2,0,0,6.29);ctx.stroke();
+            ctx.globalAlpha=0.92;}
+          ctx.drawImage(im,fr*fw,srow2*fh,fw,fh,campStand.x-30*sc2,campStand.y-52*sc2,60*sc2,70*sc2);
           ctx.restore();
         }
       }catch(e){}
