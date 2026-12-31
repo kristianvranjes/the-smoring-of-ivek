@@ -147,6 +147,9 @@ function collectionEntries(){
     add('Bossovi',b,b,'assets/design/medals/medal_3.png',
       'Normal'+(rec.elite?' · Elite ✔':'')+(rec.corrupted?' · Corrupted ✔':''),
       !!(rec.normal||rec.elite||rec.corrupted),(rec.normal?1:0)+(rec.elite?4:0)+(rec.corrupted?10:0));});
+  if(window.SMORING_WS&&SMORING_WS.STANDS)Object.keys(SMORING_WS.STANDS).forEach(function(id){
+    var st=SMORING_WS.STANDS[id];
+    add('Standovi',id,st.name,st.icon,st.ability+' — '+st.desc,dexHas('stands',id),dexHas('stands',id)?3:0);});
   ENV_EVENTS.forEach(function(e){add('Eventi',e.id,e.name,'',e.desc,!!save.collection['env:'+e.id],save.collection['env:'+e.id]?3:0);});
   RARE_EVENTS.forEach(function(e){add('Eventi','rare_'+e.id,e.name,'',e.desc,!!save.collection['rare:'+e.id],save.collection['rare:'+e.id]?3:0);});
   ['kafana','bozic','kuhinja','sava','pakao','svemir'].forEach(function(id){
@@ -253,9 +256,9 @@ function weekly(){
 }
 
 /* ---------- 11. CHARACTER MAKER (rebuild na TRENUTNIM likovima) ----------
-   Slojevi: assets/maker/*.png, generator alati-za-crtanje/art_maker_front.py: FRONT-facing chibi
-   slojevi (44x48) proporcija p_* portreta i Matijine reference; h_*
-   template je bocni profil pa se ne koristi. Isti obrub/paleta. Kategorije/brojevi po Matijinoj referenci:
+   Slojevi: assets/maker/*.png, generator alati-za-crtanje/art_maker_template.py: slojevi izvedeni iz
+   maski p_ivek.png (ogromna okrugla glava, velike polu-spustene oci,
+   sicusno tijelo, debeli obrub) — isti stil kao postojeci likovi. Kategorije/brojevi po Matijinoj referenci:
    koža 7, boja kose 12, frizure 12, brada/brkovi 8, oči/izrazi 7,
    torzo 11 (+boja), hlače 8 (+boja), obuća 7, kape 12, dodaci 12,
    stil napada 10 (utječe na oružje/statove/trag u igri). */
@@ -266,9 +269,9 @@ var MAKER={
   beard:['bez brade','brkovi','brada','kratka brada','kozja bradica','brkovi + brada','duga brada','sijeda brada'],
   eyes:['normalne','osmijeh','ljute','naočale','sunčane','zatvorene','XX'],
   shirt:['majica','trenirka','dres','nošnja','gazda','kuhar','sako','božićna','oklop','plašt','kuta'],
-  shirtColor:['#c98a2d','#222222','#c0392b','#2471a3','#229954','#7d3c98','#f5f5f5','#e67e22'],
+  shirtColor:['#aa7428','#222222','#c0392b','#2471a3','#229954','#7d3c98','#f5f5f5','#e67e22'],
   pants:['hlače','trenirka','kratke','suknja','traperice','oklopne','svečane','seljačke'],
-  pantsColor:['#2e4053','#222222','#6e2c00','#145a32','#7d6608'],
+  pantsColor:['#343442','#222222','#6e2c00','#145a32','#7d6608'],
   shoes:['cipele','papuče','tenisice','čizme','bos','oklopne','zlatne'],
   hat:['bez kape','božićna kapa','kruna','kaciga','slamnati šešir','kaubojski','cilindar','lovačka','majstorska','vojna','stražarska','vatrogasna'],
   accessory:['ništa','lanac','šal','medalja','cvijet','naušnica','cigareta','pivo','lopta','torba','mač','štap']
@@ -745,7 +748,7 @@ function makerPush(){maker.undo.push(makerState());
   if(maker.undo.length>40)maker.undo.shift();maker.redo=[];}
 /* thumbnail = cijeli relevantni dio, bez rezanja glave/dijela */
 var THUMB_CROP={hairStyle:[5,0,34,32],beard:[7,15,30,22],eyes:[8,11,28,20],
-  shirt:[8,29,28,13],pants:[10,39,24,9],shoes:[10,40,24,8],
+  shirt:[8,29,28,13],pants:[8,33,28,15],shoes:[8,35,28,13],
   hat:[4,0,36,17],accessory:[0,0,44,48]};
 function thumbFor(key,i){
   var ck=key+':'+i+':'+lookKey(maker.look);
@@ -1200,6 +1203,25 @@ function campTick(dt){
           if(window.damageEnemy)damageEnemy(e,1,0,null);
           if(e.hp<=0)toast('🪤 ENVIRONMENTAL KILL!');}}
     });
+    /* stand familiar napad */
+    campStand.cd-=dt;
+    if(campStand.cd<=0){var sdef=selStandDef();
+      if(sdef&&window.enemies&&enemies.length){
+        campStand.cd=sdef.cd||7;
+        var tgt=null,bd=1e12;
+        enemies.forEach(function(e){if(e.hp>0){var dd=Math.hypot(e.x-player.x,e.y-player.y);
+          if(dd<bd){bd=dd;tgt=e;}}});
+        if(tgt&&bd<340){
+          if(window.damageEnemy)damageEnemy(tgt,2,0,null);
+          else tgt.hp-=2;
+          toast('👤 '+sdef.name+': '+sdef.ability+'!');
+          if(window.parts)for(var spi=0;spi<14;spi++)
+            parts.push({x:tgt.x+(Math.random()-0.5)*36,y:tgt.y-20+(Math.random()-0.5)*36,
+              vx:(Math.random()-0.5)*90,vy:-40-Math.random()*60,life:0.6,t:0,
+              color:sdef.color||'#b45eff',r:4});
+        }
+      } else campStand.cd=1;
+    }
     /* env event campaign */
     cp.envNext-=dt;
     if(cp.envNext<=0){cp.envNext=rnd(140,220);cp.env=pick(ENV_EVENTS);
@@ -1267,10 +1289,13 @@ function descentTick(dt){
           var name=pair?pair.name:'Kafanski Combo';
           var rel=pair?relVal(pair.a,pair.b):relVal(meta.lineup[0],meta.lineup[1]);
           ds.comboCd=rel>=60?18:30;
-          toast('💥 COMBO: '+name+'!'+(rel>=20?' (Friendly +5% synergy)':''));
+          var sdef2=selStandDef();
+          toast('💥 COMBO: '+name+'!'+(rel>=20?' (Friendly +5% synergy)':'')
+            +(sdef2?' + 👤 '+sdef2.name+': '+sdef2.ability:''));
           fight.enemies.slice().forEach(function(e){
-            var dmg=(run.dmg||12)*(rel>=60?4:3)*(rel>=20?1.05:1);
+            var dmg=(run.dmg||12)*(rel>=60?4:3)*(rel>=20?1.05:1)*(selStandDef()?1.35:1);
             e.hp-=dmg;e.flash=0.2;if(e.hp<=0)e.dead=true;});
+          if(window.SmorStandArrow)SmorStandArrow.roll(0.005,'Descent combo');
           relAdd(meta.lineup[0],meta.lineup[1],3,'combo');
           awardXp(meta.lineup[0],5,'combo:'+Date.now());
         };
@@ -1289,6 +1314,61 @@ function descentTick(dt){
     if(run)ds.fightSeen=true;
   }catch(e){}
 }
+
+/* ---------- WEAPON/STAND PACK: campaign + descent ---------- */
+function selStandId(){
+  try{var m=readJSON('smoring-surviving-meta');return m&&m.sel&&m.sel.stand;}catch(e){return null;}
+}
+function selStandDef(){
+  var id=selStandId();
+  return id&&window.SMORING_WS&&SMORING_WS.STANDS?SMORING_WS.STANDS[id]:null;
+}
+/* podskup oruzja kao campaign pedestal itemi (treasure pool, pravi sprite) */
+(function registerCampaignWeapons(){
+  try{
+    if(!window.SMORING_WS||!window.ITEMS||!window.POOL)return;
+    var ids=Object.keys(SMORING_WS.WEAPONS).filter(function(id,i){return i%3===0;});
+    ids.forEach(function(id){
+      var d=SMORING_WS.WEAPONS[id], cid='ws_'+id;
+      if(ITEMS[cid])return;
+      ITEMS[cid]={name:d.name,col:d.color||'#d4af37',sym:'⚔',
+        desc:d.desc+' (+DMG, oruzje iz Weapon Packa)'};
+      POOL.push(cid);
+      if(window.BONUS32)BONUS32[cid]={dmg:0.25};
+      if(window.ITEMIMG32){var im=new Image();im.src=d.icon;ITEMIMG32[cid]=im;}
+    });
+  }catch(e){}
+})();
+/* stand familiar u campaignu: lebdi iza igraca, povremeno udara */
+var campStand={x:0,y:0,cd:3,img:null,sheet:''};
+(function wrapDrawPlayer(){
+  try{
+    if(typeof drawPlayer!=='function'||drawPlayer._standWrapped)return;
+    var orig=drawPlayer;
+    var wrapped=function(){
+      orig();
+      try{
+        var def=selStandDef();
+        if(!def||!window.player||typeof ctx==='undefined')return;
+        if(campStand.sheet!==def.sheet){campStand.sheet=def.sheet;
+          campStand.img=new Image();campStand.img.src=def.sheet;
+          campStand.x=player.x-46;campStand.y=player.y-30;}
+        campStand.x+=(player.x-46-campStand.x)*0.08;
+        campStand.y+=(player.y-34+Math.sin(Date.now()/280)*4-campStand.y)*0.08;
+        var im=campStand.img;
+        if(im&&im.complete&&im.naturalWidth){
+          var fw=def.frameW||48,fh=def.frameH||56;
+          var fr=Math.floor(Date.now()/160)%(def.frames||6);
+          ctx.save();ctx.globalAlpha=0.92;ctx.imageSmoothingEnabled=false;
+          ctx.drawImage(im,fr*fw,0,fw,fh,campStand.x-30,campStand.y-52,60,70);
+          ctx.restore();
+        }
+      }catch(e){}
+    };
+    wrapped._standWrapped=true;
+    window.drawPlayer=wrapped;
+  }catch(e){}
+})();
 
 /* ---------- menu gumb + init ---------- */
 function init(){
@@ -1323,4 +1403,24 @@ return {__v:1,save:save,ASSETS:ASSETS,RANKS:RANKS,charXp:charXp,rankName:rankNam
   presets:presets,open:openOv,close:closeOv,
   _test:{survTick:survTick,campTick:campTick,descentTick:descentTick,renderOv:renderOv,
     maker:maker,sv:sv,injectCustomChars:injectCustomChars}};
+})();
+
+/* Stand Arrow: campaign/descent drop sources */
+(function(){
+  /* Stand Arrow drop sources: campaign boss rooms + descent combo */
+  try{
+    var arrowSeen={};
+    setInterval(function(){
+      try{
+        if(!window.SmorStandArrow)return;
+        if(typeof state!=='undefined'&&state==='playing'&&window.enemies&&window.room){
+          var key=(window.floorIdx||0)+':'+(room.gx||0)+','+(room.gy||0);
+          if(room.type==='boss'&&!enemies.some(function(e){return e.boss&&e.hp>0;})&&!arrowSeen['boss'+key]){
+            arrowSeen['boss'+key]=1; SmorStandArrow.roll(0.02,'campaign boss'); }
+          if(room.type==='secret'&&!arrowSeen['sec'+key]){ arrowSeen['sec'+key]=1; SmorStandArrow.roll(0.03,'campaign tajna'); }
+          if(room.type==='treasure'&&!arrowSeen['tr'+key]){ arrowSeen['tr'+key]=1; SmorStandArrow.roll(0.007,'campaign škrinja'); }
+        }
+      }catch(e){}
+    },1500);
+  }catch(e){}
 })();
