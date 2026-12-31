@@ -28,7 +28,7 @@ function fmtTime(s){ s=Math.max(0,s||0); var m=Math.floor(s/60), ss=Math.floor(s
 /* ===== JUICE (Juice it or lose it): feel/feedback only ===== */
 var REDUCED=false; try{ REDUCED=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
 function easeOutBack(t){ t=clamp(t,0,1); var c=1.70158; return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2); }
-function juiceShake(n){ if(S&&!REDUCED)S.shake=Math.max(S.shake,n); }
+function juiceShake(n){ if(S&&!REDUCED)S.shake=Math.max(S.shake,(window.SMORING_MASTERY&&SMORING_MASTERY.opts().lessShake)?n*0.35:n); }
 function hitStop(sec){ if(S&&!REDUCED)S.hitStop=Math.max(S.hitStop||0,sec); }
 function flashFx(color,a){ if(S&&!REDUCED){ S.flashColor=color; S.flashA=Math.max(S.flashA||0,a); } }
 
@@ -579,6 +579,34 @@ function freePoint(x,y){
     x=clamp(x,90,AW()-90); y=clamp(y,90,AH()-90); }
   return {x:x,y:y};
 }
+/* BFS flow-field (r/roguelikedev: BFS je dovoljan, A* ne treba): grid od igraca,
+   neprijatelji prate gradijent kad im solid blokira direktnu liniju. */
+var FLOW={cell:140,gw:0,gh:0,dist:null,t:0};
+function flowRecompute(){
+  var cell=FLOW.cell; FLOW.gw=Math.ceil(AW()/cell); FLOW.gh=Math.ceil(AH()/cell);
+  var dist=new Int32Array(FLOW.gw*FLOW.gh).fill(-1), q=[];
+  var sx=clamp(Math.floor(S.p.x/cell),0,FLOW.gw-1), sy=clamp(Math.floor(S.p.y/cell),0,FLOW.gh-1);
+  dist[sy*FLOW.gw+sx]=0; q.push(sx,sy);
+  for(var qi=0;qi<q.length;qi+=2){ var cx=q[qi],cy=q[qi+1],cd=dist[cy*FLOW.gw+cx];
+    var nb=[[cx+1,cy],[cx-1,cy],[cx,cy+1],[cx,cy-1]];
+    for(var ni=0;ni<4;ni++){ var nx=nb[ni][0],ny=nb[ni][1];
+      if(nx<0||ny<0||nx>=FLOW.gw||ny>=FLOW.gh)continue;
+      var idx=ny*FLOW.gw+nx; if(dist[idx]>=0)continue;
+      if(pointBlocked(nx*cell+cell/2,ny*cell+cell/2,10)&&!(nx===sx&&ny===sy))continue;
+      dist[idx]=cd+1; q.push(nx,ny); } }
+  FLOW.dist=dist;
+}
+function flowDir(e){
+  if(!FLOW.dist)return null; var cell=FLOW.cell;
+  var cx=clamp(Math.floor(e.x/cell),0,FLOW.gw-1), cy=clamp(Math.floor(e.y/cell),0,FLOW.gh-1);
+  var best=FLOW.dist[cy*FLOW.gw+cx], bx=0,by=0;
+  [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(o){ var nx=cx+o[0],ny=cy+o[1];
+    if(nx<0||ny<0||nx>=FLOW.gw||ny>=FLOW.gh)return;
+    var d=FLOW.dist[ny*FLOW.gw+nx]; if(d>=0&&(best<0||d<best)){best=d;bx=o[0];by=o[1];} });
+  return (bx||by)?{x:bx,y:by}:null;
+}
+function losBlocked(x1,y1,x2,y2){ for(var i=1;i<6;i++){ var t=i/6;
+  if(pointBlocked(x1+(x2-x1)*t,y1+(y2-y1)*t,6))return true; } return false; }
 
 function newRun(){
   rngFn=meta.sel.seed?seededRand(hashSeed(meta.sel.seed+'|'+meta.sel.char+'|'+meta.sel.map+'|'+meta.sel.diff+'|'+(meta.sel.pet||'none')+'|'+(meta.sel.mutator||'none'))):Math.random;
@@ -596,7 +624,7 @@ function newRun(){
     purpleEvents:[660,1260], chestT:40, shrineT:95, shake:0, boss:null, hitStop:0, flashA:0, flashColor:'#fff', bossIntroT:0, xpPulse:0, bannerPop:0,
     buildLog:[], toast:'', toastT:0, auraTick:0, orbitA:0, pet:null, petUp:{dmg:0,spd:0,cd:0}, petBuffT:0, synergy:false,
     mutator:meta.sel.mutator||'none', seedCode:(meta.sel.seed?String(meta.sel.seed).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)||'SEED':Math.random().toString(36).slice(2,6).toUpperCase()),
-    dmgTaken:0, biggestHit:0, lastHitBy:'', killedBy:'', inatUsed:false, inatT:0, newAch:[], secret:null, secretsFound:0, eventT:rnd(230,330), eventDone:false, bombCharge:0, stillT:0, moveStacks:0, aura2T:0, gemBoomCd:0, burekCd:0, sinceSynergy:0, busted:'' };
+    dmgTaken:0, biggestHit:0, waveHit:false, perfectDash:0, dashRewardCd:0, ritualNext:180, masteryDone:false, lastHitBy:'', killedBy:'', inatUsed:false, inatT:0, newAch:[], secret:null, secretsFound:0, eventT:rnd(230,330), eventDone:false, bombCharge:0, stillT:0, moveStacks:0, aura2T:0, gemBoomCd:0, burekCd:0, sinceSynergy:0, busted:'' };
   var ch=curChar();
   S.weapons[ch.weapon]=1;
   S.buildLog=[ch.name+' ('+ch.cls+')', WEAPONS[ch.weapon].name+' Lv1', curMap().name, curDiff().name, mut().name];
@@ -859,6 +887,7 @@ function showIntro(){ audioMenu=true; updateMusic();
     +'<div>Lik: <b>'+curChar().name+'</b> · Pet: <b>'+(curPet()?curPet().name:'bez peta')+'</b> · Mapa: <b>'+selMap().name+'</b> ('+selMap().size[0]+'x'+selMap().size[1]+') · Tezina: <b>'+curDiff().name+'</b></div>'
     +'<div style="font-size:13px;opacity:.9">'+(S.layout?S.layout.label:'')+'</div>'
     +'<div>🪙 Bankirano: <b>'+meta.coins+'</b> novčića za PowerUps</div>'
+    +(window.SMORING_MASTERY?'<div>'+SMORING_MASTERY.line()+' · Lik: '+SMORING_MASTERY.charRank(meta.sel.char)+'</div>'+SMORING_MASTERY.optsHtml():'')
     +'<div>🏆 Postignuca: <b>'+Object.keys(meta.ach).length+'/'+ACHIEVEMENTS.length+'</b> · 🎯 Sljedeci cilj: '+nextGoal()+'</div>'
     +'<div style="font-size:14px;color:#e8cf8a">🔎 Tajne: '+Object.keys(meta.secrets).length+'/6 pronađeno — svaka mapa skriva jednu. '+(SECRETS[meta.sel.map]?SECRETS[meta.sel.map].hint:'')+'</div>'
     +'<div style="font-size:12px;opacity:.75">✨ VFX/UI: Vivid Motion, AteliZawa, The Cooked Works, BDragon1727, AshenThrone · 🔊/M = mute</div>'
@@ -868,6 +897,7 @@ function showIntro(){ audioMenu=true; updateMusic();
     +'<button class="survBtn" type="button" onclick="window.smoringInstall&&window.smoringInstall()" style="font-size:14px;padding:7px 18px">📱 INSTALIRAJ APP (offline)</button>'
     +volHtml()
     +'<button class="survBtn" id="survBack" type="button">✕ Natrag u meni</button>');
+  if(window.SMORING_MASTERY)SMORING_MASTERY.bindOpts($('survPanel'),function(){showIntro();});
   $('survStart').onclick=showSelect;
   $('survPowerBtn').onclick=showPowerUps;
   $('survDexBtn').onclick=showDex;
@@ -905,7 +935,7 @@ function showSelect(ostani){
   var html='<h2 class="survNaslov">ODABERI RUN</h2><nav class="survTabs">'+[['char','Lik',curChar().name],['map','Mapa',selMap().name],['diff','Težina',curDiff().name],['pet','Pet',curPet()?curPet().name:'Bez peta']].map(function(t){
     return '<button class="survBtn'+(selSek===t[0]?' on':'')+'" type="button" data-tab="'+t[0]+'">'+t[1]+'<small>'+t[2]+'</small></button>'; }).join('')+'</nav>'+sekcija('char','🎭 LIK / KLASA');
   Object.keys(CHARACTERS).forEach(function(id){ var c=CHARACTERS[id];
-    html+=selCard('char',id,c,'<span class="lv">'+c.cls+'</span><br><span>'+c.trait+'</span><br><span>Start: '+WEAPONS[c.weapon].name+'</span>'); });
+    html+=selCard('char',id,c,'<span class="lv">'+c.cls+'</span><br><span>'+(window.SMORING_MASTERY?SMORING_MASTERY.charRank(id):'')+'</span><br><span>'+c.trait+'</span><br><span>Start: '+WEAPONS[c.weapon].name+'</span>'); });
   html+='</div></section>'+sekcija('map','🗺 MAPA');
   Object.keys(MAPS).forEach(function(id){ var m=MAPS[id];
     html+=selCard('map',id,m,'<span>'+m.desc+'</span><br><span class="lv">Tezina x'+m.diff+' · 🪙x'+m.coin+' · XPx'+m.xp+'</span>'); });
@@ -1008,7 +1038,23 @@ function showPause(confirmEnd){
     $('survQuit').onclick=function(){ saveBest(); bankCoins(); close(); };
   }
 }
+function showRitual(){ /* kafana ritual: agency vs RNG, risk/reward izbor */
+  S.paused=true; sfx('arkana');
+  panel('<h2>🍺 KAFANA RITUAL</h2><div style="max-width:560px">Konobar Željko pita: <b>„Što će biti, gazda?”</b><br>Runda za ekipu liječi, gazdina runda donosi novce — ali dovodi ljute goste.</div>'
+    +'<button class="survBtn gold" id="ritHeal" type="button" style="font-size:18px;padding:12px 24px">🥟 RUNDA ZA EKIPU — heal 35%</button>'
+    +'<button class="survBtn" id="ritCoins" type="button" style="font-size:18px;padding:12px 24px">👑 GAZDINA RUNDA — +'+(60+S.wave*2)+'🪙, dolaze elite</button>');
+  $('ritHeal').onclick=function(){ S.p.hp=Math.min(S.p.maxhp,S.p.hp+S.p.maxhp*0.35);
+    if(window.SMORING_MASTERY){SMORING_MASTERY.meta.rituals++;SMORING_MASTERY.save();}
+    toast('🥟 Ekipa je sita! +35% HP'); burst(S.p.x,S.p.y,'#7ee787',36); resumeRun(); };
+  $('ritCoins').onclick=function(){ S.coins+=60+S.wave*2;
+    if(window.SMORING_MASTERY){SMORING_MASTERY.meta.rituals++;SMORING_MASTERY.save();}
+    banner('👑 GAZDINA RUNDA — ljuti gosti dolaze!');
+    for(var i=0;i<3;i++)spawnEnemy(pick(Object.keys(ENEMY_TYPES).filter(function(k){return effTime()>=(ENEMY_TYPES[k].from||0);})),true);
+    resumeRun(); };
+}
 function endRun(title){
+  if(!S.masteryDone&&window.SMORING_MASTERY){ S.masteryDone=true;
+    SMORING_MASTERY.record('surviving',Math.round(S.kills/25+S.wave/2+(S.perfectDash||0)*3),S.char); }
   S.over=true; S.paused=false; saveBest(); bankCoins(); checkAchievements();
   panel(summaryHtml(title)
     +'<button class="survBtn gold" id="survAgain" type="button" style="font-size:18px">🔁 Opet!</button>'
@@ -1255,9 +1301,17 @@ function vacuumGems(){
 }
 function hurtPlayer(dmg,source){
   var p=S.p;
+  if(p.dashT>0&&!S.over&&S.dashRewardCd<=0){ /* mastery: dash kroz napad = savrsen dash */
+    S.dashRewardCd=1.2; S.perfectDash=(S.perfectDash||0)+1; S.coins+=5;
+    addNum(p.x,p.y,'💨 SAVRŠEN DASH +5🪙','#ffe97a',true); hitStop(0.04); sfx('arkana');
+    if(window.SMORING_MASTERY){SMORING_MASTERY.meta.perfectDash=(SMORING_MASTERY.meta.perfectDash||0)+1;SMORING_MASTERY.save();}
+  }
   if(p.invuln>0||p.dashT>0||S.over||S.winT>0)return;
+  S.waveHit=true;
   if(S.shields>0){ S.shields--; p.invuln=0.7; sfx('stit'); addNum(p.x,p.y,'🛡 BLOK','#7ec8e3',true); burst(p.x,p.y,'#7ec8e3',14); return; }
   dmg=Math.max(1,dmg-2*stat('oklop')-power('oklop')-(S.arcanas.deka?3:0));
+  if(window.SMORING_MASTERY&&SMORING_MASTERY.opts().assist)dmg*=0.75;
+  dmg=Math.min(dmg,Math.max(12,p.maxhp*0.38)); /* no-beheading rule: jedan udarac ne ubija iz punog HP */
   if(!source){ var ne=nearest(p.x,p.y,260); source=ne?ne.name:'horde'; }
   S.lastHitBy=source; S.dmgTaken+=dmg; if(dmg>S.biggestHit)S.biggestHit=Math.round(dmg);
   p.hp-=dmg;
@@ -1548,7 +1602,9 @@ function update(dt){
   S.time=Math.max(0,S.time+dt); S.floorTime=Math.max(0,S.floorTime+dt);
   if(S.bannerT>0)S.bannerT-=dt;
   var nw=curWave();
-  if(nw!==S.wave){ S.wave=nw; if(nw>best.wave){best.wave=nw;}
+  if(nw!==S.wave){ if(nw>1&&!S.waveHit&&!S.over){ var _b=3+Math.floor(nw/10); S.coins+=_b;
+      toast('✨ WAVE BEZ ŠTETE +'+_b+'🪙'); if(window.SMORING_MASTERY){SMORING_MASTERY.meta.noHitWaves=(SMORING_MASTERY.meta.noHitWaves||0)+1;SMORING_MASTERY.save();} }
+    S.waveHit=false; S.wave=nw; if(nw>best.wave){best.wave=nw;}
     if(nw%10===0&&nw<100){ sfx('val'); banner('🌊 WAVE '+nw+'/100 — horde jačaju!');
       for(var we=0;we<Math.min(6,2+nw/20);we++)spawnEnemy(pick(Object.keys(ENEMY_TYPES).filter(function(k){return effTime()>=(ENEMY_TYPES[k].from||0);})),we<2);
     } else if(nw===90)banner('🌊 WAVE 90 — final boss za 10 waveova!');
@@ -1561,7 +1617,9 @@ function update(dt){
       else { burst(rg.x,rg.y,'#ff6a2a',36); spawnVfx('slam',rg.x,rg.y,rg.r*2.5); spawnVfx('fire_impact',rg.x,rg.y-20,rg.r*1.7); S.shake=Math.max(S.shake,7); }
       if(d2(p.x,p.y,rg.x,rg.y)<rg.r*rg.r)hurtPlayer(rg.dmg); } });
     S.rings=S.rings.filter(function(rg){return !rg.done;}); }
-  if(S.toastT>0)S.toastT-=dt; if(S.inatT>0)S.inatT-=dt;
+  if(S.toastT>0)S.toastT-=dt; if(S.inatT>0)S.inatT-=dt; if(S.dashRewardCd>0)S.dashRewardCd-=dt;
+  FLOW.t-=dt; if(FLOW.t<=0){ FLOW.t=0.45; flowRecompute(); }
+  if(!S.over&&!S.paused&&S.floorTime>=S.ritualNext&&!S.boss){ S.ritualNext+=300; showRitual(); return; }
   if(S.streakT>0){ S.streakT-=dt; if(S.streakT<=0)S.streak=0; }
   S.shake=Math.max(0,S.shake-dt*34); /* shake decay ~150-250ms */
   if(S.flashA>0)S.flashA=Math.max(0,S.flashA-dt*2.6);
@@ -1667,6 +1725,8 @@ function update(dt){
           S.eprojs.push({x:e.x,y:e.y-20,vx:Math.cos(aa)*300,vy:Math.sin(aa)*300,dmg:e.dmg*0.75,r:11,t:3}); } }
       }
     }
+    if(!e.boss&&e.encounter!=='zlatni'&&(vx||vy)&&losBlocked(e.x,e.y,p.x,p.y)){ var fd=flowDir(e);
+      if(fd){ var _sp=Math.sqrt(vx*vx+vy*vy)||es; vx=fd.x*_sp; vy=fd.y*_sp; } }
     e.x=clamp(e.x+(vx*zoneSlow(e.x,e.y)+e.kx)*dt,24,AW()-24);
     e.y=clamp(e.y+(vy*zoneSlow(e.x,e.y)+e.ky)*dt,24,AH()-24);
     resolveSolids(e,Math.min(e.r,30));
@@ -2088,6 +2148,7 @@ function summaryHtml(title){
     +'<div style="font-size:13px;opacity:.9">🎯 Sljedeci cilj: '+nextGoal()+' · Mutator: '+mut().name+' · 🔎 Tajne: '+Object.keys(meta.secrets).length+'/6</div>'
     +'<div style="font-size:13px">🌱 Seed: <b id="survSeed">'+runSeedCode()+'</b> <button class="survBtn" id="survCopySeed" type="button" style="padding:2px 10px;font-size:12px">📋 Kopiraj</button></div>'
     +'<div style="max-width:620px">Build: '+S.buildLog.join(', ')+'</div>'
+    +'<div>💨 Savršeni dashovi: '+(S.perfectDash||0)+' · '+(window.SMORING_MASTERY?SMORING_MASTERY.line():'')+'</div>'
     +'<div>🪙 Bankirano ukupno: '+meta.coins+' (PowerUps u intro meniju)</div>';
 }
 function gameOver(){ sfx('poraz'); endRun('💀 IVEK JE PAO — FLOOR '+S.floor); }

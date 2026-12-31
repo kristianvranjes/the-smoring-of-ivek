@@ -263,7 +263,7 @@ function ensureRoot(){
 var ekran=''; function wrap(){ if(ekran!==screen){ ekran=screen; root.scrollTop=0; } return $('descentWrap'); } /* novi ekran krece od vrha */
 function buildingSpr(k,lv){ return BUILDINGS[k]&&BUILDINGS[k].mega
   ? 'assets/mega/b_'+k+'_'+Math.max(1,lv)+'.png' : 'assets/descent/b_'+k+'_'+Math.max(1,lv)+'.png'; }
-function resLine(){ return '🪙 '+meta.gold+' gold &nbsp; 🪵 '+meta.mat+' materijal &nbsp; 🍞 '+meta.food+' hrana &nbsp; 🏆 '+meta.trophies+' trofeja'; }
+function resLine(){ return (window.SMORING_MASTERY?SMORING_MASTERY.line()+'<br>':'')+'🪙 '+meta.gold+' gold &nbsp; 🪵 '+meta.mat+' materijal &nbsp; 🍞 '+meta.food+' hrana &nbsp; 🏆 '+meta.trophies+' trofeja'; }
 function open(){ ensureRoot(); loadMeta(); root.style.display='block'; showTown(); }
 function close(){ if(root) root.style.display='none'; cancelAnimationFrame(raf); screen='town'; }
 

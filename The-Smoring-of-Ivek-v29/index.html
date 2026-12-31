@@ -2231,6 +2231,9 @@ function gameOver(){
   else if(CHAR==='mafija'){ oi.src='assets/sprites/v31/dead_mafija.png'; oi.style.display=''; oc.style.display='none'; }
   else if(CHAR==='bozicni'){ oi.src='assets/sprites/v39/dead_bozicni.png'; oi.style.display=''; oc.style.display='none'; }
   else { oi.src='assets/sprites/v31/dead_ivek.png'; oi.style.display=''; oc.style.display='none'; }
+  try{var _m=window.SMORING_MASTERY;if(_m){_m.record(run37&&run37.xmas?'christmas':(run37&&run37.daily?'daily':'campaign'),Math.round(roomsCleared*2+floorIdx*10),CHAR);
+   var _r=document.getElementById('smRecap');if(!_r){_r=document.createElement('div');_r.id='smRecap';_r.style.cssText='max-width:560px;margin:8px auto;color:#f0ddbb;font-size:15px;line-height:1.55';el('ovOver').appendChild(_r);}
+   _r.innerHTML='☠ <b>Recap:</b> Floor '+(floorIdx+1)+' · '+roomsCleared+' soba · '+fmtTime(runTime)+' · seed '+formatSeed(runSeed)+'<br>💡 Savjet: '+(floorIdx<4?'nauči telegrafe bossova i čuvaj bombe za tajne sobe.':'sinergije hrane nose run — provjeri dex i biraj iteme koji rade zajedno.')+'<br>'+_m.line();}}catch(e){}
   showOverlay('ovOver');
 }
 function winGame(){
@@ -2248,6 +2251,7 @@ function winGame(){
   var prev=getBest(),isBest=false;
   if(floorIdx>=14&&!run37.xmas&&(!prev||runTime<prev)){setBest(runTime); isBest=true;}
   el('winTime').textContent=fmtTime(runTime); el('winItems').textContent=itemCount(); el('winFat').textContent='×'+fatScale().toFixed(2); el('winCoins').textContent=player.coinsEarned;
+  try{if(window.SMORING_MASTERY)SMORING_MASTERY.record(run37&&run37.daily?'daily':'campaign',200,CHAR,'pobjeda!');}catch(e){}
   el('winBest').textContent=(END34[curFloor().alt]?END34[curFloor().alt]+' ':'')+(isBest?'★ NEW BEST TIME!':'★ Best clear time: '+fmtTime(getBest())); refreshBestLine(); showOverlay('ovWin');
 }
 function burst(x,y,color,n){for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,s=40+Math.random()*130; parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-30,life:0.5+Math.random()*0.4,t:0,color:color,r:2+Math.random()*3.5});}}
@@ -2257,7 +2261,8 @@ function hurtPlayer(dmg,self){ /* self: your own item did it, which costs no dea
   if(!self&&(dodge35()||dodge37()||block32()||block34()))return;
   if(player.shieldT>0){player.shieldT=0; player.invuln=1.2; SFX.buy(); addText(player.x,player.y-52,'SHIELD ATE THE HIT!','#53B5F9',15); burst(player.x,player.y,'#53B5F9',10); return;}
   if(canFly()){ /* flight doesn't block contact */ }
-  loseHearts34(dmg,self); player.invuln=has('jesusMantle')?2.2:1.1; player.hurtFlash=0.25; shake=Math.max(shake,6); SFX.hurt(); burst(player.x,player.y,'#E93323',10);
+  if(!self&&window.SMORING_MASTERY&&SMORING_MASTERY.opts().assist){player._assistN=(player._assistN||0)+1;if(player._assistN%4===0){player.invuln=1.1;addText(player.x,player.y-52,'♿ POMOĆ: udarac poništen','#7ee787',15);return;}}
+  loseHearts34(dmg,self); player.invuln=has('jesusMantle')?2.2:1.1; player.hurtFlash=0.25; shake=Math.max(shake,(window.SMORING_MASTERY&&SMORING_MASTERY.opts().lessShake)?2:6); SFX.hurt(); burst(player.x,player.y,'#E93323',10);
   if(dead34()){updateHUD(); gameOver();}
   else if(!self)onHurt35();
 }
@@ -2713,6 +2718,7 @@ function drawBuddies(){
   if(buddies.hen)drawSprite('koka',henPos.x,henPos.y,30,henPos.face<0);
 }
 </script>
+<script src="assets/data/mastery.js"></script>
 <script src="assets/data/costumes34.js"></script>
 <script src="assets/data/v34.js"></script>
 <script src="assets/data/v35.js"></script>
