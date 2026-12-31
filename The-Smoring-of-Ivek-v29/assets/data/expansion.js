@@ -1256,10 +1256,7 @@ function campTick(dt){
         player.coins+=30;player.coinsEarned=(player.coinsEarned||0)+30;
         if(player.hp>2)player.hp-=1;
         toast('☠ CURSED TREASURE: +30 KM, -1 HP');}
-      /* rare room event / secret NPC */
-      if(Math.random()<0.14&&!cp.eventDone[key]){cp.eventDone[key]=true;
-        var ev=pick(RARE_EVENTS);save.collection['rare:'+ev.id]=1;persist();
-        showRareEvent(ev);}
+      /* Matija: bez 'Prihvati rizik' popupa pri ulasku u sobu u base modu */
       /* boss invasion */
       if(Math.random()<0.03&&floorIdx>=2&&window.enemies&&!enemies.some(function(e){return e.boss;})){
         toast('⚔ BOSS INVAZIJA u običnoj sobi!');
@@ -1313,7 +1310,7 @@ function campTick(dt){
     }
   }catch(e){}
 }
-function showRareEvent(ev){
+function showRareEvent(ev){return; /* bez risk popupa u base modu */
   var box=document.getElementById('expBox');
   ov.classList.add('on');
   box.innerHTML='<h2>'+esc(ev.name)+'</h2>'+(ev.img?'<div style="text-align:center"><img src="'+ev.img+'" alt="" style="image-rendering:pixelated;max-width:min(320px,80vw);max-height:240px"></div>':'')+'<p style="text-align:center">'+esc(ev.desc)+'</p>'

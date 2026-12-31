@@ -544,3 +544,85 @@ body.od-open{overflow:hidden}
 .od .od-atkfx.calm{animation:none;background-position:57.14% 0;opacity:.9}
 @keyframes od-atkfx{from{background-position:0 0;opacity:1}to{background-position:114.28% 0;opacity:.15}}
 @media (prefers-reduced-motion:reduce){.od .od-atkfx{animation:none;background-position:57.14% 0}}
+
+/* lively village town: decor behind, labels always on top */
+.od .town{background:linear-gradient(#1b2342 0 34%,#2c3a2e 58%,#24351f 100%)}
+.od .town::before{content:"";position:absolute;inset:0;background:url(../descent/town.png) center 62%/cover;opacity:.55;image-rendering:pixelated}
+.od .village{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.od .vpath{position:absolute;left:46%;top:18%;bottom:0;width:9%;background:repeating-linear-gradient(#8a6a48 0 14px,#7a5c3e 14px 28px);opacity:.5;transform:perspective(300px) rotateX(18deg);transform-origin:bottom;border-left:3px solid rgba(60,40,20,.5);border-right:3px solid rgba(60,40,20,.5)}
+.od .vp{position:absolute;width:64px;height:96px;background:url(village.png) 0 0/800% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(0 4px 0 rgba(10,4,8,.4))}
+.od .vp.tree{left:-8px;top:64px}.od .vp.pine{right:-8px;top:64px;background-position:14.28% 0}
+.od .vp.well{left:-6px;top:44%;background-position:28.57% 0;width:52px;height:78px}
+.od .vp.market{right:-6px;top:44%;background-position:42.85% 0;width:56px;height:84px}
+.od .vp.fence{background-position:57.14% 0;width:96px;height:64px;bottom:2px;opacity:.9}
+.od .vp.fence.fl{left:0}.od .vp.fence.fr{right:0}
+.od .vp.flowers{background-position:71.42% 0;width:48px;height:72px;bottom:44px}
+.od .vp.flowers.f1{left:24%}.od .vp.flowers.f2{right:24%}
+.od .vp.barrels{left:-4px;top:68%;background-position:85.71% 0;width:44px;height:66px}
+.od .vp.sign{right:-4px;top:68%;background-position:100% 0;width:44px;height:66px}
+.od .dists,.od .street{position:relative;z-index:6}
+.od .street{padding-bottom:58px}
+.od .plate{position:relative;z-index:7}
+.od .town .amb{z-index:2}
+.od .amb-flag{top:70px;width:34px;height:34px;opacity:.9}
+.od .amb-smoke{bottom:auto;top:120px}
+.od .amb-smoke.s2{bottom:auto;top:150px}
+.od .town .amb-lamp{bottom:44px;filter:drop-shadow(0 0 12px rgba(255,190,80,.85))}
+.od .amb-bird{top:84px;width:18px;height:8px;border-top:3px solid #aebadd;opacity:.75;border-radius:50%;animation:od-bird 16s linear infinite}
+.od .amb-bird.b2{top:104px;animation-duration:22s;animation-delay:-9s;transform:scale(.7)}
+@keyframes od-bird{0%{left:-4%}50%{left:50%;margin-top:-14px}100%{left:102%}}
+.od .town-npcs{bottom:2px;height:48px;z-index:5}
+.od .town-npcs .npc .spr{width:36px;height:40px;animation:od-bob .5s steps(2) infinite}
+@keyframes od-bob{50%{transform:translateY(-3px)}}
+.od .town-npcs .n3{animation-duration:19s;animation-delay:-12s;bottom:6px}
+.od .town-npcs .n4{animation-duration:26s;animation-delay:-3s;bottom:2px;opacity:.95}
+.od .bld{position:relative}
+.od .bld::after{content:"";position:absolute;top:34%;left:50%;width:34px;height:20px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,205,100,.55),transparent 70%);pointer-events:none;animation:od-win 2.8s ease-in-out infinite}
+.od .bld.raw::after{opacity:.18}
+@keyframes od-win{50%{opacity:.45}}
+@media (max-width:820px){
+  .od .town-npcs{bottom:2px}.od .town .amb-lamp{bottom:44px}
+  .od .vp.tree,.od .vp.pine{width:48px;height:72px;top:118px}
+  .od .vp.well,.od .vp.market{width:46px;height:69px}
+  .od .vp.flowers{width:36px;height:54px;bottom:auto;top:33%}.od .vp.flowers.f1{left:29%}.od .vp.flowers.f2{right:29%}
+  .od .amb-flag{display:block;width:26px;height:26px;top:118px}
+  .od .street{padding-bottom:54px}
+}
+@media (prefers-reduced-motion:reduce){.od .amb-bird,.od .town-npcs .npc .spr,.od .bld::after{animation:none!important}.od .amb-bird{display:none}}
+
+/* dark gothic hamlet town (original backdrop, labels clean on top) */
+.od .town{background:linear-gradient(#2a1020,#7a3428 55%,#1c0f18)}
+.od .town::before{content:"";position:absolute;inset:0;background:url(hamlet.png) center bottom/cover;opacity:1;image-rendering:pixelated}
+.od .town::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 45%,rgba(8,3,10,.55) 100%);pointer-events:none;z-index:2}
+.od .village{display:none}
+.od .dists,.od .street{position:relative;z-index:6}
+.od .street{padding-right:118px;padding-bottom:64px}
+.od .bld img{filter:brightness(.82) saturate(.75) contrast(1.08) drop-shadow(0 8px 0 rgba(5,2,8,.6))}
+.od .bld.raw img{filter:brightness(.38) saturate(.35) contrast(1.05) drop-shadow(0 8px 0 rgba(5,2,8,.6))}
+.od .plate{background:rgba(24,12,16,.92);color:#f0ddbb;border:2px solid #8a6a2a;box-shadow:0 3px 0 rgba(0,0,0,.55)}
+.od .plate small{color:#c9a86a}
+.od .bld.on .plate,.od .bld:hover .plate{background:#3a1a20;color:#ffd977}
+.od .dist{background:rgba(24,12,16,.9);color:#f0ddbb;border-color:#8a6a2a}
+.od .dist small{color:#c9a86a}
+.od .dist[aria-pressed=true]{background:#5c2430;color:#ffd977;border-color:#d4af37}
+.od .dist[aria-pressed=true] small{color:#f0ddbb}
+.od .roster{position:absolute;right:8px;top:64px;z-index:7;width:104px;display:grid;gap:4px;padding:8px;background:rgba(14,7,12,.88);border:2px solid #8a6a2a;border-radius:10px;color:#f0ddbb}
+.od .roster>b{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ffd977;text-align:center}
+.od .rrow{display:flex;align-items:center;gap:6px;padding:3px 4px;background:rgba(255,220,160,.07);border:1px solid rgba(212,175,55,.35);border-radius:7px;min-width:0}
+.od .rrow .face{width:28px;height:30px;object-fit:contain;image-rendering:pixelated;flex:none}
+.od .rrow small{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.od .rrow em{font-style:normal;color:#7ee08a;font-weight:700;font-size:12px}
+.od .town-npcs{z-index:5;filter:brightness(.85)}
+.od .town .amb{z-index:3}
+@media (max-width:820px){
+  .od .roster{top:58px;width:56px;padding:5px}.od .rrow small{display:none}.od .rrow{justify-content:center}
+  .od .street{padding-right:70px;padding-bottom:56px}
+  .od .dists{padding-right:70px}
+}
+@media (prefers-reduced-motion:reduce){.od .town-npcs .npc{animation:none}}
+@media (max-width:820px){
+  .od .town{min-height:640px}
+  .od .street{gap:22px 6px;padding-top:30px}
+  .od .bld img{width:70px}
+  .od .plate{font-size:13px;padding:4px 3px}
+}

@@ -6290,7 +6290,7 @@ function spawnEventEnemies(n){
  for(var i=0;i<n;i++){try{var e=makeEnemy(i%2?'vampir':'drekavac',clamp(player.x+(i?150:-150),WALL+50,W-WALL-50),clamp(player.y-90,WALL+60,H-WALL-60));
   enemies.push(e);burst(e.x,e.y,'#b07fe8',14);}catch(err){}}
 }
-function maybeEvent(){
+function maybeEvent(){return; /* bez risk popupa u base modu */
  try{
   if(state!=='playing'||!window.player||mode()==='daily')return;
   if(window.SMORING_CORE&&SMORING_CORE.popupQuiet())return; /* bez popupa na pocetku */
@@ -6317,8 +6317,9 @@ function maybeEvent(){
   });
  }catch(e){}
 }
+/* Matija: bez risk/event popupa pri ulasku u sobu u base modu — maybeEvent se ne okida */
 wrap('enterRoom',function(orig){return function(nc,nr,from){var r=orig.apply(this,arguments);
- setTimeout(maybeEvent,650);contextHint();return r;};});
+ contextHint();return r;};});
 
 /* ---------- tutorial + contextual hints ---------- */
 var tutFlags=lsGet('smoring-mega-hints',{})||{};
