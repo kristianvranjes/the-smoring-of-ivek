@@ -67,8 +67,9 @@ function build(){ root=document.createElement('div'); root.id='odred'; root.setA
 function hideTip(){ var t=root&&$('.tip'); if(t)t.remove(); }
 function over(t){ if(!t.closest)return; var d=t.closest('[data-tip]'); if(d&&TIPS[d.dataset.tip]){ hideTip(); var x=TIPS[d.dataset.tip],el=document.createElement('div'); el.className='tip'; el.innerHTML='<b>'+x[0]+'</b>'+x[1]; root.appendChild(el); var r=d.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight; el.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px'; el.style.top=(r.top-h-8>4?r.top-h-8:r.bottom+8)+'px'; }
   var n=t.closest('[data-ins]'); if(n)inspect(n.dataset.ins); }
-function shell(body,cls){ B=null; var t=[['grad','Grad'],['put','Ekspedicije'],['odred','Odred'],['tura','Tura'],['knjiga','Priručnik']];
-  root.className='od '+(cls||''); root.innerHTML='<header class="top"><h1>The Descent</h1><nav>'+t.map(function(x){ return '<button type="button" class="tab" data-a="tab" data-v="'+x[0]+'"'+(tab===x[0]?' aria-current="page"':'')+'>'+ic(x[0],'',false)+'<span>'+x[1]+'</span></button>'; }).join('')+'</nav>'+tk(meta.tok)+km(meta.km)+'<button type="button" class="x" data-a="exit" aria-label="Natrag u glavni izbornik" title="Natrag u glavni izbornik">'+ic('izlaz','',false)+'</button></header><main>'+body+'</main>'; }
+var bilo=''; /* isti ekran ostaje na istoj visini kad se osvjezi */
+function shell(body,cls){ B=null; var m0=$('main'),ovo=tab+'|'+(cls||'')+'|'+!!meta.run,y=m0&&bilo===ovo?m0.scrollTop:0; bilo=ovo; var t=[['grad','Grad'],['put','Ekspedicije'],['odred','Odred'],['tura','Tura'],['knjiga','Priručnik']];
+  root.className='od '+(cls||''); root.innerHTML='<header class="top"><h1>The Descent</h1><nav>'+t.map(function(x){ return '<button type="button" class="tab" data-a="tab" data-v="'+x[0]+'"'+(tab===x[0]?' aria-current="page"':'')+'>'+ic(x[0],'',false)+'<span>'+x[1]+'</span></button>'; }).join('')+'</nav>'+tk(meta.tok)+km(meta.km)+'<button type="button" class="x" data-a="exit" aria-label="Natrag u glavni izbornik" title="Natrag u glavni izbornik">'+ic('izlaz','',false)+'</button></header><main>'+body+'</main>'; if(y)$('main').scrollTop=y; }
 function show(t){ if(t)tab=t; ({grad:hub,put:meta.run?map:chapters,odred:squad,tura:tura,knjiga:book})[tab](); }
 
 /* ---------- town ---------- */

@@ -44,7 +44,7 @@
     user-select:none;
   }
   img{ -webkit-user-drag:none; }
-  button{ font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:none; }
+  button{ font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; } /* ne 'none': kartice su gumbi i prst s njih mora moci skrolati */
   /* ===== FULL-SCREEN GAME SHELL — no website chrome, no header, no bottom bar.
      The stage IS the screen; the toolbar floats over it as three tiny game icons. ===== */
   .wrap{ position:relative; width:100vw; height:100dvh; margin:0; padding:0; display:flex; flex-direction:column; }
@@ -160,7 +160,7 @@
       linear-gradient(180deg,#2A1116 0%, #1A0B0B 55%, #120609 100%); }
   /* treasure sparkles drifting over the dungeon backdrop — decoration only,
      never over a control (pointer-events off, kept faint) */
-  .overlay::after{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.4;
+  .overlay::after{ content:""; position:fixed; inset:0; pointer-events:none; opacity:.4;
     background-image:
       radial-gradient(2px 2px at 12% 22%, #FFDD46 50%, transparent 51%),
       radial-gradient(2px 2px at 84% 30%, #FFDD46 50%, transparent 51%),
@@ -405,7 +405,7 @@
       repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 2px, rgba(0,0,0,0) 2px 46px),
       repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 2px, rgba(0,0,0,0) 2px 92px),
       linear-gradient(180deg,#1d0a10 0%, #12060a 55%, #0a0407 100%); }
-  .overlay::before{ content:""; position:absolute; inset:6px; pointer-events:none; z-index:0;
+  .overlay::before{ content:""; position:fixed; inset:6px; pointer-events:none; z-index:0;
     border:16px solid transparent; border-image:url(assets/surviving/ui_frame_gold.png) 16 stretch; opacity:.9; image-rendering:pixelated; }
   .overlay > *{ position:relative; z-index:1; }
   #ovStart .heroimg{ border:8px solid transparent; border-image:url(assets/surviving/ui_frame_gold.png) 16 stretch;

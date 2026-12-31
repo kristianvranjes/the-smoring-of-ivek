@@ -97,6 +97,7 @@ node testovi/preglednik.mjs testovi/odred-tura.js      # šanse, žetoni, recke,
 node testovi/preglednik.mjs testovi/odred-fajront.js   # nova poglavlja, nasumični bossovi, Bez fajronta
 node testovi/preglednik.mjs testovi/odred-prolaz.js    # odigra poglavlja 0, 4 i 6
 node testovi/preglednik.mjs testovi/surviving.js       # Surviving Ivek: petovi, bossovi, mape, zvuk
+node testovi/preglednik.mjs testovi/mobitel-skrolanje.js  # skrolanje prstom na svim ekranima, uspravno i položeno
 node testovi/odred-ravnoteza.cjs                       # postoci pobjeda po poglavlju
 ```
 
@@ -112,6 +113,7 @@ node testovi/odred-ravnoteza.cjs                       # postoci pobjeda po pogl
 ## Sučelje
 
 - Tekst mora biti čitljiv na 1280x720 i na mobitelu uspravno (390x844) i položeno (844x390).
+- Na mobitelu prst mora moći skrolati odakle god krene, i s kartice koja je gumb. `touch-action:none` ide samo na kontrole u igri. Kad se isti ekran osvježi nakon izbora, ostaje na istoj visini. Novi ekran dodaj u `mobitel-skrolanje.js`.
 - Font za hrvatski tekst mora imati č, ć, đ, š i ž. Titan One u `assets/fonts` ih ima.
 - U poteznom Descentu ikone su nacrtane slike, a ne emoji. Gumb kojem nije jasna svrha dobiva objašnjenje.
 
