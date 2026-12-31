@@ -22,7 +22,7 @@ Ostale mape u korijenu na vlasnikovu računalu (probe, stari `index.v*.html`, ZI
 ## Kako je kod složen
 
 - Sve su skripte obične, bez modula, i dijele globalni prostor. Redoslijed `<script>` oznaka u `index.html` je bitan: neke se dodatne datoteke učitavaju prije kraja jezgre.
-- Redoslijed: `costumes34, v34, v35, v36, v37, v38, v39, christmas, mega, descent, odred-core, odred-tura, odred-ui`.
+- Redoslijed: `costumes34, v34, v35, v36, v37, v38, v39, christmas, mega, descent, odred-core, odred-tura, odred-ui, surviving-zvuk, surviving`.
 - Dodaci dopunjuju jezgru na dva načina: jezgra zove njihove funkcije (sufiks je broj verzije, npr. `boss34`, `isTreas38`) ili dodatak omota postojeću funkciju (`var _update=update; update=function(dt){...}`). Prije promjene funkcije pretraži `index.html` i sve datoteke u `assets/data/`.
 - Za novi sadržaj prvo dopuni postojeću tablicu (npr. `ITEMDEF35` za predmete), a tek onda razmišljaj o novoj datoteci.
 
@@ -50,9 +50,18 @@ Poglavlja su u `CHAPTERS`. Novo dodaj **na kraj** popisa, jer spremljena ekspedi
 
 U `odred.css` sve klase dijele isti prostor. Prije nove klase provjeri postoji li već to ime.
 
+### Surviving Ivek
+
+`surviving.js` je cijeli mod (preživljavanje valova), a `surviving-zvuk.js` njegov zvuk. Slike su u `assets/surviving/`.
+
+- Glazba i zvukovi nastaju u kodu, bez audio datoteka. Novi zvuk dodaj u `R`, pjesmu u `SONG`, a koja pjesma kada svira piše u `ROLE`.
+- Pod mape opisan je u `TLO`. Mapa bez zapisa crta se po starom.
+- Boss s animacijom ima zapis u `BOSS_LIST` (hod 0-3, zamah 4-5, napad 6-7, pad 8-10, drugi red je 3. faza). Ostali su jedna sličica.
+- Pet ima list od 12 sličica 56x40 (`pet_<id>_list.png`). Kretanje je u `petKretanje`.
+
 ## Spremljene igre
 
-Napredak je u `localStorage`: glavna igra `smoringSaveV1_<n>`, potezni Descent `smoringOdredV1`, stari Descent `smoringDescentMetaV1`. Ne preimenuj ključeve ni postojeće id-jeve. Novom polju daj zadanu vrijednost pri učitavanju, tako da stara igra i dalje radi.
+Napredak je u `localStorage`: glavna igra `smoringSaveV1_<n>`, potezni Descent `smoringOdredV1`, stari Descent `smoringDescentMetaV1`, Surviving Ivek `smoring-surviving-meta` i `smoring-surviving-best`. Ne preimenuj ključeve ni postojeće id-jeve. Novom polju daj zadanu vrijednost pri učitavanju, tako da stara igra i dalje radi.
 
 ## Slike
 
@@ -64,6 +73,7 @@ python alati-za-crtanje/art38.py contact pregled.png
 python -P alati-za-crtanje/art_odred.py The-Smoring-of-Ivek-v29 pregled.png
 python -P alati-za-crtanje/art_bozicni.py The-Smoring-of-Ivek-v29 pregled.png
 python -P alati-za-crtanje/art_portret.py The-Smoring-of-Ivek-v29 pregled.png
+python -P alati-za-crtanje/art_surviving.py The-Smoring-of-Ivek-v29 pregled.png
 ```
 
 - `build` prepisuje slike u igri. Prvo pogledaj `contact` pregled, a nakon gradnje `git status`.
@@ -84,6 +94,7 @@ node testovi/preglednik.mjs testovi/odred-vodic.js     # vodič, miš, tipkovnic
 node testovi/preglednik.mjs testovi/odred-tura.js      # šanse, žetoni, recke, ponuda za KM, mobitel
 node testovi/preglednik.mjs testovi/odred-fajront.js   # nova poglavlja, nasumični bossovi, Bez fajronta
 node testovi/preglednik.mjs testovi/odred-prolaz.js    # odigra poglavlja 0, 4 i 6
+node testovi/preglednik.mjs testovi/surviving.js       # Surviving Ivek: petovi, Zmaj, mape, zvuk
 node testovi/odred-ravnoteza.cjs                       # postoci pobjeda po poglavlju
 ```
 
@@ -106,6 +117,7 @@ node testovi/odred-ravnoteza.cjs                       # postoci pobjeda po pogl
 
 Svaki push u `main` objavljuje mapu igre na https://kristianvranjes.github.io/the-smoring-of-ivek/. Repozitorij i stranica su javni.
 
+- `sw.js` sprema datoteke u preglednik. Kad promijeniš postojeću sliku ili skriptu, povećaj `CACHE`, inače igrači prvo vide staru.
 - Poslužitelj razlikuje velika i mala slova u imenima datoteka, a Windows ne. Putanja u kodu mora se točno podudarati s imenom.
 - Provjeri stranicu nakon objave: `PAGE=https://kristianvranjes.github.io/the-smoring-of-ivek/ node testovi/preglednik.mjs testovi/glavna-igra.js`
 
