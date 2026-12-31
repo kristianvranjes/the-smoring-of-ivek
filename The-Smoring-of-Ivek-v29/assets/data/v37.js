@@ -246,7 +246,7 @@ function score37(win){ return floorIdx*1000+roomsCleared*100+itemCount()*50+(pla
 function endDaily37(win){
   ['overDaily','winDaily'].forEach(function(i){el(i).textContent='';}); if(!run37.daily)return;
   var o=dailyScores37(), s=score37(win), best=!(+o[run37.daily]>=s); if(best)o[run37.daily]=s; try{ localStorage.setItem('smoringDaily',JSON.stringify(o)); }catch(e){}
-  el(win?'winDaily':'overDaily').textContent='DAILY RUN '+run37.daily+' • SCORE '+s+(best?' • NEW BEST!':' • BEST '+o[run37.daily]); paintDaily37();
+  if(win){try{if(window.SMORING_STATS)SMORING_STATS.record('dailyWins');}catch(e){}} el(win?'winDaily':'overDaily').textContent='DAILY RUN '+run37.daily+' • SCORE '+s+(best?' • NEW BEST!':' • BEST '+o[run37.daily]); paintDaily37();
 }
 function paintDaily37(){ var o=dailyScores37(), days=Object.keys(o).filter(function(d){return /^\d{4}-\d\d-\d\d$/.test(d);}).sort().reverse().slice(0,5); el('dailyLine').textContent=days.length?'DAILY BEST: '+days.map(function(d){return d.slice(8)+'.'+d.slice(5,7)+'. '+(+o[d]||0);}).join('  •  '):''; }
 el('dailyBtn').addEventListener('click',function(){ ac(); startMusic(); startDaily37(); }); paintDaily37();

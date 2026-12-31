@@ -376,7 +376,7 @@ document.addEventListener('DOMContentLoaded',function(){
     if(state==='playing')updateGifts39(dt);
     if(wasDeda&&!boss&&!christmasDone){
       /* Deda down: skip the generic trapdoor/pedestal, go to the win */
-      christmasDone=true; trapdoor=false; pedestals=[]; gifts39=[];
+      christmasDone=true; try{if(window.SMORING_STATS)SMORING_STATS.record('xmasWins');}catch(e){} trapdoor=false; pedestals=[]; gifts39=[];
       addText(W/2,H/2-100,'🎄 DEDA MRAZ JE PAO! SRETAN BOŽIĆ! 🎄','#aef2b0',19);
       burst(W/2,H/2,'#ffffff',40); burst(W/2,H/2,'#e8322a',26); burst(W/2,H/2,'#ffd94d',26);
       winTimer=1.6;

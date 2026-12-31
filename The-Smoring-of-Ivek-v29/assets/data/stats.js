@@ -52,7 +52,30 @@ function record(key, delta) {
   if (!key) return 0;
   var o = readOwn();
   o.counts[key] = num(o.counts[key]) + (delta == null ? 1 : +delta || 0);
-  writeOwn(o); return o.counts[key];
+  writeOwn(o);
+  try { checkNew(); } catch (e) {}
+  return o.counts[key];
+}
+/* toast za novo osvojena postignuca; prvi prolaz samo zasije videna (bez spama) */
+function checkNew() {
+  var o = readOwn();
+  var ach = achievements();
+  var unlocked = ach.filter(function (a) { return a.unlocked; });
+  if (!o.achSeen || typeof o.achSeen !== 'object') {
+    o.achSeen = {};
+    unlocked.forEach(function (a) { o.achSeen[a.id] = 1; });
+    writeOwn(o); return [];
+  }
+  var fresh = unlocked.filter(function (a) { return !o.achSeen[a.id]; });
+  if (!fresh.length) return [];
+  fresh.forEach(function (a) { o.achSeen[a.id] = 1; });
+  writeOwn(o);
+  try {
+    if (window.SMORING_MASTERY && SMORING_MASTERY.toast)
+      SMORING_MASTERY.toast('🏆 POSTIGNUĆE: ' + fresh[0].name +
+        (fresh.length > 1 ? ' (+' + (fresh.length - 1) + ' još)' : ''));
+  } catch (e) {}
+  return fresh;
 }
 function setBest(key, value) {
   if (!key || !isFinite(+value)) return 0;
@@ -81,6 +104,25 @@ function collect() {
   var points = (mastery.points && typeof mastery.points === 'object') ? mastery.points : {};
   var masteryTotal = 0; for (var k in points) masteryTotal += num(points[k]);
   var c = own.counts, b = own.best;
+  var exp = readJSON('smoring-expansion') || {};
+  var odred = readJSON('smoringOdredV1') || {};
+  var daily = readJSON('smoringDaily') || {};
+  var rawStats = readJSON(STATS_KEY) || {};
+  var desc = rawStats.descent || {}, descOld = rawStats.descentOld || {};
+  function keysOf(o){ return (o&&typeof o==='object')?Object.keys(o).filter(function(k){return o[k];}):[]; }
+  function sumVals(o){ var n=0; keysOf(o).forEach(function(k){ n+=num(o[k]); }); return n; }
+  function maxVal(o){ var n=0; keysOf(o).forEach(function(k){ n=Math.max(n,num(o[k])); }); return n; }
+  var dex = survMeta.dex || {};
+  var bossRecs = keysOf(exp.boss).map(function(k){ return exp.boss[k]||{}; });
+  var petStages = keysOf(exp.pets).map(function(k){ return num((exp.pets[k]||{}).stage); });
+  var dailyDays = keysOf(daily).filter(function(k){ return /^\d{4}-\d\d-\d\d$/.test(k); }).sort();
+  var dailyStreak = 0;
+  if (dailyDays.length) { dailyStreak = 1;
+    for (var di = dailyDays.length - 1; di > 0; di--) {
+      var gap = (Date.parse(dailyDays[di]) - Date.parse(dailyDays[di-1])) / 86400000;
+      if (gap === 1) dailyStreak++; else break;
+    } }
+  var relVals = keysOf(exp.rel).map(function(k){ return num(exp.rel[k]) || +exp.rel[k] || 0; });
   function pick() { /* prvi pozitivan od vise mogucih imena polja */
     for (var i = 0; i < arguments.length; i++) if (num(arguments[i]) > 0) return num(arguments[i]);
     return 0;
@@ -105,7 +147,45 @@ function collect() {
     foods: countKeys(slot.foods), items: countKeys(slot.itemsDiscovered),
     bosses: countKeys(slot.bossesBeaten),
     secrets: countKeys(survMeta.secrets),
-    powerRanks: (function () { var n = 0, p = survMeta.power || {}; for (var kk in p) n += num(p[kk]); return n; })()
+    powerRanks: (function () { var n = 0, p = survMeta.power || {}; for (var kk in p) n += num(p[kk]); return n; })(),
+    /* expansion / stands / maker */
+    stands: keysOf(survMeta.standsOwned).length,
+    arrows: num(survMeta.arrowsFound),
+    dexWeapons: keysOf(dex.weapons).length, dexPassives: keysOf(dex.passives).length,
+    dexEnemies: keysOf(dex.enemies).length, dexArcanas: keysOf(dex.arcanas).length,
+    dexStands: keysOf(dex.stands).length,
+    evolutions: pick(survMeta.evoCount, rawStats.evolutions, c.evolutions),
+    customChars: Array.isArray(exp.customChars) ? exp.customChars.length : 0,
+    fusions: keysOf(exp.fusion).length,
+    petStageMax: petStages.length ? Math.max.apply(null, petStages) : 0,
+    petEvolved: petStages.filter(function(x){ return x >= 1; }).length,
+    petLegendary: petStages.filter(function(x){ return x >= 2; }).length,
+    bossElite: bossRecs.filter(function(r){ return r.elite; }).length,
+    bossCorrupted: bossRecs.filter(function(r){ return r.corrupted; }).length,
+    bossDna: keysOf(exp.dna).length,
+    questsDone: keysOf(exp.quests).length,
+    loreSeen: keysOf(exp.lore).length,
+    envEvents: keysOf(exp.collection).filter(function(k){ return k.indexOf('env:') === 0; }).length,
+    rareEvents: keysOf(exp.collection).filter(function(k){ return k.indexOf('rare:') === 0; }).length,
+    relMax: relVals.length ? Math.max.apply(null, relVals) : 0,
+    combos: num(c.combos), mutatorWins: num(c.mutatorWins), mutatorRuns: num(c.mutatorRuns),
+    xmasWins: num(c.xmasWins), dailyWins: num(c.dailyWins),
+    bestStreak: pick(rawStats.bestStreak, b.bestStreak, c.bestStreak),
+    survRuns: pick(rawStats.runs, c.survRuns), survEvents: num(rawStats.events),
+    survTotalTime: num(rawStats.totalTime),
+    /* descent odred + stari descent */
+    odredChapters: keysOf(odred.done).length,
+    odredHeroes: keysOf(odred.lv).length,
+    odredMaxLv: maxVal(odred.lv),
+    odredBuild: sumVals(odred.build),
+    odredRek: num(odred.rek), odredWins: num(odred.wins),
+    descRuns: num(desc.runs) + num(descOld.runs), descWins: num(desc.wins) + num(descOld.wins),
+    descFightWins: num(desc.fightWins), descBosses: num(desc.bosses),
+    descElites: num(desc.elites), fajrontRuns: num(desc.fajrontRuns),
+    fajrontBest: pick(desc.fajrontBest, odred.rek),
+    /* daily */
+    dailyDays: dailyDays.length, dailyStreak: dailyStreak,
+    dailyBestScore: maxVal(daily)
   };
   return { own: own, mastery: mastery, points: points, survMeta: survMeta, survBest: survBest,
            slot: slot, slotStats: slotStats, m: m };
@@ -144,6 +224,91 @@ var ACH_DEF = [
   ['surv_coins',  4, 'Pun džep',            'Surviving: zaradi 5.000 novčića ukupno', function (m) { return m.survCoins; }, 5000],
   ['tajne3',      4, 'Lov na tajne',        'Surviving: pronađi 3 tajne',             function (m) { return m.secrets; }, 3]
 ];
+
+/* ---- prosirenje: stands, oruzja, maker, bozic, descent, tajne, mutatori,
+   petovi, fusion, rematch, daily (sve iz stvarnih spremljenih podataka) ---- */
+var ACH_EXTRA = [
+  /* 🏹 Standovi */
+  ['arrow1',3,'🏹 Stand Arrow','Pronađi prvu Stand Arrow strelicu',function(m){return m.arrows;},1,'🏹 Standovi'],
+  ['arrow3',5,'🏹 Lovac na strelice','Pronađi 3 Stand Arrow strelice',function(m){return m.arrows;},3,'🏹 Standovi'],
+  ['stand1',4,'👤 Prvi Stand','Probudi prvi Stand',function(m){return m.stands;},1,'🏹 Standovi'],
+  ['stand5',5,'👥 Pet Standova','Skupi 5 različitih Standova',function(m){return m.stands;},5,'🏹 Standovi'],
+  ['stand12',6,'🌌 Pola kolekcije','Skupi 12 različitih Standova',function(m){return m.stands;},12,'🏹 Standovi'],
+  ['stand24',6,'👑 Svi Standovi','Skupi svih 24 Standa',function(m){return m.stands;},24,'🏹 Standovi'],
+  /* ⚔ Oružja i evolucija */
+  ['dex_wep10',2,'⚔ Arsenal','Otkrij 10 oružja u Survivingu',function(m){return m.dexWeapons;},10,'⚔ Oružja'],
+  ['dex_wep30',4,'⚔ Skladište oružja','Otkrij 30 oružja u Survivingu',function(m){return m.dexWeapons;},30,'⚔ Oružja'],
+  ['dex_wep60',6,'⚔ Živa legenda arsenala','Otkrij 60 oružja/evolucija',function(m){return m.dexWeapons;},60,'⚔ Oružja'],
+  ['evo1x',3,'🌟 Evolucija!','Napravi prvu evoluciju oružja',function(m){return m.evolutions;},1,'⚔ Oružja'],
+  ['evo5',5,'🌟 Evolucijski majstor','Napravi 5 evolucija ukupno',function(m){return m.evolutions;},5,'⚔ Oružja'],
+  ['fusion1',5,'🔀 Weapon Fusion','Spoji prvo fusion oružje',function(m){return m.fusions;},1,'⚔ Oružja'],
+  ['fusion4',6,'🔀 Fusion majstor','Spoji 4 različita fusion oružja',function(m){return m.fusions;},4,'⚔ Oružja'],
+  ['fusion8',6,'🔀 Sve fuzije','Spoji svih 8 fusion oružja',function(m){return m.fusions;},8,'⚔ Oružja'],
+  ['dex_pas15',3,'🧿 Kolekcionar pasiva','Otkrij 15 pasiva',function(m){return m.dexPassives;},15,'⚔ Oružja'],
+  ['dex_arc6',4,'🟣 Arkane','Otkrij 6 arkana',function(m){return m.dexArcanas;},6,'⚔ Oružja'],
+  ['dex_arc12',6,'🟣 Sve arkane','Otkrij svih 12 arkana',function(m){return m.dexArcanas;},12,'⚔ Oružja'],
+  ['dex_enemy20',3,'👹 Bestijarij','Sretni 20 vrsta neprijatelja',function(m){return m.dexEnemies;},20,'⚔ Oružja'],
+  ['dex_enemy40',5,'👹 Enciklopedija horde','Sretni 40 vrsta neprijatelja',function(m){return m.dexEnemies;},40,'⚔ Oružja'],
+  /* 🎨 Character Maker */
+  ['maker1',2,'🎨 Prvi lik','Napravi prvog custom lika',function(m){return m.customChars;},1,'🎨 Maker'],
+  ['maker3',4,'🎨 Ekipa','Napravi 3 custom lika',function(m){return m.customChars;},3,'🎨 Maker'],
+  ['maker6',6,'🎨 Cijela kafana','Napravi 6 custom likova',function(m){return m.customChars;},6,'🎨 Maker'],
+  /* 🎄 Božić */
+  ['xmas1',4,'🎄 Deda je pao','Pobijedi Deda Mraza',function(m){return m.xmasWins;},1,'🎄 Božić'],
+  ['xmas3',6,'🎄 Božićni kralj','Pobijedi Deda Mraza 3 puta',function(m){return m.xmasWins;},3,'🎄 Božić'],
+  /* ♟ Descent */
+  ['odred_ch1',2,'♟ Prvo poglavlje','Prijeđi prvo Descent poglavlje',function(m){return m.odredChapters;},1,'♟ Descent'],
+  ['odred_ch5',4,'♟ Ekspedicija','Prijeđi 5 Descent poglavlja',function(m){return m.odredChapters;},5,'♟ Descent'],
+  ['odred_ch10',6,'♟ Gospodar Descenta','Prijeđi 10 Descent poglavlja',function(m){return m.odredChapters;},10,'♟ Descent'],
+  ['odred_heroes8',3,'♟ Odred raste','Skupi 8 junaka u odredu',function(m){return m.odredHeroes;},8,'♟ Descent'],
+  ['odred_lv10',5,'♟ Veteran odreda','Podigni junaka na razinu 10',function(m){return m.odredMaxLv;},10,'♟ Descent'],
+  ['odred_build10',4,'🏰 Graditelj','Izgradi/nadogradi 10 razina zgrada',function(m){return m.odredBuild;},10,'♟ Descent'],
+  ['desc_fight25',3,'⚔ Borac odreda','Dobij 25 borbi u Descentu',function(m){return m.descFightWins;},25,'♟ Descent'],
+  ['desc_boss5',5,'👹 Ubica bossova','Pobijedi 5 bossova u Descentu',function(m){return m.descBosses;},5,'♟ Descent'],
+  ['fajront5',5,'🌙 Bez fajronta','Preživi 5 bossova zaredom bez fajronta',function(m){return m.fajrontBest;},5,'♟ Descent'],
+  ['combo1',3,'💥 Prvi combo','Izvedi prvi Descent combo napad',function(m){return m.combos;},1,'♟ Descent'],
+  ['combo10',5,'💥 Combo majstor','Izvedi 10 combo napada',function(m){return m.combos;},10,'♟ Descent'],
+  ['rel60',4,'💛 Bliski prijatelji','Dovedi odnos dvaju likova na 60',function(m){return m.relMax;},60,'♟ Descent'],
+  ['quests10',4,'📜 Questovi','Završi 10 character questova',function(m){return m.questsDone;},10,'♟ Descent'],
+  /* 🗝 Tajne i eventi */
+  ['tajne6',6,'🗝 Sve tajne','Pronađi svih 6 tajni mapa',function(m){return m.secrets;},6,'🗝 Tajne i eventi'],
+  ['env4',3,'🌦 Vrijeme se mijenja','Doživi 4 environmental eventa',function(m){return m.envEvents;},4,'🗝 Tajne i eventi'],
+  ['env8',5,'🌦 Gospodar vremena','Doživi svih 8 environmental eventa',function(m){return m.envEvents;},8,'🗝 Tajne i eventi'],
+  ['rare4',3,'🍀 Rijetki događaji','Doživi 4 rare room eventa',function(m){return m.rareEvents;},4,'🗝 Tajne i eventi'],
+  ['rare12',6,'🍀 Sve rijetkosti','Doživi svih 12 rare room eventa',function(m){return m.rareEvents;},12,'🗝 Tajne i eventi'],
+  ['lore5',3,'📚 Priče iz kafane','Otključaj 5 lore zapisa',function(m){return m.loreSeen;},5,'🗝 Tajne i eventi'],
+  /* 🌶 Mutatori */
+  ['mut_run1',2,'🌶 Ljuta kafana','Odigraj run s mutatorom',function(m){return m.mutatorRuns;},1,'🌶 Mutatori'],
+  ['mut_win1',5,'🌶 Mutator pobjeda','Pobijedi finalnog bossa s mutatorom',function(m){return m.mutatorWins;},1,'🌶 Mutatori'],
+  ['mut_win3',6,'🌶 Gazdina volja','Pobijedi s mutatorom 3 puta',function(m){return m.mutatorWins;},3,'🌶 Mutatori'],
+  /* 🐾 Petovi */
+  ['pet_evo1',3,'🐾 Pet evolucija','Evoluiraj peta (Lv5)',function(m){return m.petStageMax;},1,'🐾 Petovi'],
+  ['pet_leg1',5,'🐾 Legendarni pet','Dovedi peta do Legendary (Lv15)',function(m){return m.petStageMax;},2,'🐾 Petovi'],
+  ['pet_evo3',5,'🐾 Trener petova','Evoluiraj 3 različita peta',function(m){return m.petEvolved;},3,'🐾 Petovi'],
+  ['pet_leg3',6,'🐾 Legenda među petovima','3 legendarna peta',function(m){return m.petLegendary;},3,'🐾 Petovi'],
+  /* ⚔ Boss rematch / DNA */
+  ['rematch_elite1',4,'⭐ Elite rematch','Pobijedi Elite verziju bossa',function(m){return m.bossElite;},1,'👹 Boss rematch'],
+  ['rematch_elite5',5,'⭐ Elite lovac','Pobijedi 5 Elite bossova',function(m){return m.bossElite;},5,'👹 Boss rematch'],
+  ['rematch_corr1',6,'☠ Corrupted rematch','Pobijedi Corrupted verziju bossa',function(m){return m.bossCorrupted;},1,'👹 Boss rematch'],
+  ['dna5',4,'🧬 Boss DNA','Skupi DNA od 5 bossova',function(m){return m.bossDna;},5,'👹 Boss rematch'],
+  ['dna12',6,'🧬 Genetski inženjer','Skupi DNA od 12 bossova',function(m){return m.bossDna;},12,'👹 Boss rematch'],
+  /* ☀ Daily */
+  ['daily1',2,'☀ Prvi Daily','Odigraj prvi Daily run',function(m){return m.dailyDays;},1,'☀ Daily'],
+  ['daily7',4,'☀ Tjedan Dailyja','Odigraj Daily 7 različitih dana',function(m){return m.dailyDays;},7,'☀ Daily'],
+  ['daily_streak3',4,'🔥 Daily streak 3','Daily 3 dana zaredom',function(m){return m.dailyStreak;},3,'☀ Daily'],
+  ['daily_streak7',6,'🔥 Daily streak 7','Daily 7 dana zaredom',function(m){return m.dailyStreak;},7,'☀ Daily'],
+  ['daily_win1',5,'☀ Daily pobjeda','Završi Daily run pobjedom',function(m){return m.dailyWins;},1,'☀ Daily'],
+  /* 🏃 Surviving ekstra */
+  ['streak50',4,'🔥 Kill streak 50','Napravi kill streak od 50',function(m){return m.bestStreak;},50,'🏃 Surviving'],
+  ['streak150',6,'🔥 Kill streak 150','Napravi kill streak od 150',function(m){return m.bestStreak;},150,'🏃 Surviving'],
+  ['surv_runs25',3,'🏃 Stalni preživljavač','25 Surviving runova',function(m){return m.survRuns;},25,'🏃 Surviving'],
+  ['surv_events25',4,'🎉 Događaji','25 eventova u Survivingu',function(m){return m.survEvents;},25,'🏃 Surviving'],
+  ['surv_time1h',4,'⏱ Sat preživljavanja','Ukupno 1 sat u Survivingu',function(m){return m.survTotalTime;},3600,'🏃 Surviving'],
+  ['power10',4,'💪 PowerUpovi','Kupi 10 PowerUp rangova',function(m){return m.powerRanks;},10,'🏃 Surviving'],
+  ['surv_floor2',4,'⬇ Floor 2','Dosegni Floor 2 u Survivingu',function(m){return m.survFloor;},2,'🏃 Surviving']
+];
+ACH_DEF = ACH_DEF.concat(ACH_EXTRA);
+
 /* id-jevi koje drugi modovi vec sami biljeze */
 var ACH_ALIAS = { surv_kill1k: 'kills1k', surv_kill10k: 'kills10k', surv_wave50: 'wave50',
   surv_wave100: 'wave100', surv_lv20: 'lv20', surv_lv40: 'lv40', surv_win: 'win1', surv_coins: 'coins5k' };
@@ -159,7 +324,7 @@ function achievements(data) {
     var goal = d[5];
     var unlocked = cur >= goal || !!known[d[0]] || !!(ACH_ALIAS[d[0]] && known[ACH_ALIAS[d[0]]]);
     return { id: d[0], tier: d[1], name: d[2], desc: d[3], cur: Math.min(cur, goal),
-             goal: goal, unlocked: unlocked, medal: MEDAL(d[1]) };
+             goal: goal, unlocked: unlocked, medal: MEDAL(d[1]), cat: d[6] || '🏆 Općenito' };
   });
 }
 
@@ -285,9 +450,9 @@ function statsHtml(data) {
 function achHtml(data) {
   var ach = achievements(data);
   var got = ach.filter(function (a) { return a.unlocked; }).length;
-  var cards = ach.map(function (a) {
+  function card(a) {
     var pct = a.goal ? Math.min(100, Math.round(a.cur / a.goal * 100)) : 0;
-    var prog = a.goal >= 300 && /preživi/.test(a.desc) ? fmtTime(a.cur) + ' / ' + fmtTime(a.goal)
+    var prog = a.goal >= 300 && /preživi|sat u Survivingu/.test(a.desc) ? fmtTime(a.cur) + ' / ' + fmtTime(a.goal)
              : fmt(a.cur) + ' / ' + fmt(a.goal);
     return '<div class="smStAch' + (a.unlocked ? ' on' : ' locked') + '">' +
       '<img src="' + a.medal + '" alt="" loading="lazy" onerror="this.remove()">' +
@@ -296,9 +461,22 @@ function achHtml(data) {
       '<div class="smStBar" role="progressbar" aria-valuemin="0" aria-valuemax="' + a.goal +
       '" aria-valuenow="' + a.cur + '" aria-label="' + esc(a.name) + ' napredak"><i style="width:' + pct + '%"></i></div>' +
       '<div class="smStAchProg">' + (a.unlocked ? '✔ Osvojeno · ' : '') + prog + '</div></div></div>';
-  }).join('');
-  return '<p class="smStP smStCenter">🏆 <b>' + got + ' / ' + ach.length + '</b> osvojeno — medalja raste s težinom zadatka.</p>' +
-         '<div class="smStAchGrid">' + cards + '</div>';
+  }
+  var cats = [], byCat = {};
+  ach.forEach(function (a) {
+    if (!byCat[a.cat]) { byCat[a.cat] = []; cats.push(a.cat); }
+    byCat[a.cat].push(a);
+  });
+  var html = '<p class="smStP smStCenter">🏆 <b>' + got + ' / ' + ach.length + '</b> osvojeno — medalja raste s težinom zadatka.</p>';
+  cats.forEach(function (cat) {
+    var list = byCat[cat].slice().sort(function (x, y) {
+      return (y.unlocked - x.unlocked) || (x.tier - y.tier);
+    });
+    var cg = list.filter(function (a) { return a.unlocked; }).length;
+    html += '<h3 class="smStH3">' + esc(cat) + ' <span style="margin-left:auto;font-size:.8em;color:#e8cf8a">' +
+      cg + '/' + list.length + '</span></h3><div class="smStAchGrid">' + list.map(card).join('') + '</div>';
+  });
+  return html;
 }
 
 function helpHtml() {
@@ -604,7 +782,7 @@ return {
   __v: VERSION, version: VERSION,
   open: open, close: close, isOpen: isOpen, show: show,
   refresh: function () { if (isOpen()) show(curTab, true); },
-  record: record, bump: record, setBest: setBest,
+  record: record, bump: record, setBest: setBest, checkNew: checkNew,
   get: collect, achievements: achievements,
   exportBundle: exportBundle, importBundle: importBundle,
   injectButtons: injectButtons

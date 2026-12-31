@@ -1006,7 +1006,7 @@ window.SMORING_WS = {
    "projBobPx": 3
   },
   "cimerov_kljuc": {
-   "name": "Cimerov ključ",
+   "name": "Ivekov ključ",
    "desc": "Otvara vrata i zatvara rasprave.",
    "icon": "assets/weapons/cimerov_kljuc.png",
    "proj": "assets/weapons/cimerov_kljuc_proj.png",
@@ -1405,7 +1405,7 @@ window.SMORING_WS = {
    "name": "MAJSTOROV DUH",
    "ability": "Popravak",
    "abilityKind": "repair",
-   "desc": "Popravlja oklop, štitove i sve što je cimer slomio.",
+   "desc": "Popravlja oklop, štitove i sve što je netko slomio.",
    "cd": 14,
    "dmg": 8,
    "color": "#3a7ab8",
@@ -2178,10 +2178,10 @@ window.SMORING_WS = {
    }
   },
   "paralelni_cimer": {
-   "name": "PARALELNI CIMER",
+   "name": "PARALELNI IVEK",
    "ability": "Paralelni svijet",
    "abilityKind": "parallel",
-   "desc": "Drugi ti iz paralelnog stana pomaže u borbi.",
+   "desc": "Drugi ti iz paralelnog svijeta pomaže u borbi.",
    "cd": 17,
    "dmg": 22,
    "color": "#7a4ab8",
@@ -3537,7 +3537,7 @@ window.SMORING_WS = {
    }
   },
   "sjena_cimera": {
-   "name": "SJENA CIMERA",
+   "name": "SJENA IVEKA",
    "ability": "Lanac sjena",
    "abilityKind": "chain",
    "desc": "Sjena skače s neprijatelja na neprijatelja.",

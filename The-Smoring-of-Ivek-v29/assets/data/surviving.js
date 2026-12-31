@@ -154,7 +154,7 @@ var STATS_KEY='smoring-stats';
 var stats={runs:0,kills:0,wins:0,deaths:0,bestWave:1,bestTime:0,totalTime:0,events:0,evolutions:0,coins:0};
 try{ var st0=JSON.parse(localStorage.getItem(STATS_KEY)||'null');
   if(st0)for(var sk in stats)if(typeof st0[sk]==='number')stats[sk]=st0[sk]; }catch(e){}
-function saveStats(){ try{ localStorage.setItem(STATS_KEY,JSON.stringify(stats)); }catch(e){} }
+function saveStats(){ try{ var o={}; try{ o=JSON.parse(localStorage.getItem(STATS_KEY)||'{}')||{}; }catch(e2){} for(var k in stats)o[k]=stats[k]; localStorage.setItem(STATS_KEY,JSON.stringify(o)); }catch(e){} }
 function statsLine(){ return '📊 Ukupno: '+stats.runs+' runova · 💀 '+stats.kills+' killova · 👑 '+stats.wins
   +' pobjeda · 🌊 best wave '+stats.bestWave+'/100 · ⏱ best '+fmtTime(stats.bestTime)
   +' · ukupno igranja '+fmtTime(stats.totalTime); }
@@ -1016,7 +1016,7 @@ function resize(){
 function open(){ ensureRoot(); root.style.display='block'; openFlag=true; audioMenu=true; resize(); newRun(); renderBuild(); showIntro(); updateMusic(); SURVZVUK.pripremi(); }
 function close(){ openFlag=false; stopMusic(); if(root)root.style.display='none'; cancelAnimationFrame(raf); keys={}; joy.active=false; }
 function startLoop(){ lastT=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);
-  if(S&&!S.statsCounted&&!S.over){ S.statsCounted=true; stats.runs++; saveStats(); checkAchievements(); } }
+  if(S&&!S.statsCounted&&!S.over){ S.statsCounted=true; stats.runs++; saveStats(); if(S.mutator&&S.mutator!=='none'&&window.SMORING_STATS)SMORING_STATS.record('mutatorRuns'); checkAchievements(); } }
 
 /* mjesto: ostani na istoj visini kad se isti ekran samo osvjezi */
 function panel(html,mjesto){ var st=$('survPanel').firstChild, top=mjesto&&st?st.scrollTop:0; $('survPanel').innerHTML=html?'<div class="survPanel">'+html+'</div>':''; if(top)$('survPanel').firstChild.scrollTop=top; if(root)root.classList.toggle('panelOpen',!!html); }
@@ -1641,7 +1641,7 @@ function killEnemy(e){
     if(S.time-S.vampWindow>=1){ S.vampWindow=S.time; S.vampHealed=0; }
     var vh=Math.min(0.35*stat('vampir'),Math.max(0,3-S.vampHealed));
     S.vampHealed+=vh; S.p.hp=Math.min(S.p.maxhp,S.p.hp+vh); }
-  if(S.streak>S.bestStreak)S.bestStreak=S.streak;
+  if(S.streak>S.bestStreak){ S.bestStreak=S.streak; if(window.SMORING_STATS)SMORING_STATS.setBest('bestStreak',S.bestStreak); }
   burst(e.x,e.y,e.elite||e.boss?'#ffd23e':'#c9a0ff',e.boss?60:(e.elite?26:10));
   poof(e.x,e.y,e.elite||e.boss); crumbs(e.x,e.y,e.boss?22:(e.elite?12:5));
   sfx('kill');
@@ -1670,7 +1670,7 @@ function killEnemy(e){
     S.corpses.push({spr:e.spr,boss:!!e.boss,x:e.x,y:e.y,r:e.r,flip:S.p.x<e.x,red:faza3(e)?1:0,t:0}); }
   if(e===S.boss){ S.boss=null;
     if(e.final&&!S.floorWon){ S.floorWon=true; S.won=true; best.wins++;
-      if(!S.statsWinCounted){ S.statsWinCounted=true; stats.wins++; saveStats(); }
+      if(!S.statsWinCounted){ S.statsWinCounted=true; stats.wins++; saveStats(); if(S.mutator&&S.mutator!=='none'&&window.SMORING_STATS)SMORING_STATS.record('mutatorWins'); }
       best.floorWins[S.floor]=(best.floorWins[S.floor]||0)+1;
       saveBest(); bankCoins(); S.winT=1.8; toast('🏆 '+e.name.split(' — ')[0]+' JE PAO!'); }
     else { toast('🏆 '+e.name+' PAO! Otvori škrinju!'); }

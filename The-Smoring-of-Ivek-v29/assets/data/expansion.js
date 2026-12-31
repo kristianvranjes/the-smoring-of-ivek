@@ -1297,7 +1297,7 @@ function descentTick(dt){
             var dmg=(run.dmg||12)*(rel>=60?4:3)*(rel>=20?1.05:1)*(selStandDef()?1.35:1);
             e.hp-=dmg;e.flash=0.2;if(e.hp<=0)e.dead=true;});
           if(window.SmorStandArrow)SmorStandArrow.roll(0.005,'Descent combo');
-          relAdd(meta.lineup[0],meta.lineup[1],3,'combo');
+          relAdd(meta.lineup[0],meta.lineup[1],3,'combo'); try{if(window.SMORING_STATS)SMORING_STATS.record('combos');}catch(e){}
           awardXp(meta.lineup[0],5,'combo:'+Date.now());
         };
       }
