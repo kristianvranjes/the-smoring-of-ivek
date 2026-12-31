@@ -69,6 +69,19 @@ function atkFxAt(id,style,big){
   u.appendChild(d);
   setTimeout(function(){ d.remove(); },calm?360:540);
 }
+/* VFX MEGAPACK stripovi (art_vfx_megapack.py): isti 8-okvirni format */
+function megaFxAt(id,name,big){
+  if(!root||!id)return;
+  var u=$('#u-'+id); if(!u)return;
+  var live=root.querySelectorAll('.od-atkfx');
+  if(live.length>=6)live[0].remove();
+  var d=document.createElement('span');
+  d.className='od-atkfx'+(big?' big':'')+(calm?' calm':'');
+  d.setAttribute('aria-hidden','true');
+  d.style.backgroundImage='url(assets/anim-surviving/'+name+'.png)';
+  u.appendChild(d);
+  setTimeout(function(){ d.remove(); },calm?360:540);
+}
 function burstAt(el,n,cls){ if(!el||calm||opts().lessShake)return; for(var i=0;i<(n||10);i++){ var d=document.createElement('i'); d.className='burst '+(cls||'');
   d.style.setProperty('--dx',Math.round((Math.random()-.5)*150)+'px'); d.style.setProperty('--dy',Math.round(-30-Math.random()*90)+'px');
   d.style.animationDelay=(Math.random()*.12)+'s'; el.appendChild(d); (function(x){ setTimeout(function(){ x.remove(); },950); })(d); } }
@@ -306,9 +319,9 @@ function pose(id,c,ms){ var u=$('#u-'+id); if(!u)return; var cs=c.split(' '); cs
 function meet(a,b,on){ if(calm)return; var sc=$('.scene').getBoundingClientRect(); [[a,b?.42:.5],[b,.6]].forEach(function(p){ var u=p[0]&&$('#u-'+p[0]); if(!u)return; if(!on){ u.style.transform=''; u.classList.remove('front'); return; } var r=u.getBoundingClientRect(),x=sc.width*p[1]-(r.left-sc.left+r.width/2); u.classList.add('front'); u.style.transform='translate(-50%,-100%) translateX('+x+'px)'; }); }
 function side(sk,p,fl,cls){ return '<div class="cs '+cls+'"><small>'+sk.n+'</small><b>'+p+'</b><span>'+fl.map(function(h,i){ return '<i class="coinflip" style="animation-delay:'+(i*90)+'ms">'+ic(h?'glava':'pismo','coin',false)+'</i>'; }).join('')+'</span></div>'; }
 function play(ev){ var i=0; return new Promise(function(done){ (function nx(){ if(!B||!shown)return done(); if(i>=ev.length)return done(); var e=ev[i++],p=wait(0); var up=function(){ snap(e.snap); res(e.res); };
-  if(e.e==='clash'){ var c=$('#od-clash'),heroA=true; meet(e.a,e.b,true); $('.scene').classList.add('combo'); p=wait(260); e.rounds.slice(-5).forEach(function(r){ p=p.then(function(){ c.innerHTML=side(e.ska,r.pa,r.fa,r.pa>r.pb?'w':r.pa<r.pb?'l':'')+'<i>:</i>'+side(e.skb,r.pb,r.fb,r.pb>r.pa?'w':r.pb<r.pa?'l':''); pose(e.a,'atk',200); pose(e.b,'atk',200); sfx('swing'); return wait(430); }); }); p=p.then(function(){ $('.scene').classList.remove('combo'); say(e.win?'Sudar dobiven':'Sudar izgubljen'); if(e.win){burstAt($('#u-'+e.a),10,'gold'); atkFxAt(e.b,atkStyleFor(e.a,e.ska),true);} if(e.win)banner('Sudar dobiven','clash'); up(); return wait(260); }).then(function(){ c.innerHTML=''; }); }
-  else if(e.e==='hit'){ if(e.i===0&&!($('#u-'+e.a)||{classList:{contains:function(){}}}).classList.contains('front'))meet(e.a,e.b,true); p=wait(e.i===0?220:60).then(function(){ pose(e.a,'atk',220); pose(e.b,'ouch hitflash',260); if(e.of>1||e.i>0){ pose(e.a,'combo-hit',260); } burstAt($('#u-'+e.b),e.d>=18?12:6,e.weak>1?'gold':'red'); atkFxAt(e.b,atkStyleFor(e.a,e.sk),e.d>=18); up(); floatN(e.b,e.d||(e.sh?'štit':'0'),(e.weak>1?'weak':e.head?'head':'')+(e.d>=30?' big':'')); if(e.d>=18)shakeScene(e.d>=34); sfx('hit'); return wait(250); }).then(function(){ if(e.i===e.of-1||(ev[i]&&ev[i].e!=='hit'))return wait(80); }); }
-  else if(e.e==='splash'||e.e==='bleed'||e.e==='burn'){ p=wait(40).then(function(){ pose(e.b||e.a,'ouch',200); atkFxAt(e.b||e.a,e.e==='burn'?'vatreni':e.e==='bleed'?'divlji':'teski',false); up(); floatN(e.b||e.a,e.d||'štit',e.e); return wait(e.e==='splash'?90:240); }); }
+  if(e.e==='clash'){ var c=$('#od-clash'),heroA=true; meet(e.a,e.b,true); $('.scene').classList.add('combo'); p=wait(260); e.rounds.slice(-5).forEach(function(r){ p=p.then(function(){ c.innerHTML=side(e.ska,r.pa,r.fa,r.pa>r.pb?'w':r.pa<r.pb?'l':'')+'<i>:</i>'+side(e.skb,r.pb,r.fb,r.pb>r.pa?'w':r.pb<r.pa?'l':''); pose(e.a,'atk',200); pose(e.b,'atk',200); sfx('swing'); return wait(430); }); }); p=p.then(function(){ $('.scene').classList.remove('combo'); say(e.win?'Sudar dobiven':'Sudar izgubljen'); if(e.win){burstAt($('#u-'+e.a),10,'gold'); atkFxAt(e.b,atkStyleFor(e.a,e.ska),true); megaFxAt(e.b,'mega_hit_bljesak',true);} if(e.win)banner('Sudar dobiven','clash'); up(); return wait(260); }).then(function(){ c.innerHTML=''; }); }
+  else if(e.e==='hit'){ if(e.i===0&&!($('#u-'+e.a)||{classList:{contains:function(){}}}).classList.contains('front'))meet(e.a,e.b,true); p=wait(e.i===0?220:60).then(function(){ pose(e.a,'atk',220); pose(e.b,'ouch hitflash',260); if(e.of>1||e.i>0){ pose(e.a,'combo-hit',260); } burstAt($('#u-'+e.b),e.d>=18?12:6,e.weak>1?'gold':'red'); atkFxAt(e.b,atkStyleFor(e.a,e.sk),e.d>=18); if(e.d>=30)megaFxAt(e.b,'mega_impact_zvijezda',true); up(); floatN(e.b,e.d||(e.sh?'štit':'0'),(e.weak>1?'weak':e.head?'head':'')+(e.d>=30?' big':'')); if(e.d>=18)shakeScene(e.d>=34); sfx('hit'); return wait(250); }).then(function(){ if(e.i===e.of-1||(ev[i]&&ev[i].e!=='hit'))return wait(80); }); }
+  else if(e.e==='splash'||e.e==='bleed'||e.e==='burn'){ p=wait(40).then(function(){ pose(e.b||e.a,'ouch',200); megaFxAt(e.b||e.a,e.e==='burn'?'mega_status_vatra':e.e==='bleed'?'mega_hit_rez':'mega_impact_prasina',false); up(); floatN(e.b||e.a,e.d||'štit',e.e); return wait(e.e==='splash'?90:240); }); }
   else if(e.e==='gard'){ up(); floatN(e.a,'štit +'+e.n,'good'); p=wait(170); }
   else if(e.e==='die'){ up(); sfx('kill'); var du=B.unit(e.a||e.b),del=$('#u-'+(e.a||e.b)); if(del){ del.classList.add('dying'); burstAt(del,du&&du.def&&du.def.boss?26:12,du&&du.side==='h'?'red':'gold'); } if(du&&du.def&&du.def.boss){ banner('BOSS JE PAO','win'); shakeScene(true); if(del)del.classList.add('boss-die'); } else if(du&&du.side==='h')banner(du.n+' je pao','lose'); p=wait(du&&du.def&&du.def.boss?900:420); }
   else if(e.e==='stagger'){ up(); floatN(e.a,'Ošamućen!','weak'); pose(e.a,'hitflash stag-pop',420); burstAt($('#u-'+e.a),8,'gold'); shakeScene(false); sfx('slam'); p=wait(420); }

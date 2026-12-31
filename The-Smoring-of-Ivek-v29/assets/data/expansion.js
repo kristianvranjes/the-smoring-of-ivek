@@ -253,10 +253,9 @@ function weekly(){
 }
 
 /* ---------- 11. CHARACTER MAKER (rebuild na TRENUTNIM likovima) ----------
-   Slojevi: assets/maker/*.png, generator alati-za-crtanje/art_maker_current.py,
-   izrezani iz trenutnih assets/odred/h_*.png (== surviving h_*, 44x48
-   template). Isti obrub/paleta/proporcije kao Ivek/Gazda/Baba. Bez starih
-   v31 spriteova i bez vektora. Kategorije/brojevi po Matijinoj referenci:
+   Slojevi: assets/maker/*.png, generator alati-za-crtanje/art_maker_front.py: FRONT-facing chibi
+   slojevi (44x48) proporcija p_* portreta i Matijine reference; h_*
+   template je bocni profil pa se ne koristi. Isti obrub/paleta. Kategorije/brojevi po Matijinoj referenci:
    koža 7, boja kose 12, frizure 12, brada/brkovi 8, oči/izrazi 7,
    torzo 11 (+boja), hlače 8 (+boja), obuća 7, kape 12, dodaci 12,
    stil napada 10 (utječe na oružje/statove/trag u igri). */
@@ -381,7 +380,7 @@ function loadMakerImgs(cb){
   });
   ['ivek','gazda','baba'].forEach(function(id){
     if(refImgs[id])return;
-    var im=new Image(); im.src='assets/odred/h_'+id+'.png'; refImgs[id]=im;
+    var im=new Image(); im.src='assets/surviving/p_'+id+'.png'; refImgs[id]=im;
   });
   if(!pending)makerLoaded(cb);
 }
@@ -448,8 +447,8 @@ function lookFrameCanvas(look,frame){
   x.rotate(spec[4]*Math.PI/180);
   if(spec[8]){ try{ x.filter='grayscale('+spec[8]+')'; }catch(e){} }
   var dx=spec[0],dy=spec[1],sx=spec[2],sy=spec[3],top=spec[5];
-  x.drawImage(comp,0,22,44,26,dx-22*sx,dy-26*sy,44*sx,26*sy);
-  x.drawImage(comp,0,0,44,22,dx+top-22*sx,dy-48*sy,44*sx,22*sy);
+  x.drawImage(comp,0,30,44,18,dx-22*sx,dy-18*sy,44*sx,18*sy);
+  x.drawImage(comp,0,0,44,30,dx+top-22*sx,dy-48*sy,44*sx,30*sy);
   try{ x.filter='none'; }catch(e){}
   if(spec[6]&&spec[7]){
     x.globalCompositeOperation='source-atop';
@@ -624,7 +623,7 @@ var css='.expOv{position:fixed;inset:0;z-index:9998;background:rgba(8,4,10,.88);
 +'.mkSw{width:34px;height:34px;border-radius:8px;border:2px solid rgba(212,175,55,.45);cursor:pointer;padding:0}'
 +'.mkSw.on{border-color:#ffe97a;box-shadow:0 0 0 2px #6b1f3a,0 0 10px rgba(255,233,122,.7)}'
 +'.mkOpt{background:#2a1420;border:2px solid rgba(212,175,55,.4);border-radius:9px;cursor:pointer;padding:3px;min-width:44px;min-height:44px;color:#f0ddbb;font:700 11px system-ui}'
-+'.mkOpt img{display:block;margin:0 auto;image-rendering:pixelated;max-height:52px}'
++'.mkOpt img{display:block;margin:0 auto;image-rendering:pixelated;max-height:56px;max-width:68px;width:auto;height:auto}'
 +'.mkOpt.on{border-color:#ffe97a;background:#4a2a10;box-shadow:0 0 10px rgba(255,233,122,.55)}'
 +'.mkAttack{margin-top:10px}'
 +'.mkAtkRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}'
@@ -744,9 +743,10 @@ function makerApply(s){var o=JSON.parse(s);maker.look=migrateLook(o.look);
   maker.name=o.name;maker.archetype=o.archetype;maker.attack=o.attack;}
 function makerPush(){maker.undo.push(makerState());
   if(maker.undo.length>40)maker.undo.shift();maker.redo=[];}
-var THUMB_CROP={hairStyle:[4,0,36,34],beard:[10,12,30,24],eyes:[14,10,28,26],
-  shirt:[10,29,24,15],pants:[10,37,24,11],shoes:[10,37,24,11],
-  hat:[2,0,40,30],accessory:[0,0,44,48]};
+/* thumbnail = cijeli relevantni dio, bez rezanja glave/dijela */
+var THUMB_CROP={hairStyle:[5,0,34,32],beard:[7,15,30,22],eyes:[8,11,28,20],
+  shirt:[8,29,28,13],pants:[10,39,24,9],shoes:[10,40,24,8],
+  hat:[4,0,36,17],accessory:[0,0,44,48]};
 function thumbFor(key,i){
   var ck=key+':'+i+':'+lookKey(maker.look);
   if(thumbCache[ck])return thumbCache[ck];
@@ -970,8 +970,19 @@ function startMakerAnim(){
     var g=x.createRadialGradient(110,110,20,110,120,150);
     g.addColorStop(0,'#3a1626');g.addColorStop(1,'#150a12');
     x.fillStyle=g;x.fillRect(0,0,220,252);
-    x.strokeStyle='rgba(212,175,55,.5)';x.lineWidth=3;
-    x.beginPath();x.arc(110,118,86,Math.PI,0);x.stroke();
+    x.strokeStyle='rgba(212,175,55,.65)';x.lineWidth=5;
+    x.beginPath();x.arc(110,122,88,Math.PI,0);x.stroke();
+    x.fillStyle='#2c1a26';
+    x.fillRect(17,118,12,92);x.fillRect(191,118,12,92);
+    x.strokeStyle='rgba(212,175,55,.5)';x.lineWidth=2;
+    x.strokeRect(17,118,12,92);x.strokeRect(191,118,12,92);
+    x.fillStyle='#7c1f2e';
+    x.beginPath();x.moveTo(20,44);x.lineTo(38,44);x.lineTo(38,84);
+    x.lineTo(29,76);x.lineTo(20,84);x.closePath();x.fill();
+    x.beginPath();x.moveTo(182,44);x.lineTo(200,44);x.lineTo(200,84);
+    x.lineTo(191,76);x.lineTo(182,84);x.closePath();x.fill();
+    x.fillStyle='#ffe97a';x.font='900 13px system-ui';x.textAlign='center';
+    x.fillText('✚',29,64);x.fillText('✚',191,64);
     x.fillStyle='rgba(212,175,55,.22)';
     x.beginPath();x.ellipse(110,208,64,13,0,0,7);x.fill();
     x.strokeStyle='#d4af37';x.lineWidth=2;

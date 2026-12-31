@@ -767,7 +767,7 @@ function nextFloor(){
   saveBest(); saveMeta();
   S.buildLog.push('FLOOR '+S.floor+': '+curMap().name);
   renderBuild();
-  banner('⬇ FLOOR '+S.floor+' — '+curMap().name+'! Finalni boss na WAVE 100!');
+  banner('⬇ FLOOR '+S.floor+' — '+curMap().name+'! Finalni boss na WAVE 100!'); spawnVfx('mega_transition_vrtlog',S.p.x,S.p.y-40,520); spawnVfx('mega_spawn_prsten',S.p.x,S.p.y+4,380);
   resumeRun();
 }
 function stat(k){ return (S.passives[k]||0)+(S.stageBonus[k]||0); }
@@ -1200,9 +1200,9 @@ function spawnEnemy(type,elite,bossDef){ if(elite&&!bossDef){ sfx('crit'); }
     e.dmg=bossDef.dmg*(1+(S.floor-1)*0.25+Math.max(0,S.floorTime-600)/1800)*curDiff().dmg;
     e.spd=bossDef.spd; e.r=bossDef.r; e.xp=bossDef.xp;
     e.shootT=2.4; e.chargeT=4;
-    S.boss=e; e.spawnT=0; sfx('najava'); spawnVfx('boss_phase',e.x,e.y-40,520); spawnVfx('gothic_ring',e.x,e.y-20,460); toast('⚠ '+bossDef.name+' ⚠'); juiceShake(9); S.bossIntroT=REDUCED?0:1.6; flashFx('#ff2038',0.20); hitStop(0.06);
+    S.boss=e; e.spawnT=0; sfx('najava'); spawnVfx('boss_phase',e.x,e.y-40,520); spawnVfx('mega_boss_najava',e.x,e.y-40,460); spawnVfx('mega_boss_krug',e.x,e.y+6,520); spawnVfx('mega_boss_macevi',e.x,e.y-46,380); toast('⚠ '+bossDef.name+' ⚠'); juiceShake(9); S.bossIntroT=REDUCED?0:1.6; flashFx('#ff2038',0.20); hitStop(0.06);
   }
-  if(elite&&!bossDef){ e.affix=pick(ELITE_AFFIXES);
+  if(elite&&!bossDef){ spawnVfx('mega_spawn_ljubicasti',e.x,e.y+4,300); e.affix=pick(ELITE_AFFIXES);
     if(e.affix.id==='brzi')e.spd*=1.28;
     if(e.affix.id==='oklopni')e.shield=e.maxhp*0.45;
     if(e.affix.id==='bijesni')e.dmg*=1.35;
@@ -1281,18 +1281,18 @@ function runEvent(){
     banner('🌧 KIŠA GEMOVA! Skupljaj hranu s neba!');
     for(var i=0;i<24;i++){ var a=rnd(0,6.28), d=rnd(160,540);
       dropGem(clamp(S.p.x+Math.cos(a)*d,60,AW()-60),clamp(S.p.y+Math.sin(a)*d,60,AH()-60),irnd(2,5)); }
-    burst(S.p.x,S.p.y-40,'#9be7ff',40); sfx('arkana');
+    burst(S.p.x,S.p.y-40,'#9be7ff',40); sfx('arkana'); spawnVfx('mega_env_kisa',S.p.x,S.p.y-60,520); spawnVfx('mega_pickup_dragulj',S.p.x,S.p.y-70,240);
   } else if(kind==='gozba'){
     banner('🍽 KAFANSKA GOZBA! Hrana oko tebe — jedi!');
     for(var j=0;j<5;j++){ var a2=j/5*6.28+rnd(-0.3,0.3);
       pushDrop({x:clamp(S.p.x+Math.cos(a2)*rnd(120,240),60,AW()-60),
         y:clamp(S.p.y+Math.sin(a2)*rnd(120,240),60,AH()-60),kind:'food',v:18,spr:foodSpr()}); }
     pushDrop({x:S.p.x+rnd(-90,90),y:S.p.y+rnd(-90,90),kind:'coinbag',v:irnd(10,18)});
-    burst(S.p.x,S.p.y-24,'#7ee787',36); sfx('hrana');
+    burst(S.p.x,S.p.y-24,'#7ee787',36); sfx('hrana'); spawnVfx('mega_env_latice',S.p.x,S.p.y-50,460); spawnVfx('mega_loot_eksplozija',S.p.x,S.p.y-20,360);
   } else {
     S.eclipseT=20;
     banner('🌑 POMRČINA 20s: +25% damage, +50% novcica — ali horde su brze!');
-    sfx('najava'); flashFx('#2a1040',0.30);
+    sfx('najava'); flashFx('#2a1040',0.30); spawnVfx('mega_dark_vrtlog',S.p.x,S.p.y-50,520); spawnVfx('mega_env_magla',S.p.x,S.p.y+10,560);
   }
 }
 /* ---------- borba ---------- */
@@ -1365,12 +1365,148 @@ var VFX={
   atk_ledeni:[8,18,'assets/anim-surviving/atk_ledeni.png'],
   atk_otrovni:[8,18,'assets/anim-surviving/atk_otrovni.png'],
   atk_sveti:[8,18,'assets/anim-surviving/atk_sveti.png'],
-  atk_divlji:[8,18,'assets/anim-surviving/atk_divlji.png']};
+  atk_divlji:[8,18,'assets/anim-surviving/atk_divlji.png'],
+  /* VFX MEGAPACK (art_vfx_megapack.py): najava->rast->VRH->raspad */
+  mega_slash_srebrni:[8,18,'assets/anim-surviving/mega_slash_srebrni.png'],
+  mega_slash_krvavi:[8,18,'assets/anim-surviving/mega_slash_krvavi.png'],
+  mega_slash_dvostruki:[8,18,'assets/anim-surviving/mega_slash_dvostruki.png'],
+  mega_slash_kandze:[8,18,'assets/anim-surviving/mega_slash_kandze.png'],
+  mega_strike_zlatni:[8,18,'assets/anim-surviving/mega_strike_zlatni.png'],
+  mega_strike_kameni:[8,18,'assets/anim-surviving/mega_strike_kameni.png'],
+  mega_strike_crveni:[8,18,'assets/anim-surviving/mega_strike_crveni.png'],
+  mega_projectile_zlatni:[8,18,'assets/anim-surviving/mega_projectile_zlatni.png'],
+  mega_projectile_crveni:[8,18,'assets/anim-surviving/mega_projectile_crveni.png'],
+  mega_projectile_ljubicasti:[8,18,'assets/anim-surviving/mega_projectile_ljubicasti.png'],
+  mega_magic_pentagram:[8,18,'assets/anim-surviving/mega_magic_pentagram.png'],
+  mega_magic_vrtlog:[8,18,'assets/anim-surviving/mega_magic_vrtlog.png'],
+  mega_magic_stup:[8,18,'assets/anim-surviving/mega_magic_stup.png'],
+  mega_fire_val:[8,18,'assets/anim-surviving/mega_fire_val.png'],
+  mega_fire_kugla:[8,18,'assets/anim-surviving/mega_fire_kugla.png'],
+  mega_fire_prsten:[8,18,'assets/anim-surviving/mega_fire_prsten.png'],
+  mega_ice_kristali:[8,18,'assets/anim-surviving/mega_ice_kristali.png'],
+  mega_ice_pahulja:[8,18,'assets/anim-surviving/mega_ice_pahulja.png'],
+  mega_ice_prsten:[8,18,'assets/anim-surviving/mega_ice_prsten.png'],
+  mega_poison_oblak:[8,18,'assets/anim-surviving/mega_poison_oblak.png'],
+  mega_poison_lubanja:[8,18,'assets/anim-surviving/mega_poison_lubanja.png'],
+  mega_holy_kriz:[8,18,'assets/anim-surviving/mega_holy_kriz.png'],
+  mega_holy_krila:[8,18,'assets/anim-surviving/mega_holy_krila.png'],
+  mega_holy_prsten:[8,18,'assets/anim-surviving/mega_holy_prsten.png'],
+  mega_dark_vrtlog:[8,18,'assets/anim-surviving/mega_dark_vrtlog.png'],
+  mega_dark_kosa:[8,18,'assets/anim-surviving/mega_dark_kosa.png'],
+  mega_dark_stup:[8,18,'assets/anim-surviving/mega_dark_stup.png'],
+  mega_ultimate_vrtlog:[8,18,'assets/anim-surviving/mega_ultimate_vrtlog.png'],
+  mega_ultimate_stup:[8,18,'assets/anim-surviving/mega_ultimate_stup.png'],
+  mega_ultimate_kruna:[8,18,'assets/anim-surviving/mega_ultimate_kruna.png'],
+  mega_ultimate_oci:[8,18,'assets/anim-surviving/mega_ultimate_oci.png'],
+  mega_impact_zvijezda:[8,18,'assets/anim-surviving/mega_impact_zvijezda.png'],
+  mega_impact_prasina:[8,18,'assets/anim-surviving/mega_impact_prasina.png'],
+  mega_hit_bljesak:[8,18,'assets/anim-surviving/mega_hit_bljesak.png'],
+  mega_hit_rez:[8,18,'assets/anim-surviving/mega_hit_rez.png'],
+  mega_death_duh:[8,18,'assets/anim-surviving/mega_death_duh.png'],
+  mega_death_grob:[8,18,'assets/anim-surviving/mega_death_grob.png'],
+  mega_death_prasina:[8,18,'assets/anim-surviving/mega_death_prasina.png'],
+  mega_status_otrov:[8,18,'assets/anim-surviving/mega_status_otrov.png'],
+  mega_status_vatra:[8,18,'assets/anim-surviving/mega_status_vatra.png'],
+  mega_status_led:[8,18,'assets/anim-surviving/mega_status_led.png'],
+  mega_status_munja:[8,18,'assets/anim-surviving/mega_status_munja.png'],
+  mega_status_stit:[8,18,'assets/anim-surviving/mega_status_stit.png'],
+  mega_status_buff:[8,18,'assets/anim-surviving/mega_status_buff.png'],
+  mega_status_debuff:[8,18,'assets/anim-surviving/mega_status_debuff.png'],
+  mega_status_san:[8,18,'assets/anim-surviving/mega_status_san.png'],
+  mega_status_kletva:[8,18,'assets/anim-surviving/mega_status_kletva.png'],
+  mega_aura_plava:[8,18,'assets/anim-surviving/mega_aura_plava.png'],
+  mega_aura_ljubicasta:[8,18,'assets/anim-surviving/mega_aura_ljubicasta.png'],
+  mega_aura_zlatna:[8,18,'assets/anim-surviving/mega_aura_zlatna.png'],
+  mega_aura_crvena:[8,18,'assets/anim-surviving/mega_aura_crvena.png'],
+  mega_trail_crveni:[8,18,'assets/anim-surviving/mega_trail_crveni.png'],
+  mega_trail_plavi:[8,18,'assets/anim-surviving/mega_trail_plavi.png'],
+  mega_trail_ljubicasti:[8,18,'assets/anim-surviving/mega_trail_ljubicasti.png'],
+  mega_trail_zeleni:[8,18,'assets/anim-surviving/mega_trail_zeleni.png'],
+  mega_trail_zlatni:[8,18,'assets/anim-surviving/mega_trail_zlatni.png'],
+  mega_env_kisa:[8,18,'assets/anim-surviving/mega_env_kisa.png'],
+  mega_env_snijeg:[8,18,'assets/anim-surviving/mega_env_snijeg.png'],
+  mega_env_latice:[8,18,'assets/anim-surviving/mega_env_latice.png'],
+  mega_env_lisce:[8,18,'assets/anim-surviving/mega_env_lisce.png'],
+  mega_env_vjetar:[8,18,'assets/anim-surviving/mega_env_vjetar.png'],
+  mega_env_magla:[8,18,'assets/anim-surviving/mega_env_magla.png'],
+  mega_weather_oluja:[8,18,'assets/anim-surviving/mega_weather_oluja.png'],
+  mega_weather_sunce:[8,18,'assets/anim-surviving/mega_weather_sunce.png'],
+  mega_ground_pukotina:[8,18,'assets/anim-surviving/mega_ground_pukotina.png'],
+  mega_ground_lava:[8,18,'assets/anim-surviving/mega_ground_lava.png'],
+  mega_ground_led:[8,18,'assets/anim-surviving/mega_ground_led.png'],
+  mega_ground_kamenje:[8,18,'assets/anim-surviving/mega_ground_kamenje.png'],
+  mega_interakcija_usklicnik:[8,18,'assets/anim-surviving/mega_interakcija_usklicnik.png'],
+  mega_interakcija_upitnik:[8,18,'assets/anim-surviving/mega_interakcija_upitnik.png'],
+  mega_interakcija_skrinja:[8,18,'assets/anim-surviving/mega_interakcija_skrinja.png'],
+  mega_pickup_novcic:[8,18,'assets/anim-surviving/mega_pickup_novcic.png'],
+  mega_pickup_dragulj:[8,18,'assets/anim-surviving/mega_pickup_dragulj.png'],
+  mega_pickup_napitak:[8,18,'assets/anim-surviving/mega_pickup_napitak.png'],
+  mega_pickup_kljuc:[8,18,'assets/anim-surviving/mega_pickup_kljuc.png'],
+  mega_ui_levelup:[8,18,'assets/anim-surviving/mega_ui_levelup.png'],
+  mega_ui_kvacica:[8,18,'assets/anim-surviving/mega_ui_kvacica.png'],
+  mega_ui_krizic:[8,18,'assets/anim-surviving/mega_ui_krizic.png'],
+  mega_ui_strelica:[8,18,'assets/anim-surviving/mega_ui_strelica.png'],
+  mega_ui_bljesak:[8,18,'assets/anim-surviving/mega_ui_bljesak.png'],
+  mega_portal_plavi:[8,18,'assets/anim-surviving/mega_portal_plavi.png'],
+  mega_portal_ljubicasti:[8,18,'assets/anim-surviving/mega_portal_ljubicasti.png'],
+  mega_portal_crveni:[8,18,'assets/anim-surviving/mega_portal_crveni.png'],
+  mega_portal_luk:[8,18,'assets/anim-surviving/mega_portal_luk.png'],
+  mega_summon_krug:[8,18,'assets/anim-surviving/mega_summon_krug.png'],
+  mega_summon_duh:[8,18,'assets/anim-surviving/mega_summon_duh.png'],
+  mega_summon_krila:[8,18,'assets/anim-surviving/mega_summon_krila.png'],
+  mega_summon_stup:[8,18,'assets/anim-surviving/mega_summon_stup.png'],
+  mega_character_teleport:[8,18,'assets/anim-surviving/mega_character_teleport.png'],
+  mega_character_heal:[8,18,'assets/anim-surviving/mega_character_heal.png'],
+  mega_character_stit:[8,18,'assets/anim-surviving/mega_character_stit.png'],
+  mega_boss_najava:[8,18,'assets/anim-surviving/mega_boss_najava.png'],
+  mega_boss_krug:[8,18,'assets/anim-surviving/mega_boss_krug.png'],
+  mega_boss_kristali:[8,18,'assets/anim-surviving/mega_boss_kristali.png'],
+  mega_boss_oci:[8,18,'assets/anim-surviving/mega_boss_oci.png'],
+  mega_transition_magla:[8,18,'assets/anim-surviving/mega_transition_magla.png'],
+  mega_transition_bljesak:[8,18,'assets/anim-surviving/mega_transition_bljesak.png'],
+  mega_transition_vrtlog:[8,18,'assets/anim-surviving/mega_transition_vrtlog.png'],
+  mega_special_kruna:[8,18,'assets/anim-surviving/mega_special_kruna.png'],
+  mega_special_lovor:[8,18,'assets/anim-surviving/mega_special_lovor.png'],
+  mega_special_zastava:[8,18,'assets/anim-surviving/mega_special_zastava.png'],
+  mega_special_grb:[8,18,'assets/anim-surviving/mega_special_grb.png'],
+  mega_slash_kombo:[8,18,'assets/anim-surviving/mega_slash_kombo.png'],
+  mega_projectile_vatrena:[8,18,'assets/anim-surviving/mega_projectile_vatrena.png'],
+  mega_projectile_ledena:[8,18,'assets/anim-surviving/mega_projectile_ledena.png'],
+  mega_projectile_otrovna:[8,18,'assets/anim-surviving/mega_projectile_otrovna.png'],
+  mega_holy_zraka:[8,18,'assets/anim-surviving/mega_holy_zraka.png'],
+  mega_magic_val:[8,18,'assets/anim-surviving/mega_magic_val.png'],
+  mega_magic_telekineza:[8,18,'assets/anim-surviving/mega_magic_telekineza.png'],
+  mega_summon_vuk:[8,18,'assets/anim-surviving/mega_summon_vuk.png'],
+  mega_summon_golem:[8,18,'assets/anim-surviving/mega_summon_golem.png'],
+  mega_boss_macevi:[8,18,'assets/anim-surviving/mega_boss_macevi.png'],
+  mega_special_bacva:[8,18,'assets/anim-surviving/mega_special_bacva.png'],
+  mega_special_fenjer:[8,18,'assets/anim-surviving/mega_special_fenjer.png'],
+  mega_particle_glitter:[8,18,'assets/anim-surviving/mega_particle_glitter.png'],
+  mega_particle_iskre:[8,18,'assets/anim-surviving/mega_particle_iskre.png'],
+  mega_smoke_dim:[8,18,'assets/anim-surviving/mega_smoke_dim.png'],
+  mega_smoke_ljubicasti:[8,18,'assets/anim-surviving/mega_smoke_ljubicasti.png'],
+  mega_water_prskanje:[8,18,'assets/anim-surviving/mega_water_prskanje.png'],
+  mega_water_val:[8,18,'assets/anim-surviving/mega_water_val.png'],
+  mega_explosion_velika:[8,18,'assets/anim-surviving/mega_explosion_velika.png'],
+  mega_debris_komadi:[8,18,'assets/anim-surviving/mega_debris_komadi.png'],
+  mega_weather_kisa_oblak:[8,18,'assets/anim-surviving/mega_weather_kisa_oblak.png'],
+  mega_weather_snijeg_oblak:[8,18,'assets/anim-surviving/mega_weather_snijeg_oblak.png'],
+  mega_screen_bljesak:[8,18,'assets/anim-surviving/mega_screen_bljesak.png'],
+  mega_interakcija_govor:[8,18,'assets/anim-surviving/mega_interakcija_govor.png'],
+  mega_ui_obavijest:[8,18,'assets/anim-surviving/mega_ui_obavijest.png'],
+  mega_ui_bedz:[8,18,'assets/anim-surviving/mega_ui_bedz.png'],
+  mega_loot_eksplozija:[8,18,'assets/anim-surviving/mega_loot_eksplozija.png'],
+  mega_spawn_prsten:[8,18,'assets/anim-surviving/mega_spawn_prsten.png'],
+  mega_spawn_ljubicasti:[8,18,'assets/anim-surviving/mega_spawn_ljubicasti.png'],
+  mega_ambient_krijesnice:[8,18,'assets/anim-surviving/mega_ambient_krijesnice.png'],
+  mega_light_zrake:[8,18,'assets/anim-surviving/mega_light_zrake.png'],
+  mega_decor_svijece:[8,18,'assets/anim-surviving/mega_decor_svijece.png'],
+  mega_decor_girlanda:[8,18,'assets/anim-surviving/mega_decor_girlanda.png']};
 /* VFX po oruzju / evoluciji / fuziji (expansion fuzije dijele ovu tablicu) */
-var WEAPON_VFX={dim:'atk_otrovni',noz:'atk_macevacki',kuhaca:'atk_teski',papuca:'atk_boksacki',
-  cevapi:'atk_divlji',laser:'atk_magijski',zvono:'atk_magijski',gusle:'atk_brzi',
-  svijeca:'atk_sveti',lopta:'atk_boksacki',rakija:'atk_vatreni',mreza:'atk_ledeni',
-  petarda:'atk_vatreni',gemist:'atk_ledeni',ajvar:'atk_otrovni',burek:'atk_teski',
+var WEAPON_VFX={dim:'mega_poison_oblak',noz:'mega_slash_srebrni',kuhaca:'mega_strike_kameni',papuca:'mega_impact_zvijezda',
+  cevapi:'mega_slash_kandze',laser:'mega_projectile_ljubicasti',zvono:'mega_magic_pentagram',gusle:'mega_trail_zlatni',
+  svijeca:'mega_holy_kriz',lopta:'mega_strike_zlatni',rakija:'mega_projectile_vatrena',mreza:'mega_ice_kristali',
+  petarda:'mega_explosion_velika',gemist:'mega_ice_prsten',ajvar:'mega_poison_lubanja',burek:'mega_strike_zlatni',
   balkan_inferno:'fusion_inferno',carska_gozba:'fusion_gozba',
   thunder_strike:'fusion_thunder',babina_oluja:'fusion_oluja',
   somagedon:'fusion_oluja',apokalipsa:'fusion_inferno',
@@ -1399,7 +1535,7 @@ function damageEnemy(e,amount,ang,kb){
   if(crit&&stat('critburek')&&S.burekCd<=0&&R()<0.10+0.05*stat('critburek')){ S.burekCd=2.5;
     pushDrop({x:e.x+rnd(-20,20),y:e.y+rnd(-14,14),kind:'food',v:8+4*stat('critburek')}); addNum(e.x,e.y,'🥟','#ffe97a'); }
   if(crit){ sfx('crit'); juiceShake(e.boss?4:2.5); if(e.elite||e.boss)hitStop(0.03);
-    if(R()<0.55)spawnVfx('crit',e.x,e.y-30,170); }
+    if(R()<0.55)spawnVfx(R()<0.5?'crit':'mega_hit_bljesak',e.x,e.y-30,190); }
   if(crit&&S.arcanas.boom&&!S._exploding){ S._exploding=true;
     burst(e.x,e.y,'#ff9a3e',16);
     gridQuery(e.x,e.y,150,function(o){ if(o!==e&&d2(e.x,e.y,o.x,o.y)<120*120)
@@ -1413,7 +1549,7 @@ function killEnemy(e){
   S.kills++; if(S.pet)petGainXp(e.boss?60:(e.elite?12:1)); S.streak++; S.streakT=3;
   if(stat('bomba')){ S.bombCharge+=1+0.6*(stat('bomba')-1);
     if(S.bombCharge>=50){ S.bombCharge=0; sfx('bomba'); juiceShake(9); hitStop(0.05);
-      banner('💣 BOMBA!'); spawnVfx('explosion',S.p.x,S.p.y-24,420); burst(S.p.x,S.p.y,'#ff9a3e',60);
+      banner('💣 BOMBA!'); spawnVfx('mega_explosion_velika',S.p.x,S.p.y-24,480); spawnVfx('mega_screen_bljesak',S.p.x,S.p.y-40,560); burst(S.p.x,S.p.y,'#ff9a3e',60);
       S.enemies.slice().forEach(function(o){ if(o!==e&&o.hp>0&&d2(S.p.x,S.p.y,o.x,o.y)<300*300)
         damageEnemy(o,130+45*stat('bomba'),Math.atan2(o.y-S.p.y,o.x-S.p.x),420); }); } }
   if(stat('petheal')&&S.pet&&d2(S.pet.x,S.pet.y,e.x,e.y)<240*240){
@@ -1436,10 +1572,11 @@ function killEnemy(e){
   sfx('kill');
   if(e.boss){ hitStop(0.11); flashFx('#ffe97a',0.30); }
   else if(e.elite){ hitStop(0.045); juiceShake(5); }
-  else if(S.streak>0&&S.streak%25===0){ hitStop(0.04); juiceShake(3); }
-  if(e.boss){ spawnVfx('void_singularity',e.x,e.y-40,430); spawnVfx('explosion',e.x,e.y-30,380); spawnVfx('curse',e.x,e.y-10,460); }
-  else if(e.elite)spawnVfx('explosion',e.x,e.y-24,240);
-  else if(R()<0.10)spawnVfx('magic_burst',e.x,e.y-20,150);
+  else if(S.streak>0&&S.streak%25===0){ hitStop(0.04); juiceShake(3); spawnVfx('mega_slash_kombo',S.p.x,S.p.y-36,300); }
+  if(e.boss){ spawnVfx('void_singularity',e.x,e.y-40,430); spawnVfx('mega_ultimate_kruna',e.x,e.y-60,420); spawnVfx('mega_death_duh',e.x,e.y-30,340); spawnVfx('mega_loot_eksplozija',e.x,e.y-10,420); }
+  else if(e.elite){ spawnVfx('mega_explosion_velika',e.x,e.y-24,280); spawnVfx('mega_death_prasina',e.x,e.y-10,260); }
+  else if(R()<0.07)spawnVfx('mega_death_duh',e.x,e.y-24,190);
+  else if(R()<0.10)spawnVfx('mega_particle_iskre',e.x,e.y-20,170);
   if(e.boss)S.shake=Math.max(S.shake,10);
   dropGem(e.x,e.y,e.xp);
   if(R()<(e.elite?1:0.14)||e.boss)
@@ -1476,7 +1613,7 @@ function dropGem(x,y,v){
 function vacuumGems(){
   sfx('dash',{r:0.7});
   S.gems.forEach(function(g){ g.vacuum=true; });
-  toast('🧲 VAKUUM — svi gemovi dolaze!'); burst(S.p.x,S.p.y,'#7ec8e3',30);
+  toast('🧲 VAKUUM — svi gemovi dolaze!'); burst(S.p.x,S.p.y,'#7ec8e3',30); spawnVfx('mega_magic_telekineza',S.p.x,S.p.y-40,340);
 }
 function hurtPlayer(dmg,source){
   var p=S.p;
@@ -1487,7 +1624,7 @@ function hurtPlayer(dmg,source){
   }
   if(p.invuln>0||p.dashT>0||S.over||S.winT>0)return;
   S.waveHit=true;
-  if(S.shields>0){ S.shields--; p.invuln=0.7; sfx('stit'); addNum(p.x,p.y,'🛡 BLOK','#7ec8e3',true); burst(p.x,p.y,'#7ec8e3',14); return; }
+  if(S.shields>0){ S.shields--; p.invuln=0.7; sfx('stit'); addNum(p.x,p.y,'🛡 BLOK','#7ec8e3',true); burst(p.x,p.y,'#7ec8e3',14); spawnVfx('mega_status_stit',p.x,p.y-36,220); return; }
   dmg=Math.max(1,dmg-2*stat('oklop')-power('oklop')-(S.arcanas.deka?3:0));
   if(window.SMORING_MASTERY&&SMORING_MASTERY.opts().assist)dmg*=0.75;
   dmg=Math.min(dmg,Math.max(12,p.maxhp*0.38)); /* no-beheading rule: jedan udarac ne ubija iz punog HP */
@@ -1495,12 +1632,12 @@ function hurtPlayer(dmg,source){
   S.lastHitBy=source; S.dmgTaken+=dmg; if(dmg>S.biggestHit)S.biggestHit=Math.round(dmg);
   p.hp-=dmg;
   if(p.hp>0&&p.hp<p.maxhp*0.25&&!S.inatUsed){ S.inatUsed=true; S.inatT=6;
-    banner('🔥 INAT! +30% damage i brzina 6s — ne daj se, Ivek!'); sfx('arkana'); } p.invuln=0.55; p.squash=1; p.hurtT=0.32; spawnVfx('hurtfx',p.x,p.y-30,190); juiceShake(6); flashFx('#ff2038',0.22); sfx('boli');
+    banner('🔥 INAT! +30% damage i brzina 6s — ne daj se, Ivek!'); sfx('arkana'); spawnVfx('mega_aura_crvena',p.x,p.y+6,320); spawnVfx('mega_status_buff',p.x,p.y-60,220); } p.invuln=0.55; p.squash=1; p.hurtT=0.32; spawnVfx('hurtfx',p.x,p.y-30,190); juiceShake(6); flashFx('#ff2038',0.22); sfx('boli');
   addNum(p.x,p.y,'-'+Math.round(dmg),'#ff6b6b',true);
   burst(p.x,p.y,'#ff6b6b',8);
   if(p.hp<=0){
     if(S.revives>0){ S.revives--; p.hp=Math.floor(p.maxhp*0.5); p.invuln=2.5;
-      sfx('arkana'); toast('✨ USKRSNUO SI!'); burst(p.x,p.y,'#ffe97a',50);
+      sfx('arkana'); toast('✨ USKRSNUO SI!'); burst(p.x,p.y,'#ffe97a',50); spawnVfx('mega_holy_krila',p.x,p.y-40,420); spawnVfx('mega_character_heal',p.x,p.y-30,300); spawnVfx('mega_light_zrake',p.x,p.y-30,420);
       S.enemies.forEach(function(e){ var a=Math.atan2(e.y-p.y,e.x-p.x); e.kx+=Math.cos(a)*520; e.ky+=Math.sin(a)*520; });
     } else { p.hp=0; S.killedBy=source; gameOver(); }
   }
@@ -1521,7 +1658,7 @@ function tryDash(){
   for(var di=0;di<(REDUCED?0:7);di++)
     S.parts.push({x:p.x+rnd(-16,16),y:p.y-rnd(4,52),vx:-(p.fx||p.face)*rnd(240,420),vy:-(p.fy||0)*rnd(240,420),
       t:rnd(0.14,0.26),color:'rgba(255,240,200,0.85)',r:2.2,grav:0,line:true});
-  p.dashT=0.18; spawnVfx('dashfx',p.x,p.y-26,220,Math.atan2(p.fy||0,p.fx||p.face)); p.dashCd=2.1*Math.pow(0.82,stat('dashcd'))*(S.pet&&S.pet.id==='koza'?0.92:1); p.invuln=Math.max(p.invuln,0.28);
+  p.dashT=0.18; spawnVfx('dashfx',p.x,p.y-26,220,Math.atan2(p.fy||0,p.fx||p.face)); if(!REDUCED)spawnVfx('mega_trail_zlatni',p.x,p.y-30,200,Math.atan2(p.fy||0,p.fx||p.face)); p.dashCd=2.1*Math.pow(0.82,stat('dashcd'))*(S.pet&&S.pet.id==='koza'?0.92:1); p.invuln=Math.max(p.invuln,0.28);
   burst(p.x,p.y,'#e8cf8a',10);
 }
 
@@ -1726,7 +1863,7 @@ function fireWeapons(dt){
       dmg:(15+8*w.gusle)*(evo('gusle')?1.55:1),t:0.75,hit:{}}); }
   if(w.laser&&S.cds.laser<=0){ var lt2=nearest(p.x,p.y,640);
     if(lt2){ sfx('laser'); S.cds.laser=Math.max(0.75,1.6-0.13*w.laser)*cdMult();
-      var la=Math.atan2(lt2.y-p.y,lt2.x-p.x); if(evo('laser'))spawnVfx('thunder',lt2.x,lt2.y-30,280,la); var beams=Math.min(3,1+Math.floor(w.laser/3)+evo('laser'));
+      var la=Math.atan2(lt2.y-p.y,lt2.x-p.x); if(evo('laser')){ spawnVfx('thunder',lt2.x,lt2.y-30,280,la); spawnVfx('mega_holy_zraka',lt2.x,lt2.y-30,300,la); } var beams=Math.min(3,1+Math.floor(w.laser/3)+evo('laser'));
       for(var bi2=0;bi2<beams;bi2++){ var ba=la+(bi2-(beams-1)/2)*0.22;
         S.parts.push({x:p.x,y:p.y-20,vx:0,vy:0,t:0.18,color:'#7ec8e3',r:4,beam:{x:p.x,y:p.y-20,ang:ba,len:640}});
         gridQuery(p.x,p.y,700,function(e){
@@ -1835,7 +1972,7 @@ function update(dt){
   if(S.rings&&S.rings.length){ if(S.rings.length>CAPS.rings)S.rings.splice(0,S.rings.length-CAPS.rings); S.rings.forEach(function(rg){ rg.t-=dt;
     if(rg.t<=0&&!rg.done){ rg.done=true; sfxAt('slam',rg.x,rg.y);
       if(rg.plamen){ for(var pl=0;pl<5;pl++)S.parts.push({x:rg.x+rnd(-26,26),y:rg.y+rnd(-8,8),vx:0,vy:rnd(-190,-70),t:0.5,t0:0.5,vatra:rnd(60,100)}); S.shake=Math.max(S.shake,3); }
-      else { burst(rg.x,rg.y,'#ff6a2a',36); spawnVfx('slam',rg.x,rg.y,rg.r*2.5); spawnVfx('fire_impact',rg.x,rg.y-20,rg.r*1.7); S.shake=Math.max(S.shake,7); }
+      else { burst(rg.x,rg.y,'#ff6a2a',36); spawnVfx('slam',rg.x,rg.y,rg.r*2.5); spawnVfx('mega_ground_lava',rg.x,rg.y,rg.r*2.2); spawnVfx('mega_debris_komadi',rg.x,rg.y-16,rg.r*1.8); S.shake=Math.max(S.shake,7); }
       if(d2(p.x,p.y,rg.x,rg.y)<rg.r*rg.r)hurtPlayer(rg.dmg); } });
     S.rings=S.rings.filter(function(rg){return !rg.done;}); }
   if(S.toastT>0)S.toastT-=dt; if(S.inatT>0)S.inatT-=dt; if(S.dashRewardCd>0)S.dashRewardCd-=dt;
@@ -1850,7 +1987,7 @@ function update(dt){
   if(p.atkT>0)p.atkT-=dt; if(p.hurtT>0)p.hurtT-=dt; if(p.pickT>0)p.pickT-=dt;
   if(S.pet){ var pst=S.pet.lv>=15?2:(S.pet.lv>=5?1:0);
     if(pst>(S.petStage||0)){ S.petStage=pst;
-      spawnVfx('pet_evo',S.pet.x,S.pet.y-26,300); burst(S.pet.x,S.pet.y-16,'#ffe97a',36); } }
+      spawnVfx('pet_evo',S.pet.x,S.pet.y-26,300); spawnVfx('mega_summon_krila',S.pet.x,S.pet.y-30,320); burst(S.pet.x,S.pet.y-16,'#ffe97a',36); } }
   if(p.stretch>0)p.stretch=Math.max(0,p.stretch-dt*5.5);
   /* kretanje */
   var mx=(keys['d']||keys['arrowright']?1:0)-(keys['a']||keys['arrowleft']?1:0);
@@ -1889,6 +2026,10 @@ function update(dt){
     if(S.shieldT<=0){ S.shields++; S.shieldT=6; } }
   if(S.frozenT>0)S.frozenT-=dt;
   if(S.eclipseT>0)S.eclipseT-=dt;
+  if(!REDUCED&&!S.over){ S.megaAmbT=(S.megaAmbT||4)-dt;
+    if(S.megaAmbT<=0){ S.megaAmbT=rnd(6,10);
+      spawnVfx(pick(['mega_ambient_krijesnice','mega_particle_glitter','mega_env_lisce','mega_env_vjetar','mega_decor_svijece','mega_env_snijeg','mega_water_prskanje','mega_decor_girlanda']),
+        clamp(p.x+rnd(-300,300),60,AW()-60),clamp(p.y+rnd(-200,200),60,AH()-60),240); } }
   if(S.baksaT>0){ S.baksaT-=dt; if(S.baksaT<=0)S.baksaStacks=0; }
   if(stat('kolo')){ S.koloT-=dt;
     if(S.koloT<=0){ S.koloT=Math.max(6,12-stat('kolo')); sfx('gusle');
@@ -1964,7 +2105,7 @@ function update(dt){
       if(e.final){ var ph=e.hp>e.maxhp*0.66?1:(e.hp>e.maxhp*0.33?2:3);
         if(ph!==(e.phase||1)){ e.phase=ph; S.shake=Math.max(S.shake,14);
           banner('☠ '+curMap().bossName+' — FAZA '+ph+'/3'+(ph===3?' — ENRAGE!':'')+' ☠'); hitStop(0.08); flashFx('#ff2038',0.24); sfx('crit');
-          burst(e.x,e.y-30,'#ff4040',60); spawnVfx('boss_phase',e.x,e.y-40,560); spawnVfx(ph===3?'curse':'arcane_cast',e.x,e.y-40,520); spawnVfx('void_singularity',e.x,e.y-40,420);
+          burst(e.x,e.y-30,'#ff4040',60); spawnVfx('boss_phase',e.x,e.y-40,560); spawnVfx(ph===3?'mega_boss_oci':'mega_boss_kristali',e.x,e.y-40,520); spawnVfx('void_singularity',e.x,e.y-40,420);
           for(var se=0;se<(ph===3?3:2);se++){ var sm2=spawnEnemy(pick(curMap().bias.filter(function(k){return ENEMY_TYPES[k];})),true);
             sm2.x=e.x+rnd(-160,160); sm2.y=e.y+rnd(-120,120); }
           e.spd=(e.baseSpd||78)*(ph===2?1.15:1.35); e.dmg=(e.baseDmg||e.dmg)*(ph===2?1.12:1.25); }
@@ -2005,17 +2146,17 @@ function update(dt){
           if(d<135)hurtPlayer(e.dmg*1.6,e.name); killEnemy(e); } } }
     if(e.kind==='healer'&&e.specT<=0){ e.specT=3;
       S.enemies.forEach(function(o){ if(o!==e&&!o.boss&&o.hp>0&&d2(e.x,e.y,o.x,o.y)<190*190)
-        o.hp=Math.min(o.maxhp,o.hp+o.maxhp*0.08); }); burst(e.x,e.y-20,'#7ee787',10); }
+        o.hp=Math.min(o.maxhp,o.hp+o.maxhp*0.08); }); burst(e.x,e.y-20,'#7ee787',10); spawnVfx('mega_character_heal',e.x,e.y-36,230); }
     if(e.kind==='summoner'&&e.specT<=0.8&&!e.teleSnd){ e.teleSnd=true; sfxAt('arkana',e.x,e.y,0.4); }
     if(e.kind==='summoner'&&e.specT<=0&&S.enemies.length<CAPS.enemies){ e.specT=rnd(4,6); e.teleSnd=false;
       for(var sm=0;sm<2;sm++){ var mn=spawnEnemy(pick(['zohar','zombi','drekavac']),false);
-        mn.x=e.x+rnd(-50,50); mn.y=e.y+rnd(-50,50); } burst(e.x,e.y-20,'#d8a0ff',14); }
+        mn.x=e.x+rnd(-50,50); mn.y=e.y+rnd(-50,50); spawnVfx(pick(['mega_summon_krug','mega_summon_vuk','mega_summon_golem','mega_summon_duh']),mn.x,mn.y-16,250); } burst(e.x,e.y-20,'#d8a0ff',14); }
     if(e.kind==='teleporter'&&e.specT<=0&&d>240){ e.specT=rnd(3.5,5.5);
-      burst(e.x,e.y,'#b45eff',14); var ta=rnd(0,6.28);
-      e.x=clamp(p.x+Math.cos(ta)*170,30,AW()-30); e.y=clamp(p.y+Math.sin(ta)*170,30,AH()-30); }
+      burst(e.x,e.y,'#b45eff',14); spawnVfx('mega_character_teleport',e.x,e.y-24,260); var ta=rnd(0,6.28);
+      e.x=clamp(p.x+Math.cos(ta)*170,30,AW()-30); e.y=clamp(p.y+Math.sin(ta)*170,30,AH()-30); spawnVfx('mega_portal_ljubicasti',e.x,e.y-24,260); }
     if(e.kind==='burrower'){ var wasBuried=e.buried;
       e.buried=(Math.sin(S.time*1.4+e.seed)>0.25)?1:0;
-      if(wasBuried&&!e.buried){ burst(e.x,e.y,'#c9a06a',18); sfxAt('pop',e.x,e.y,0.5); e.squash=1; }
+      if(wasBuried&&!e.buried){ burst(e.x,e.y,'#c9a06a',18); spawnVfx('mega_ground_pukotina',e.x,e.y+4,220); sfxAt('pop',e.x,e.y,0.5); e.squash=1; }
       if(e.buried){vx*=1.7;vy*=1.7;} }
     if(p.dashT>0&&stat('nocna')&&d<e.r+p.r+6&&(e.dashHitT||0)<=S.time){ e.dashHitT=S.time+0.6;
       e.slowT=Math.max(e.slowT,1.2);
@@ -2109,7 +2250,7 @@ function update(dt){
         if(pr.hit[id])return;
         pr.hit[id]=true;
         damageEnemy(e,pr.dmg,Math.atan2(pr.vy,pr.vx),pr.kind==='dim'||pr.kind==='svijeca'?90:130);
-        if(pr.kind==='petpoison'&&e.hp>0){ e.poisonT=3; e.poisonDps=Math.max(e.poisonDps,pr.poison||5); }
+        if(pr.kind==='petpoison'&&e.hp>0){ spawnVfx('mega_status_otrov',e.x,e.y-44,170); e.poisonT=3; e.poisonDps=Math.max(e.poisonDps,pr.poison||5); }
         if(pr.pierce>0)pr.pierce--; else { pr.dead=true; return false; }
       } });
     if(pr.t<=0)pr.dead=true;
@@ -2148,7 +2289,7 @@ function update(dt){
       g.x+=(p.x-g.x)/Math.max(d,1)*pull*dt; g.y+=(p.y-g.y)/Math.max(d,1)*pull*dt;
       if(R()<0.28)trailDot(g.x,g.y-10,'#ffe97a',2.6); }
     else { g.x+=g.vx*dt; g.y+=g.vy*dt; g.vx*=0.9; g.vy*=0.9; }
-    if(d<30){ g.dead=true; p.pickT=0.28; if(S.pickVfxCd<=VT){ S.pickVfxCd=VT+0.45; spawnVfx('pickup',p.x,p.y-34,170); } sfxXp(); burst(p.x,p.y-22,'#ffe97a',5); crumbs(p.x,p.y,3); gainXp(g.v);
+    if(d<30){ g.dead=true; p.pickT=0.28; if(S.pickVfxCd<=VT){ S.pickVfxCd=VT+0.45; spawnVfx('mega_pickup_dragulj',p.x,p.y-40,190); } sfxXp(); burst(p.x,p.y-22,'#ffe97a',5); crumbs(p.x,p.y,3); gainXp(g.v);
       if(stat('gembum')&&S.gemBoomCd<=0&&R()<0.16+0.05*stat('gembum')){ S.gemBoomCd=0.7;
         burst(p.x,p.y-18,'#9be7ff',22); spawnVfx('magic_burst',p.x,p.y-24,210);
         S.enemies.slice().forEach(function(e){ if(e.hp>0&&d2(p.x,p.y,e.x,e.y)<150*150)
@@ -2160,14 +2301,14 @@ function update(dt){
     var d=Math.sqrt(d2(p.x,p.y,dr.x,dr.y));
     if(d<mr*0.8){ dr.x+=(p.x-dr.x)/Math.max(d,1)*430*dt; dr.y+=(p.y-dr.y)/Math.max(d,1)*430*dt;
       if(dr.kind==='coin'&&R()<0.4)trailDot(dr.x,dr.y-8,'#ffd23e',2.6); }
-    if(d<32){ dr.dead=true; p.pickT=0.32; spawnVfx('pickup',p.x,p.y-34,200); burst(p.x,p.y-24,dr.kind==='coin'||dr.kind==='coinbag'?'#ffd23e':'#7ee787',9);
+    if(d<32){ dr.dead=true; p.pickT=0.32; spawnVfx(dr.kind==='coin'||dr.kind==='coinbag'?'mega_pickup_novcic':(dr.kind==='freeze'?'mega_status_led':'mega_pickup_napitak'),p.x,p.y-40,210); burst(p.x,p.y-24,dr.kind==='coin'||dr.kind==='coinbag'?'#ffd23e':'#7ee787',9);
       if(dr.kind==='coin'){ sfx('novcic'); var cv2=dr.v*coinMult(); S.coins+=cv2; addNum(p.x,p.y,'+'+cv2+' 🪙','#ffd23e');
         if(stat('baksa')){ S.baksaStacks=Math.min(5,(S.baksaStacks||0)+1); S.baksaT=4; } }
       else if(dr.kind==='vacuum')vacuumGems();
       else if(dr.kind==='rosary'){ sfx('bomba'); toast('✝ KRIŽ — svi neprijatelji padaju!');
         S.enemies.slice().forEach(function(e){ if(!e.boss)damageEnemy(e,99999,0,0); });
         burst(p.x,p.y,'#fff6b0',60); }
-      else if(dr.kind==='freeze'){ sfx('stit',{r:1.4}); S.frozenT=4; toast('❄ SVI ZAMRZNUTI 4s!'); }
+      else if(dr.kind==='freeze'){ sfx('stit',{r:1.4}); S.frozenT=4; toast('❄ SVI ZAMRZNUTI 4s!'); spawnVfx('mega_weather_snijeg_oblak',p.x,p.y-90,460); spawnVfx('mega_ice_pahulja',p.x,p.y-40,340); }
       else if(dr.kind==='coinbag'){ sfx('novcic',{r:0.85}); var cb=dr.v*coinMult(); S.coins+=cb; addNum(p.x,p.y,'+'+cb+' 🪙','#ffd23e',true);
         if(stat('baksa')){ S.baksaStacks=5; S.baksaT=4; } }
       else { sfx('hrana'); p.hp=Math.min(p.maxhp,p.hp+dr.v); addNum(p.x,p.y,'+'+dr.v+' HP','#7ee787',true); } }
@@ -2179,16 +2320,16 @@ function update(dt){
     if(d2(p.x,p.y,c.x,c.y)<58*58){
       if(c.kind==='chest'){
         if(S.coins>=c.cost){ S.coins-=c.cost; c.dead=true; openChestPanel(false,false); }
-        else if(c.warnT<=0){ c.warnT=2; toast('🧰 Treba '+c.cost+' 🪙 (imaš '+S.coins+')'); }
+        else if(c.warnT<=0){ c.warnT=2; toast('🧰 Treba '+c.cost+' 🪙 (imaš '+S.coins+')'); spawnVfx('mega_interakcija_usklicnik',c.x,c.y-56,180); }
       } else if(c.kind==='bosschest'){ c.dead=true; openChestPanel(true,c.canEvolve);
       } else if(c.kind==='purple'){ c.dead=true; showArcanaChoice();
       } else if(c.kind==='vacuum'){ c.dead=true; vacuumGems();
       } else if(c.kind==='curse'){ c.dead=true; S.passives.snaga=Math.min(MAXLV,(S.passives.snaga||0)+1);
         p.maxhp=Math.max(30,p.maxhp-15); p.hp=Math.min(p.hp,p.maxhp);
-        toast('😈 PROKLETSTVO: +damage, -15 max HP'); renderBuild();
-      } else if(c.kind==='xp'){ c.dead=true; gainXp(25); toast('✨ +25 XP svetiste');
+        toast('😈 PROKLETSTVO: +damage, -15 max HP'); renderBuild(); spawnVfx('mega_status_kletva',p.x,p.y-50,260); spawnVfx('mega_status_debuff',p.x,p.y-80,200);
+      } else if(c.kind==='xp'){ c.dead=true; gainXp(25); toast('✨ +25 XP svetiste'); spawnVfx('mega_holy_prsten',p.x,p.y+4,320);
       } else { c.dead=true; p.hp=Math.min(p.maxhp,p.hp+40);
-        toast('✨ +40 HP'); burst(p.x,p.y,'#7ee787',30); }
+        toast('✨ +40 HP'); burst(p.x,p.y,'#7ee787',30); spawnVfx('mega_character_heal',p.x,p.y-36,280); }
     }
   });
   S.chests=S.chests.filter(function(c){ return !c.dead; });
@@ -2205,7 +2346,7 @@ function update(dt){
     var sCoins=Math.round(90*coinMult()); S.coins+=sCoins;
     p.hp=Math.min(p.maxhp,p.hp+40);
     banner('🔎 TAJNA PRONAĐENA: '+S.secret.def.name+'! +'+sCoins+' 🪙 +40 HP');
-    sfx('arkana'); burst(S.secret.x,S.secret.y-24,'#ffe97a',60); spawnVfx('gothic_ring',S.secret.x,S.secret.y-28,360);
+    sfx('arkana'); burst(S.secret.x,S.secret.y-24,'#ffe97a',60); spawnVfx('mega_portal_luk',S.secret.x,S.secret.y-28,380); spawnVfx('mega_special_kruna',S.secret.x,S.secret.y-70,280);
     if(R()<0.30){ S.chests.push({x:S.secret.x,y:S.secret.y+30,kind:'purple',cost:0,warnT:0}); toast('🟣 Tajna krije i arkanu!'); }
     checkAchievements();
   }
@@ -2244,14 +2385,14 @@ function eligibleEvolution(){
 }
 function openChestPanel(isBoss,canEvolve){ sfx('skrinja'); hitStop(isBoss?0.07:0.04); juiceShake(isBoss?6:3);
   flashFx('#ffd23e',isBoss?0.26:0.15);
-  if(S&&S.p){ spawnVfx(isBoss?'gothic_ring':'heal',S.p.x,S.p.y-30,340); if(isBoss)spawnVfx('curse',S.p.x,S.p.y-10,380);
+  if(S&&S.p){ spawnVfx('mega_interakcija_skrinja',S.p.x,S.p.y-36,320); spawnVfx('mega_loot_eksplozija',S.p.x,S.p.y-16,380); if(isBoss)spawnVfx('mega_ultimate_kruna',S.p.x,S.p.y-60,400);
     burst(S.p.x,S.p.y-24,'#ffd23e',isBoss?54:30); crumbs(S.p.x,S.p.y,12); poof(S.p.x,S.p.y,false); }
   S.paused=true; S.chestOpen=true;
   var lines=[], coinsGain=(isBoss?irnd(30,60):irnd(8,20))*coinMult();
   S.coins+=coinsGain; lines.push('🪙 +'+coinsGain+' novčića');
   var evoKey=canEvolve?eligibleEvolution():null;
   if(evoKey){
-    S.evolved[evoKey]=true; spawnVfx('evo_burst',S.p.x,S.p.y-36,420); spawnVfx(WEAPON_VFX[evoKey]||'magic_burst',S.p.x,S.p.y-36,340); meta.achEvo=true; meta.evoCount=(meta.evoCount||0)+1; stats.evolutions++; saveStats(); saveMeta(); checkAchievements(); S.busted='🌟 BUSTED! EVOLUCIJA: '+EVOLUTIONS[evoKey].name+'!'; dexAdd('weapons',evoKey);
+    S.evolved[evoKey]=true; spawnVfx('evo_burst',S.p.x,S.p.y-36,420); spawnVfx('mega_ultimate_stup',S.p.x,S.p.y-30,460); spawnVfx(WEAPON_VFX[evoKey]||'magic_burst',S.p.x,S.p.y-36,340); meta.achEvo=true; meta.evoCount=(meta.evoCount||0)+1; stats.evolutions++; saveStats(); saveMeta(); checkAchievements(); S.busted='🌟 BUSTED! EVOLUCIJA: '+EVOLUTIONS[evoKey].name+'!'; dexAdd('weapons',evoKey);
     S.buildLog.push('EVOLUCIJA: '+EVOLUTIONS[evoKey].name);
     lines.push('🌟 EVOLUCIJA! '+WEAPONS[evoKey].name+' → <b>'+EVOLUTIONS[evoKey].name+'</b>');
     renderBuild();
@@ -2294,7 +2435,7 @@ function showArcanaChoice(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-arc]'),function(card){
     card.onclick=function(){
       var k=choices[+card.getAttribute('data-arc')];
-      S.arcanas[k]=true; S.buildLog.push(ARCANAS[k].name); dexAdd('arcanas',k); S.busted='🟣 BUSTED! '+ARCANAS[k].name+'!';
+      S.arcanas[k]=true; spawnVfx('mega_magic_vrtlog',S.p.x,S.p.y-40,400); spawnVfx('mega_ui_obavijest',S.p.x,S.p.y-80,220); S.buildLog.push(ARCANAS[k].name); dexAdd('arcanas',k); S.busted='🟣 BUSTED! '+ARCANAS[k].name+'!';
       if(k==='uskrs')S.revives++;
       toast('🟣 '+ARCANAS[k].name);
       S.chestOpen=false; panel(''); if(S.busted){ banner(S.busted); S.busted=''; }
@@ -2350,7 +2491,7 @@ function synergyHint(o){
   if(o.kind==='petup'&&S.synergy)return '⭐ SINERGIJA s likom — pet je vec pojacan';
   return '';
 }
-function showLevelUp(){ sfx('levelup'); if(S&&S.p){ spawnVfx('levelup',S.p.x,S.p.y-30,380); spawnVfx('heal',S.p.x,S.p.y-24,260); burst(S.p.x,S.p.y-20,'#ffe97a',34); crumbs(S.p.x,S.p.y,10); }
+function showLevelUp(){ sfx('levelup'); if(S&&S.p){ spawnVfx('levelup',S.p.x,S.p.y-30,380); spawnVfx('mega_ui_levelup',S.p.x,S.p.y-44,360); spawnVfx('mega_aura_zlatna',S.p.x,S.p.y+6,340); burst(S.p.x,S.p.y-20,'#ffe97a',34); crumbs(S.p.x,S.p.y,10); }
   if(S.over)return;
   sfx('level');
   S.paused=true;
@@ -2520,7 +2661,7 @@ function summaryHtml(title){
     +'<div>💨 Savršeni dashovi: '+(S.perfectDash||0)+' · '+(window.SMORING_MASTERY?SMORING_MASTERY.line():'')+'</div>'
     +'<div>🪙 Bankirano ukupno: '+meta.coins+' (PowerUps u intro meniju)</div>';
 }
-function gameOver(){ if(S)S.deathT=0; sfx('poraz'); stats.deaths++; saveStats(); endRun('💀 IVEK JE PAO — FLOOR '+S.floor); }
+function gameOver(){ if(S){ S.deathT=0; spawnVfx('mega_death_grob',S.p.x,S.p.y-20,360); spawnVfx('mega_smoke_dim',S.p.x,S.p.y-30,380); } sfx('poraz'); stats.deaths++; saveStats(); endRun('💀 IVEK JE PAO — FLOOR '+S.floor); }
 function foodConfetti(){
   if(REDUCED)return '';
   var foods=['🥟','🍖','🧀','🍞','🥐','🍗','🌶','🧅'],html='';
@@ -2530,7 +2671,7 @@ function foodConfetti(){
   return html;
 }
 function showVictory(){
-  spawnVfx('victoryfx',S.p.x,S.p.y-40,460); spawnVfx('levelup',S.p.x,S.p.y-30,400);
+  spawnVfx('victoryfx',S.p.x,S.p.y-40,460); spawnVfx('mega_special_lovor',S.p.x,S.p.y-60,420); spawnVfx('mega_particle_glitter',S.p.x,S.p.y-40,460);
   S.paused=true; saveBest(); bankCoins(); checkAchievements(); cue('bossdown',0.85); sfx('level'); updateMusic();
   var gazdaLocked=!meta.unlocked['char:gazda'];
   var nf=S.floor+1, fm=floorMults(nf), nm=MAPS[nextMapId(S.map)];
