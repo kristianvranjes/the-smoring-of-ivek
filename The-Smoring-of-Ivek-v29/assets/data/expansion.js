@@ -25,7 +25,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function rnd(a,b){return a+Math.random()*(b-a);}
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
-function toast(msg){try{if(window.SMORING_CORE&&SMORING_CORE.toast)SMORING_CORE.toast(msg);else if(window.SMORING_MASTERY)SMORING_MASTERY.toast(msg);}catch(e){}}
+function toast(msg,force){try{if(window.SMORING_CORE&&SMORING_CORE.toast)SMORING_CORE.toast(msg,force);else if(window.SMORING_MASTERY)SMORING_MASTERY.toast(msg);}catch(e){}}
 
 /* ---------- save + migracija (stari saveovi netaknuti) ---------- */
 var save=readJSON(KEY)||{};
@@ -71,7 +71,7 @@ function awardXp(charId,xp,eventId,label){
   m.xp=(m.xp||0)+xp; persist();
   var after=rankIdx(charXp(charId));
   if(after>before)toast('🏆 '+charId.toUpperCase()+' MASTERY: '+RANKS[after][1]+' — '+RANK_REWARDS[after]);
-  else if(label)toast('🏆 +'+xp+' mastery XP ('+charId+') — '+label);
+  /* +XP se ne toasta (popup spam) — samo rank-up gore */
   return true;
 }
 
@@ -212,8 +212,7 @@ var RARE_EVENTS=[
  {id:'recipe',name:'📖 Tajni recept',desc:'Otključava food synergy.'},
  {id:'machine',name:'🎰 Kockarska mašina',desc:'Nasumični rezultat.'},
  {id:'door',name:'🚪 Mistična vrata',desc:'Bonus loot iza vrata.'},
- {id:'slotbigwin',name:'🎰 SLOT — BIG WIN!',desc:'Mašina svijetli zeleno. Povuci ručicu: veliki dobitak ili ništa.',img:'assets/photos/slot_bigwin.png'},
- {id:'partyguy',name:'😴 Paro spava',desc:'Paro spava na krevetu s bocom u ruci. Tiho uzmi sitniš s noćnog ormarića — buka ga budi, a budan je jači od bossa.',img:'assets/photos/party_guy.png'}
+ {id:'partyguy',name:'😴 Paro spava',desc:'Paro spava u secret roomu svakog kata. Jednom probuđen nestaje do kraja runa. Tiho uzmi sitniš, ali uzimanje Parinog jointa (crvene oči, chill) ga budi — i buka ga budi, a budan je jači od bossa, ali joint dropa i tad.',img:'assets/photos/party_guy.png'}
 ];
 /* ---------- lore ---------- */
 var LORE=[
@@ -874,7 +873,7 @@ function renderMaker(){
       archetype:maker.archetype,attack:maker.attack,
       img:lookDataUrl(maker.look)});
     persist();injectCustomChars();awardXp(id,10,'maker:'+id,'Character Maker');
-    toast('🎨 Lik spremljen: '+name+' — Surviving, Descent odred i Campaign');
+    toast('🎨 Lik spremljen: '+name+' — Surviving, Descent odred i Campaign',true);
     renderMaker();};
   updateMakerUI();
   startMakerAnim();
@@ -919,7 +918,7 @@ function renderSaved(){
       makerPush();maker.look=migrateLook(JSON.parse(JSON.stringify(c.look)));
       maker.name=c.name;maker.archetype=c.archetype||'heroj';
       maker.attack=c.attack||'macevacki';thumbCache={};renderMaker();
-      toast('✏ Učitan lik: '+c.name);};});
+      toast('✏ Učitan lik: '+c.name,true);};});
   Array.prototype.forEach.call(host.querySelectorAll('[data-mkplay]'),function(b){
     b.onclick=function(){var id=b.getAttribute('data-mkplay');
       try{var meta=SURVIVING._test.getMeta();meta.sel.char=id;
@@ -1217,18 +1216,15 @@ function survTick(dt){
     if(sv.env.id==='bloodmoon'&&Math.random()<dt*0.15){var be=T.spawnEnemy('drekavac',true);}
     if(sv.envT<=0){sv.env=null;fog.style.display='none';}
   }
-  /* photo eventi: slot BIG WIN / Paro spava (originalni pixel spriteovi) */
+  /* photo event: Paro spava (originalni pixel sprite) */
   sv.photoNext-=dt;
   if(sv.photoNext<=0){sv.photoNext=rnd(240,360);
-    var ph=Math.random()<0.5?'slot':'party';
-    save.collection['rare:'+(ph==='slot'?'slotbigwin':'partyguy')]=1;persist();
+    save.collection['rare:partyguy']=1;persist();
     var img=document.createElement('img');
-    img.src=ph==='slot'?'assets/photos/slot_bigwin.png':'assets/photos/party_guy.png';
+    img.src='assets/photos/party_guy.png';
     img.style.cssText='position:fixed;left:50%;top:18%;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;z-index:60;max-width:220px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.7))';
     document.body.appendChild(img);setTimeout(function(){img.remove();},2600);
-    if(ph==='slot'){var w=Math.random()<0.5?101:33;S.coins+=w;toast('🎰 SLOT BIG WIN! +'+w+' 🪙');
-      try{T.burst(S.p.x,S.p.y-40,'#ffe97a',50);}catch(e){}}
-    else{S.p.hp=Math.min(S.p.maxhp,S.p.hp+25);S.coins+=12;toast('😴 Paro spava: +25 HP, +12 🪙');}
+    {S.p.hp=Math.min(S.p.maxhp,S.p.hp+25);S.coins+=12;toast('😴 Paro spava: +25 HP, +12 🪙');}
   }
   /* endless modifiers */
   if(S.endless&&S.floorTime>sv.endlessMark+120){sv.endlessMark=S.floorTime;
@@ -1333,7 +1329,6 @@ function showRareEvent(ev){
       else if(ev.id==='traveller'){player.keys+=1;toast('🚶 Putnik: +1 ključ, quest zapisan');awardXp(window.CHAR||'ivek',15,'npc:'+Date.now(),'Secret NPC');}
       else if(ev.id==='festival'){player.regenT=60;toast('🍲 Festival: regen buff');}
       else if(ev.id==='mirror'){if(window.makeEnemy&&window.enemies){var m=makeEnemy('domovoj',player.x+140,player.y);m.hp*=2.5;m.maxhp=m.hp;enemies.push(m);}toast('🪞 Kopija te napada!');}
-      else if(ev.id==='slotbigwin'){var win=r<0.45?101:r<0.8?33:0;if(win){player.coins+=win;player.coinsEarned=(player.coinsEarned||0)+win;toast('🎰 BIG WIN! +'+win+' KM 🪙🪙🪙');}else toast('🎰 Mašina šuti... sreća drugi put');}
       else if(ev.id==='partyguy'){if(r<0.6){player.hp=Math.min(player.maxHp,player.hp+2);player.coins+=12;toast('😴 Paro spava: „još pet minuta...“ +2 HP, +12 KM');}else{player.tempDmg=(player.tempDmg||0)+0.2;player.tempDmgT=60;toast('🍾 Boca je prazna, ali inat je pun: +damage buff');}}
       else if(ev.id==='recipe'){player.tempFireT=60;toast('📖 Tajni recept: +fire rate');}
       else{player.coins+=20;player.bombs+=1;toast('✨ Nagrada: +20 KM, +1 bomba');}
@@ -1368,7 +1363,7 @@ function descentTick(dt){
         b.style.display='block';b.style.bottom='calc(210px + env(safe-area-inset-bottom,0px))';
         b.textContent='💥 COMBO';document.body.appendChild(b);
         b.onclick=function(){
-          if(ds.comboCd>0){toast('Combo cooldown '+Math.ceil(ds.comboCd)+'s');return;}
+          if(ds.comboCd>0){toast('Combo cooldown '+Math.ceil(ds.comboCd)+'s',true);return;}
           var pair=COMBOS.filter(function(c){
             return meta.lineup.indexOf(c.a)>=0&&meta.lineup.indexOf(c.b)>=0;})[0];
           var name=pair?pair.name:'Kafanski Combo';

@@ -4,7 +4,7 @@
    achievement list and NO new toast stack. It provides one small facade
    (SMORING_CORE) over the systems that already exist, fills the juice
    gaps those systems missed (UI clicks/hover/denied/levelup/unlock),
-   declutters the main menu by grouping secondary actions, and adds the
+   makes the main menu simple (big PLAY, 3 modes, Daily, icon grid), and adds the
    seven visual layers (anim verify hooks, floor declutter, edge props,
    background depth, light/shadow, air particles, idle motion) as a
    post-render pass over the campaign canvas + CSS for the DOM modes.
@@ -37,16 +37,51 @@ function writeJSON(k,v){return lsSet(k,JSON.stringify(v));}
 /* One toast entry point. Identical messages inside 1.4s collapse into one
    (mastery + expansion + stats used to stack the same news). Rendering is
    delegated to the existing mastery toast; no second stack is created. */
-var lastToast={msg:'',t:0}, toastQueue=[], toastBusy=false;
-function toast(msg){
-  if(!msg)return false;
+/* Popup policy (Matija 2026-12-31): NO popups at game start, far fewer
+   overall, important only. Quiet = first 30s after page load, while a
+   menu/select screen is up, and first 30s of a campaign run. Minor
+   news (coins, streaks, +XP, buffs) is dropped, not queued — the game
+   already shows it visually. Important = stand arrow, boss, evolution/
+   fusion, arcana, achievement, mastery rank-up, quest done, secret,
+   unlock. User-initiated confirmations (maker save/load) pass force. */
+var POPUP_BOOT=performance.now(), popupRunStart=0;
+var POPUP_IMPORTANT=/STAND|BOSS|EVOLUCIJA|FUSION|ARKANA|POSTIGNU|MASTERY.*(RANK|:)|QUEST GOTOV|TAJNA PRONA|otključan|OTKLJUČAN|USKRS|INVAZIJA|MIMIC|PANIKA|GAZDA|WAVE (90|99|100)|PET EVOLUCIJA|BOSS DNA|REMATCH/i;
+function popupMenuUp(){
+  try{
+    var ov=$('ovStart'); if(ov&&ov.classList.contains('show'))return true;
+    if(typeof state!=='undefined'&&(state==='menu'||state==='charselect'))return true;
+  }catch(e){}
+  return false;
+}
+function popupQuiet(){
   var now=performance.now();
-  if(msg===lastToast.msg&&now-lastToast.t<1400)return false;
-  lastToast={msg:msg,t:now};
-  if(toastBusy){if(toastQueue.length<2&&toastQueue.indexOf(msg)<0)toastQueue.push(msg);return true;}
+  if(now-POPUP_BOOT<30000)return true;
+  if(popupRunStart&&now-popupRunStart<30000)return true;
+  try{if(typeof runTime!=='undefined'&&typeof state!=='undefined'&&state!=='menu'&&runTime<30)return true;}catch(e){}
+  return popupMenuUp();
+}
+function popupAllowed(msg,force){
+  if(force)return true;
+  if(popupQuiet())return false;
+  return POPUP_IMPORTANT.test(String(msg||''));
+}
+['startGame','startDaily37','startChristmas39','resumeSavedRun'].forEach(function(n){
+  wrap(n,function(orig){return function(){popupRunStart=performance.now();return orig.apply(this,arguments);};});
+});
+var lastToast={msg:'',t:0}, toastQueue=[], toastBusy=false, lastToastShown=0;
+function toast(msg,force){
+  if(!msg||!popupAllowed(msg,force))return false;
+  var now=performance.now();
+  if(msg===lastToast.msg&&now-lastToast.t<30000)return false;
+  if(!force&&now-lastToastShown<12000){ /* max 1 important popup / 12s, queue 1 */
+    if(toastQueue.length<1&&toastQueue.indexOf(msg)<0)toastQueue.push(msg);
+    return true;
+  }
+  lastToast={msg:msg,t:now}; lastToastShown=now;
+  if(toastBusy){if(toastQueue.length<1&&toastQueue.indexOf(msg)<0)toastQueue.push(msg);return true;}
   toastBusy=true;
-  try{if(window.SMORING_MASTERY&&SMORING_MASTERY.toast)SMORING_MASTERY.toast(msg);}catch(e){}
-  setTimeout(function(){toastBusy=false;var n=toastQueue.shift();if(n)toast(n);},4000);
+  try{if(window.SMORING_MASTERY&&SMORING_MASTERY.toast)SMORING_MASTERY.toast(msg,true);}catch(e){}
+  setTimeout(function(){toastBusy=false;var n=toastQueue.shift();if(n)toast(n);},12000);
   return true;
 }
 /* Session-level once-guard so double-wrapped handlers cannot double-count
@@ -135,14 +170,12 @@ if(window.SMORING_MASTERY&&SMORING_MASTERY.record){
     return r;};
 }
 
-/* ---------- 3. MENU DECLUTTER (reference-first) ---------- */
-/* Reference roguelike menus (Isaac/Hades/Slay the Spire): title, ONE big
-   primary action, the modes, then everything else small/grouped.
-   Primary stays visible: PLAY, CONTINUE/POSTGAME, the three modes, DAILY.
-   Secondary moves into one gothic <details>: seed, mutators, saves,
-   achievements, stats/help/credits row, expansion/maker, install/download,
-   lore text and keys. Nothing is removed; every id/handler is preserved
-   because nodes are moved, not recreated. */
+/* ---------- 3. SIMPLE MENU (Matija 2026-12-31) ---------- */
+/* Jednostavno, ne prekomplicirano: veliki PLAY, 3 moda, Daily, pa
+   mreza od 5 ikona (Likovi/Zbirka/Postignuca/Statistika/Postavke).
+   Kratki natpisi, bez dugih opisa. Sekundarno zivi u panelu ispod
+   mreze koji se otvara na dodir ikone — nista nije izgubljeno,
+   postojeci cvorovi se premjestaju (id/handler sacuvani). */
 var css=''
 +'.smPop{animation:smPop .24s cubic-bezier(.34,1.56,.64,1)}'
 +'@keyframes smPop{0%{transform:scale(.93)}55%{transform:scale(1.045)}100%{transform:scale(1)}}'
@@ -150,55 +183,169 @@ var css=''
 +'.smFlash.win{background:radial-gradient(circle at 50% 42%,rgba(255,220,120,.5),rgba(255,170,40,0) 65%)}'
 +'.smFlash.over{background:radial-gradient(circle at 50% 42%,rgba(200,30,30,.45),rgba(60,0,0,0) 70%)}'
 +'.smFlash.on{opacity:1}'
-+'#ovStart{gap:7px}'
-+'#ovStart .heroimg{width:58px;height:58px;animation:smIdle 2.6s ease-in-out infinite}'
++'#ovStart{gap:8px;flex-direction:column!important;flex-wrap:nowrap!important;align-items:center;overflow-y:auto;touch-action:pan-y}'
++'#ovStart .heroimg{width:56px;height:56px;flex:none;animation:smIdle 2.6s ease-in-out infinite}'
 +'@keyframes smIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}'
-+'#ovStart .tag{font-size:11.5px;padding:3px 10px;max-width:94vw}'
-+'#ovStart #christmasBtn,#ovStart #descentBtn,#ovStart #survivingBtn{font-size:16.5px!important;padding:9px 18px 6px!important;width:min(92vw,430px)}'
-+'#ovStart #dailyBtn{font-size:14.5px!important;padding:7px 18px 4px!important}'
-+'#ovStart .bestline{font-size:12.5px;min-height:0;line-height:1.35}'
-+'#moreMenu{width:min(92vw,430px);flex:none;border:2px solid rgba(212,175,55,.55);border-radius:12px;'
-+'background:linear-gradient(180deg,rgba(42,16,24,.92),rgba(24,8,14,.94));box-shadow:0 5px 0 #000,inset 0 1px 0 rgba(255,220,150,.18)}'
-+'#moreMenu>summary{cursor:pointer;list-style:none;text-align:center;padding:10px 14px 8px;'
-+'font-family:"Luckiest Guy",cursive;letter-spacing:.06em;font-size:15px;color:#ffe9a8;text-shadow:0 2px 0 #000}'
-+'#moreMenu>summary::-webkit-details-marker{display:none}'
-+'#moreMenu>summary::after{content:" ▾";color:#d4af37}'
-+'#moreMenu[open]>summary::after{content:" ▴"}'
-+'#moreBody{display:flex;flex-direction:column;align-items:center;gap:7px;padding:2px 10px 12px;max-height:52dvh;overflow-y:auto}'
-+'#moreBody .playbtn,#moreBody #expBtn{width:min(86vw,380px);font-size:14.5px!important;padding:8px 14px 5px!important;margin-top:0}'
-+'#moreBody .btnrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%}'
-+'#moreBody .btnrow .playbtn{flex:1 1 0;width:auto}'
-+'#moreBody .ovtext{font-size:13px;line-height:1.5;max-width:400px}'
-+'#moreBody .keys{font-size:12px}'
-+'#moreBody #megaPanel{width:100%}'
-+'@media (orientation:landscape) and (max-height:500px){#moreMenu{flex:1 1 230px;max-width:380px}#moreBody{max-height:62dvh}}'
++'#ovStart .tag{font-size:11px;padding:3px 10px;max-width:94vw;flex:none}'
++'#ovStart .big{flex:none}'
++'#menuSimple{display:flex;flex-direction:column;gap:8px;flex:none}'
++'#menuSimple>*,#menuSimple .playbtn,#menuSimple .menubtn{flex:none!important}'
++'#menuSimple{width:min(94vw,520px);flex:none;padding-bottom:12px}'
++'#menuSimple .playbtn,#menuSimple .menubtn,#menuSimple .smStatsBtn{width:100%!important;max-width:none;margin:0!important;'
++'touch-action:pan-y;cursor:pointer;white-space:normal;overflow-wrap:break-word;text-align:center}'
++'#menuSimple #playBtn{font-size:34px!important;padding:16px 14px 12px!important;min-height:72px}'
++'#menuSimple #continueBtn,#menuSimple #postBtn{font-size:17px!important;padding:10px 12px 8px!important}'
++'.menuModes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}'
++'.menuModes .playbtn{min-height:64px;font-size:16px!important;line-height:1.2;padding:10px 4px 8px!important}'
++'#menuSimple #dailyBtn{min-height:48px;font-size:17px!important;padding:10px 12px 8px!important}'
++'#menuSimple #dailyLine{font-size:12px;min-height:0;text-align:center}'
++'#menuSimple #dailyLine:empty{display:none}'
++'.menuTiles{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}'
++'.menuTile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:68px;'
++'padding:8px 2px 6px;border:2px solid rgba(212,175,55,.55);border-radius:13px;cursor:pointer;touch-action:pan-y;'
++'background:linear-gradient(180deg,#3d1220,#200a12);color:#f3dcc0;box-shadow:0 4px 0 #000;'
++'font-family:"Titan One","Luckiest Guy",sans-serif;font-weight:400}'
++'.menuTile .ic{font-size:26px;line-height:1}'
++'.menuTile .lb{font-size:11.5px;line-height:1.1;letter-spacing:.01em}'
++'.menuTile.on{background:linear-gradient(180deg,#7a1f3d,#4a1224);border-color:#ffe97a;color:#ffe9a8}'
++'.menuPanel{display:none;grid-template-columns:1fr 1fr;gap:7px;border:2px solid rgba(212,175,55,.45);'
++'border-radius:14px;padding:9px;background:linear-gradient(180deg,rgba(42,16,24,.88),rgba(22,8,13,.92))}'
++'.menuPanel.open{display:grid}'
++'.menuPanel .wide{grid-column:1/-1}'
++'.menuPanel .menubtn,.menuPanel .smStatsBtn,.menuPanel .playbtn{min-height:48px;font-size:15px!important;'
++'padding:9px 8px 7px!important;line-height:1.15;background:linear-gradient(180deg,#3d1220,#200a12);color:#f3dcc0;'
++'border:2px solid rgba(212,175,55,.55);border-radius:11px;box-shadow:0 4px 0 #000;'
++'font-family:"Titan One","Luckiest Guy",sans-serif;font-weight:400}'
++'.menuPanel .bestline{grid-column:1/-1;font-size:12.5px;min-height:0;text-align:center}'
++'.menuPanel .bestline:empty{display:none}'
++'#menuSeedRow{grid-column:1/-1;display:flex;gap:6px}'
++'#menuSeedRow input{flex:1;min-width:0;min-height:46px;font-size:14px}'
++'#menuSeedRow #seedBtn{width:auto!important;flex:none}'
++'.menuPanel #megaPanel{grid-column:1/-1;width:100%}'
++'.menuPanel .keys{display:flex!important;grid-column:1/-1;flex-wrap:wrap;gap:5px 10px;justify-content:center;font-size:12px;color:#e6d7ba}'
++'.menuPanel .ovtext{display:block!important;grid-column:1/-1;font-size:13px;line-height:1.55;max-width:none;text-align:left}'
++'.menuPanel .megaCredits,.menuPanel #installLine{grid-column:1/-1;text-align:center}'
++'#menuOpts{grid-column:1/-1}'
++'.menuPanel .smOpts{justify-content:flex-start}'
 +'@media (prefers-reduced-motion:reduce){.smPop,#ovStart .heroimg{animation:none}}';
 var st=document.createElement('style');st.id='smLessonsCss';st.textContent=css;document.head.appendChild(st);
 
+var MENU_TILES=[
+ ['likovi','👥','Likovi'],
+ ['zbirka','📖','Zbirka'],
+ ['postignuca','★','Postignuća'],
+ ['statistika','📊','Statistika'],
+ ['postavke','⚙','Postavke']];
+function menuPanel(id){
+  var p=$('menuPanel-'+id);if(p)return p;
+  var wrap=$('menuSimple');if(!wrap)return null;
+  p=document.createElement('div');p.className='menuPanel';p.id='menuPanel-'+id;
+  wrap.appendChild(p);return p;
+}
+function shortLabel(btn,label){
+  if(!btn||!label||btn.dataset.menu3===label)return btn;
+  btn.dataset.menu3=label;btn.textContent=label;return btn;
+}
+function putPanel(id,node,label,wide){
+  var p=menuPanel(id);if(!p||!node)return;
+  if(node.tagName==='BUTTON')shortLabel(node,label);
+  if(wide)node.classList.add('wide');
+  p.appendChild(node); /* append = premjesti, idempotentno */
+}
+function menuBtn(id,label,fn){
+  var b=$(id);
+  if(!b){b=document.createElement('button');b.id=id;b.type='button';b.className='menubtn';b.onclick=fn;}
+  return shortLabel(b,label);
+}
+function expOpen(tab){return function(){try{SMORING_EXPANSION.open(tab);}catch(e){}};}
 function declutter(){
   var ov=$('ovStart');if(!ov)return false;
-  var more=$('moreMenu'),body=$('moreBody');
-  if(!more){
-    more=document.createElement('details');more.id='moreMenu';
-    more.innerHTML='<summary>✦ VIŠE — ZBIRKA · STATISTIKA · SAVE · APP</summary><div id="moreBody"></div>';
-    body=more.querySelector('#moreBody');
-    var keys=ov.querySelector('.keys');
-    if(keys&&keys.parentNode===ov)ov.insertBefore(more,keys);else ov.appendChild(more);
+  ['moreMenu','menuIntro','menuGroups'].forEach(function(id){var n=$(id);if(n)n.remove();});
+  if(!$('menuSimple')){
+    var wrap=document.createElement('div');wrap.id='menuSimple';
+    var anchor=$('smTagline')||ov.querySelector('h2.big');
+    if(anchor&&anchor.parentNode===ov)anchor.after(wrap);else ov.appendChild(wrap);
+    var modes=document.createElement('div');modes.className='menuModes';modes.id='menuModes';
+    var tiles=document.createElement('div');tiles.className='menuTiles';tiles.id='menuTiles';
+    MENU_TILES.forEach(function(t){
+      var b=document.createElement('button');b.type='button';b.className='menuTile';
+      b.id='menuTile-'+t[0];b.setAttribute('aria-label',t[2]);
+      b.innerHTML='<span class="ic">'+t[1]+'</span><span class="lb">'+t[2]+'</span>';
+      b.onclick=function(){
+        var open=$('menuPanel-'+t[0])&&$('menuPanel-'+t[0]).classList.contains('open');
+        MENU_TILES.forEach(function(x){
+          var p=$('menuPanel-'+x[0]);if(p)p.classList.remove('open');
+          var tb=$('menuTile-'+x[0]);if(tb)tb.classList.remove('on');});
+        if(!open){var p=$('menuPanel-'+t[0]);if(p)p.classList.add('open');b.classList.add('on');}
+      };
+      tiles.appendChild(b);
+    });
+    wrap.appendChild(modes);wrap.appendChild(tiles);
+    MENU_TILES.forEach(function(t){menuPanel(t[0]);});
   }
-  /* move (never recreate) secondary nodes, in a sensible order */
-  var lore=ov.querySelector(':scope > .ovtext');
+  var wrap=$('menuSimple'),modes=$('menuModes'),tiles=$('menuTiles');
+  /* redoslijed: PLAY, continue/postgame, 3 moda, Daily, ikone, paneli */
+  [['playBtn','▶ PLAY'],['continueBtn','▶ CONTINUE'],['postBtn','▶ POSTGAME']].forEach(function(x){
+    var b=shortLabel($(x[0]),x[1]);if(b)wrap.insertBefore(b,modes);});
+  [['christmasBtn','🎄 Božić'],['descentBtn','⚔ Descent'],['survivingBtn','🏃 Surviving']]
+    .forEach(function(x){var b=shortLabel($(x[0]),x[1]);if(b)modes.appendChild(b);});
+  var daily=shortLabel($('dailyBtn'),'☀ Daily');
+  if(daily)wrap.insertBefore(daily,tiles);
+  var dl=$('dailyLine');if(dl)wrap.insertBefore(dl,tiles);
+  /* LIKOVI */
+  putPanel('likovi',menuBtn('menuCharBtn','👥 Odaberi lika',
+    function(){var b=$('playBtn');if(b)b.click();}),null,true);
+  putPanel('likovi',menuBtn('menuMakerBtn','🎨 Maker',expOpen('maker')));
+  putPanel('likovi',menuBtn('menuMasteryBtn','🏆 Mastery',expOpen('mastery')));
+  putPanel('likovi',menuBtn('menuQuestsBtn','📜 Questovi',expOpen('quests')));
+  putPanel('likovi',menuBtn('menuRelBtn','💛 Odnosi',expOpen('rel')));
+  /* ZBIRKA */
+  putPanel('zbirka',$('expBtn'),'📖 Zbirka svega',true);
+  putPanel('zbirka',menuBtn('menuLoreBtn','📚 Priča',expOpen('lore')));
+  putPanel('zbirka',menuBtn('menuReplayBtn','▶ Runovi',expOpen('replay')));
+  putPanel('zbirka',menuBtn('menuWeeklyBtn','🗓 Tjedni',expOpen('weekly')));
+  /* POSTIGNUCA */
+  putPanel('postignuca',$('smStatsBtn-ach'),'★ Postignuća',true);
+  putPanel('postignuca',$('achBtn'),'★ Polica',true);
+  /* STATISTIKA */
+  putPanel('statistika',$('smStatsBtn-stats'),'📊 Statistika',true);
+  ['bestLine','smMasteryLine','activeSlotLine','megaStatsLine']
+    .forEach(function(id){putPanel('statistika',$(id),null,true);});
+  /* POSTAVKE */
+  putPanel('postavke',$('savesBtn'),'🗄 Save');
+  putPanel('postavke',$('smStatsBtn-help'),'❓ Kako igrati');
+  putPanel('postavke',menuBtn('menuSoundBtn','🔊 Zvuk',
+    function(){var b=$('muteBtn');if(b)b.click();}));
+  putPanel('postavke',$('smStatsBtn-credits'),'✨ Zasluge');
+  putPanel('postavke',$('installBtn'),'📱 App');
+  putPanel('postavke',$('pcDownloadBtn'),'💻 PC ZIP');
   var seedRow=$('seedInput')?$('seedInput').parentNode:null;
-  var nodes=[seedRow,$('megaPanel'),$('megaStatsLine'),
-    $('savesBtn')?$('savesBtn').parentNode:null,
-    $('installBtn')?$('installBtn').parentNode:null,$('installLine'),
-    $('smStatsRow'),$('expBtn'),lore,ov.querySelector(':scope > .keys')];
-  nodes.forEach(function(n){if(n&&n.parentNode!==body)body.appendChild(n);});
-  /* credits line injected by mega has no id: park it in More too */
-  Array.prototype.forEach.call(ov.querySelectorAll(':scope > .megaCredits'),function(n){body.appendChild(n);});
+  if(seedRow&&seedRow.id!=='menuSimple'){seedRow.id='menuSeedRow';
+    shortLabel($('seedBtn'),'🌱 Seed');
+    var si=$('seedInput');if(si)si.placeholder='Seed';
+    putPanel('postavke',seedRow,null,true);}
+  var mega=$('megaPanel');
+  if(mega){var sum=mega.querySelector('summary');
+    if(sum&&sum.dataset.menu3!=='1'){sum.dataset.menu3='1';
+      sum.innerHTML='⚖ Mutatori <span id="megaMutCount"></span>';}
+    putPanel('postavke',mega,null,true);}
+  if(!$('menuOpts')&&window.SMORING_MASTERY&&SMORING_MASTERY.optsHtml){
+    var opts=document.createElement('div');opts.id='menuOpts';opts.className='wide';
+    var renderOpts=function(){opts.innerHTML=SMORING_MASTERY.optsHtml();
+      SMORING_MASTERY.bindOpts(opts,renderOpts);};
+    renderOpts();putPanel('postavke',opts,null,true);
+  } else putPanel('postavke',$('menuOpts'),null,true);
+  putPanel('postavke',$('installLine'),null,true);
+  putPanel('postavke',ov.querySelector('.keys'),null,true);
+  putPanel('postavke',ov.querySelector('.ovtext'),null,true);
+  Array.prototype.forEach.call(ov.querySelectorAll('.megaCredits'),function(n){putPanel('postavke',n,null,true);});
+  /* smStatsRow se NE brise: stats.js ga inace ponovno ubaci. Samo sakrij. */
+  var sr=$('smStatsRow');if(sr&&!sr.children.length)sr.style.display='none';
+  Array.prototype.forEach.call(ov.querySelectorAll(':scope > .btnrow'),function(r){if(!r.children.length)r.remove();});
   return true;
 }
-/* stats/expansion inject their buttons on DOMContentLoaded; run after them
-   and retry a few times for late injections. Idempotent. */
+/* stats/expansion/mastery ubacuju gumbe na DOMContentLoaded; pokreni
+   poslije njih i ponovi par puta za kasna ubacivanja. Idempotentno. */
 function declutterSoon(){declutter();[250,700,1500,3000].forEach(function(ms){setTimeout(declutter,ms);});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',declutterSoon);
 else declutterSoon();
@@ -312,21 +459,28 @@ verifyAnim();
 
 /* ---------- probe (zero-error checks, no gameplay effect) ---------- */
 window.SMORING_CORE={__v:1,SAVE_KEYS:SAVE_KEYS,lsGet:lsGet,lsSet:lsSet,
-  readJSON:readJSON,writeJSON:writeJSON,toast:toast,once:once,
+  readJSON:readJSON,writeJSON:writeJSON,toast:toast,once:once,popupQuiet:popupQuiet,popupAllowed:popupAllowed,
   recordStat:recordStat,ach:ach,sfx:sfx,declutter:declutter,
   animReport:animReport,airKind:airKind,
   probe:function(){
-    var ov=$('ovStart'),more=$('moreMenu');
+    var ov=$('ovStart');
+    var tiles=MENU_TILES.map(function(t){var el=$('menuTile-'+t[0]);
+      var p=$('menuPanel-'+t[0]);
+      return {id:t[0],tile:!!el,panelButtons:p?p.querySelectorAll('button').length:0};});
     return {core:1,reduced:REDUCED,
       menuButtons:ov?ov.querySelectorAll('button').length:0,
-      moreGrouped:more?more.querySelectorAll('button').length:0,
-      moreOpen:more?!!more.open:false,
-      primaryVisible:['playBtn','christmasBtn','descentBtn','survivingBtn','dailyBtn']
-        .every(function(id){var b=$(id);return !!b&&!more.contains(b);}),
-      secondaryGrouped:['seedBtn','savesBtn','achBtn','installBtn','expBtn']
-        .filter(function(id){var b=$(id);return b&&more&&more.contains(b);}),
+      moreMenuGone:!$('moreMenu')&&!$('menuGroups'),
+      simple:!!$('menuSimple'),
+      tiles:tiles,
+      modes:['christmasBtn','descentBtn','survivingBtn'].every(function(id){
+        var b=$(id);return !!b&&b.parentNode.id==='menuModes';}),
+      noLongDesc:ov?!ov.querySelector('.menuDesc'):false,
+      primaryVisible:['playBtn','dailyBtn','menuMakerBtn','expBtn','savesBtn',
+        'smStatsBtn-stats','smStatsBtn-help','smStatsBtn-ach']
+        .every(function(id){var b=$(id);return !!b&&!!b.closest('#menuSimple');}),
       animMissing:animReport.missing.slice(),
       sfxReady:['click','hover','denied','levelup','unlock','pause','page','chest','door','win','over']
         .filter(function(n){addSfx();return typeof SFX!=='undefined'&&!!SFX[n];})};
-  }};
+  }
+};
 })();

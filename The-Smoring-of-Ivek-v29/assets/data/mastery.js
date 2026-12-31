@@ -11,7 +11,8 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(meta));}catch(e){}}
 function total(){var t=0;for(var k in meta.points)t+=meta.points[k]||0;return t;}
 function rankFor(p){var r=RANKS[0][1];RANKS.forEach(function(x){if(p>=x[0])r=x[1];});return r;}
 function nextRank(p){for(var i=0;i<RANKS.length;i++)if(p<RANKS[i][0])return RANKS[i];return null;}
-function toast(msg){var d=document.createElement('div');d.className='smMasteryToast';d.textContent=msg;document.body.appendChild(d);
+function toast(msg,raw){if(!raw&&window.SMORING_CORE&&SMORING_CORE.toast)return SMORING_CORE.toast(msg);
+  var d=document.createElement('div');d.className='smMasteryToast';d.textContent=msg;document.body.appendChild(d);
   setTimeout(function(){d.classList.add('on');},30);setTimeout(function(){d.classList.remove('on');setTimeout(function(){d.remove();},400);},3400);}
 function record(mode,pts,charId,label){
   if(!pts)return;var before=rankFor(total());

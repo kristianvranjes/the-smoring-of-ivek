@@ -1475,7 +1475,7 @@ function randomFoodId(rareBias){
 var dexSet={};
 try{var dv=localStorage.getItem('smoringDex'); if(dv)dexSet=JSON.parse(dv)||{};}catch(e){}
 function discoverFood(id){ if(!dexSet[id]){dexSet[id]=true; try{localStorage.setItem('smoringDex',JSON.stringify(dexSet));}catch(e){} try{SaveSys.recordDex(dexSet);}catch(e){} } }
-function showFoodToast(f,id){
+function showFoodToast(f,id){ if(window.SMORING_CORE&&SMORING_CORE.popupQuiet())return;
   el('toastImg').style.display='inline-block'; el('toastImg').src='assets/foods34/'+id+'.png';
   el('toastName').textContent=f.name.toUpperCase()+'!';
   el('toastDesc').textContent=RARITY_NAME[f.rar]+' • '+f.desc+' GROWTH +'+f.growth;
@@ -1620,7 +1620,7 @@ function neighbors(c,r){var n={};
   if(roomDef(c+1,r))n.e=true;
   return n;}
 window.__smoringDoors={neighbors:neighbors,doorConnectionOK:doorConnectionOK};
-function newPlayer(){return newRunHearts34({x:W/2,y:H/2+60,vx:0,vy:0,face:1,moveAng:0,walkT:0,maxHp:6,hp:6,coins:5,keys:1,bombs:2,activeCd:0,owned:{},hats:[],fireCd:0,invuln:0,hurtFlash:0,aimAng:-Math.PI/2,shieldT:0,coinsEarned:0,growth:0,foodsEaten:{},foodStats:{dmg:0,spd:0,fire:0},foodFx:{},synDone:{},tempDmg:0,tempDmgT:0,tempSpd:0,tempSpdT:0,tempFire:0,tempFireT:0,regenT:0,regenAcc:0,luck:0,firing:false});}
+function newPlayer(){return newRunHearts34({x:W/2,y:H/2+60,vx:0,vy:0,face:1,moveAng:0,walkT:0,maxHp:6,hp:6,coins:5,keys:1,bombs:2,activeCd:0,owned:{},hats:[],fireCd:0,invuln:0,hurtFlash:0,aimAng:-Math.PI/2,shieldT:0,coinsEarned:0,growth:0,foodsEaten:{},foodStats:{dmg:0,spd:0,fire:0},foodFx:{},synDone:{},tempDmg:0,tempDmgT:0,jointT:0,jointHealAcc:0,tempSpd:0,tempSpdT:0,tempFire:0,tempFireT:0,regenT:0,regenAcc:0,luck:0,firing:false});}
 function growthStage(){var n=fatItemCount()+Math.floor((player.growth||0)/3); return n>=14?'ENORMOUS':n>=10?'VERY FAT':n>=6?'FAT':n>=3?'CHUBBY':'NORMAL';}
 function checkSynergies(newId){SYNERGIES.forEach(function(s){if((s[0]===newId&&has(s[1]))||(s[1]===newId&&has(s[0]))) addText(player.x,player.y-70,'SYNERGY: '+s[2],'#FFC400',15);});}
 function has(id){return !!player.owned[id];}
@@ -1913,7 +1913,7 @@ function applyItem(id,silent){
   if(!silent){ SFX.item(); showItemToast(ITEMS[id],id); burst(player.x,player.y,'#FFC400',18); }
   renderItemBar(); refreshPortraits();
 }
-function showItemToast(it,id){ var ti=el('toastImg'); if(id&&FOODIMG[id]){ ti.src='assets/foods34/'+id+'.png'; ti.style.display='inline-block'; } else if(id&&ITEMIMG32[id]){ ti.src='assets/items/'+id+'.png'; ti.style.display='inline-block'; } else ti.style.display='none'; el('toastName').textContent=it.name+'!'; el('toastDesc').textContent=it.desc+' FAT ×'+fatScale().toFixed(2); var t=el('itemToast'); t.classList.add('show'); clearTimeout(showItemToast._h); showItemToast._h=setTimeout(function(){t.classList.remove('show');},2600); }
+function showItemToast(it,id){ if(window.SMORING_CORE&&SMORING_CORE.popupQuiet())return; var ti=el('toastImg'); if(id&&FOODIMG[id]){ ti.src='assets/foods34/'+id+'.png'; ti.style.display='inline-block'; } else if(id&&ITEMIMG32[id]){ ti.src='assets/items/'+id+'.png'; ti.style.display='inline-block'; } else ti.style.display='none'; el('toastName').textContent=it.name+'!'; el('toastDesc').textContent=it.desc+' FAT ×'+fatScale().toFixed(2); var t=el('itemToast'); t.classList.add('show'); clearTimeout(showItemToast._h); showItemToast._h=setTimeout(function(){t.classList.remove('show');},2600); }
 function renderItemBar(){
   var bar=el('itemBar'); var ids=Object.keys(player.owned);
   var h='';
@@ -2083,7 +2083,7 @@ function updateHUD(){ hud37(); try{SaveSys.bankCoins();}catch(e){} if(typeof pai
   var ap=el('activePanel'); if(ap){ ap.classList.toggle('show',state==='playing'||state==='paused');
     var abf=el('activeBarFill'); if(abf){ var pct=player.activeCd>0?Math.max(4,Math.round((1-player.activeCd/ACTIVE_ROOMS)*100)):100; abf.style.width=pct+'%'; abf.className=player.activeCd>0?'cool':''; } }
   var hs=el('hudSeed'); if(hs)hs.textContent='SEED '+formatSeed(runSeed);
-  var hd=el('hudDeal'); if(hd)hd.textContent='⚖ FORMAL '+Math.round(dc.devil*100)+'% • ♥ LOVE '+Math.round(dc.angel*100)+'%'; var hfEl=el('hudFloor'); if(hfEl)hfEl.textContent=curFloor().name+' — '+curFloor().title; var tbc=el('touchBombCount'); if(tbc)tbc.textContent=player.bombs; el('floorLabel').textContent=curFloor().name+' — '+curFloor().title; var sb=el('statusBar'); if(sb){var fx=[]; if(player.tempDmgT>0)fx.push('🌶 DMG BUFF '+Math.ceil(player.tempDmgT)+'s'); if(player.tempSpdT>0)fx.push('⚡ SPEED '+Math.ceil(player.tempSpdT)+'s'); if(player.tempFireT>0)fx.push('🔥 FIRE RATE '+Math.ceil(player.tempFireT)+'s'); if(player.shieldT>0)fx.push('🛡 SHIELD '+Math.ceil(player.shieldT)+'s'); if(player.regenT>0)fx.push('🍲 REGEN '+Math.ceil(player.regenT)+'s'); if(player.foodFx&&player.foodFx.homing)fx.push('◎ HOMING'); if(player.foodFx&&player.foodFx.firedot)fx.push('🔥 BURNING TEARS'); if(player.foodFx&&player.foodFx.magnet)fx.push('🧲 COIN MAGNET'); if(canFly())fx.push('🪽 FLIGHT');  if(has('rakija'))fx.push('💩 DIARRHEA '+Math.max(0,Math.ceil(7-(player.diaT||0)))+'s'); if(has('pecenje'))fx.push('🤢 POISON '+Math.max(0,Math.ceil(30-(player.poisonT2||0)))+'s'); if(has('ajvar'))fx.push('🧤 GREASY HANDS'); if(has('cevapi'))fx.push('🍖 HEAVY STOMACH'); if(has('rakija2'))fx.push('🔥 HEARTBURN '+(40-((player.shotCount||0)%40))); if(CHAR==='garfield')fx.push(garfTearsUnlocked()?'🐾 CLAW TEARS!':'🐾 CLAWS '+itemCount()+'/5'); if(CHAR==='pivek')fx.push('🔶 MINI BRIMSTONE'); if(CHAR==='mafija')fx.push('🐱🐱 TWO CATS ON DUTY'); fx=fx.concat(status35()); sb.textContent=fx.length?fx.join(' • '):'';} drawHearts(); drawMinimap(); updateBossBar();}
+  var hd=el('hudDeal'); if(hd)hd.textContent='⚖ FORMAL '+Math.round(dc.devil*100)+'% • ♥ LOVE '+Math.round(dc.angel*100)+'%'; var hfEl=el('hudFloor'); if(hfEl)hfEl.textContent=curFloor().name+' — '+curFloor().title; var tbc=el('touchBombCount'); if(tbc)tbc.textContent=player.bombs; el('floorLabel').textContent=curFloor().name+' — '+curFloor().title; var sb=el('statusBar'); if(sb){var fx=[]; if(player.tempDmgT>0)fx.push('🌶 DMG BUFF '+Math.ceil(player.tempDmgT)+'s'); if(player.tempSpdT>0)fx.push('⚡ SPEED '+Math.ceil(player.tempSpdT)+'s'); if(player.tempFireT>0)fx.push('🔥 FIRE RATE '+Math.ceil(player.tempFireT)+'s'); if(player.jointT>0)fx.push('🌿 CHILL '+Math.ceil(player.jointT)+'s'); if(player.shieldT>0)fx.push('🛡 SHIELD '+Math.ceil(player.shieldT)+'s'); if(player.regenT>0)fx.push('🍲 REGEN '+Math.ceil(player.regenT)+'s'); if(player.foodFx&&player.foodFx.homing)fx.push('◎ HOMING'); if(player.foodFx&&player.foodFx.firedot)fx.push('🔥 BURNING TEARS'); if(player.foodFx&&player.foodFx.magnet)fx.push('🧲 COIN MAGNET'); if(canFly())fx.push('🪽 FLIGHT');  if(has('rakija'))fx.push('💩 DIARRHEA '+Math.max(0,Math.ceil(7-(player.diaT||0)))+'s'); if(has('pecenje'))fx.push('🤢 POISON '+Math.max(0,Math.ceil(30-(player.poisonT2||0)))+'s'); if(has('ajvar'))fx.push('🧤 GREASY HANDS'); if(has('cevapi'))fx.push('🍖 HEAVY STOMACH'); if(has('rakija2'))fx.push('🔥 HEARTBURN '+(40-((player.shotCount||0)%40))); if(CHAR==='garfield')fx.push(garfTearsUnlocked()?'🐾 CLAW TEARS!':'🐾 CLAWS '+itemCount()+'/5'); if(CHAR==='pivek')fx.push('🔶 MINI BRIMSTONE'); if(CHAR==='mafija')fx.push('🐱🐱 TWO CATS ON DUTY'); fx=fx.concat(status35()); sb.textContent=fx.length?fx.join(' • '):'';} drawHearts(); drawMinimap(); updateBossBar();}
 
 /* ============ EXPANSION SYSTEMS — deals, postgame saves, item registry ============ */
 var dealPortals={}, dealState={devilBonus:0,angelBonus:0,devilTaken:false,angelTaken:false};
@@ -2116,6 +2116,7 @@ var DEAL_DEFS={
 function pedestalSpriteOk(pd){
   if(!pd||!pd.item)return false;
   if(pd.item==='__food'){var fi=FOODIMG[pd.food]; return !!(FOODS[pd.food]&&fi&&fi.complete&&fi.naturalWidth>0);}
+  if(pd.item==='__joint'){var ji=typeof PHOTOIMG!=='undefined'?PHOTOIMG.joint:null; return !!(ji&&ji.complete&&ji.naturalWidth>0);}
   if(pd.item==='__heart'||pd.item==='__key'||pd.item==='__bomb'||pd.item==='__p37')return true;
   if(FOODIMG[pd.item]){var f2=FOODIMG[pd.item]; if(!(f2.complete&&f2.naturalWidth>0))return false;}
   return !!ITEMS[pd.item];
@@ -2737,6 +2738,15 @@ function drawPlayer(){
     }
   } else { ctx.fillStyle='#e8a90c'; ctx.beginPath(); ctx.ellipse(0,-30*s,16*s,28*s,0,0,7); ctx.fill(); }
   ctx.restore();
+  if(player.jointT>0&&headDir!==2){ /* Parin joint: crvene oci */
+    ctx.save(); ctx.translate(x,feetY);
+    var _ex=headDir===1?7*s:headDir===3?-7*s:0, _ey=-36.5*s;
+    ctx.fillStyle='rgba(117,249,76,.16)'; ctx.beginPath(); ctx.ellipse(0,-24*s,24*s,30*s,0,0,7); ctx.fill();
+    [-1,1].forEach(function(sd){ var ex=_ex+sd*6.5*s;
+      ctx.fillStyle='rgba(233,51,35,.35)'; ctx.beginPath(); ctx.arc(ex,_ey,6*s,0,7); ctx.fill();
+      ctx.fillStyle='#e93323'; ctx.beginPath(); ctx.ellipse(ex,_ey,3.6*s,2.6*s,0,0,7); ctx.fill();
+      ctx.fillStyle='#7a0d08'; ctx.beginPath(); ctx.arc(ex,_ey,1.4*s,0,7); ctx.fill(); });
+    ctx.restore(); }
   if(ch==='garfield'){ /* claws: nubs at rest, extended on a swipe, glowing once claw tears unlock */
     var unl=garfTearsUnlocked(), ext=(player.clawT>0?1:0), cl=(unl?7:4.5)*s+ext*6*s;
     ctx.save(); ctx.translate(x,feetY-8*s);
@@ -2858,7 +2868,7 @@ function drawBuddies(){
 <script>
 "use strict";
 /* ============ SPAWNING ============ */
-var PHOTOIMG={}; ['slot_bigwin','party_guy'].forEach(function(n){var i=new Image(); i.src='assets/photos/'+n+'.png'; PHOTOIMG[n]=i;});
+var PHOTOIMG={}; ['party_guy','paro_awake','joint'].forEach(function(n){var i=new Image(); i.src='assets/photos/'+n+'.png'; PHOTOIMG[n]=i;});
 function paroKey(){return floorIdx+':'+room.c+','+room.r;}
 function wakeParo(why){
   var d=roomDef(room.c,room.r); if(!d||d.t!=='secret')return;
@@ -2866,7 +2876,7 @@ function wakeParo(why){
   if(st==='awake'||st==='dead')return;
   var prop=null; roomProps.forEach(function(q){if(q.kind==='paro')prop=q;});
   if(!prop)return;
-  usedNpc[key+':paro']='awake';
+  usedNpc[key+':paro']='awake'; usedNpc['paro:gone']=true; /* awakened once = gone for the rest of the run */
   roomProps.splice(roomProps.indexOf(prop),1);
   var e=makeEnemy('bk',prop.x,prop.y-10);
   e.type='paro'; e.beh='paro'; e.r=40; e.speed=88; e.noDrop=true;
@@ -2878,6 +2888,10 @@ function wakeParo(why){
   addText(W/2,H/2-82,'Jači je od bossa ovog kata. Sretno.','#fff6dd',14);
 }
 function paroNoise(why){ wakeParo(why); }
+function dropParoJoint(x,y){ var key=paroKey(); if(usedNpc[key+':joint'])return;
+  if(pedestals.some(function(pd){return pd.item==='__joint';}))return;
+  pedestals.push({item:'__joint',x:x,y:y,price:0,t:0,paroJoint:true});
+  addText(x,y-64,'🌿 Paro je ispustio joint!','#75F94C',16); }
 function fx(f){return WALL+40+f*(W-2*WALL-80);}
 function fy(f){return WALL+40+f*(H-2*WALL-80);}
 function spawnRoom(c,r){
@@ -2925,12 +2939,15 @@ function spawnRoom(c,r){
      for drawLighting. */
   if(d.t==='treasure'){ roomProps.push({kind:'decor',spr:'candles',x:fx(.10),y:fy(.16),r:13},{kind:'decor',spr:'candles',x:fx(.90),y:fy(.16),r:13},{kind:'decor',spr:'jug',x:fx(.90),y:fy(.86),r:12},{kind:'decor',spr:'sack',x:fx(.08),y:fy(.84),r:15}); }
   if(d.t==='secret'){ roomProps.push({kind:'decor',spr:'lantern',x:fx(.12),y:fy(.2),r:12});
-    /* SLOT + PARO: placed, colliding, interactable — not floor clutter.
-       Quiet = safe loot. Noise (shoot/bomb/slot) wakes Paro. */
-    roomProps.push({kind:'parosign',x:W/2,y:WALL+34,r:0});
-    roomProps.push({kind:'slotbigwin',x:150,y:225,r:36,used:!!usedNpc[key+':slot']});
-    var _ps=usedNpc[key+':paro'];
-    if(_ps!=='dead'&&_ps!=='awake')roomProps.push({kind:'paro',x:515,y:345,r:46,looted:_ps==='looted'});
+    /* PARO: placed, colliding, interactable — not floor clutter.
+       Quiet loot is safe; noise (shoot/bomb) or taking his joint wakes Paro. */
+    var _ps=usedNpc[key+':paro'], _gone=!!usedNpc['paro:gone'];
+    /* Paro sleeps in every floor's secret room until awakened once; after
+       that he is gone for the rest of the run (only the room where he woke
+       keeps the fight, and a joint dropped there by defeating him). */
+    if(!_gone||_ps==='awake')roomProps.push({kind:'parosign',x:W/2,y:WALL+34,r:0});
+    if(!_gone&&_ps!=='dead'&&_ps!=='awake')roomProps.push({kind:'paro',x:515,y:345,r:46,looted:_ps==='looted'});
+    if(((_ps==='looted'&&!_gone)||_ps==='dead')&&!usedNpc[key+':joint'])pedestals.push({item:'__joint',x:360,y:345,price:0,t:0,paroJoint:true});
     else if(_ps==='awake'){ /* re-entry mid-fight: Paro is still awake */ setTimeout(function(){ if(roomDef(room.c,room.r).t==='secret'&&!enemies.some(function(e){return e.type==='paro';})){ usedNpc[key+':paro']='looted'; roomProps.push({kind:'paro',x:515,y:345,r:46,looted:true}); wakeParo('još je budan'); } },50); }
   }
   if(d.t==='start'){ roomProps.push({kind:'decor',spr:'lantern',x:fx(.08),y:fy(.14),r:12},{kind:'decor',spr:'sack',x:fx(.93),y:fy(.85),r:15}); }
@@ -3140,6 +3157,10 @@ function update(dt){
     if(player.poisonT2>=30){ player.poisonT2=0; hurtPlayer(1,true); addText(player.x,player.y-58,'🤢 FOOD POISONING!','#9fe870',15); burst(player.x,player.y,'#5da544',10); } }
   if(ml>0.1){player.moveAng=Math.atan2(my,mx); player.walkT+=dt*10; if(mx!==0)player.face=mx>0?1:-1;}
   player.invuln=Math.max(0,player.invuln-dt); player.hurtFlash=Math.max(0,player.hurtFlash-dt); player.fireCd-=dt*1000;
+  player.jointT=Math.max(0,(player.jointT||0)-dt);
+  if(player.jointT>0){ player.jointHealAcc=(player.jointHealAcc||0)+dt;
+    if(player.jointHealAcc>=8){ player.jointHealAcc-=8; if(player.hp<player.maxHp){player.hp=Math.min(player.maxHp,player.hp+1); addText(player.x,player.y-52,'🌿 chill +1 HP','#75F94C',12);} }
+    if(Math.random()<dt*3)parts.push({x:player.x+(Math.random()-0.5)*24,y:player.y-34,vx:(Math.random()-0.5)*10,vy:-22,life:0.9,t:0,color:'rgba(180,230,190,.8)',r:3.2}); }
   player.tempDmgT=Math.max(0,(player.tempDmgT||0)-dt); player.tempSpdT=Math.max(0,(player.tempSpdT||0)-dt); player.tempFireT=Math.max(0,(player.tempFireT||0)-dt); player.shieldT=Math.max(0,(player.shieldT||0)-dt);
   if(player.regenT>0){player.regenT-=dt; player.regenAcc=(player.regenAcc||0)+dt; if(player.regenAcc>=2){player.regenAcc-=2; player.hp=Math.min(player.maxHp,player.hp+1);}}
   if(has('kafanaCrown')){ player.beatT=(player.beatT||0)+dt; if(player.beatT>2.3){ player.beatT=0; burst(player.x,player.y,'#ffb84d',10); SFX.beam(); enemies.forEach(function(e){if(dist(e.x,e.y,player.x,player.y)<95)damageEnemy(e,1,Math.atan2(e.y-player.y,e.x-player.x));}); if(boss&&dist(boss.x,boss.y,player.x,player.y)<125)damageBoss(1); } }
@@ -3187,21 +3208,13 @@ function update(dt){
     if(n.kind==='tisak'){ /* TISAK shopkeeper — interactable repeatedly, behind his counter */
       if(dist(n.x,n.y,player.x,player.y)<76&&runTime-(n.lastTalk||-9)>3.2){ n.lastTalk=runTime; var msgs=['TISAK: Novine, sok, grickalice? Items below — walk in to buy!','TISAK: Prices are in KM. Workers drop KM, sine.','TISAK: Treasure room is FREE. My shop is not. Fair is fair.','TISAK: Try the Jogurt. Everyone screams about the Jogurt.']; addText(n.x,n.y-46,msgs[n.msgIdx++%msgs.length],'#FFDD46',13); SFX.pickup(); } return; }
     if(!n.talked&&dist(n.x,n.y,player.x,player.y)<52){n.talked=true; usedNpc[floorIdx+':'+room.c+','+room.r]=true; if(n.kind==='baba'){player.hp=Math.min(player.maxHp,player.hp+2); addText(n.x,n.y-54,'BABA: Eat, sine! +HEART','#75F94C',14);} else if(n.kind==='ina'){player.coins+=5; addText(n.x,n.y-54,'INA CLERK: +5 KM, sretan put!','#FFC400',14);} else {player.bombs++; addText(n.x,n.y-54,'BAKER: Fresh burek! +BOMB','#FFC400',14);} SFX.heart();}});
-  /* SECRET ROOM: slot (noise!) + Paro (quiet loot) */
+  /* SECRET ROOM: Paro (quiet loot) */
   (function(){ var d2=roomDef(room.c,room.r); if(!d2||d2.t!=='secret')return; var key2=paroKey();
     roomProps.slice().forEach(function(p){
-      if(p.kind==='slotbigwin'&&!p.used&&dist(p.x,p.y,player.x,player.y)<96){
-        p.used=true; usedNpc[key2+':slot']=true;
-        var win=Math.random()<0.45?101:Math.random()<0.8?33:0;
-        if(win){player.coins+=win;player.coinsEarned=(player.coinsEarned||0)+win;addText(p.x,p.y-86,'🎰 BIG WIN! +'+win+' KM','#FFDD46',20);burst(p.x,p.y-30,'#ffe97a',36);}
-        else addText(p.x,p.y-86,'🎰 Mašina šuti...','#fff6dd',15);
-        SFX.chest(); if(window.updateHUD)updateHUD();
-        paroNoise('slot mašina'); /* the machine is LOUD */
-      }
       if(p.kind==='paro'&&!p.looted&&dist(p.x,p.y,player.x,player.y)<112){
         p.looted=true; usedNpc[key2+':paro']='looted';
         player.hp=Math.min(player.maxHp,player.hp+2); player.coins+=12;
-        addText(p.x,p.y-70,'🤫 Tiho... Paro spava. +2 HP, +12 KM','#75F94C',15);
+        addText(p.x,p.y-70,'🤫 Tiho... Paro spava. +2 HP, +12 KM','#75F94C',15); dropParoJoint(360,345);
         SFX.pickup(); if(window.updateHUD)updateHUD();
       }
     });
@@ -3376,7 +3389,7 @@ function update(dt){
       if(!e3.noDrop&&Math.random()<RUN_BALANCE.enemyCoinDropChance*0.5)pickups.push({type:'coin',val:5,x:e3.x,y:e3.y,t:0,drop:true});
       if(e3.type==='paro'){ usedNpc[paroKey()+':paro']='dead'; player.coins+=101; player.coinsEarned=(player.coinsEarned||0)+101;
         player.hp=Math.min(player.maxHp,player.hp+2); player.bombs+=1; player.keys+=1;
-        addText(W/2,H/2-90,'😴 PARO OPET SPAVA. +101 KM, +2 HP, +BOMBA, +KLJUČ','#FFDD46',18); shake=Math.max(shake,12); if(window.updateHUD)updateHUD(); }
+        addText(W/2,H/2-90,'😴 PARO OPET SPAVA. +101 KM, +2 HP, +BOMBA, +KLJUČ','#FFDD46',18); dropParoJoint(e3.x,e3.y+30); shake=Math.max(shake,12); if(window.updateHUD)updateHUD(); }
       enemies.splice(i,1); onKill35(e3); onKill37(e3);
       if(e3.type==='lubenica')splitMelon(e3);
       if(enemies.length===0&&!wave37&&roomDef(room.c,room.r).t!=='boss')onRoomCleared();
@@ -3639,6 +3652,13 @@ function collectPedestal(pd){
   if(player)player.animPickupUntil=performance.now()+900;
   burst(pd.x,pd.y-10,'#FFC400',10); /* pickup animation for every pedestal collect */
   parts.push({x:pd.x,y:pd.y-18,vx:0,vy:0,life:0.4,t:0,color:'#FFC400',r:14,img:'spark'}); rings.push({x:pd.x,y:pd.y-8,r:10,max:52,hitDone:true});
+  if(pd.item==='__joint'){ usedNpc[paroKey()+':joint']='taken'; player.jointT=45; player.jointHealAcc=0;
+    player.hp=Math.min(player.maxHp,player.hp+2); SFX.heart();
+    addText(pd.x,pd.y-52,'🌿 PARIN JOINT! Crvene oči, chill 45s','#75F94C',17);
+    addText(pd.x,pd.y-32,'Neprijatelji sporiji • +2 HP • regen','#fff6dd',13);
+    burst(pd.x,pd.y-16,'#75F94C',22); if(window.updateHUD)updateHUD();
+    wakeParo('uzeo si mu joint'); /* taking the joint wakes sleeping Paro; no-op if already awake/dead */
+    return; }
   if(pd.item==='__food'){ if(pd.rk)roomFoodTaken[pd.rk]=true; collectFood(pd.food); return; }
   if(pd.item==='__heart'){ addHeart34('red'); SFX.heart(); addText(pd.x,pd.y-40,'+HEART','#75F94C',16); return; }
   if(pd.item==='__p37'){ SFX.buy(); take37(pd.p); return; }
@@ -3670,7 +3690,7 @@ function nearestTarget(){var best=null,bd=1e9; enemies.forEach(function(e){var d
 "use strict";
 function updateEnemies(dt){
   enemies.forEach(function(e){
-    e.t+=dt; var slow=(e.slowT>0?0.45:1)*(has('tromiSat')?0.7:1); if(e.slowT>0)e.slowT-=dt;
+    e.t+=dt; var slow=(e.slowT>0?0.45:1)*(has('tromiSat')?0.7:1)*((player&&player.jointT>0)?0.55:1); /* Parin joint: chill */ if(e.slowT>0)e.slowT-=dt;
     if(e.stunT>0){ e.stunT-=dt; return; }
     if(e.type==='paro'){ /* PARO BUDAN — stronger than the floor boss, telegraphed */
       var pang=Math.atan2(player.y-e.y,player.x-e.x), pd=dist(e.x,e.y,player.x,player.y);
@@ -3999,7 +4019,6 @@ function drawLighting(){
       var fl=0.82+Math.sin(now/110+p.x*1.7)*0.16+Math.sin(now/47+p.x)*0.06;
       punch(p.x,p.y-8,132*fl,0.88);
     } else if(p.kind==='decor'&&(p.spr==='candle'||p.spr==='lantern'||p.spr==='candles'))punch(p.x,p.y,82,0.62);
-    else if(p.kind==='slotbigwin')punch(p.x,p.y-30,120,0.75);
     else if(p.kind==='paro')punch(p.x,p.y,130,0.7);
     else if(p.kind==='parosign')punch(p.x,p.y,150,0.55);
     else if(p.kind==='decor'&&p.spr==='torch'){ var tf2=0.85+Math.sin(now/100+p.x*2.1)*0.15; punch(p.x,p.y-14,120*tf2,0.8); }
@@ -4144,17 +4163,11 @@ function drawProps(){
     ctx.fillStyle='rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(0,p.r*0.8,p.r,5,0,0,7); ctx.fill();
     if(p.kind==='parosign'){ ctx.fillStyle='#2a1608'; roundRect(-190,-20,380,40,8); ctx.fill(); ctx.strokeStyle='#D4AF37'; ctx.lineWidth=2.5; roundRect(-190,-20,380,40,8); ctx.stroke();
       ctx.fillStyle='#ffe97a'; ctx.font='700 15px "Space Grotesk",sans-serif'; ctx.textAlign='center';
-      ctx.fillText('TIHO! Paro spava — pucanje/bomba/slot ga budi!',0,5); }
-    else if(p.kind==='slotbigwin'){ var si=PHOTOIMG.slot_bigwin;
-      if(!p.used){ var gl=0.5+Math.sin(performance.now()/280)*0.25; ctx.fillStyle='rgba(80,255,140,'+(gl*0.35)+')'; ctx.beginPath(); ctx.arc(0,-18,62,0,7); ctx.fill(); }
-      ctx.globalAlpha=p.used?0.55:1; ctx.imageSmoothingEnabled=false;
-      if(si&&si.complete&&si.naturalWidth>0)ctx.drawImage(si,-48,-96,96,120);
-      ctx.globalAlpha=1; ctx.fillStyle='#fff6dd'; ctx.font='700 12px "Space Grotesk",sans-serif'; ctx.textAlign='center';
-      ctx.fillText(p.used?'🎰 SLOT ✓':'🎰 SLOT — BIG WIN (bučno!)',0,42); }
+      ctx.fillText('TIHO! Paro spava — buka/joint ga budi!',0,5); }
     else if(p.kind==='paro'){ var pi2=PHOTOIMG.party_guy; ctx.imageSmoothingEnabled=false;
-      if(pi2&&pi2.complete&&pi2.naturalWidth>0)ctx.drawImage(pi2,-85,-48,170,96);
+      if(pi2&&pi2.complete&&pi2.naturalWidth>0)ctx.drawImage(pi2,-96,-54,192,108);
       ctx.fillStyle='#fff6dd'; ctx.font='700 13px "Space Grotesk",sans-serif'; ctx.textAlign='center';
-      ctx.fillText(p.looted?'😴 Paro spava ✓':'😴 Paro spava — tiho za loot',0,62); }
+      ctx.fillText(p.looted?'😴 Paro spava — joint ga budi!':'😴 Paro spava — tiho za loot',0,68); }
     else if(p.kind==='decor'){ var dk='v27_'+p.spr;
       if(p.spr==='torch'&&rOk('prop_torch')){ var tf=1+Math.sin(performance.now()/90+p.x)*0.07; ctx.drawImage(ROOMIMG.prop_torch,-11*tf,-34,22*tf,44); }
       else if(p.spr==='candles'){ if(!animEnv(1,0,17,40,7,p.x))ctx.drawImage(ROOMIMG.prop_candles,-17,-19,34,34); }
@@ -4471,7 +4484,7 @@ function drawPedestal(pd){
   var bob=ANIM_REDUCED?0:Math.sin(pd.t*3.4)*2;
   /* The sheet look: real food art, warm starburst rays behind it, parchment plate below. */
   var fr=(pd.item==='__food')?FOODS[pd.food]:(FOODS[pd.item]||null);
-  var rar=pd.bossDrop?'L':(fr?fr.rar:null);
+  var rar=pd.item==='__joint'?'U':pd.bossDrop?'L':(fr?fr.rar:null);
   var gc=rar==='L'?'255,196,0':rar==='R'?'83,181,249':rar==='U'?'117,249,76':'255,220,90';
   var gr=(rar==='L')?68:56;
   ctx.save(); ctx.imageSmoothingEnabled=false; ctx.translate(pd.x,pd.y);
@@ -4494,7 +4507,7 @@ function drawPedestal(pd){
   if(!ANIM_REDUCED){ var spk=animImg('env'); if(spk)for(var si3=0;si3<3;si3++){ var sa=pd.t*2.2+si3*2.09;
     ctx.drawImage(spk,animFrame(7,4,si3)*32,6*32,32,32,Math.cos(sa)*30-9,-34+bob+Math.sin(sa*1.3)*12-9,18,18); } }
   ctx.translate(0,-20+bob);
-  var fim=ped37(pd)||((pd.item==='__food')?FOODIMG[pd.food]:(FOODIMG[pd.item]||ITEMIMG32[pd.item]));
+  var fim=pd.item==='__joint'?PHOTOIMG.joint:(ped37(pd)||((pd.item==='__food')?FOODIMG[pd.food]:(FOODIMG[pd.item]||ITEMIMG32[pd.item])));
   if(fim&&fim.complete&&fim.naturalWidth>0){var ih=48, iw=ih*(fim.naturalWidth/fim.naturalHeight); if(iw>72){ih*=72/iw; iw=72;} ctx.drawImage(fim,-iw/2,-ih,iw,ih);} /* v13: padded food art, size compensated */
   else drawItemIcon(pd.item,0,-14,1.3);
   ctx.restore();
@@ -4506,6 +4519,7 @@ function drawPedestal(pd){
   }
   if(pd.price>0) drawPlate(pd.x,pd.y+40,pd.price+' KM');
   else if(pd.item==='__food'&&FOODS[pd.food]) drawPlate(pd.x,pd.y+40,FOODS[pd.food].name.toUpperCase());
+  else if(pd.item==='__joint') drawPlate(pd.x,pd.y+40,'🌿 PARIN JOINT');
   else if(ITEMS[pd.item]) drawPlate(pd.x,pd.y+40,ITEMS[pd.item].name);
 }
 function drawItemIcon(id,x,y,s){
@@ -4736,7 +4750,11 @@ function drawEnemy(e){
     else if(e.paroState==='volleyWind'){ ctx.strokeStyle='rgba(255,221,70,.8)'; ctx.lineWidth=2;
       ctx.beginPath(); ctx.arc(e.x,e.y-10,54,0,7); ctx.stroke(); }
     ctx.restore();
-    e.type='bk'; drawLad(e); e.type='paro';
+    var pa=PHOTOIMG.paro_awake; ctx.save(); ctx.translate(e.x,e.y); ctx.imageSmoothingEnabled=false;
+    var _bob=(e.paroState==='charge')?0:Math.sin(performance.now()/160)*2;
+    if(e.flash>0)ctx.globalAlpha=.65;
+    if(pa&&pa.complete&&pa.naturalWidth>0)ctx.drawImage(pa,-46,-62+_bob,92,108);
+    ctx.restore();
     ctx.save(); ctx.textAlign='center';
     ctx.font='700 15px "Space Grotesk",sans-serif'; ctx.lineWidth=4; ctx.strokeStyle='#0d091f';
     ctx.strokeText('😡 PARO (BUDAN!)',e.x,e.y-e.r-34); ctx.fillStyle='#ff6b5e';
@@ -5930,7 +5948,7 @@ function unlock(id){
  try{var m=window.SMORING_MASTERY;if(m){m.meta.ach=m.meta.ach||{};m.meta.ach[id]=stats.achievements[id];m.save();}}catch(e){}
  mastery(15,'postignuće: '+ACH[id][0]);
  var med=medalFor(achCount());
- var t=$('megaAchToast');if(t){t.innerHTML=(med?'<img src="assets/design/medals/medal_'+med+'.png" alt=""/>':'<span style="font-size:26px">★</span>')
+ var t=$('megaAchToast');if(t&&!(window.SMORING_CORE&&SMORING_CORE.popupQuiet())){t.innerHTML=(med?'<img src="assets/design/medals/medal_'+med+'.png" alt=""/>':'<span style="font-size:26px">★</span>')
    +'<div><b>POSTIGNUĆE — '+esc(ACH[id][0])+'</b><br><small>'+esc(ACH[id][1])+' ('+achCount()+'/'+Object.keys(ACH).length+')</small></div>';
   t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},3600);}
  refreshMenuMega();
@@ -6074,7 +6092,7 @@ function beginRunStats(){
   if(mode()!=='christmas'){if(f0>stats.floors)stats.floors=f0;
    if(f0>=10)unlock('floor10');if(f0>=15)unlock('floor15');}}catch(e){}
  saveStats(true);refreshMenuMega();
- if(stats.runs<=2)showTutorial();
+ if(stats.runs<=1&&!(tutFlags&&tutFlags.tutorialSeen))showTutorial(); /* samo prije prve igre ikad, nikad vise */
 }
 wrap('startGame',function(orig){return function(){runActive=false;snapshotActive();var r=orig.apply(this,arguments);beginRunStats();return r;};});
 wrap('startDaily37',function(orig){return function(){suppressMut=true;try{var r=orig.apply(this,arguments);}finally{suppressMut=false;}
@@ -6275,6 +6293,7 @@ function spawnEventEnemies(n){
 function maybeEvent(){
  try{
   if(state!=='playing'||!window.player||mode()==='daily')return;
+  if(window.SMORING_CORE&&SMORING_CORE.popupQuiet())return; /* bez popupa na pocetku */
   var d=roomDef(room.c,room.r);if(!d||d.t!=='combat')return;
   var key=floorIdx+':'+room.c+','+room.r;
   if(eventRooms[key]||cleared[key])return;
@@ -6304,6 +6323,7 @@ wrap('enterRoom',function(orig){return function(nc,nr,from){var r=orig.apply(thi
 /* ---------- tutorial + contextual hints ---------- */
 var tutFlags=lsGet('smoring-mega-hints',{})||{};
 function hintOnce(id,html){
+ if(stats.runs>1)return; /* tutorial hintovi samo u prvoj igri ikad */
  if(tutFlags[id])return;tutFlags[id]=true;lsSet('smoring-mega-hints',tutFlags);
  tut.innerHTML='<button type="button" id="megaTutOk">OK</button>'+html;
  tut.classList.add('show');
@@ -6311,6 +6331,8 @@ function hintOnce(id,html){
  clearTimeout(tut._h);tut._h=setTimeout(function(){tut.classList.remove('show');},9000);
 }
 function showTutorial(){
+ if(tutFlags.tutorialSeen||stats.runs>1)return;
+ tutFlags.tutorialSeen=true;lsSet('smoring-mega-hints',tutFlags); /* flag odmah: nikad vise, ni ako zatvori */
  var steps=[
   '<b>🍺 Dobrodošao u kafanu!</b><br><b>WASD / lijevi stick</b> — kretanje. <b>Strelice, miš / desni stick</b> — pucanje suzama.',
   '<b>🚪 Očisti sobu</b> da se vrata otvore. Na minimapi: <b>★</b> blago, <b>T</b> shop, <b>☠</b> boss, <b>🍷</b> podrum.',
@@ -6319,9 +6341,11 @@ function showTutorial(){
  var i=0;
  function show(){
   if(i>=steps.length){tut.classList.remove('show');return;}
-  tut.innerHTML='<button type="button" id="megaTutNext">'+(i===steps.length-1?'IGRAJ ▶':'DALJE ▶')+'</button>'+steps[i];
+  tut.innerHTML='<button type="button" id="megaTutNext">'+(i===steps.length-1?'IGRAJ ▶':'DALJE ▶')+'</button>'
+   +'<button type="button" id="megaTutSkip">PRESKOČI ✕</button>'+steps[i];
   tut.classList.add('show');
   var b=$('megaTutNext');if(b)b.addEventListener('click',function(){i++;show();},{once:true});
+  var sk=$('megaTutSkip');if(sk)sk.addEventListener('click',function(){tut.classList.remove('show');},{once:true});
  }
  setTimeout(show,700);
 }
