@@ -2692,7 +2692,7 @@ function drawPlayer(){
     }
   } else if(v31Ok(img)){
     var fat=ch==='ivek'?fatItemCount()+(player.growth||0)/2:0; /* Ivek gets wider with food */
-    var fatB=1+Math.min(0.18,fat*0.018), fatH=1+Math.min(0.06,fat*0.006), bob=(moving&&frame%4===2)?-k:0, worn=costumes34();
+    var fatB=1+Math.min(0.18,fat*0.018), fatH=1+Math.min(0.06,fat*0.006), bob=(moving&&frame%4===2)?-k*0.4:0, worn=costumes34();
     var wear=function(part,d,wide,by){ ctx.save(); ctx.scale(wide,1); drawCostumes34(worn,part,d,k,by); ctx.restore(); };
     if(aimg&&aRow>=0){
       if(walkDir!==2)wear('back',walkDir,fatB,0);
@@ -4334,7 +4334,7 @@ function drawPlate(x,y,text){
   ctx.restore();
 }
 function drawPedestal(pd){
-  var bob=ANIM_REDUCED?0:Math.sin(pd.t*3.4)*4.5;
+  var bob=ANIM_REDUCED?0:Math.sin(pd.t*3.4)*2;
   /* The sheet look: real food art, warm starburst rays behind it, parchment plate below. */
   var fr=(pd.item==='__food')?FOODS[pd.food]:(FOODS[pd.item]||null);
   var rar=pd.bossDrop?'L':(fr?fr.rar:null);
@@ -4386,7 +4386,7 @@ function drawItemIcon(id,x,y,s){
   ctx.restore();
 }
 function drawPickup(p){
-  var bob=Math.sin(p.t*4)*3; ctx.save(); ctx.imageSmoothingEnabled=false; ctx.translate(p.x,p.y+bob);
+  var bob=Math.sin(p.t*4)*1.5; ctx.save(); ctx.imageSmoothingEnabled=false; ctx.translate(p.x,p.y+bob);
   /* v29: every pickup twinkles — a small 4-point sparkle orbiting the item
      so drops read instantly against busy floors */
   var tw=p.t*3.1, tx2=Math.cos(tw)*13, ty2=Math.sin(tw*1.3)*7-8, ts2=3+Math.sin(p.t*7)*1.2;
@@ -4970,7 +4970,7 @@ function drawAnchoredHumanoid(isMafija){
   var groundY=y+r+8*s, visH=54*s;
   ctx.fillStyle='rgba(0,0,0,.38)'; ctx.beginPath(); ctx.ellipse(x,groundY+3,26*s,4.5*s,0,0,7); ctx.fill();
   var suit=isMafija?'tracksuit':'fanta'; /* v25: base look only — never swapped */
-  drawHumanoidArt(ctx,x,groundY-23*s,s,{face:player.face,firing:player.firing,flash:player.hurtFlash>0,look:player.face,trot:moving?Math.sin(player.walkT*1.6)*2.4:0,suit:suit,messy:isMafija,hair:isMafija?'#96693c':'#3c2614',eyes:isMafija?'#4682c8':undefined});
+  drawHumanoidArt(ctx,x,groundY-23*s,s,{face:player.face,firing:player.firing,flash:player.hurtFlash>0,look:player.face,trot:moving?Math.sin(player.walkT*1.6)*1.0:0,suit:suit,messy:isMafija,hair:isMafija?'#96693c':'#3c2614',eyes:isMafija?'#4682c8':undefined});
   if(CHAR==='pivek'&&player.firing&&(player.aimHoldT||0)<=0.1&&(player.aimHoldT||0)>0){ ctx.save(); ctx.globalAlpha=.5+.4*Math.sin(runTime*30); ctx.fillStyle='#ff8c1a'; ctx.beginPath(); ctx.arc(x+Math.cos(player.aimAng)*26*s,y+Math.sin(player.aimAng)*26*s,5*s+3*s*(player.aimHoldT/0.1),0,7); ctx.fill(); ctx.restore(); } /* mini-brimstone charge glow */
   ctx.globalAlpha=1;
 }
@@ -5007,7 +5007,7 @@ function drawCatFamiliar(f){
   if(cimg&&cimg.complete&&cimg.naturalWidth){
     ctx.save();
     ctx.fillStyle='rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(f.x,f.y+11,12,3.2,0,0,7); ctx.fill();
-    var bob=-Math.abs(Math.sin(runTime*9+(f.kind==='tux'?2:0)))*1.8;
+    var bob=-Math.abs(Math.sin(runTime*7+(f.kind==='tux'?2:0)))*0.9;
     ctx.translate(f.x,f.y+bob); if(f.scratchT>0)ctx.rotate(f.face*0.16);
     drawGrounded(ctx,cimg,0,11-bob,31,f.face<0);
     ctx.restore();
@@ -6090,7 +6090,7 @@ wrap('info36',function(orig){return function(){var r=orig.apply(this,arguments);
 /* ---------- Karsiori visuals: heal pickups, shop/cellar decor, heart pedestal ---------- */
 wrap('drawPickup',function(orig){return function(p){
  if(p&&p.kar){var img=karImg(p.kar);
-  if(img){try{var bob=Math.sin((p.t||0)*4)*3;ctx.save();ctx.imageSmoothingEnabled=false;
+  if(img){try{var bob=Math.sin((p.t||0)*4)*1.2;ctx.save();ctx.imageSmoothingEnabled=false;
    ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(p.x,p.y+11,12,4,0,0,7);ctx.fill();
    var w=38,h=w*(img.naturalHeight/img.naturalWidth);if(h>40){h=40;w=h*(img.naturalWidth/img.naturalHeight);}
    ctx.drawImage(img,p.x-w/2,p.y-h/2+bob,w,h);

@@ -832,7 +832,7 @@ function nextFloor(){
   saveBest(); saveMeta();
   S.buildLog.push('FLOOR '+S.floor+': '+curMap().name);
   renderBuild();
-  banner('⬇ FLOOR '+S.floor+' — '+curMap().name+'! Finalni boss na WAVE 100!'); spawnVfx('mega_transition_vrtlog',S.p.x,S.p.y-40,520); spawnVfx('mega_spawn_prsten',S.p.x,S.p.y+4,380);
+  banner('⬇ FLOOR '+S.floor+' — '+curMap().name+'! Finalni boss na WAVE 100!'); spawnVfx('mega_transition_vrtlog',S.p.x,S.p.y-40,220); spawnVfx('mega_spawn_prsten',S.p.x,S.p.y+4,180);
   resumeRun();
 }
 function stat(k){ return (S.passives[k]||0)+(S.stageBonus[k]||0); }
@@ -1887,7 +1887,7 @@ function updatePet(dt){
 /* ---------- stand pratitelj: lebdi iza Iveka, auto-sposobnost ---------- */
 function standDmg(base){ return base*(1+0.06*S.level)*(1+Math.min(1.6,effTime()/420)); }
 /* IVEK battle cries (originalni, u duhu barragea) */
-var STAND_CRIES={timestop:'GAZDAGAZDA!',explode:'BUREKBUREK!',smor:'SMORSMORSMOR!',food:'ĆEVAPĆEVAP!',
+var STAND_CRIES={timestop:'GAZDAGAZDA!',explode:'BUREKBUREK!',smor:'SMORSMOR!',food:'ĆEVAPĆEVAP!',
   weather:'KIŠAKIŠAKIŠA!',rain:'KIŠAKIŠAKIŠA!',ice:'LEDLEDLED!',gravity:'DOLJEDOLJEDOLJE!',
   dino:'RAWRRAWR!',book:'ŽALBAŽALBA!',zipper:'ZIIIIP!',bubbles:'BUREKBUREK!',erase:'NEMANEMANEMA!',
   calamity:'AJMEAJMEAJME!',rotation:'VRTIVRTIVRTI!',spin:'VRTIVRTIVRTI!',chain:'SMORSMOR!',
@@ -1896,26 +1896,28 @@ var STAND_CRIES={timestop:'GAZDAGAZDA!',explode:'BUREKBUREK!',smor:'SMORSMORSMOR
 function standCry(def,x,y,big){
   if(REDUCED&&!big)return;
   var txt=STAND_CRIES[def.abilityKind]||'SMORSMOR!';
+  /* uvijek samo JEDAN krik na ekranu (prije su se slagali jedan preko drugog) */
+  S.nums=S.nums.filter(function(n){return !n.cry;});
   if(S.nums.length>=CAPS.nums)S.nums.shift();
-  S.nums.push({x:x+(R()-0.5)*40,y:y-64-(big?26:0),txt:txt,color:def.color||'#c9a0ff',t:big?1.15:0.8,age:0,big:true,cry:true,
-    rot:(R()-0.5)*0.22});
+  S.nums.push({x:x,y:y-96,txt:txt,color:def.color||'#c9a0ff',t:big?0.85:0.65,age:0,big:true,cry:true,
+    crySize:big?21:17,rot:-0.04});
 }
 function standSpeedLines(x,y,ang,color,n,spread){
   if(REDUCED)n=Math.ceil(n/3);
-  for(var i=0;i<n;i++){ var a=ang+(R()-0.5)*(spread||0.9), sp=rnd(520,980);
-    var ox=x+(R()-0.5)*70, oy=y-30+(R()-0.5)*80;
-    S.parts.push({x:ox,y:oy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:rnd(0.10,0.22),
-      color:i%3?color:'#ffffff',r:rnd(2,4.2),grav:0,line:true}); }
+  for(var i=0;i<n;i++){ var a=ang+(R()-0.5)*(spread||0.5), sp=rnd(380,560);
+    var ox=x+(R()-0.5)*36, oy=y-34+(R()-0.5)*44;
+    S.parts.push({x:ox,y:oy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:rnd(0.07,0.12),
+      color:color,r:1.6,grav:0,line:true}); }
   partCap();
 }
 function standImpact(x,y,color,big){
-  S.parts.push({x:x,y:y,vx:0,vy:0,t:big?0.30:0.18,t0:big?0.30:0.18,color:color,r:big?38:21,impact:true,grav:0});
-  sparks(x,y,R()*6.28,color,big?16:8);
+  S.parts.push({x:x,y:y,vx:0,vy:0,t:big?0.22:0.14,t0:big?0.22:0.14,color:color,r:big?17:10,impact:true,grav:0});
+  sparks(x,y,R()*6.28,color,big?6:3);
 }
 function updateStand(dt){
   var st=S.stand; if(!st)return;
   var def=STANDS[st.id], p=S.p; if(!def)return;
-  var gx=p.x-(p.fx||p.face)*58, gy=p.y-34-(p.fy||0)*30;
+  var gx=p.x-(p.fx||p.face)*76, gy=p.y-44-(p.fy||0)*30; /* stand iza i iznad, Ivek ostaje vidljiv */
   var dx=gx-st.x, dy=gy-st.y, d=Math.sqrt(dx*dx+dy*dy)||1;
   st.moving=d>26;
   if(st.moving){ var sp=Math.min(d,dt*(d>300?620:300)); st.x+=dx/d*sp; st.y+=dy/d*sp; st.walkT+=dt*10; }
@@ -1923,49 +1925,46 @@ function updateStand(dt){
   if(st.attT>0)st.attT-=dt; if(st.abilT>0)st.abilT-=dt; if(st.summonT>0)st.summonT-=dt;
   if(st.auraT>0)st.auraT-=dt;
   if(st.barrageT>0){ st.barrageT-=dt;
-    /* brzi barrage: speed lines + impact frameovi prema meti */
-    standSpeedLines(st.x,st.y,st.barrageAng||0,def.color||'#b45eff',REDUCED?2:7,0.75);
+    /* barrage: mali impact na meti svakih ~0.1s, bez speed-line kiše */
     st.impT=(st.impT||0)-dt;
-    if(st.impT<=0){ st.impT=0.055; var reach=rnd(70,150);
-      standImpact(st.x+Math.cos(st.barrageAng||0)*reach+(R()-0.5)*36,
-        st.y-34+Math.sin(st.barrageAng||0)*reach+(R()-0.5)*44,def.color||'#b45eff',false); }
-    if(st.barrageT<=0&&!st.finDone){ st.finDone=true; st.finisherT=0.30;
-      /* finisher: hit-stop + shake skaliran metom, veliki cry */
-      hitStop(st.finPower>1.4?0.075:0.045); juiceShake(3+3*Math.min(2,st.finPower||1));
-      flashFx(def.color||'#b45eff',0.10);
+    if(st.impT<=0){ st.impT=0.10;
+      standSpeedLines(st.x,st.y,st.barrageAng||0,def.color||'#b45eff',REDUCED?1:2,0.35);
+      var reach=rnd(80,130);
+      standImpact(st.x+Math.cos(st.barrageAng||0)*reach,
+        st.y-34+Math.sin(st.barrageAng||0)*reach,def.color||'#b45eff',false); }
+    if(st.barrageT<=0&&!st.finDone){ st.finDone=true; st.finisherT=0.26;
+      hitStop(st.finPower>1.4?0.05:0.03); juiceShake(2+1.5*Math.min(2,st.finPower||1));
       standImpact(st.barrageTx||st.x+st.face*90,(st.barrageTy||st.y)-30,def.color||'#b45eff',true);
-      standCry(def,st.x,st.y-10,true); sfx('crit'); }
+      standCry(def,st.x,st.y,true); sfx('crit'); }
   }
   if(st.finisherT>0)st.finisherT-=dt;
   st.cd-=dt; if(st.cd>0||S.frozenT>0)return;
   var tgt=nearest(st.x,st.y,560), kind=def.abilityKind||'chain';
   var dmg=standDmg(def.dmg||26);
-  function done(mult){ st.cd=(def.cd||7)*(mult||1); st.attT=0.34; st.abilT=0.55; st.auraT=0.7;
-    spawnVfx(def.vfx||'mega_summon_krug',st.x,st.y-30,200);
-    standSpeedLines(st.x,st.y,st.face>0?0:Math.PI,def.color||'#b45eff',10,2.4);
-    standCry(def,st.x,st.y,false); }
-  function startBarrage(ang,tx,ty,power){ st.barrageT=0.34; st.barrageAng=ang;
+  function done(mult){ st.cd=(def.cd||7)*(mult||1); st.attT=0.34; st.abilT=0.55; st.auraT=0.5;
+    /* bez velikog additive VFX bloba i bez krika ovdje: krik ide jednom, na finisheru */ }
+  function startBarrage(ang,tx,ty,power){ st.barrageT=0.34; st.barrageAng=ang; st.face=Math.cos(ang)>=0?1:-1;
     st.barrageTx=tx; st.barrageTy=ty; st.finPower=power||1; st.finDone=false; st.impT=0;
-    hitStop(0.02); juiceShake(2+2*Math.min(2,power||1)); }
+    juiceShake(1+Math.min(2,power||1)); }
   function aoe(x,y,r,dm,kb){ gridQuery(x,y,r+90,function(e){
     if(e.hp>0&&d2(x,y,e.x,e.y)<(r+e.r)*(r+e.r))damageEnemy(e,dm,Math.atan2(e.y-y,e.x-x),kb||220); }); }
-  if(kind==='timestop'){ done(); startBarrage(st.face>0?0:Math.PI,p.x,p.y,2); hitStop(0.09); juiceShake(7); flashFx('#c9a0ff',0.22); S.frozenT=Math.max(S.frozenT,1.6); banner('⏱ '+def.name+': VRIJEME STOJI!'); sfx('arkana'); return; }
-  if(kind==='repair'||kind==='heal'){ done(); p.hp=Math.min(p.maxhp,p.hp+18+S.level); addNum(p.x,p.y,'+HP','#7ee787',true); spawnVfx('mega_character_heal',p.x,p.y-40,280); return; }
+  if(kind==='timestop'){ done(); startBarrage(p.face>0?0:Math.PI,p.x,p.y,2); hitStop(0.06); juiceShake(4); flashFx('#c9a0ff',0.08); S.frozenT=Math.max(S.frozenT,1.6); banner('⏱ '+def.name+': VRIJEME STOJI!'); sfx('arkana'); return; }
+  if(kind==='repair'||kind==='heal'){ done(); p.hp=Math.min(p.maxhp,p.hp+18+S.level); addNum(p.x,p.y,'+HP','#7ee787',true); spawnVfx('mega_character_heal',p.x,p.y-40,154); return; }
   if(kind==='food'){ done(); pushDrop({x:p.x+rnd(-40,40),y:p.y+rnd(-30,30),kind:'food',v:24}); addNum(st.x,st.y,'🍲','#ffe97a',true); return; }
-  if(kind==='shield'){ done(); S.shields=Math.min(3,S.shields+1); spawnVfx('mega_status_stit',p.x,p.y-40,260); return; }
+  if(kind==='shield'){ done(); S.shields=Math.min(3,S.shields+1); spawnVfx('mega_status_stit',p.x,p.y-40,143); return; }
   if(kind==='speed'){ done(); S.petBuffT=Math.max(S.petBuffT,5); toast('💨 '+def.name+': ubrzanje!'); return; }
-  if(kind==='smor'){ done(); startBarrage(st.face>0?0:Math.PI,p.x,p.y,1.3); aoe(p.x,p.y,300,dmg*0.7,60);
+  if(kind==='smor'){ done(); startBarrage(p.face>0?0:Math.PI,p.x,p.y,1.3); aoe(p.x,p.y,300,dmg*0.7,60);
     S.enemies.forEach(function(e){ if(d2(p.x,p.y,e.x,e.y)<320*320){ e.slowT=Math.max(e.slowT,2.4); e.stunT=Math.max(e.stunT||0,0.5); } });
-    addNum(p.x,p.y-70,'😴 SMOR','#c9a0ff',true); return; }
+    return; }
   if(kind==='weather'||kind==='rain'){ done(); startBarrage(-Math.PI/2,p.x,p.y-120,1.2);
     for(var i=0;i<7;i++){ var wx=p.x+rnd(-340,340), wy=p.y+rnd(-260,260);
-      spawnVfx(kind==='rain'?'mega_env_kisa':'mega_weather_oluja',wx,wy-60,240); aoe(wx,wy,105,dmg*0.75,140); } return; }
+      spawnVfx(kind==='rain'?'mega_env_kisa':'mega_weather_oluja',wx,wy-60,132); aoe(wx,wy,105,dmg*0.75,140); } return; }
   if(!tgt){ st.cd=0.4; return; }
   done();
   var ang=Math.atan2(tgt.y-st.y,tgt.x-st.x); st.face=Math.cos(ang)>0?1:-1;
   startBarrage(ang,tgt.x,tgt.y,tgt.boss?2:(tgt.elite?1.5:1));
-  if(kind==='explode'){ aoe(tgt.x,tgt.y,170,dmg*1.7,420); spawnVfx('mega_explosion_velika',tgt.x,tgt.y-30,380); juiceShake(5); }
-  else if(kind==='erase'){ aoe(tgt.x,tgt.y,150,dmg*2.1,0); spawnVfx('mega_dark_vrtlog',tgt.x,tgt.y-30,360); }
+  if(kind==='explode'){ aoe(tgt.x,tgt.y,170,dmg*1.7,420); spawnVfx('mega_explosion_velika',tgt.x,tgt.y-30,209); juiceShake(5); }
+  else if(kind==='erase'){ aoe(tgt.x,tgt.y,150,dmg*2.1,0); spawnVfx('mega_dark_vrtlog',tgt.x,tgt.y-30,198); }
   else if(kind==='life'){ aoe(tgt.x,tgt.y,190,dmg,120);
     for(var li=0;li<3;li++)pushDrop({x:tgt.x+rnd(-60,60),y:tgt.y+rnd(-40,40),kind:'food',v:10}); }
   else if(kind==='bubbles'){ for(var bi=0;bi<5;bi++)
@@ -1974,28 +1973,28 @@ function updateStand(dt){
   else if(kind==='zipper'){ S.enemies.forEach(function(e){
       if(e.hp>0&&Math.abs((e.x-st.x)*Math.sin(ang)-(e.y-st.y)*Math.cos(ang))<46&&d2(st.x,st.y,e.x,e.y)<520*520){
         e.stunT=Math.max(e.stunT||0,1.2); damageEnemy(e,dmg,ang,80); } });
-    spawnVfx('mega_slash_dvostruki',st.x+Math.cos(ang)*180,st.y-30+Math.sin(ang)*180,380,ang); }
+    spawnVfx('mega_slash_dvostruki',st.x+Math.cos(ang)*180,st.y-30+Math.sin(ang)*180,209,ang); }
   else if(kind==='parallel'){ aoe(tgt.x,tgt.y,150,dmg,200); aoe(p.x,p.y,170,dmg*0.8,260);
-    spawnVfx('mega_portal_ljubicasti',tgt.x,tgt.y-40,320); }
-  else if(kind==='rotation'||kind==='spin'){ aoe(p.x,p.y,240,dmg*1.1,380); spawnVfx('mega_ultimate_vrtlog',p.x,p.y-30,460); }
+    spawnVfx('mega_portal_ljubicasti',tgt.x,tgt.y-40,176); }
+  else if(kind==='rotation'||kind==='spin'){ aoe(p.x,p.y,240,dmg*1.1,380); spawnVfx('mega_ultimate_vrtlog',p.x,p.y-30,253); }
   else if(kind==='book'){ tgt.stunT=Math.max(tgt.stunT||0,2); damageEnemy(tgt,dmg*1.4,ang,60);
-    spawnVfx('mega_magic_pentagram',tgt.x,tgt.y-40,320); addNum(tgt.x,tgt.y,'📖','#c9a0ff',true); }
+    spawnVfx('mega_magic_pentagram',tgt.x,tgt.y-40,176); addNum(tgt.x,tgt.y,'📖','#c9a0ff',true); }
   else if(kind==='ice'){ aoe(tgt.x,tgt.y,200,dmg,80);
     S.enemies.forEach(function(e){ if(d2(tgt.x,tgt.y,e.x,e.y)<210*210){ e.slowT=Math.max(e.slowT,3); e.stunT=Math.max(e.stunT||0,0.7); } });
-    spawnVfx('mega_ice_kristali',tgt.x,tgt.y-30,380); }
+    spawnVfx('mega_ice_kristali',tgt.x,tgt.y-30,209); }
   else if(kind==='gravity'){ S.enemies.forEach(function(e){
       if(e.hp>0&&!e.boss&&d2(tgt.x,tgt.y,e.x,e.y)<330*330){
         var ga=Math.atan2(tgt.y-e.y,tgt.x-e.x); e.kx+=Math.cos(ga)*520; e.ky+=Math.sin(ga)*520; } });
-    aoe(tgt.x,tgt.y,140,dmg,120); spawnVfx('mega_dark_vrtlog',tgt.x,tgt.y-30,420); }
+    aoe(tgt.x,tgt.y,140,dmg,120); spawnVfx('mega_dark_vrtlog',tgt.x,tgt.y-30,231); }
   else if(kind==='calamity'){ var ct=nearest(p.x,p.y,700)||tgt;
-    S.rings.push({x:ct.x,y:ct.y,r:165,t:0.9,dmg:0,standDmg:dmg*2}); spawnVfx('mega_boss_najava',ct.x,ct.y-40,320); }
-  else if(kind==='dino'){ aoe(tgt.x,tgt.y,190,dmg*1.6,460); spawnVfx('mega_strike_kameni',tgt.x,tgt.y-30,400); juiceShake(6); }
+    S.rings.push({x:ct.x,y:ct.y,r:165,t:0.9,dmg:0,standDmg:dmg*2}); spawnVfx('mega_boss_najava',ct.x,ct.y-40,176); }
+  else if(kind==='dino'){ aoe(tgt.x,tgt.y,190,dmg*1.6,460); spawnVfx('mega_strike_kameni',tgt.x,tgt.y-30,220); juiceShake(6); }
   else if(kind==='screens'){ for(var si=0;si<4;si++){ var se=nearest(st.x+rnd(-200,200),st.y+rnd(-160,160),520);
-      if(se){ damageEnemy(se,dmg*0.8,ang,100); spawnVfx('mega_magic_telekineza',se.x,se.y-40,240); } } }
+      if(se){ damageEnemy(se,dmg*0.8,ang,100); spawnVfx('mega_magic_telekineza',se.x,se.y-40,132); } } }
   else { /* chain default */
     var cur=tgt, seen={};
     for(var ci=0;ci<5&&cur;ci++){ damageEnemy(cur,dmg,ang,140);
-      spawnVfx('mega_hit_bljesak',cur.x,cur.y-30,200); seen[cur.seed+'_'+cur.x]=1;
+      spawnVfx('mega_hit_bljesak',cur.x,cur.y-30,110); seen[cur.seed+'_'+cur.x]=1;
       cur=nearest(cur.x,cur.y,250,cur); if(cur&&seen[cur.seed+'_'+cur.x])cur=null; } }
 }
 /* ---------- genericko oruzje iz weapon packa ---------- */
@@ -3022,12 +3021,12 @@ function drawIvek(x,y,face,back,moving,walkT,frameOverride){
     if(im&&im.complete&&im.naturalWidth){
       drawCell(sheet.src,fr,0,56,56,x,y,2,face<0); return;
     }
-    var bob2=moving?Math.abs(Math.sin(walkT))*4:0;
+    var bob2=moving?Math.abs(Math.sin(walkT))*1.5:0;
     drawSprite(ch.spr,x,y-bob2,86,94,moving?Math.floor(walkT)%3:0,3,face<0); return;
   }
   var im2=img('assets/sprites/v31/p_ivek.png');
   if(!im2.complete||!im2.naturalWidth)return;
-  var bob=moving?Math.abs(Math.sin(walkT))*4:0;
+  var bob=moving?Math.abs(Math.sin(walkT))*1.5:0;
   var bf=moving?Math.floor(walkT)%8:0;
   ctx.save(); ctx.translate(x,y); if(face<0)ctx.scale(-1,1);
   ctx.imageSmoothingEnabled=false;
@@ -3507,8 +3506,8 @@ function draw(){
     var bl=e.boss&&BOSS_LIST[e.spr];
     if(bl&&(e.state==='pije'||e.state==='bljuje'))crtajNajavu(e,bl.napad);
     var w=e.boss?e.r*2.9:e.r*2.5, h=bl?bl.h*bl.s*e.r/64*0.94:(e.boss?e.r*2.9:e.r*2.7);
-    if(e.squash>0){ var sq=Math.sin(e.squash*Math.PI)*0.20; w*=1+sq; h*=1-sq; } /* squash on hit */
-    else if(!e.boss){ var wb=Math.sin(VT*9+e.seed)*0.035; w*=1+wb; h*=1-wb; } /* walk wobble */
+    if(e.squash>0){ var sq=Math.sin(e.squash*Math.PI)*0.08; w*=1+sq; h*=1-sq; } /* squash on hit */
+    else if(!e.boss){ var wb=Math.sin(VT*7+e.seed)*0.012; w*=1+wb; h*=1-wb; } /* walk wobble */
     if(e.boss){ var aura=ctx.createRadialGradient(e.x,e.y-h*0.45,10,e.x,e.y-h*0.45,e.r*2.5);
       aura.addColorStop(0,e.final?'rgba(150,30,60,0.42)':'rgba(110,50,180,0.34)');
       aura.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=aura;
@@ -3567,7 +3566,7 @@ function draw(){
   if(S.pet){
     var pt2=S.pet, pd2=PETS[pt2.id];
     var pScale=pt2.lv>=10?1.45:(pt2.lv>=5?1.22:1);
-    var pk=1.45*pScale, visi=pt2.z>1?pt2.z+Math.sin(VT*5)*3:0,
+    var pk=1.45*pScale, visi=pt2.z>1?pt2.z+Math.sin(VT*5)*1:0,
       pf=pt2.skok||pt2.chargeT>0?11:(pt2.attT>0?(pt2.attT>0.22?10:11):((pt2.hoda||visi>8)?2+Math.floor(visi>8?VT*12:pt2.walkT)%6:((pt2.mode==='sjedi'?8:0)+(Math.sin(VT*2.6)>0.55?1:0))));
     ctx.fillStyle='rgba(0,0,0,'+(visi>8?0.26:0.42)+')';
     ctx.beginPath(); ctx.ellipse(pt2.x,pt2.y+3,(visi>8?17:25)*pScale,7*pScale,0,0,6.29); ctx.fill();
@@ -3582,30 +3581,22 @@ function draw(){
   }
   /* stand pratitelj (iza Iveka, lebdi) */
   if(S.stand&&STANDS[S.stand.id]){ var sd=STANDS[S.stand.id], st2=S.stand;
-    var bob=Math.sin(VT*3.2)*5;
+    var bob=Math.sin(VT*2.6)*2;
     var sCol=sd.color||'#b45eff';
     ctx.fillStyle='rgba(0,0,0,0.35)';
     ctx.beginPath(); ctx.ellipse(st2.x,st2.y+34,22,8,0,0,6.29); ctx.fill();
-    /* aura: stalni prsten + flare na summon/ability/finisher */
-    var flare=Math.max(st2.auraT>0?st2.auraT/0.7:0, st2.finisherT>0?1:0,
-      st2.summonT>0?1-st2.summonT/0.95:0);
-    for(var ar2=0;ar2<3;ar2++){
-      ctx.strokeStyle=sCol; ctx.globalAlpha=(0.30+0.22*Math.sin(VT*6+ar2))+flare*0.4;
-      ctx.lineWidth=2.5+flare*2;
-      var aRad=30+ar2*13+flare*26+Math.sin(VT*7+ar2*2)*3;
-      ctx.beginPath(); ctx.ellipse(st2.x,st2.y+30+bob*0.4,aRad,aRad*0.37,0,0,6.29); ctx.stroke(); }
+    /* aura: SAMO jedan suptilan prsten ispod standa (bez stupa i lokve) */
+    var flare=Math.max(st2.auraT>0?st2.auraT/0.5:0, st2.finisherT>0?1:0);
+    ctx.strokeStyle=sCol; ctx.globalAlpha=0.32+flare*0.25;
+    ctx.lineWidth=2;
+    var aRad=32+flare*7+Math.sin(VT*4)*2;
+    ctx.beginPath(); ctx.ellipse(st2.x,st2.y+32+bob*0.3,aRad,aRad*0.34,0,0,6.29); ctx.stroke();
     ctx.globalAlpha=1;
-    if(flare>0.35){ /* vertikalni aura stup */
-      var grad=ctx.createLinearGradient(0,st2.y-150,0,st2.y+34);
-      grad.addColorStop(0,'rgba(255,255,255,0)'); grad.addColorStop(1,sCol);
-      ctx.globalAlpha=0.09*flare; ctx.fillStyle=grad;
-      ctx.beginPath(); ctx.ellipse(st2.x,st2.y-52,34+flare*14,88,0,0,6.29); ctx.fill();
-      ctx.globalAlpha=1; }
     var rf=sd.rowFrames||{idle:6,hover:6,summon:8,barrage:8,ability:6,heavy:8};
     var srow,sfr;
     if(st2.summonT>0){ srow=2; sfr=Math.min(rf.summon-1,Math.max(0,Math.floor((1-st2.summonT/0.95)*rf.summon))); }
     else if(st2.finisherT>0){ srow=5; sfr=rf.heavy-1; /* finisher pose hold */ }
-    else if(st2.barrageT>0){ srow=3; sfr=Math.floor(VT*26)%rf.barrage; /* brzi barrage frameovi */ }
+    else if(st2.barrageT>0){ srow=3; sfr=Math.floor(VT*14)%rf.barrage; /* čitljiv barrage ritam */ }
     else if(st2.abilT>0){ srow=4; sfr=Math.min(rf.ability-1,Math.floor((0.55-st2.abilT)/0.55*rf.ability)); }
     else if(st2.attT>0){ srow=3; sfr=Math.min(rf.barrage-1,Math.floor((0.34-st2.attT)/0.34*rf.barrage)); }
     else if(st2.moving){ srow=1; sfr=Math.floor(VT*11)%rf.hover; }
@@ -3613,42 +3604,36 @@ function draw(){
     var sumK=1,sumA=0.92,sumStage=st2.sumStage||0;
     if(st2.summonT>0){ var sp2=1-st2.summonT/0.95;
       /* dramatičan summon: silueta -> overshoot -> pose hold -> settle */
-      if(sp2<0.22){ sumK=0.55+sp2*1.6; sumA=0.25+sp2*2.4; }
-      else if(sp2<0.42){ sumK=1.38; sumA=1; }
-      else if(sp2<0.72){ sumK=1.30; sumA=1; }
-      else { sumK=1.30-(sp2-0.72)*1.07; sumA=0.98; }
+      if(sp2<0.22){ sumK=0.8+sp2*0.9; sumA=0.35+sp2*2.6; }
+      else if(sp2<0.42){ sumK=1.10; sumA=1; }
+      else if(sp2<0.72){ sumK=1.06; sumA=1; }
+      else { sumK=1.06-(sp2-0.72)*0.21; sumA=0.98; }
       var wantStage=sp2<0.22?1:(sp2<0.42?2:3);
       if(wantStage!==sumStage){ st2.sumStage=wantStage;
-        if(wantStage===1){ spawnVfx('mega_summon_krug',st2.x,st2.y+6,270);
-          standSpeedLines(st2.x,st2.y+40,-Math.PI/2,sCol,14,0.7); }
-        if(wantStage===2){ spawnVfx('mega_spawn_prsten',st2.x,st2.y-20,300);
-          flashFx(sCol,0.16); hitStop(0.05); juiceShake(6);
-          standImpact(st2.x,st2.y-40,sCol,true); standCry(sd,st2.x,st2.y-16,true); sfx('arkana'); }
+        if(wantStage===2){ flashFx(sCol,0.06); juiceShake(2.5);
+          standImpact(st2.x,st2.y-40,sCol,true); standCry(sd,st2.x,st2.y,true); sfx('arkana'); }
       }
     } else if(st2.sumStage)st2.sumStage=0;
-    var finK=st2.finisherT>0?1.18:1;
-    var barLunge=st2.barrageT>0?Math.sin(VT*26)*7:0;
+    var finK=st2.finisherT>0?1.06:1;
+    var barLunge=st2.barrageT>0?Math.sin(VT*14)*4:0;
     ctx.globalAlpha=sumA;
     drawCell(sd.sheet,sfr,srow,sd.frameW||48,sd.frameH||56,
       st2.x+st2.face*barLunge,st2.y+30+bob,1.9*sumK*finK,st2.face<0);
     if(st2.summonT>0&&(1-st2.summonT/0.95)<0.22){ /* silueta faza */
       ctx.globalAlpha=0.55; ctx.globalCompositeOperation='source-atop';
       ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=sumA; }
-    if(st2.finisherT>0){ /* bijeli impact flash duh finishera */
-      ctx.globalAlpha=0.38*(st2.finisherT/0.30);
-      drawCell(sd.sheet,sfr,srow,sd.frameW||48,sd.frameH||56,
-        st2.x+st2.face*10,st2.y+30+bob,1.9*1.24,st2.face<0);
-      ctx.globalAlpha=1; }
     ctx.globalAlpha=1;
-    if(st2.barrageT>0){ /* barrage ghost fists A/B, dalje i brže */
-      for(var gi=0;gi<7;gi++){ var gph=(VT*26+gi)%2;
-        ctx.globalAlpha=0.16+0.30*(gi/7); ctx.fillStyle=sCol;
-        ctx.beginPath();
-        ctx.arc(st2.x+st2.face*(30+gi*19),st2.y-38+((gi%2)?13:-13)+Math.sin(VT*30+gi)*4,
-          12-gi*0.9,0,6.29); ctx.fill();
-        ctx.globalAlpha=0.5; ctx.fillStyle='#fff';
-        ctx.beginPath();
-        ctx.arc(st2.x+st2.face*(30+gi*19),st2.y-38+((gi%2)?13:-13),4.5,0,6.29); ctx.fill(); }
+    if(st2.barrageT>0){ /* 3 jasne šake prema meti: tamni obrub + boja + prsti */
+      var bang=st2.barrageAng||(st2.face>0?0:Math.PI);
+      var bdx=Math.cos(bang), bdy=Math.sin(bang), bpx=-bdy, bpy=bdx;
+      for(var gi=0;gi<3;gi++){ var gdist=56+gi*36+Math.sin(VT*14+gi*2.1)*6;
+        var goff=(gi%2?15:-15);
+        var fx2=st2.x+bdx*gdist+bpx*goff, fy2=st2.y-38+bdy*gdist+bpy*goff;
+        ctx.globalAlpha=0.95; ctx.fillStyle='#e8dcc8'; ctx.strokeStyle=sCol; ctx.lineWidth=3;
+        ctx.beginPath(); ctx.arc(fx2,fy2,11,0,6.29); ctx.fill(); ctx.stroke();
+        ctx.fillStyle='rgba(16,6,24,0.9)';
+        for(var kn=0;kn<3;kn++){ ctx.beginPath();
+          ctx.arc(fx2+bdx*7+bpx*(kn-1)*6,fy2+bdy*7+bpy*(kn-1)*6,2.2,0,6.29); ctx.fill(); } }
       ctx.globalAlpha=1; }
   }
   /* Ivek */
@@ -3656,8 +3641,8 @@ function draw(){
   ctx.beginPath(); ctx.ellipse(p.x,p.y+4,24,9,0,0,6.29); ctx.fill();
   if(!(p.invuln>0&&Math.floor(VT*16)%2===0)){
     var psx=1,psy=1;
-    if(p.moving){ var pw=Math.sin(p.walkT*2)*0.045; psx+=pw; psy-=pw; } /* squash&stretch hod */
-    if(p.squash>0){ var pq=Math.sin(p.squash*Math.PI)*0.22; psx+=pq; psy-=pq; }
+    if(p.moving){ var pw=Math.sin(p.walkT*2)*0.015; psx+=pw; psy-=pw; } /* squash&stretch hod */
+    if(p.squash>0){ var pq=Math.sin(p.squash*Math.PI)*0.08; psx+=pq; psy-=pq; }
     if(p.stretch>0){ var pt3=Math.sin(p.stretch*Math.PI)*0.20; psx+=pt3*(Math.abs(p.fx)>=Math.abs(p.fy)?1:-0.6);
       psy+=pt3*(Math.abs(p.fy)>Math.abs(p.fx)?1:-0.6); } /* dash stretch */
     ctx.save(); ctx.translate(p.x,p.y+26); ctx.scale(psx,psy); ctx.translate(-p.x,-(p.y+26));
@@ -3769,13 +3754,12 @@ function draw(){
       ctx.globalAlpha=1;
     } else if(pt.impact){ var ip=1-pt.t/(pt.t0||0.2);
       ctx.save(); ctx.translate(pt.x,pt.y); ctx.globalAlpha=clamp(pt.t*5,0,1);
-      ctx.strokeStyle='#ffffff'; ctx.lineWidth=3.5;
+      ctx.strokeStyle=pt.color; ctx.lineWidth=2;
       for(var ii=0;ii<8;ii++){ var ia=ii*0.785+ip*0.6, ir=pt.r*(0.35+ip*0.9);
         ctx.beginPath(); ctx.moveTo(Math.cos(ia)*ir*0.35,Math.sin(ia)*ir*0.35);
         ctx.lineTo(Math.cos(ia)*ir,Math.sin(ia)*ir); ctx.stroke(); }
-      ctx.strokeStyle=pt.color; ctx.lineWidth=4;
+      ctx.strokeStyle=pt.color; ctx.lineWidth=2;
       ctx.beginPath(); ctx.arc(0,0,pt.r*(0.3+ip*0.85),0,6.29); ctx.stroke();
-      ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,0,pt.r*0.22*(1-ip)+2,0,6.29); ctx.fill();
       ctx.restore(); ctx.globalAlpha=1;
     } else if(pt.line){
       ctx.globalAlpha=clamp(pt.t*4,0,1); ctx.strokeStyle=pt.color; ctx.lineWidth=pt.r;
@@ -3809,13 +3793,12 @@ function draw(){
   ctx.textAlign='center';
   S.nums.forEach(function(n){ if(!inView(n.x,n.y))return;
     ctx.globalAlpha=clamp(n.t*1.8,0,1);
-    var pop=REDUCED?1:(0.55+0.65*easeOutBack((n.age||0)/0.22)); /* pop scale */
-    ctx.font=(n.cry?'italic ':'')+'900 '+Math.round((n.cry?34:(n.big?27:19))*pop)+'px sans-serif';
-    if(n.cry){ ctx.save(); ctx.translate(n.x,n.y); ctx.rotate((n.rot||0)+Math.sin((n.age||0)*22)*0.03);
-      ctx.strokeStyle='rgba(10,0,20,0.9)'; ctx.lineWidth=7; ctx.strokeText(n.txt,0,0);
-      ctx.fillStyle=n.color; ctx.fillText(n.txt,2,2);
+    var pop=n.cry?(REDUCED?1:(0.85+0.2*easeOutBack((n.age||0)/0.18)))
+      :(REDUCED?1:(0.55+0.65*easeOutBack((n.age||0)/0.22)));
+    ctx.font=(n.cry?'italic ':'')+'900 '+Math.round((n.cry?(n.crySize||19):(n.big?27:19))*pop)+'px sans-serif';
+    if(n.cry){ ctx.save(); ctx.translate(n.x,n.y); ctx.rotate(n.rot||0);
+      ctx.strokeStyle='rgba(10,0,20,0.92)'; ctx.lineWidth=4; ctx.strokeText(n.txt,0,0);
       ctx.fillStyle='#fff6d8'; ctx.fillText(n.txt,0,0);
-      ctx.strokeStyle='rgba(255,255,255,0.55)'; ctx.lineWidth=1.4; ctx.strokeText(n.txt,0,0);
       ctx.restore(); ctx.globalAlpha=1; return; }
     ctx.strokeStyle='rgba(0,0,0,0.75)'; ctx.lineWidth=4;
     ctx.strokeText(n.txt,n.x,n.y); ctx.fillStyle=n.color; ctx.fillText(n.txt,n.x,n.y);

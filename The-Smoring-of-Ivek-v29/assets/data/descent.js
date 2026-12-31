@@ -397,7 +397,7 @@ function townLoop(t){
   var plots=Object.keys(BUILDINGS);
   plots.forEach(function(k,i){ var lv=meta.buildings[k]; if(!lv)return;
     var x=30+(i%6)*112, y=150+Math.floor(i/6)*95;
-    var bob=dCalm()?0:Math.round(Math.sin(townT*2.2+i*1.3)*1.5);
+    var bob=0; /* zgrade stoje na tlu */
     ctx.drawImage(img(buildingSpr(k,lv)),x,y+bob,84,84);
     if(!dCalm()&&lv>=2){ ctx.save(); ctx.globalAlpha=.16+.12*Math.sin(townT*5+i*2);
       ctx.fillStyle='#ffcf57'; ctx.fillRect(x+30,y+34+bob,24,18); ctx.restore(); } });
@@ -406,13 +406,13 @@ function townLoop(t){
   /* zivotinjice s bozicnim kapicama lutaju gradom */
   critters.forEach(function(cr){ cr.t-=dt; if(cr.t<0){cr.t=rnd(1,3); cr.vx=rnd(-30,30);}
     cr.x+=cr.vx*dt; if(cr.x<30||cr.x>680) cr.vx*=-1;
-    var cbob=dCalm()?0:Math.abs(Math.sin(townT*7+cr.x*.05))*-4;
+    var cbob=dCalm()?0:Math.abs(Math.sin(townT*6+cr.x*.05))*-2;
     ctx.drawImage(cr.spr,cr.x,cr.y+cbob,36,39);
     ctx.drawImage(img('assets/descent/santa_hat.png'),cr.x+2,cr.y-14+cbob,32,24); });
   if(M){ if(!townLoop.npcs){ townLoop.npcs=M.NPCS.slice(0,8).map(function(n,i){
       return {x:60+i*80,y:262+(i%2)*22,vx:(i%2?18:-18),spr:img(n.spr)}; }); }
     townLoop.npcs.forEach(function(n){ n.x+=n.vx*dt; if(n.x<40||n.x>660)n.vx*=-1;
-      var nbob=dCalm()?0:Math.abs(Math.sin(townT*6+n.x*.04))*-5;
+      var nbob=dCalm()?0:Math.abs(Math.sin(townT*5+n.x*.04))*-2;
       ctx.save(); if(n.vx<0){ ctx.translate(n.x+34,0); ctx.scale(-1,1); ctx.drawImage(n.spr,0,n.y+nbob,34,37); }
       else ctx.drawImage(n.spr,n.x,n.y+nbob,34,37); ctx.restore(); });
     for(var di=0;di<Math.min(10,meta.decorations);di++)
