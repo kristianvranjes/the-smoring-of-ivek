@@ -638,7 +638,7 @@ function ensureRoot(){
     +'#survBuild{position:absolute;left:calc(env(safe-area-inset-left,0px) + 8px);bottom:calc(env(safe-area-inset-bottom,0px) + 54px);display:flex;gap:4px;flex-wrap:wrap;max-width:58vw;pointer-events:none}'
     +'.survSlot{background:rgba(12,10,20,.68);border:1px solid rgba(212,175,55,.7);border-radius:10px;padding:2px 4px;font-size:11px;font-weight:800;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.4);backdrop-filter:blur(4px)}'
     +'.survSlot img{width:26px;height:26px;object-fit:contain;display:block;image-rendering:pixelated}'
-    +'#survDash{position:absolute;right:calc(env(safe-area-inset-right,0px) + 16px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);width:72px;height:72px;border-radius:50%;font-size:13px;z-index:5}'
+    +'#survDash{touch-action:none;position:absolute;right:calc(env(safe-area-inset-right,0px) + 16px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);width:72px;height:72px;border-radius:50%;font-size:13px;z-index:5}'
     +'#survJoy{position:absolute;width:110px;height:110px;border-radius:50%;border:2px solid rgba(212,175,55,.7);background:rgba(0,0,0,.3);display:none;pointer-events:none;z-index:4}'
     +'#survJoy i{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:rgba(212,175,55,.8)}'
     +'.survPanel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;background:radial-gradient(ellipse at 50% 38%,rgba(52,38,18,.94),rgba(8,6,12,.97) 72%);z-index:8;box-sizing:border-box;text-align:center;overflow:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + 18px) calc(env(safe-area-inset-right,0px) + 14px) calc(env(safe-area-inset-bottom,0px) + 20px) calc(env(safe-area-inset-left,0px) + 14px)}'
@@ -651,7 +651,7 @@ function ensureRoot(){
     +'.survCard b{display:block;font-size:16px;margin:8px 0 2px}.survCard span{font-size:13px;opacity:.9}'
     +'.survCard .lv{color:#e8cf8a;font-weight:800}'
     +'.survPanel{background:radial-gradient(ellipse at 50% 34%,rgba(58,18,28,.96),rgba(8,4,8,.98) 74%)}'
-    +'.survPanel::before{content:"";position:absolute;inset:6px;pointer-events:none;border:16px solid transparent;border-image:url(assets/surviving/ui_frame_gold.png) 16 stretch;opacity:.9;image-rendering:pixelated}'
+    +'.survPanel::before{content:"";position:fixed;z-index:3;inset:6px;pointer-events:none;border:16px solid transparent;border-image:url(assets/surviving/ui_frame_gold.png) 16 stretch;opacity:.9;image-rendering:pixelated}'
     +'.survPanel>*{position:relative;z-index:1}'
     +'.survCard{border:8px solid transparent;border-image:url(assets/surviving/ui_frame_antique.png) 16 stretch;border-radius:4px;background:linear-gradient(180deg,rgba(44,16,24,.97),rgba(18,8,14,.97))}'
     +'.survCard:hover{background:linear-gradient(180deg,rgba(62,22,34,.97),rgba(26,10,18,.97));box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 24px rgba(255,170,60,.35)}'
@@ -659,7 +659,16 @@ function ensureRoot(){
     +'.survBtn.gold{border-image:url(assets/surviving/ui_frame_gold.png) 16 stretch}'
     +'.survBar{border:5px solid transparent;border-image:url(assets/surviving/ui_frame_burgundy.png) 16 stretch;border-radius:3px;background:rgba(10,4,8,.72)}'
     +'.survSlot{border:5px solid transparent;border-image:url(assets/surviving/ui_frame_antique.png) 16 stretch;border-radius:3px;background:rgba(20,8,14,.78)}'
-    +'@media (max-width:640px){.survPanel::before{inset:3px;border-width:11px}}';
+    +'@media (max-width:640px){.survPanel::before{inset:3px;border-width:11px}}'
+    /* odabir: gumbi uvijek na dnu, a na mobitelu jedan odjeljak odjednom */
+    +'.survSek{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}.survTabs{display:none}'
+    +'.survPanel>.survDolje{position:sticky;bottom:0;margin-top:auto;z-index:2;display:flex;gap:8px;justify-content:center;align-items:center;width:100%;padding:8px 0;background:linear-gradient(180deg,rgba(14,5,9,0),rgba(14,5,9,.96) 30%)}'
+    +'@media (max-width:640px),(orientation:landscape) and (max-height:500px){.survSek:not(.on),.survSek>h2,.survPanel>.survNaslov{display:none}'
+    +'.survPanel>.survTabs{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%;max-width:620px;padding-bottom:6px;background:rgba(24,8,13,.97);box-shadow:0 -30px 0 rgba(24,8,13,.97)}'
+    +'.survTabs .survBtn{padding:4px 2px;min-height:48px;font-size:13px;min-width:0}.survTabs small{display:block;font-size:11px;font-weight:600;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+    +'.survTabs .on{background:linear-gradient(180deg,#ffe97a,#d4af37 55%,#a97f1f);color:#14101e}'
+    +'.survPanel>.survDolje{box-shadow:0 30px 0 rgba(14,5,9,.96)}.survDolje .survBtn{min-height:48px}}'
+    +'@media (max-width:640px){.survPanel .survCard{width:44vw;max-width:172px;padding:10px 6px}}@media (orientation:landscape) and (max-height:500px){.survPanel .survCard{width:150px;padding:8px 6px}}';
   document.head.appendChild(st);
   root=document.createElement('div'); root.id='survRoot';
   root.innerHTML='<canvas id="survCv"></canvas>'
@@ -718,7 +727,8 @@ function open(){ ensureRoot(); root.style.display='block'; openFlag=true; audioM
 function close(){ openFlag=false; stopMusic(); if(root)root.style.display='none'; cancelAnimationFrame(raf); keys={}; joy.active=false; }
 function startLoop(){ lastT=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop); }
 
-function panel(html){ $('survPanel').innerHTML=html?'<div class="survPanel">'+html+'</div>':''; if(root)root.classList.toggle('panelOpen',!!html); }
+/* mjesto: ostani na istoj visini kad se isti ekran samo osvjezi */
+function panel(html,mjesto){ var st=$('survPanel').firstChild, top=mjesto&&st?st.scrollTop:0; $('survPanel').innerHTML=html?'<div class="survPanel">'+html+'</div>':''; if(top)$('survPanel').firstChild.scrollTop=top; if(root)root.classList.toggle('panelOpen',!!html); }
 function showIntro(){ audioMenu=true; updateMusic();
   panel('<img src="assets/sprites/v31/portrait_ivek.png" alt="Ivek Jr." style="width:110px;image-rendering:pixelated">'
     +'<h2>🏃 SURVIVING IVEK</h2>'
@@ -755,25 +765,29 @@ function selCard(kind,id,obj,extra){
     +(un?(sel?'<br><span class="lv">✔ ODABRANO</span>':''):'<br><span>'+unlockText(obj.unlock)+(obj.unlock&&obj.unlock.coins?' (klik = kupi)':'')+'</span>')
     +'</button>';
 }
-function showSelect(){
-  var html='<h2>🎭 ODABERI LIKA / KLASU</h2><div class="survCards" style="max-width:900px">';
+var selSek='char';
+function sekcija(id,naslov){ return '<section class="survSek'+(selSek===id?' on':'')+'" data-sek="'+id+'"><h2 style="font-size:24px">'+naslov+'</h2><div class="survCards" style="max-width:900px">'; }
+function showSelect(ostani){
+  var html='<h2 class="survNaslov">ODABERI RUN</h2><nav class="survTabs">'+[['char','Lik',curChar().name],['map','Mapa',selMap().name],['diff','Težina',curDiff().name],['pet','Pet',curPet()?curPet().name:'Bez peta']].map(function(t){
+    return '<button class="survBtn'+(selSek===t[0]?' on':'')+'" type="button" data-tab="'+t[0]+'">'+t[1]+'<small>'+t[2]+'</small></button>'; }).join('')+'</nav>'+sekcija('char','🎭 LIK / KLASA');
   Object.keys(CHARACTERS).forEach(function(id){ var c=CHARACTERS[id];
     html+=selCard('char',id,c,'<span class="lv">'+c.cls+'</span><br><span>'+c.trait+'</span><br><span>Start: '+WEAPONS[c.weapon].name+'</span>'); });
-  html+='</div><h2 style="font-size:24px">🗺 MAPA</h2><div class="survCards" style="max-width:900px">';
+  html+='</div></section>'+sekcija('map','🗺 MAPA');
   Object.keys(MAPS).forEach(function(id){ var m=MAPS[id];
     html+=selCard('map',id,m,'<span>'+m.desc+'</span><br><span class="lv">Tezina x'+m.diff+' · 🪙x'+m.coin+' · XPx'+m.xp+'</span>'); });
-  html+='</div><h2 style="font-size:24px">⚔ TEŽINA / POWERSCALING</h2><div class="survCards">';
+  html+='</div></section>'+sekcija('diff','⚔ TEŽINA / POWERSCALING');
   Object.keys(DIFFS).forEach(function(id){ var d=DIFFS[id];
     html+=selCard('diff',id,d,'<span>HP x'+d.hp+' · dmg x'+d.dmg+' · horda x'+d.count+'</span><br><span class="lv">🪙x'+d.coin+' · XPx'+d.xp+'</span>'); });
-  html+='</div><h2 style="font-size:24px">🐾 PET / LJUBIMAC</h2><div class="survCards" style="max-width:900px">';
+  html+='</div></section>'+sekcija('pet','🐾 PET / LJUBIMAC');
   html+=selCard('pet','none',{name:'BEZ PETA',port:'',unlock:null},'<span>Sam protiv horde. Hrabro.</span>');
   Object.keys(PETS).forEach(function(id){ var pt=PETS[id];
     html+=selCard('pet',id,{name:pt.name,port:pt.spr,unlock:pt.unlock},
       '<span class="lv">'+pt.role+'</span><br><span>'+pt.desc+'</span><br><span>⭐ '+pt.synText+'</span>'); });
-  html+='</div><div style="font-size:13px;opacity:.9">Neprijatelji skaliraju s vremenom, mapom, tezinom i floorom (kasnije: oklop + strmi HP). Floor 2+ = sljedeća mapa, finalni boss u 15:00, novčići x1.6 po flooru.</div>'
-    +'<button class="survBtn gold" id="survGo" type="button" style="font-size:20px;padding:12px 34px">▶ KRENI RUN</button>'
-    +'<button class="survBtn" id="survSelBack" type="button">✕ Natrag</button>';
-  panel(html);
+  html+='</div></section><div style="font-size:13px;opacity:.9">Neprijatelji skaliraju s vremenom, mapom, tezinom i floorom (kasnije: oklop + strmi HP). Floor 2+ = sljedeća mapa, finalni boss u 15:00, novčići x1.6 po flooru.</div>'
+    +'<div class="survDolje"><button class="survBtn" id="survSelBack" type="button">✕ Natrag</button>'
+    +'<button class="survBtn gold" id="survGo" type="button" style="font-size:20px;padding:10px 30px">▶ KRENI RUN</button></div>';
+  panel(html,ostani===true);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'),function(b){ b.onclick=function(){ selSek=b.getAttribute('data-tab'); showSelect(); }; });
   Array.prototype.forEach.call(document.querySelectorAll('[data-sel]'),function(card){
     card.onclick=function(){
       var parts=card.getAttribute('data-sel').split(':'), kind=parts[0], id=parts[1];
@@ -781,15 +795,15 @@ function showSelect(){
       if(!isUnlocked(kind,id,obj)){
         if(obj.unlock&&obj.unlock.coins&&meta.coins>=obj.unlock.coins){
           meta.coins-=obj.unlock.coins; meta.unlocked[kind+':'+id]=true; saveMeta();
-        } else { showSelect(); return; }
+        } else { showSelect(true); return; }
       }
-      meta.sel[kind]=id; saveMeta(); newRun(); renderBuild(); showSelect(); draw();
+      meta.sel[kind]=id; saveMeta(); newRun(); renderBuild(); showSelect(true); draw();
     };
   });
   $('survGo').onclick=function(){ newRun(); renderBuild(); panel(''); S.paused=false; audioMenu=false; updateMusic(); startLoop(); };
   $('survSelBack').onclick=function(){ newRun(); renderBuild(); showIntro(); draw(); };
 }
-function showPowerUps(){
+function showPowerUps(ostani){
   var html='<h2>⬆ POWERUPS</h2><div>Trajni upgradeovi za bankirane novčiće.<br>🪙 Imaš: <b>'+meta.coins+'</b></div><div class="survCards">';
   Object.keys(POWERUPS).forEach(function(k){
     var pu=POWERUPS[k], lv=power(k), full=lv>=pu.max, cost=powerCost(k);
@@ -797,15 +811,15 @@ function showPowerUps(){
       +'<img src="'+pu.icon+'" alt=""><b>'+pu.name+'</b><span class="lv">Rank '+lv+'/'+pu.max+'</span><br>'
       +'<span>'+pu.desc+'</span><br><span class="lv">'+(full?'MAX':'🪙 '+cost)+'</span></button>';
   });
-  html+='</div><button class="survBtn" id="survPuBack" type="button">✕ Natrag</button>'
-    +'<button class="survBtn" id="survPuRefund" type="button">↩ Refund sve ('+meta.spent+' 🪙)</button>';
-  panel(html);
+  html+='</div><div class="survDolje"><button class="survBtn" id="survPuBack" type="button">✕ Natrag</button>'
+    +'<button class="survBtn" id="survPuRefund" type="button">↩ Refund sve ('+meta.spent+' 🪙)</button></div>';
+  panel(html,ostani===true);
   Array.prototype.forEach.call(document.querySelectorAll('[data-pu]'),function(card){
     card.onclick=function(){
       var k=card.getAttribute('data-pu'), cost=powerCost(k);
       if(power(k)>=POWERUPS[k].max||meta.coins<cost)return;
       meta.coins-=cost; meta.spent+=cost; meta.power[k]=power(k)+1; saveMeta();
-      newRun(); renderBuild(); showPowerUps();
+      newRun(); renderBuild(); showPowerUps(true);
     };
   });
   $('survPuBack').onclick=function(){ newRun(); renderBuild(); showIntro(); draw(); };
