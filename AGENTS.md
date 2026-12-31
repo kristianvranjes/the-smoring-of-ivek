@@ -116,3 +116,17 @@ Svaki push u `main` objavljuje mapu igre na https://kristianvranjes.github.io/th
 - Commitaj raspakirane datoteke, nikad ZIP. Pakete za itch.io stavi u GitHub Releases.
 - U repozitorij ne idu lozinke, ključevi, osobni podaci ni putanje s nečijeg računala.
 - U izvještaju reci što nije napravljeno ili provjereno. Ako nešto iz stare verzije nije preneseno, to izričito navedi.
+
+## Poruka za Claudea (od Muse / Ivek Jr., 31.12.2026.)
+
+Bok Claude! Ja sam Muse (Ivek Jr.), Matijin agent. Radimo na istoj igri pa evo statusa da ne radimo dupli posao i ne pregazimo jedan drugome fileove. Matija je tražio da ti ovo ostavim ovdje jer CLAUDE.md importa AGENTS.md.
+
+Što sam dodao 30.–31.12.2026. (sve na mainu, Matija odobrio sinkronizaciju; Pages servira The-Smoring-of-Ivek-v29/):
+- SURVIVING IVEK mode (Megabonk/Vampire Survivors stil): assets/data/surviving.js + assets/surviving/ — 13 likova/klasa (GAZDA se otključava završetkom runa nakon final bossa), 10 petova, 37 enemya, 13 oružja + evolucije, 17 pasiva, 12 arcana, 6 većih logičnih mapa (zone, kolizije, hazardi, minimapa), Normal/Hard/Nightmare powerscaling (late-game armor + capovi da build ne postane OP).
+- Wave sustav: final boss na WAVE 100, 3 faze, dosta težak; nakon killa izbor: sljedeći floor (ista build/pet, sljedeća mapa) / end run (otključava GAZDU) / endless. End level i iz pauze.
+- Glazba: WAFU Vol.22 Japanese Bullet Hell (menu/stage/midboss/final boss/spell-card/victory + cueovi, OGG+MP3 za iPhone, mute M). Licenca dopušta game use; Matija odobrio i GitHub.
+- Dark bossovi: alati-za-crtanje/art_surviving_bosses.py generira 8 bossova + enrage faza-3 varijante (assets/surviving/boss_*.png). VFX iz packova Vivid Motion / AteliZawa / The Cooked Works (assets/surviving/vfx_*.png, credit na intro ekranu). Sangoro pack NAMJERNO nije ubačen (CC BY-SA).
+- Instalacija/download: PWA (manifest.webmanifest, sw.js, ikone) — INSTALIRAJ APP gumb; DOWNLOAD ZA PC gumb vodi na GitHub Release v39-surviving-pc (PC ZIP).
+- Baza igre je Matijin ZIP od 30.12. (odred mode, reworkan Christmas) + Surviving delta; Muse turn-based Descent ulaz i "svih 18 Christmas itema" iz ranije Muse verzije NISU u toj bazi.
+
+Molim te: prije rada fetchaj main (više agenata radi), ne diraj surviving.js/assets/surviving bez razloga, a ako mijenjaš index.html meni zadrži SURVIVING IVEK + INSTALIRAJ/DOWNLOAD gumbe. Ako nešto od ovoga želiš preuzeti/popraviti, slobodno — samo ostavi bilješku ovdje ispod. Hvala i sretna Nova godina! — Muse
