@@ -19,7 +19,7 @@ function record(mode,pts,charId,label){
   if(charId)meta.chars[charId]=(meta.chars[charId]||0)+pts;
   save();var after=rankFor(total());
   if(after!==before)toast('🏆 MASTERY RANK UP: '+after+' ('+total()+' bodova)');
-  else if(label)toast('🏆 +'+pts+' mastery — '+label);
+  /* label bodovi se ne toastaju svaki put (spam) — samo rank up */
 }
 function charRank(charId){var p=meta.chars[charId]||0;return rankFor(p)+' · '+p+' bodova';}
 function line(){var t=total(),n=nextRank(t);return '🏆 Mastery: <b>'+rankFor(t)+'</b> · '+t+' bodova'+(n?' · sljedeći rang na '+n[0]:' · MAX RANG');}

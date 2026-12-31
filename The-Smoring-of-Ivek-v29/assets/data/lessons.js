@@ -43,10 +43,10 @@ function toast(msg){
   var now=performance.now();
   if(msg===lastToast.msg&&now-lastToast.t<1400)return false;
   lastToast={msg:msg,t:now};
-  if(toastBusy){if(toastQueue.length<3)toastQueue.push(msg);return true;}
+  if(toastBusy){if(toastQueue.length<2&&toastQueue.indexOf(msg)<0)toastQueue.push(msg);return true;}
   toastBusy=true;
   try{if(window.SMORING_MASTERY&&SMORING_MASTERY.toast)SMORING_MASTERY.toast(msg);}catch(e){}
-  setTimeout(function(){toastBusy=false;var n=toastQueue.shift();if(n)toast(n);},1500);
+  setTimeout(function(){toastBusy=false;var n=toastQueue.shift();if(n)toast(n);},4000);
   return true;
 }
 /* Session-level once-guard so double-wrapped handlers cannot double-count

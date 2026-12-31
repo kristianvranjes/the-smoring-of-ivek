@@ -103,7 +103,7 @@ body.od-open{overflow:hidden}
 .od .mark{position:absolute;top:4px;right:4px}
 .od .hd{padding:20px 28px;display:grid;gap:14px;align-content:start}
 .od .hdh{display:flex;gap:22px;align-items:flex-start}.od .hdh>div:last-child{display:grid;gap:5px}
-.od .stagelet{flex:none;width:150px;height:150px;display:grid;place-items:end center;padding-bottom:12px;background:url(bg_podrum.png) 32% 62%/auto 210%;image-rendering:pixelated;border:4px solid var(--edge);border-radius:10px}
+.od .stagelet{flex:none;width:96px;height:96px;display:grid;place-items:end center;padding-bottom:12px;background:url(bg_podrum.png) 32% 62%/auto 210%;image-rendering:pixelated;border:4px solid var(--edge);border-radius:10px}
 .od .stagelet .spr{width:88px;height:96px}
 .od .role{color:var(--soft);font-weight:700}
 .od .stats{display:flex;flex-wrap:wrap;gap:4px 20px}.od .stats li{display:flex;gap:6px;align-items:center}.od .stats em{font-style:normal;color:var(--good);font-size:13px}
@@ -541,7 +541,7 @@ body.od-open{overflow:hidden}
 
 /* VFX stilova napada: strip 8 okvira preko mete (additive, cap u odred-ui.js) */
 .od .od-atkfx{position:absolute;left:50%;top:42%;width:150px;height:150px;transform:translate(-50%,-50%);background-size:800% 100%;background-repeat:no-repeat;image-rendering:pixelated;pointer-events:none;z-index:5;mix-blend-mode:screen;animation:od-atkfx .5s steps(8) forwards}
-.od .od-atkfx.big{width:196px;height:196px}
+.od .od-atkfx.big{width:128px;height:128px}
 .od .od-atkfx.calm{animation:none;background-position:57.14% 0;opacity:.9}
 @keyframes od-atkfx{from{background-position:0 0;opacity:1}to{background-position:114.28% 0;opacity:.15}}
 @media (prefers-reduced-motion:reduce){.od .od-atkfx{animation:none;background-position:57.14% 0}}

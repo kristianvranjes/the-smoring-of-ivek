@@ -25,7 +25,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function rnd(a,b){return a+Math.random()*(b-a);}
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
-function toast(msg){try{if(window.SMORING_MASTERY)SMORING_MASTERY.toast(msg);}catch(e){}}
+function toast(msg){try{if(window.SMORING_CORE&&SMORING_CORE.toast)SMORING_CORE.toast(msg);else if(window.SMORING_MASTERY)SMORING_MASTERY.toast(msg);}catch(e){}}
 
 /* ---------- save + migracija (stari saveovi netaknuti) ---------- */
 var save=readJSON(KEY)||{};
@@ -990,11 +990,24 @@ function startMakerAnim(){
     x.beginPath();x.ellipse(110,208,64,13,0,0,7);x.fill();
     x.strokeStyle='#d4af37';x.lineWidth=2;
     x.beginPath();x.ellipse(110,208,64,13,0,0,7);x.stroke();
-    /* lik u istoj skali kao u igri: 44x48 x3 = 132x144 */
-    drawLook(x,maker.look,110,210,144,maker.anim,t);
-    if(maker.anim==='attack'){
+    /* lik u istoj skali kao u igri: 44x48 x3 = 132x144.
+       Attack preview: lik lijevo, meta (dummy) desno — impact VFX ide
+       NA METU, ne preko lika (kao u igri: hit na neprijatelju). */
+    var _atkPrev=maker.anim==='attack';
+    drawLook(x,maker.look,_atkPrev?78:110,210,144,maker.anim,t);
+    if(_atkPrev){
+      /* dummy meta: jednostavna silueta neprijatelja */
+      x.save();x.translate(172,196);
+      x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(0,12,22,6,0,0,7);x.fill();
+      x.fillStyle='#4a5d3a';x.strokeStyle='#160a0a';x.lineWidth=3;
+      x.beginPath();x.ellipse(0,-16,20,24,0,0,7);x.fill();x.stroke();
+      x.fillStyle='#e8dcc0';x.beginPath();x.arc(-7,-22,4,0,7);x.arc(7,-22,4,0,7);x.fill();
+      x.fillStyle='#160a0a';x.beginPath();x.arc(-7,-22,2,0,7);x.arc(7,-22,2,0,7);x.fill();
+      x.strokeStyle='#160a0a';x.lineWidth=2.4;
+      x.beginPath();x.moveTo(-8,-8);x.lineTo(8,-8);x.stroke();
+      x.restore();
       var _af=ATK_REDUCED?4:Math.floor((t%0.8)/0.1);
-      drawAttackVfx(x,maker.attack,150,142,158,_af,0,0.95);
+      drawAttackVfx(x,maker.attack,174,174,80,_af,0,0.92);
     }
     var a=ATTACK_STYLES[maker.attack];
     x.fillStyle='#ffe97a';x.font='800 15px system-ui';x.textAlign='center';
@@ -1035,14 +1048,9 @@ function survTick(dt){
   /* trag + VFX stila napada custom lika (cap: cooldown + mjesto u S.vfx) */
   try{var _cc=customById(S.char);
     if(open&&_cc&&S.p.moving)SURVIVING._test.burst(S.p.x,S.p.y+10,attackOf(_cc).trail,3);
-    sv.atkCd=(sv.atkCd||0)-dt;
-    if(open&&_cc&&sv.atkCd<=0&&(S.p.moving||(S.p.atkT||0)>0)
-       &&(!S.vfx||S.vfx.length<30)){
-      sv.atkCd=ATK_REDUCED?2.4:1.15;
-      SURVIVING._test.spawnVfx(attackOf(_cc).vfx,
-        S.p.x+(S.p.fx||S.p.face||1)*36,S.p.y-36,205,
-        Math.atan2(S.p.fy||0,S.p.fx||S.p.face||1));
-    }}catch(e){}
+    /* attack-style VFX se NE spawna na igracu: impact ide na neprijatelja
+       u damageEnemy (surviving.js), ovdje ostaje samo trail u kretanju. */
+    }catch(e){}
   if(!open){fog.style.display='none';return;}
   var T=SURVIVING._test;
   /* ultimate po liku */
