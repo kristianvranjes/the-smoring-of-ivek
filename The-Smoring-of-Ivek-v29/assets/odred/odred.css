@@ -426,9 +426,8 @@ body.od-open{overflow:hidden}
 @keyframes od-phase{0%,100%{filter:none;transform:scale(1)}50%{filter:brightness(1.7) saturate(1.8) drop-shadow(0 0 12px #ff4a3a);transform:scale(1.07)}}
 /* attack: windup frame -> attack frame + lunge + slash arc */
 .od .u.atk .spr{animation:od-atk .24s steps(1) both}
-@keyframes od-atk{
-  0%{background-position:40% 0;transform:translateX(calc(var(--dir)*-7px)) rotate(calc(var(--dir)*-4deg))}
-  45%,100%{background-position:60% 0;transform:translateX(calc(var(--dir)*16px)) scale(1.06,.96)}}
+@keyframes od-atk{ /* attack: lik stabilan, mice se samo slash/VFX */
+  0%,100%{background-position:0 0;transform:none}}
 .od .u.h.atk .ub,.od .u.e.atk .ub{transform:none}
 .od .u .ub{position:relative}
 .od .u.atk .ub::after{content:"";position:absolute;inset:-12% -22%;background:url(../anim-descent/slash.png) 0 50%/200% auto no-repeat;image-rendering:pixelated;pointer-events:none;transform:scaleX(var(--dir));animation:od-slash .24s steps(2) both}
@@ -540,8 +539,8 @@ body.od-open{overflow:hidden}
 }
 
 /* VFX stilova napada: strip 8 okvira preko mete (additive, cap u odred-ui.js) */
-.od .od-atkfx{position:absolute;left:50%;top:42%;width:150px;height:150px;transform:translate(-50%,-50%);background-size:800% 100%;background-repeat:no-repeat;image-rendering:pixelated;pointer-events:none;z-index:5;mix-blend-mode:screen;animation:od-atkfx .5s steps(8) forwards}
-.od .od-atkfx.big{width:128px;height:128px}
+.od .od-atkfx{position:absolute;left:50%;top:42%;width:72px;height:72px;transform:translate(-50%,-50%);background-size:800% 100%;background-repeat:no-repeat;image-rendering:pixelated;pointer-events:none;z-index:5;animation:od-atkfx .5s steps(8) forwards}
+.od .od-atkfx.big{width:96px;height:96px}
 .od .od-atkfx.calm{animation:none;background-position:57.14% 0;opacity:.9}
 @keyframes od-atkfx{from{background-position:0 0;opacity:1}to{background-position:114.28% 0;opacity:.15}}
 @media (prefers-reduced-motion:reduce){.od .od-atkfx{animation:none;background-position:57.14% 0}}

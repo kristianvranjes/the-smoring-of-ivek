@@ -2673,7 +2673,7 @@ function drawPlayer(){
     else if((player.animVictoryUntil&&nowMs<player.animVictoryUntil)||winTimer>0){ aRow=12; aCol=animFrame(5,4); }
     else if((player.dashT||0)>0){ aRow=13; aCol=animFrame(14,4);
       if(!ANIM_REDUCED&&Math.random()<0.7)parts.push({x:x-Math.cos(player.dashAng||0)*16,y:feetY-14,vx:-Math.cos(player.dashAng||0)*40,vy:6,life:0.32,t:0,color:'#ffe9a8',r:2.6}); }
-    else if(player.firing){ aRow=6+headRow; aCol=animFrame(11,4); }
+    else if(player.firing){ aRow=headRow; aCol=0; } /* attack: stabilan lik, samo tear/VFX */
     else if(moving){ aRow=3+dirRow; aCol=frame; }
     else { aRow=dirRow; aCol=animFrame(3.4,4); } /* idle breathing + blink — never frozen */
   }
@@ -2695,7 +2695,7 @@ function drawPlayer(){
     else if(player.animPickupUntil&&nowMs<player.animPickupUntil)_fr=10;
     else if((player.animVictoryUntil&&nowMs<player.animVictoryUntil)||winTimer>0)_fr=11+(Math.floor(nowMs/200)%2);
     else if((player.dashT||0)>0)_fr=8;
-    else if(player.firing)_fr=6+(Math.floor(nowMs/130)%2);
+    else if(player.firing)_fr=0;
     else if(moving)_fr=2+(Math.floor((player.walkT||0)*1.1)%4);
     else _fr=(nowMs%3400)<160?1:0;
     SMORING_EXPANSION.drawLookFrame(ctx,_custDef.look,0,6*s,56*k,_fr,walkDir===3);
@@ -5076,7 +5076,7 @@ function drawFamiliarsAndFx(){
     atkFx=atkFx.filter(function(f){ return _now-f.t0<460; });
     atkFx.forEach(function(f){
       var age=(_now-f.t0)/460;
-      SMORING_EXPANSION.drawAttackVfx(ctx,f.style,f.x,f.y,72,
+      SMORING_EXPANSION.drawAttackVfx(ctx,f.style,f.x,f.y,44,
         Math.min(7,Math.floor(age*8)),f.ang,1-age*0.35);
     });
   }

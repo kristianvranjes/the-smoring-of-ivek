@@ -1619,7 +1619,7 @@ function damageEnemy(e,amount,ang,kb){
     if(_chI&&_chI.attack&&VFX['atk_'+_chI.attack])_iv='atk_'+_chI.attack;
     else if(S._impactVfx&&VT-S._impactVfx.t<1.2)_iv=S._impactVfx.name;
     if(_iv){ S._impactCd=VT+0.14; e._ivfx=VT+0.35;
-      spawnVfx(_iv,e.x,e.y-24,crit?150:125,ang||0); }
+      spawnVfx(_iv,e.x,e.y-24,crit?80:64,ang||0); }
   }
   if(kb&&!e.boss){ e.kx+=Math.cos(ang)*kb; e.ky+=Math.sin(ang)*kb; }
   if(crit)sfxAt('krit',e.x,e.y); else if(kb>=60)sfxAt('hit'+irnd(0,2),e.x,e.y); /* tihe stete kroz vrijeme (aura, lokva) nemaju zvuk */
@@ -1627,7 +1627,7 @@ function damageEnemy(e,amount,ang,kb){
   if(crit&&stat('critburek')&&S.burekCd<=0&&R()<0.10+0.05*stat('critburek')){ S.burekCd=2.5;
     pushDrop({x:e.x+rnd(-20,20),y:e.y+rnd(-14,14),kind:'food',v:8+4*stat('critburek')}); addNum(e.x,e.y,'🥟','#ffe97a'); }
   if(crit){ sfx('crit'); juiceShake(e.boss?4:2.5); if(e.elite||e.boss)hitStop(0.03);
-    if(R()<0.55)spawnVfx(R()<0.5?'crit':'mega_hit_bljesak',e.x,e.y-30,130); }
+    if(R()<0.55)spawnVfx(R()<0.5?'crit':'mega_hit_bljesak',e.x,e.y-30,88); }
   if(crit&&S.arcanas.boom&&!S._exploding){ S._exploding=true;
     burst(e.x,e.y,'#ff9a3e',16);
     gridQuery(e.x,e.y,150,function(o){ if(o!==e&&d2(e.x,e.y,o.x,o.y)<120*120)
@@ -2012,7 +2012,7 @@ function updateStand(dt){
   else { /* chain default */
     var cur=tgt, seen={};
     for(var ci=0;ci<5&&cur;ci++){ damageEnemy(cur,dmg,ang,140);
-      spawnVfx('mega_hit_bljesak',cur.x,cur.y-30,110); seen[cur.seed+'_'+cur.x]=1;
+      spawnVfx('mega_hit_bljesak',cur.x,cur.y-30,80); seen[cur.seed+'_'+cur.x]=1;
       cur=nearest(cur.x,cur.y,250,cur); if(cur&&seen[cur.seed+'_'+cur.x])cur=null; } }
 }
 /* ---------- genericko oruzje iz weapon packa ---------- */
@@ -3030,7 +3030,7 @@ function heroFrame(){
   if(S.over)return (S.deathT||0)<0.45?13:14;
   if(p.hurtT>0)return 9;
   if(p.dashT>0)return 8;
-  if(p.atkT>0)return p.atkT>0.13?6:7;
+  if(p.atkT>0)return 0; /* attack: stabilan sprite, bez wobble/squash */
   if(p.pickT>0)return 10;
   if(S.winT>0||S.floorWon)return Math.floor(VT*5)%2?11:12;
   if(p.moving)return 2+(Math.floor(p.walkT*1.6)%4);
@@ -3675,7 +3675,8 @@ function draw(){
   ctx.beginPath(); ctx.ellipse(p.x,p.y+4,24,9,0,0,6.29); ctx.fill();
   if(!(p.invuln>0&&Math.floor(VT*16)%2===0)){
     var psx=1,psy=1;
-    if(p.moving){ var pw=Math.sin(p.walkT*2)*0.015; psx+=pw; psy-=pw; } /* squash&stretch hod */
+    if(p.atkT>0){ /* napad: lik potpuno stabilan */ }
+    else if(p.moving){ var pw=Math.sin(p.walkT*2)*0.015; psx+=pw; psy-=pw; } /* squash&stretch hod */
     if(p.squash>0){ var pq=Math.sin(p.squash*Math.PI)*0.08; psx+=pq; psy-=pq; }
     if(p.stretch>0){ var pt3=Math.sin(p.stretch*Math.PI)*0.20; psx+=pt3*(Math.abs(p.fx)>=Math.abs(p.fy)?1:-0.6);
       psy+=pt3*(Math.abs(p.fy)>Math.abs(p.fx)?1:-0.6); } /* dash stretch */
@@ -3815,8 +3816,9 @@ function draw(){
     }
   });
   /* VFX stripovi (additive) */
-  if(S.vfx&&S.vfx.length){ ctx.save(); ctx.globalCompositeOperation='lighter';
+  if(S.vfx&&S.vfx.length){ ctx.save();
     S.vfx.forEach(function(v){ var def=VFX[v.name]; if(!def||!inView(v.x,v.y,v.size/2))return;
+      ctx.globalCompositeOperation=v.name.indexOf('atk_')===0?'source-over':'lighter';
       var im=img(def[2]||('assets/surviving/vfx_'+v.name+'.png'));
       if(!im.complete||!im.naturalWidth)return;
       var frame=Math.min(def[0]-1,Math.floor(v.t*def[1]));

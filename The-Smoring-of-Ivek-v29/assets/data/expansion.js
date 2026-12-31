@@ -325,7 +325,7 @@ function drawAttackVfx(ctx,style,x,y,size,frame,rot,alpha){
   ctx.save();
   ctx.translate(x,y);
   if(rot&&!ATK_VFX.upright[style])ctx.rotate(rot);
-  ctx.globalCompositeOperation='lighter';
+  ctx.globalCompositeOperation='source-over'; /* bez additive bloba */
   ctx.globalAlpha=alpha===undefined?1:alpha;
   ctx.imageSmoothingEnabled=false;
   ctx.drawImage(im,f*128,0,128,128,-size/2,-size/2,size,size);
@@ -405,7 +405,7 @@ var ANIM_FRAMES=[
   [0,0,1.00,1.00,0,0,null,0,0,1],[0,0,1.01,0.98,0,0,null,0,0,1],
   [0,-1,1.00,1.01,1,0,null,0,0,1],[0,0,1.015,0.985,0,0,null,0,0,1],
   [0,-1,1.00,1.01,1,0,null,0,0,1],[0,0,1.015,0.985,0,0,null,0,0,1],
-  [-2,0,0.96,1.03,-7,-2,null,0,0,1],[3,0,1.09,0.93,11,-2,null,0,0,1],
+  [0,0,1,1,0,0,null,0,0,1],[0,0,1,1,0,0,null,0,0,1], /* attack: stabilan lik, mice se samo VFX */
   [2,0,1.20,0.87,17,-3,null,0,0,1],[-3,0,0.97,0.95,-13,2,'220,40,40',0.38,0,1],
   [0,0,1.10,0.82,6,1,null,0,0,1],[0,-8,0.97,1.06,-5,-1,'255,210,80',0.16,0,1],
   [0,-2,1.06,0.91,5,1,'255,210,80',0.16,0,1],[10,0,1.00,1.00,-52,0,null,0,0.45,1],
@@ -991,23 +991,58 @@ function startMakerAnim(){
     x.strokeStyle='#d4af37';x.lineWidth=2;
     x.beginPath();x.ellipse(110,208,64,13,0,0,7);x.stroke();
     /* lik u istoj skali kao u igri: 44x48 x3 = 132x144.
-       Attack preview: lik lijevo, meta (dummy) desno — impact VFX ide
-       NA METU, ne preko lika (kao u igri: hit na neprijatelju). */
+       Attack preview: BEZ dummy mete — tear putuje desno s trailom
+       u boji/obliku stila, na kraju mali jasan impact (zvijezda/slash),
+       pa loop. Kao u igri: VFX na pogotku, ne preko lika. */
     var _atkPrev=maker.anim==='attack';
-    drawLook(x,maker.look,_atkPrev?78:110,210,144,maker.anim,t);
+    drawLook(x,maker.look,_atkPrev?56:110,210,_atkPrev?118:144,maker.anim,t);
     if(_atkPrev){
-      /* dummy meta: jednostavna silueta neprijatelja */
-      x.save();x.translate(172,196);
-      x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(0,12,22,6,0,0,7);x.fill();
-      x.fillStyle='#4a5d3a';x.strokeStyle='#160a0a';x.lineWidth=3;
-      x.beginPath();x.ellipse(0,-16,20,24,0,0,7);x.fill();x.stroke();
-      x.fillStyle='#e8dcc0';x.beginPath();x.arc(-7,-22,4,0,7);x.arc(7,-22,4,0,7);x.fill();
-      x.fillStyle='#160a0a';x.beginPath();x.arc(-7,-22,2,0,7);x.arc(7,-22,2,0,7);x.fill();
-      x.strokeStyle='#160a0a';x.lineWidth=2.4;
-      x.beginPath();x.moveTo(-8,-8);x.lineTo(8,-8);x.stroke();
-      x.restore();
-      var _af=ATK_REDUCED?4:Math.floor((t%0.8)/0.1);
-      drawAttackVfx(x,maker.attack,174,174,80,_af,0,0.92);
+      var _st=ATTACK_STYLES[maker.attack]||ATTACK_STYLES.macevacki;
+      var _shape={macevacki:'line',boksacki:'square',brzi:'line',teski:'square',
+        magijski:'star',vatreni:'circle',ledeni:'square',otrovni:'circle',
+        sveti:'star',divlji:'line'}[maker.attack]||'circle';
+      var _x0=104,_x1=192,_ty=150,_cyc=ATK_REDUCED?0:(t%1.25);
+      function _trailPt(px,py,r,alpha){
+        x.save();x.globalAlpha=alpha;x.fillStyle=_st.trail;
+        x.strokeStyle=_st.trail;x.lineWidth=2.4;x.lineCap='round';
+        if(_shape==='line'){x.beginPath();x.moveTo(px-r*2.4,py);x.lineTo(px,py);x.stroke();}
+        else if(_shape==='square'){x.fillRect(px-r,py-r,r*2,r*2);}
+        else if(_shape==='star'){x.beginPath();
+          x.moveTo(px,py-r*1.7);x.lineTo(px+r*0.45,py-r*0.45);x.lineTo(px+r*1.7,py);
+          x.lineTo(px+r*0.45,py+r*0.45);x.lineTo(px,py+r*1.7);x.lineTo(px-r*0.45,py+r*0.45);
+          x.lineTo(px-r*1.7,py);x.lineTo(px-r*0.45,py-r*0.45);x.closePath();x.fill();}
+        else{x.beginPath();x.arc(px,py,r,0,7);x.fill();}
+        x.restore();
+      }
+      if(ATK_REDUCED||_cyc<0.62){
+        var _p=ATK_REDUCED?0.55:(_cyc/0.62), _e=1-Math.pow(1-_p,2);
+        var _tx=_x0+(_x1-_x0)*_e;
+        for(var _i=6;_i>=1;_i--){
+          var _bp=Math.max(0,_e-_i*0.055);
+          _trailPt(_x0+(_x1-_x0)*_bp,_ty+(maker.attack==='vatreni'||maker.attack==='magijski'||maker.attack==='sveti'?-_i*1.6:maker.attack==='teski'||maker.attack==='ledeni'?_i*1.4:0),
+            4.6-_i*0.45,0.85-_i*0.11);
+        }
+        /* tear: mala kaplja u boji stila, tamni obrub, bijeli odsjaj */
+        x.save();
+        x.fillStyle=_st.trail;x.strokeStyle='#160a0a';x.lineWidth=2.4;
+        x.beginPath();x.arc(_tx,_ty,8,0,7);x.fill();x.stroke();
+        x.fillStyle='rgba(255,255,255,.9)';
+        x.beginPath();x.arc(_tx-2.4,_ty-2.6,2.1,0,7);x.fill();
+        x.restore();
+      }else if(_cyc<1.0){
+        /* impact: mala 4-kraka zvijezda + slash, raste i blijedi */
+        var _ip=(_cyc-0.62)/0.38, _ir=8+_ip*15;
+        x.save();x.translate(_x1,_ty);x.globalAlpha=1-_ip*0.85;
+        x.fillStyle=_st.trail;x.strokeStyle='#160a0a';x.lineWidth=2;
+        x.beginPath();
+        x.moveTo(0,-_ir);x.quadraticCurveTo(2.6,-2.6,_ir,0);
+        x.quadraticCurveTo(2.6,2.6,0,_ir);x.quadraticCurveTo(-2.6,2.6,-_ir,0);
+        x.quadraticCurveTo(-2.6,-2.6,0,-_ir);x.closePath();x.fill();x.stroke();
+        x.strokeStyle='#ffffff';x.lineWidth=3;x.lineCap='round';
+        x.beginPath();x.moveTo(-_ir*0.62,_ir*0.55);x.lineTo(_ir*0.62,-_ir*0.55);x.stroke();
+        x.restore();
+      }
+      /* 1.0-1.25s: pauza pa loop */
     }
     var a=ATTACK_STYLES[maker.attack];
     x.fillStyle='#ffe97a';x.font='800 15px system-ui';x.textAlign='center';
