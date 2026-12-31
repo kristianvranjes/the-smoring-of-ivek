@@ -237,7 +237,8 @@ function ensureRoot(){
   if(root) return;
   var st=document.createElement('style');
   st.textContent='#descentRoot{position:fixed;inset:0;z-index:9999;background:#14101e;color:#f2e8d8;font-family:inherit;display:none;overflow:auto}'
-    +'#descentRoot .wrap{max-width:920px;margin:0 auto;padding:10px}'
+    +'#descentRoot .wrap{max-width:920px;margin:0 auto;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 12px) calc(env(safe-area-inset-right,0px) + 10px) calc(env(safe-area-inset-bottom,0px) + 16px) calc(env(safe-area-inset-left,0px) + 10px)}'
+    +'@media (max-width:640px){#descentRoot .card{width:44vw;box-sizing:border-box}#descentRoot button{min-height:42px}}'
     +'#descentRoot h2{margin:4px 0;color:#e8cf8a;letter-spacing:1px}'
     +'#descentRoot button{background:#2c2340;color:#f2e8d8;border:2px solid #6b5a8a;border-radius:10px;padding:8px 12px;margin:3px;cursor:pointer;font-weight:700}'
     +'#descentRoot button:hover{background:#3d2f58}#descentRoot button:disabled{opacity:.45;cursor:default}'
@@ -571,13 +572,13 @@ function showAchievements(){
 function showModes(){
   var w=megaPanel('♾ MODOVI — Endless / Boss Rush / Survival / Daily / NG+');
   var p=el('<div class="panel"><div class="small">Svi modovi koriste tvoju ekipu i oruzje. '
-    +'Endless: stageovi bez kraja. Boss Rush: boss za bossom. Survival: valovi s timerom. '
+    +'Endless: stageovi bez kraja. Boss Rush: boss za bossom. MEGABONK: 20 minuta neprekidne horde, automatski napadi i level-up buildovi. '
     +'Daily: seed dana. NG+: teze ekspedicije, bolje nagrade (trenutno NG+'+meta.ngPlus+').</div></div>');
   w.appendChild(p);
   function modeBtn(txt,mode){ var b=document.createElement('button'); b.className='gold'; b.textContent=txt;
     b.onclick=function(){ startMode(mode); }; p.appendChild(b); }
   modeBtn('♾ ENDLESS','endless'); modeBtn('👹 BOSS RUSH','bossrush');
-  modeBtn('⏱ SURVIVAL ARENA','survival'); modeBtn('📅 DAILY CHALLENGE','daily');
+  modeBtn('💥 MEGABONK SURVIVAL — 20 MIN','survival'); modeBtn('📅 DAILY CHALLENGE','daily');
   var ng=document.createElement('button'); ng.textContent='🔁 New Game+ (treba 1 pobjeda)';
   ng.disabled=meta.wins<1;
   ng.onclick=function(){ meta.ngPlus++; saveMeta(); alert('NG+'+meta.ngPlus+' aktivan: neprijatelji jaci, nagrade vece.'); showModes(); };
@@ -592,7 +593,7 @@ function startMode(mode){
     run.dailySeed=seed; run.gold+=30; }
   if(mode==='bossrush'){ run.stage=2; run.row=4; run.map=genStage(2);
     run.bossRushIdx=0; enterNode({type:'boss',row:4,col:0,done:true}); return; }
-  if(mode==='survival'){ run.survivalT=0; enterNode({type:'challenge',row:0,col:0,done:true}); return; }
+  if(mode==='survival'){ run.survivalT=0; run.survivalDuration=1200; run.survivalBossAt=300; run.survivalBossIndex=0; run.survivalSpawnT=0; run.survivalChestT=0; run.xp=0; run.level=1; run.xpNext=5; run.growth=1; run.survival=true; enterNode({type:'challenge',row:0,col:0,done:true}); return; }
   showMap();
 }
 /* procedural audio: kratki tonovi + loop akordi, mute po defaultu */
@@ -886,10 +887,11 @@ function applyUpgrade(u){
 }
 function showUpgradeChoice(done){
   screen='upgrade';
-  var w=wrap(); w.innerHTML='<h2>⬆ BIRAJ UPGRADE (1 od 3)</h2><div class="small">Build: '
+  var w=wrap(); w.innerHTML='<h2>⬆ LEVEL UP — ODABERI NADOGRADNJU</h2><div class="small">Odaberi jednu od '+(run.luck>=3?'3–4':'3')+' ponuda. Build: '
     +(run.build.join(', ')||'—')+'</div>';
   var grid=el('<div class="grid"></div>');
-  rollUpgrades().forEach(function(u){
+  var choices=rollUpgrades(); if(run.luck>=3&&Math.random()<Math.min(0.65,run.luck*0.06)) choices=rollUpgrades().concat(rollUpgrades()).slice(0,4);
+  choices.forEach(function(u){
     var card=el('<div class="card" style="border-color:'+((M&&M.RARITY_COLOR[u.rar])||'#888')+'"><img class="spr" width="56" height="56" src="assets/descent/'+u.icon+'.png">'
       +'<div><b>'+u.name+'</b></div><div class="small">'+u.rar.toUpperCase()+'<br>'+u.desc+'</div></div>');
     var b=document.createElement('button'); b.className='gold'; b.textContent='Uzmi';
@@ -1049,6 +1051,7 @@ function hurtEnemy(e,dmg,crit){
   if(e.hp<=0&&!e.dead){ e.dead=true; run.kills++; meta.kills++;
     run.streak++; run.bestStreak=Math.max(run.bestStreak,run.streak);
     if(fight.gems)fight.gems.push({x:e.x,y:e.y,v:e.boss?60:e.elite?18:6,t:0});
+    if(e.boss&&run.mode==='survival') fight.pickups.push({x:e.x+18,y:e.y,kind:'chest',t:0});
     if(run.weaponDef&&run.weaponDef.kind==='melee')run.hp=Math.min(run.maxhp,run.hp+0.4);
     playTone(e.boss?180:420,0.08);
     if(e.mod==='eksplozivni'||run.upgrades.boomKill&&Math.random()<0.3){
@@ -1075,16 +1078,56 @@ function stepCombat(dt){
   var f=fight;
   f.dashCd=Math.max(0,f.dashCd-dt); f.bombCd=Math.max(0,f.bombCd-dt);
   Object.keys(run.abilityCd||{}).forEach(function(k){ run.abilityCd[k]=Math.max(0,run.abilityCd[k]-dt); });
-  if(run.mode==='survival'){ run.survivalT=(run.survivalT||0)+dt;
-    if(Math.random()<dt*0.25) f.enemies.push(spawnEnemy(pick(Object.keys(ENEMY_TYPES)),Math.random()<0.12)); }
+  if(run.mode==='survival'){
+    run.survivalT=(run.survivalT||0)+dt;
+    run.survivalSpawnT=(run.survivalSpawnT||0)+dt;
+    /* Horde density ramps continuously: no room breaks, no return to the map. */
+    var spawnEvery=Math.max(0.24,1.35-run.survivalT/1100);
+    if(run.survivalSpawnT>=spawnEvery){
+      run.survivalSpawnT=0;
+      var amount=1+(run.survivalT>180?1:0)+(run.survivalT>480?1:0)+(run.survivalT>900?1:0);
+      for(var si=0;si<amount;si++){
+        var pool=Object.keys(ENEMY_TYPES);
+        var mob=spawnEnemy(pick(pool),Math.random()<Math.min(0.42,0.06+run.survivalT/1800));
+        var edge=Math.floor(Math.random()*4);
+        mob.x=edge===0?48:edge===1?672:rnd(48,672);
+        mob.y=edge===2?60:edge===3?500:rnd(60,500);
+        f.enemies.push(mob);
+      }
+    }
+    /* A major boss arrives every five minutes. */
+    if(run.survivalT>=run.survivalBossAt&&!f.enemies.some(function(e){return e.boss&&!e.dead;})){
+      var bp=M?M.BOSSES:[];
+      if(bp.length){ var bd=bp[(run.survivalBossIndex||0)%bp.length];
+        var boss=spawnEnemy('kostur',false,true); boss.name=bd.name; boss.spr=img(bd.spr);
+        boss.frames=bd.frames?bd.frames.map(img):null; boss.def=bd; boss.hp=boss.maxhp=(bd.hp+run.survivalT*0.45)*run.ngMul;
+        boss.dmg=bd.dmg+Math.floor(run.survivalT/240); boss.spd=65; boss.r=54; boss.x=360; boss.y=145;
+        boss.phase=1; boss.atkT=1.5; f.boss=boss; f.enemies.push(boss); run.survivalBossIndex++;
+        run.survivalBossAt+=300; }
+    }
+    if(run.survivalT>=run.survivalDuration){ endRun(true,'PREŽIVIO SI 20 MINUTA HORDE!'); return; }
+  }
   if(f.gems){ f.gems=f.gems.filter(function(g){ g.t+=dt;
       var d=Math.hypot(g.x-f.px,g.y-f.py);
-      if(d<190||run.upgrades.magnet){ g.x+=(f.px-g.x)*7*dt; g.y+=(f.py-g.y)*7*dt; }
+      if(d<(run.magnetRadius||115)||run.upgrades.magnet){ g.x+=(f.px-g.x)*7*dt; g.y+=(f.py-g.y)*7*dt; }
       if(d<28){ run.xp+=g.v; playTone(880,0.05);
-        if(run.xp>=run.xpNext){ run.xp-=run.xpNext; run.level++; run.xpNext=Math.round(run.xpNext*1.45);
-          run.pendingLevelUp=true; burst(f.px,f.py,PARTICLE_COL.crit,26,180); }
+        while(run.xp>=run.xpNext){ run.xp-=run.xpNext; run.level++;
+          run.growth=(run.level===20||run.level===40)?2:1;
+          run.xpNext=Math.max(5,Math.round((5+run.level*3.1+Math.pow(run.level,1.32))*run.growth));
+          run.pendingLevelUps=(run.pendingLevelUps||0)+1; run.pendingLevelUp=true;
+          burst(f.px,f.py,PARTICLE_COL.crit,26,180);
+        }
         return false; }
       return g.t<20; }); }
+  /* Level-up pauses the action immediately, even while the horde is alive. */
+  if(run.mode==='survival'&&(run.pendingLevelUps||0)>0&&screen==='combat'){
+    run.pendingLevelUps--; run.pendingLevelUp=run.pendingLevelUps>0;
+    showUpgradeChoice(function(){
+      if(run.pendingLevelUps>0){ stepCombat(0); return; }
+      screen='combat'; lastT=performance.now(); raf=requestAnimationFrame(combatLoop);
+    });
+    return;
+  }
   if(f.dragon){ var dr=f.dragon; dr.t-=dt;
     dr.x+=(f.px-56-dr.x)*3*dt; dr.y+=(f.py-64-dr.y)*3*dt;
     if(dr.t<=0){ dr.t=Math.max(0.5,1.4-dr.level*0.08);
@@ -1114,10 +1157,10 @@ function stepCombat(dt){
   var moving=(mx||my); f.moving=!!moving; if(moving)f.dir=faceDir(mx,my);
   if(moving){ var l=Math.hypot(mx,my); var sp=run.spd*(f.dashT>0?3.1:1);
     f.px=clamp(f.px+mx/l*sp*dt,50,670); f.py=clamp(f.py+my/l*sp*dt,70,495); }
-  /* Archero: stojis = pucas auto-aim */
+  /* Bullet-heaven: automatsko ciljanje i pucanje dok se kreces. */
   f.fireT-=dt;
   var alive=f.enemies.filter(function(e){return !e.dead;});
-  if(!moving&&alive.length&&f.fireT<=0){
+  if(alive.length&&f.fireT<=0){
     f.fireT=1/run.rate;
     alive.sort(function(a,b){return Math.hypot(a.x-f.px,a.y-f.py)-Math.hypot(b.x-f.px,b.y-f.py);});
     var tgt=alive[0], ang=Math.atan2(tgt.y-f.py,tgt.x-f.px); f.dir=faceDir(tgt.x-f.px,tgt.y-f.py);
@@ -1210,8 +1253,17 @@ function stepCombat(dt){
   f.pickups=f.pickups.filter(function(p){ p.t+=dt;
     var d=Math.hypot(p.x-f.px,p.y-f.py);
     if(run.upgrades.magnet&&d<170){ p.x+=(f.px-p.x)*6*dt; p.y+=(f.py-p.y)*6*dt; }
-    if(d<30){ if(p.kind==='gold')run.gold+=irnd(4,12); if(p.kind==='mat')run.mat+=irnd(2,6);
-      if(p.kind==='food')run.food++; if(p.kind==='cig')run.cig++; return false; }
+    if(d<30){
+      if(p.kind==='gold')run.gold+=irnd(4,12); if(p.kind==='mat')run.mat+=irnd(2,6);
+      if(p.kind==='food')run.food++; if(p.kind==='cig')run.cig++;
+      if(p.kind==='chest'){
+        var rolls=Math.random()<0.08?5:(Math.random()<0.34?3:1);
+        run.gold+=irnd(35,75);
+        for(var ci=0;ci<rolls;ci++){ var ownedUp=rollUpgrades(); if(ownedUp.length)applyUpgrade(ownedUp[0]); }
+        burst(f.px,f.py,PARTICLE_COL.crit,34,220); playTone(980,0.2);
+      }
+      return false;
+    }
     return p.t<14; });
   f.parts=f.parts.filter(function(p){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.t-=dt; return p.t>0; });
   /* stres */
@@ -1220,7 +1272,12 @@ function stepCombat(dt){
   if(run.stress>=100){ run.stress=70; run.hp-=10; alert('😖 PANIKA! Stres te slomio: -10 HP.'); }
   /* kraj sobe */
   if(!f.enemies.length&&screen==='combat'){
-    if(f.kind!=='boss'&&f.wave<f.waves){ nextWave(); }
+    if(run.mode==='survival'){
+      f.wave++; run.streak=Math.max(0,run.streak); 
+      if(f.wave%4===0){ run.gold+=20+f.wave*2; f.pickups.push({x:f.px+28,y:f.py-20,kind:'gold',t:0}); }
+      if(run.pendingLevelUp){ run.pendingLevelUp=false; showUpgradeChoice(function(){ lastT=performance.now(); screen='combat'; raf=requestAnimationFrame(combatLoop); }); }
+    }
+    else if(f.kind!=='boss'&&f.wave<f.waves){ nextWave(); }
     else { var g=Math.round(irnd(18,38)*run.ex.mult*(f.kind==='elite'?2.2:f.kind==='boss'?4:1)*(run.upgrades.goldRush?1.5:1));
       run.gold+=g; run.mat+=irnd(4,12)*(f.kind==='boss'?3:1);
       run.stress=clamp(run.stress-(f.kind==='boss'?25:6),0,100);
@@ -1281,14 +1338,22 @@ function drawCombat(){
   if(f.obstacles)f.obstacles.forEach(function(o){
     ctx.fillStyle='rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(o.x,o.y+22,26,8,0,0,7); ctx.fill();
     ctx.drawImage(o.spr,o.x-28,o.y-28,56,56); });
-  if(f.gems)f.gems.forEach(function(g){ ctx.fillStyle='#6ae0c8';
-    ctx.save(); ctx.translate(g.x,g.y); ctx.rotate(0.78); ctx.fillRect(-6,-6,12,12); ctx.restore();
-    ctx.strokeStyle='#103830'; ctx.strokeRect(g.x-6,g.y-6,12,12); });
+  if(f.gems)f.gems.forEach(function(g){
+    ctx.fillStyle=g.v>=60?'#ffd84a':g.v>=18?'#c28aff':'#6ae0c8';
+    var gs=g.v>=60?10:g.v>=18?8:6;
+    ctx.save(); ctx.translate(g.x,g.y); ctx.rotate(0.78); ctx.fillRect(-gs/2,-gs/2,gs,gs); ctx.restore();
+    ctx.strokeStyle='#103830'; ctx.strokeRect(g.x-gs/2,g.y-gs/2,gs,gs);
+  });
   if(f.dragon){ var dr2=f.dragon;
     ctx.fillStyle='rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(dr2.x,dr2.y+26,24,7,0,0,7); ctx.fill();
     ctx.drawImage(img(Math.floor(f.t*4)%2?dr2.def.spr2:dr2.def.spr),dr2.x-28,dr2.y-26,56,52); }
-  f.pickups.forEach(function(p){ ctx.font='20px serif'; ctx.textAlign='center';
-    ctx.fillText(p.kind==='gold'?'🪙':p.kind==='mat'?'🪵':p.kind==='food'?'🍞':'🚬',p.x,p.y); });
+  f.pickups.forEach(function(p){
+    if(p.kind==='chest'){ var chest=img('assets/mega/prop_treasureChest.png');
+      if(chest&&chest.complete&&chest.naturalWidth)ctx.drawImage(chest,p.x-15,p.y-15,30,30);
+      else {ctx.fillStyle='#b88cff';ctx.fillRect(p.x-10,p.y-10,20,20);} }
+    else { ctx.font='20px serif'; ctx.textAlign='center';
+      ctx.fillText(p.kind==='gold'?'🪙':p.kind==='mat'?'🪵':p.kind==='food'?'🍞':'🚬',p.x,p.y); }
+  });
   f.enemies.forEach(function(e){
     var sz=e.boss?150:(e.elite?72:54);
     if(e.wind>0){ /* namjera: ikona + telegraph */
@@ -1326,9 +1391,15 @@ function drawCombat(){
   if(meta.costumeOn[meta.lineup[0]])ctx.drawImage(img('assets/descent/santa_hat.png'),f.px-22,f.py-50,44,33);
   if(run.shield){ ctx.strokeStyle='rgba(140,200,255,.9)'; ctx.lineWidth=3;
     ctx.beginPath(); ctx.arc(f.px,f.py,38,0,7); ctx.stroke(); }
-  f.shots.forEach(function(s){ ctx.fillStyle=run.upgrades.fireTears?'#f07a2c':run.upgrades.iceTears?'#9adcff':'#fff2cc';
-    ctx.beginPath(); ctx.arc(s.x,s.y,7,0,7); ctx.fill();
-    ctx.strokeStyle='#201408'; ctx.lineWidth=2; ctx.stroke(); });
+  f.shots.forEach(function(s){
+    /* Reuse the equipped weapon's original pixel-art sprite for its attack. */
+    var ws=run.weaponDef&&run.weaponDef.spr?img(run.weaponDef.spr):null;
+    if(ws&&ws.complete&&ws.naturalWidth){ ctx.save(); ctx.translate(s.x,s.y);
+      ctx.rotate(Math.atan2(s.vy,s.vx)); ctx.drawImage(ws,-11,-11,22,22); ctx.restore(); }
+    else { ctx.fillStyle=run.upgrades.fireTears?'#f07a2c':run.upgrades.iceTears?'#9adcff':'#fff2cc';
+      ctx.beginPath(); ctx.arc(s.x,s.y,7,0,7); ctx.fill();
+      ctx.strokeStyle='#201408'; ctx.lineWidth=2; ctx.stroke(); }
+  });
   f.eshots.forEach(function(s){ ctx.fillStyle='#ff5a6a'; ctx.beginPath(); ctx.arc(s.x,s.y,8,0,7); ctx.fill();
     ctx.strokeStyle='#30060a'; ctx.stroke(); });
   f.parts.forEach(function(p){ ctx.globalAlpha=clamp(p.t*2,0,1); ctx.fillStyle=p.col;
@@ -1340,7 +1411,7 @@ function drawCombat(){
     hud.innerHTML='❤ '+Math.ceil(run.hp)+'/'+Math.round(run.maxhp)
       +' &nbsp; 😖 Stres '+Math.round(run.stress)
       +' &nbsp; 🪙 '+run.gold+' 🪵 '+run.mat+' 🚬 '+run.cig+' 🍶 '+run.alk
-      +' &nbsp; Val '+f.wave+'/'+f.waves+' &nbsp; Lv '+run.level+' XP '+run.xp+'/'+run.xpNext+' 🔥x'+run.streak+(run.mode==='survival'?' ⏱ '+Math.floor(run.survivalT||0)+'s':'')
+      +' &nbsp; Val '+f.wave+'/'+(run.mode==='survival'?'∞':f.waves)+' &nbsp; Lv '+run.level+' XP '+run.xp+'/'+run.xpNext+' 🔥x'+run.streak+(run.mode==='survival'?' ⏱ '+Math.floor(run.survivalT||0)+'s / 20:00 · Boss za '+Math.max(0,Math.ceil((run.survivalBossAt-run.survivalT)/60))+'m':'')
       +' &nbsp; Dash '+(f.dashCd>0?f.dashCd.toFixed(1):'✓')+' Bomba '+(f.bombCd>0?f.bombCd.toFixed(1):'✓')
       +(boss?'<div><b>'+boss.name+'</b> — FAZA '+boss.phase+'/3 '
         +['','SOBOVI','POKLONE MEĆE','SKAČE PO TEBI'][boss.phase]
