@@ -15,6 +15,23 @@ function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 function dist(a,b){ var dx=a.x-b.x, dy=a.y-b.y; return Math.sqrt(dx*dx+dy*dy); }
 var IMG_CACHE={};
 function img(src){ if(!IMG_CACHE[src]){ var i=new Image(); i.src=src; IMG_CACHE[src]=i; } return IMG_CACHE[src]; }
+/* ---------- mega pass: mastery, stats, accessibility ---------- */
+function dOpts(){ return (window.SMORING_MASTERY&&SMORING_MASTERY.opts())||{assist:false,bigText:false,lessShake:false}; }
+function dMastery(pts,charId,label){ try{ if(window.SMORING_MASTERY)SMORING_MASTERY.record('descent',pts,charId||null,label||null); }catch(e){} }
+function dStat(fn){ try{ var s={}; try{ s=JSON.parse(localStorage.getItem('smoring-stats')||'{}')||{}; }catch(e){}
+  if(!s.descentOld)s.descentOld={runs:0,wins:0,deaths:0,kills:0,bosses:0,events:0,risks:0,bestStreak:0};
+  fn(s.descentOld,s); s.descentOld.updated=Date.now(); localStorage.setItem('smoring-stats',JSON.stringify(s)); }catch(e){} }
+function dBanner(txt){ if(fight)fight.banner={txt:txt,t:1.6}; }
+var UPG_SYN={crit:['dmgUp','haste'],dmgUp:['crit','rakijaDmg'],haste:['multi','dmgUp'],multi:['haste','ricochet'],
+ ricochet:['multi','bounce'],bounce:['ricochet','multi'],vamp:['heart','thorn'],heart:['vamp','shield'],
+ shield:['heart','cigCalm'],rakijaDmg:['dmgUp','crit'],cigCalm:['shield','luck'],luck:['goldRush','magnet'],
+ goldRush:['luck','magnet'],magnet:['goldRush','luck'],thorn:['vamp','heart'],speed:['haste','shield'],
+ boomKill:['multi','dmgUp'],smokeAura:['cigCalm','speed']};
+function upgradeSynergy(u){ if(!run)return ''; var rel=(UPG_SYN[u.id]||[]).filter(function(id){ return run.upgrades[id]; });
+  if(rel.length)return 'Sinergija: slaže se s onim što već imaš ('+rel.map(function(id){
+    var f=UPGRADES.filter(function(x){ return x.id===id; })[0]; return f?f.name:id; }).join(', ')+').';
+  if(run.upgrades[u.id])return 'Već imaš ovaj upgrade — drugi primjerak ga pojačava (stack).';
+  return ''; }
 
 /* ---------- roster: likovi, role, traiti ---------- */
 var CHARS = {
@@ -112,7 +129,19 @@ var EVENTS = [
             {t:'20 golda -> 3 hrane', fx:function(r){ if(r.gold<20)return 'Nemas golda.'; r.gold-=20; r.food+=3; return '+3 hrane.'; }}]},
   {id:'gingerbread', title:'SELO OD MEDENJAKA', text:'Sicisno selo od medenjaka! Kucice od keksa, staze od bombona, macici s bozicnim kapicama.',
    choices:[{t:'Pojedi kucicu (+HP, -stres)', fx:function(r){ r.hp=Math.min(r.maxhp,r.hp+35); r.stress=Math.max(0,r.stress-25); return 'Slatko! +35 HP, stres -25.'; }},
-            {t:'Uzmi bombone za put', fx:function(r){ r.cig+=1; r.food+=2; r.gold+=20; return '+2 hrane, +1 cigareta, +20 golda.'; }}]}
+            {t:'Uzmi bombone za put', fx:function(r){ r.cig+=1; r.food+=2; r.gold+=20; return '+2 hrane, +1 cigareta, +20 golda.'; }}]},
+  {id:'goldenDoor', title:'ZLATNA VRATA', risk:'Rizik 50 %', text:'Vrata iza šanka, bez kvake. Iza njih zvecka — ili reži.',
+   choices:[{t:'Provali ramenom (rizik)', risk:true, fx:function(r){ if(Math.random()<0.5){r.gold+=90;r.mat+=15;return 'Blago! +90 golda, +15 materijala.';} r.hp-=20;r.stress+=10; return 'Zamka! -20 HP, stres +10.'; }},
+            {t:'Pokućaj pristojno (-15 stres)', fx:function(r){ r.stress=Math.max(0,r.stress-15); return 'Netko ti doda rakiju kroz prorez. Stres -15.'; }}]},
+  {id:'chessGhost', title:'ŠAH S KOSTUROM', risk:'Ulog', text:'Kostur čeka potez već sto godina. Ulog je 35 golda.',
+   choices:[{t:'Igraj za 35 golda (rizik)', risk:true, fx:function(r){ if(r.gold<35)return 'Nemas golda.'; r.gold-=35; if(Math.random()<0.5){r.gold+=120;r.luck+=1;return 'Šah-mat! +120 golda, luck +1.';} return 'Kostur pobjeđuje. Tišina.'; }},
+            {t:'Odustani (+20 HP)', fx:function(r){ r.hp=Math.min(r.maxhp,r.hp+20); return 'Kostur kimne s poštovanjem. +20 HP.'; }}]},
+  {id:'cursedTray', title:'PROKLETI PLADANJ', risk:'Cijena u krvi', text:'Na pladnju je sve što voliš. I jedna stvar koju ne prepoznaješ.',
+   choices:[{t:'Uzmi sve (-18 HP, upgrade)', risk:true, fx:function(r){ r.hp-=18; r.pendingUpgrade=true; r.gold+=40; return 'Prokletstvo i snaga. -18 HP, +40 golda, upgrade dolazi.'; }},
+            {t:'Uzmi samo kruh (+30 HP)', fx:function(r){ r.hp=Math.min(r.maxhp,r.hp+30); return 'Sigurno i toplo. +30 HP.'; }}]},
+  {id:'quietChoir', title:'TIHI ZBOR IZ PODRUMA', risk:'Sigurno / cijena', text:'Ispod poda netko pjeva u četiri glasa. Pjesma zna tvoje ime.',
+   choices:[{t:'Pjevaj s njima (-10 HP, -40 stres, +luck)', fx:function(r){ r.hp-=10; r.stress=Math.max(0,r.stress-40); r.luck+=1; return 'Glas ti puca, ali duša mirna. -40 stres, luck +1.'; }},
+            {t:'Slušaj sa stepenica (+15 HP)', fx:function(r){ r.hp=Math.min(r.maxhp,r.hp+15); return 'Mirno. +15 HP.'; }}]}
 ];
 
 
@@ -168,7 +197,7 @@ function defaultMeta(){
     recruitPool:[], recruitInfo:{}, achievements:{}, quests:{}, decorations:0,
     population:8, reputation:0, happiness:50, ngPlus:0, endlessBest:0, dailyDone:'',
     charXp:{}, charLevel:{}, friendships:0, retired:{}, audioOn:false, eliteRooms:0,
-    secretFound:0, bossKills:0, weaponsOwned:0};
+    secretFound:0, bossKills:0, weaponsOwned:0, seen:{}};
 }
 var meta = defaultMeta();
 function saveMeta(){ try{ localStorage.setItem(META_KEY, JSON.stringify(meta)); }catch(e){} }
@@ -250,7 +279,24 @@ function ensureRoot(){
     +'#descentRoot img.spr{image-rendering:pixelated}'
     +'#descentRoot canvas{display:block;margin:0 auto;background:#1a1428;border:2px solid #4a3d66;border-radius:12px;max-width:100%}'
     +'#descentRoot .bar{height:12px;background:#100c1c;border-radius:6px;overflow:hidden}#descentRoot .bar i{display:block;height:100%}'
-    +'#descentRoot .small{font-size:13px;opacity:.9}';
+    +'#descentRoot .small{font-size:13px;opacity:.9}'
+    +'#descentRoot{background:radial-gradient(120% 90% at 50% 0%,#3a1020 0%,#1d0a12 55%,#12060c 100%)}'
+    +'#descentRoot h2{color:#ffe97a;text-shadow:0 2px 14px rgba(212,175,55,.35)}'
+    +'#descentRoot button{background:linear-gradient(180deg,#451c2a,#33141f);border-color:#8a6a2a;min-height:44px}'
+    +'#descentRoot button:hover{background:linear-gradient(180deg,#5a2436,#451c2a)}'
+    +'#descentRoot button.gold{background:linear-gradient(180deg,#ffe97a,#d4af37);color:#1a0b0b;border-color:#ffe97a}'
+    +'#descentRoot button.red{background:linear-gradient(180deg,#8c1d2c,#5c0f1c);border-color:#d4af37}'
+    +'#descentRoot .panel{background:linear-gradient(180deg,rgba(69,28,42,.92),rgba(29,10,18,.95));border-color:#8a6a2a;box-shadow:0 10px 30px rgba(0,0,0,.45)}'
+    +'#descentRoot .card{background:linear-gradient(180deg,#3a1424,#241019);border-color:#8a6a2a}'
+    +'#descentRoot .card.syn{border-color:#ffe97a;box-shadow:0 0 0 2px rgba(255,233,122,.35),0 8px 24px rgba(0,0,0,.5)}'
+    +'#descentRoot .synHint{color:#ffe97a;font-size:13px;line-height:1.35}'
+    +'#descentRoot .risk{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid #d4af37;color:#ffe97a;background:rgba(92,15,28,.75);font-size:12px;letter-spacing:.06em;margin:2px 0}'
+    +'#descentRoot .hint1{border:1px dashed #d4af37;border-radius:12px;padding:10px 12px;color:#f0ddbb;background:rgba(58,16,32,.8)}'
+    +'#descentRoot .recap{display:grid;gap:6px;text-align:left}'
+    +'#descentRoot .recap b{color:#ffe97a}'
+    +'#descentRoot.bigtext .wrap{font-size:118%;line-height:1.55}'
+    +'#descentRoot button:focus-visible{outline:3px solid #ffe97a;outline-offset:2px}'
+    +'@media (max-width:640px){#descentRoot .card{width:calc(50% - 8px)}#descentRoot button{min-height:46px}}';
   document.head.appendChild(st);
   root=el('<div id="descentRoot"><div class="wrap" id="descentWrap"></div></div>');
   document.body.appendChild(root);
@@ -264,7 +310,7 @@ var ekran=''; function wrap(){ if(ekran!==screen){ ekran=screen; root.scrollTop=
 function buildingSpr(k,lv){ return BUILDINGS[k]&&BUILDINGS[k].mega
   ? 'assets/mega/b_'+k+'_'+Math.max(1,lv)+'.png' : 'assets/descent/b_'+k+'_'+Math.max(1,lv)+'.png'; }
 function resLine(){ return (window.SMORING_MASTERY?SMORING_MASTERY.line()+'<br>':'')+'🪙 '+meta.gold+' gold &nbsp; 🪵 '+meta.mat+' materijal &nbsp; 🍞 '+meta.food+' hrana &nbsp; 🏆 '+meta.trophies+' trofeja'; }
-function open(){ ensureRoot(); loadMeta(); root.style.display='block'; showTown(); }
+function open(){ ensureRoot(); loadMeta(); root.style.display='block'; root.classList.toggle('bigtext',!!dOpts().bigText); showTown(); }
 function close(){ if(root) root.style.display='none'; cancelAnimationFrame(raf); screen='town'; }
 
 /* ---------- TOWN ---------- */
@@ -315,6 +361,10 @@ function showTown(){
    [meta.audioOn?'🔊 Zvuk ON':'🔇 Zvuk OFF',function(){ meta.audioOn=!meta.audioOn; saveMeta(); if(meta.audioOn)playTone(660,0.15); showTown(); }]
   ].forEach(function(x){ var b=document.createElement('button'); b.textContent=x[0]; b.onclick=x[1]; mrow.appendChild(b); });
   w.appendChild(mrow);
+  if(window.SMORING_MASTERY){ var ob=el('<div class="panel">'+SMORING_MASTERY.optsHtml()+'</div>'); w.appendChild(ob);
+    SMORING_MASTERY.bindOpts(ob,function(){ root.classList.toggle('bigtext',!!dOpts().bigText); showTown(); }); }
+  if(!meta.seen.town){ meta.seen.town=1; saveMeta();
+    w.appendChild(el('<p class="hint1"><b>Prvi put u gradu?</b> Recruitaj ekipu, složi lineup, pa na Board po ekspediciju. U ekspediciji nema povratka — ali gold i materijal djelomično ostaju i kad padneš.</p>')); }
   w.appendChild(row);
   lastT=performance.now(); raf=requestAnimationFrame(townLoop);
 }
@@ -701,7 +751,7 @@ function leadAbilities(){
   return out.slice(0,3);
 }
 function startExpedition(ex,supplies){
-  meta.runs++; saveMeta();
+  meta.runs++; saveMeta(); dStat(function(d){ d.runs++; });
   var lead=meta.lineup[0], st=charStats(lead);
   run={ex:ex, stage:0, row:-1, node:null, map:genStage(0), time:0, rooms:0, kills:0, bosses:0,
     hp:st.hp, maxhp:st.hp, dmg:st.dmg*(1+0.05*(meta.smithBonus||0)), spd:st.spd, rate:st.rate,
@@ -753,6 +803,8 @@ function showMap(){
     Object.keys(pos).forEach(function(k){ var p=pos[k];
       if(p.n.row===run.row+1&&Math.hypot(mx-p.x,my-p.y)<32) enterNode(p.n); }); };
   var hint=el('<div class="small">Klikni osvijetljenu sobu u sljedecem redu.</div>'); w.appendChild(hint);
+  if(!meta.seen.map){ meta.seen.map=1; saveMeta();
+    w.appendChild(el('<p class="hint1"><b>Karta:</b> elite i mystery nose bolji loot i veći rizik. Rest liječi, shop prodaje, event je izbor s oznakom rizika. Boss je na vrhu stagea.</p>')); }
 }
 function enterNode(n){
   run.row=n.row; run.node=n; n.done=true; run.rooms++;
@@ -848,8 +900,12 @@ function showRest(){
   pBtn(p,'Treniraj (+8% damage, +10 stres)',function(){ run.dmg*=1.08; run.stress+=10; afterRoom(false); });
 }
 function showEvent(ev){
-  var p=panelScreen('❓ '+ev.title,ev.text);
-  ev.choices.forEach(function(ch){ pBtn(p,ch.t,function(){ var msg=ch.fx(run);
+  var p=panelScreen('❓ '+ev.title,(ev.risk?'<span class="risk">'+ev.risk+'</span><br>':'')+ev.text
+    +(meta.seen.event?'':'<br><span class="small">Oznaka kaže je li izbor kocka, ulog ili siguran put.</span>'));
+  ev.choices.forEach(function(ch){ pBtn(p,ch.t,function(){ meta.seen.event=1; saveMeta();
+    dStat(function(d){ d.events++; if(ch.risk)d.risks++; });
+    if(ch.risk)dMastery(3,meta.lineup[0],'Descent: uzeo si rizik — '+ev.title);
+    var msg=ch.fx(run);
     var p2=panelScreen('❓ '+ev.title,msg);
     pBtn(p2,'Nastavi →',function(){ afterRoom(!!run.pendingUpgrade); run.pendingUpgrade=false; }); }); });
 }
@@ -892,10 +948,12 @@ function showUpgradeChoice(done){
   var grid=el('<div class="grid"></div>');
   var choices=rollUpgrades(); if(run.luck>=3&&Math.random()<Math.min(0.65,run.luck*0.06)) choices=rollUpgrades().concat(rollUpgrades()).slice(0,4);
   choices.forEach(function(u){
-    var card=el('<div class="card" style="border-color:'+((M&&M.RARITY_COLOR[u.rar])||'#888')+'"><img class="spr" width="56" height="56" src="assets/descent/'+u.icon+'.png">'
-      +'<div><b>'+u.name+'</b></div><div class="small">'+u.rar.toUpperCase()+'<br>'+u.desc+'</div></div>');
+    var syn=upgradeSynergy(u);
+    var card=el('<div class="card'+(syn?' syn':'')+'" style="border-color:'+(syn?'#ffe97a':((M&&M.RARITY_COLOR[u.rar])||'#888'))+'"><img class="spr" width="56" height="56" src="assets/descent/'+u.icon+'.png">'
+      +'<div><b>'+u.name+'</b></div><div class="small">'+u.rar.toUpperCase()+'<br>'+u.desc+'</div>'
+      +(syn?'<div class="synHint">'+syn+'</div>':'')+'</div>');
     var b=document.createElement('button'); b.className='gold'; b.textContent='Uzmi';
-    b.onclick=function(){ applyUpgrade(u); done(); }; card.appendChild(b); grid.appendChild(card);
+    b.onclick=function(){ if(syn)dMastery(4,meta.lineup[0],'Sinergija: '+u.name); applyUpgrade(u); done(); }; card.appendChild(b); grid.appendChild(card);
   });
   w.appendChild(grid);
 }
@@ -959,6 +1017,10 @@ function startCombat(kind){
   c.ontouchmove=c.onmousemove=function(e){ if(!joyVec)return;
     joyVec.x=clamp((e.clientX-joyVec.sx)/40,-1,1); joyVec.y=clamp((e.clientY-joyVec.sy)/40,-1,1); };
   c.ontouchend=c.onmouseup=function(){ joyVec=null; };
+  if(kind==='boss'||kind==='miniboss'||kind==='hiddenBoss')dBanner('BOSS');
+  else if(kind==='elite')dBanner('ELITA');
+  if(!meta.seen.combat){ meta.seen.combat=1; saveMeta();
+    var ch2=el('<p class="hint1"><b>Borba:</b> krećeš se = izbjegavaš, stojiš = pucaš na najbližeg. Crveni krug iznad neprijatelja znači da sprema napad — miči se.</p>'); w.appendChild(ch2); }
   lastT=performance.now(); raf=requestAnimationFrame(combatLoop);
 }
 function nextWave(){
@@ -1047,9 +1109,12 @@ function applyConsumable(c){
 function hurtEnemy(e,dmg,crit){
   if(e.mod==='oklopni'&&!crit) dmg*=0.55;
   e.hp-=dmg; e.flash=0.12;
-  fight.parts.push({x:e.x,y:e.y-24,vx:rnd(-20,20),vy:-60,t:0.6,col:crit?'#ffe14d':'#fff',r:crit?5:3,txt:Math.round(dmg)});
+  fight.parts.push({x:e.x,y:e.y-24,vx:rnd(-20,20),vy:crit?-95:-60,t:crit?0.85:0.6,col:crit?'#ffe14d':'#fff',r:crit?7:3,txt:(crit?'CRIT ':'')+Math.round(dmg)});
+  if(crit&&!dOpts().lessShake)fight.shake=Math.max(fight.shake||0,3);
   if(e.hp<=0&&!e.dead){ e.dead=true; run.kills++; meta.kills++;
     run.streak++; run.bestStreak=Math.max(run.bestStreak,run.streak);
+    if(run.streak===5||run.streak===10||run.streak===20)dBanner('STREAK x'+run.streak);
+    if(e.boss)dBanner('BOSS JE PAO');
     if(fight.gems)fight.gems.push({x:e.x,y:e.y,v:e.boss?60:e.elite?18:6,t:0});
     if(e.boss&&run.mode==='survival') fight.pickups.push({x:e.x+18,y:e.y,kind:'chest',t:0});
     if(run.weaponDef&&run.weaponDef.kind==='melee')run.hp=Math.min(run.maxhp,run.hp+0.4);
@@ -1064,8 +1129,9 @@ function hurtEnemy(e,dmg,crit){
 function hurtPlayer(dmg){
   if(fight.invuln>0||fight.dashT>0) return;
   if(run.shield){ run.shield=false; fight.invuln=0.8; return; }
-  var mult=run.stress>=80?1.3:1; /* visok stres = affliction: primas vise */
+  var mult=(run.stress>=80?1.3:1)*(dOpts().assist?0.75:1); /* visok stres = affliction; assist = manje stete */
   run.hp-=dmg*mult; fight.invuln=0.7; run.stress=clamp(run.stress+5,0,100);
+  fight.hurtFlash=0.35; if(!dOpts().lessShake)fight.shake=Math.max(fight.shake||0,6);
   if(run.hp<=0){ run.hp=0; endRun(false,'Ubili su te u '+(fight.kind==='boss'?'boss sobi':'borbi')+'.'); }
 }
 function combatLoop(t){
@@ -1331,7 +1397,9 @@ function drawHero(id,spr,x,y,w,h,dir,moving,shoot){
 }
 function drawCombat(){
   var f=fight; if(!f)return;
-  ctx.drawImage(img(run.ex.bg||('assets/descent/arena'+run.stage+'.png')),0,0,720,540);
+  ctx.save();
+  if(f.shake>0&&!dOpts().lessShake){ ctx.translate(rnd(-f.shake,f.shake),rnd(-f.shake,f.shake)); f.shake*=0.82; if(f.shake<0.4)f.shake=0; }
+  ctx.drawImage(img(run.ex.bg||('assets/descent/arena'+run.stage+'.png')),-12,-12,744,564);
   /* ambient critter s kapicom */
   f.critters.forEach(function(cr){ cr.x+=cr.vx*0.016; if(cr.x<70||cr.x>640)cr.vx*=-1;
     ctx.drawImage(cr.spr,cr.x,cr.y,32,35); ctx.drawImage(img('assets/descent/santa_hat.png'),cr.x+1,cr.y-12,30,22); });
@@ -1405,6 +1473,13 @@ function drawCombat(){
   f.parts.forEach(function(p){ ctx.globalAlpha=clamp(p.t*2,0,1); ctx.fillStyle=p.col;
     if(p.txt){ ctx.font='bold 15px sans-serif'; ctx.textAlign='center'; ctx.fillText(p.txt,p.x,p.y); }
     else { ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill(); } ctx.globalAlpha=1; });
+  ctx.restore();
+  if(f.hurtFlash>0){ f.hurtFlash-=0.016; ctx.fillStyle='rgba(193,39,46,'+(0.28*Math.max(0,f.hurtFlash)/0.35)+')'; ctx.fillRect(0,0,720,540); }
+  if(f.banner&&f.banner.t>0){ f.banner.t-=0.016; var ba=clamp(f.banner.t/0.5,0,1);
+    ctx.save(); ctx.globalAlpha=ba; ctx.fillStyle='rgba(29,10,18,.82)'; ctx.fillRect(0,196,720,64);
+    ctx.strokeStyle='#d4af37'; ctx.lineWidth=2; ctx.strokeRect(0,197,720,62);
+    ctx.fillStyle='#ffe97a'; ctx.font='bold 34px sans-serif'; ctx.textAlign='center';
+    ctx.fillText(f.banner.txt,360,240); ctx.restore(); }
   /* HUD */
   var hud=$('descentHud');
   if(hud){ var boss=f.boss&&!f.boss.dead?f.boss:null;
@@ -1447,6 +1522,9 @@ function endRun(won,cause){
     meta.lineup=meta.lineup.filter(function(id){return meta.owned[id];});
     if(!meta.lineup.length)meta.lineup=['ivek']; }
   saveMeta();
+  dStat(function(d){ d.kills+=run.kills; d.bosses+=run.bosses; d.bestStreak=Math.max(d.bestStreak||0,run.bestStreak||0);
+    if(won)d.wins++; else d.deaths++; });
+  dMastery(won?35:5,meta.lineup[0],won?'Descent: ekspedicija uspjela':'Descent: ekspedicija pala');
   var mins=Math.floor(run.time/60), secs=Math.floor(run.time%60);
   var w=wrap();
   w.innerHTML='<h2>'+(won?'🏆 EKSPEDICIJA USPJELA!':'💀 EKSPEDICIJA PALA')+'</h2>'
@@ -1458,7 +1536,12 @@ function endRun(won,cause){
     +'<br>Level '+run.level+' · Best streak x'+run.bestStreak
     +(checkAchievements().length?'<br>🏆 Novi achievementi: '+checkAchievements().join(', '):'')
     +(won?'':'<br><span class="small">Poraz: zadrzao si 50% golda/materijala. Ekipa je ozlijedjena — ambulanta ih lijeci.</span>')
-    +'</div>';
+    +'<div class="recap"><b>'+(won?'Sažetak pobjede':'Sažetak pada')+'</b>'
+    +'<span>Gdje: '+run.ex.name+' · Stage '+(run.stage+1)+'/3 · soba '+run.rooms+'</span>'
+    +'<span>Ekipa: '+meta.lineup.map(function(id){ return CHARS[id]?CHARS[id].name:id; }).join(', ')+'</span>'
+    +'<span>Stres na kraju: '+Math.round(run.stress)+'/100 · Level '+run.level+' · streak x'+run.bestStreak+'</span>'
+    +(window.SMORING_MASTERY?'<span>'+SMORING_MASTERY.line()+'</span>':'')
+    +'</div></div>';
   var b=document.createElement('button'); b.className='gold'; b.textContent='🏘 Natrag u grad';
   b.onclick=function(){ run=null; showTown(); }; w.appendChild(b);
 }

@@ -334,8 +334,37 @@ O.EVENTS=[
  {n:'Kartanje u hodniku',t:'Trojica igraju belu i traže četvrtog. Ulog je mali, tvrde.',o:[['Uloži 40 KM','50 %: vrati se 110 KM.',{pay:40,coin:[{km:110},{}]}],['Samo gledaj','Naučiš trik: +20 KM.',{km:20}]]},
  {n:'Oltar od gajbi',t:'Netko je složio oltar od praznih gajbi. Miri na tamjan i pivo.',o:[['Ostavi žrtvu','Svi gube 12 života, dobiješ suvenir.',{hurt:12,gift:1}],['Prekriži se i idi','Svi dobiju +8 nerava.',{nerv:8}]]},
  {n:'Harmonikaš bez publike',t:'Svira već tri dana. Kaže da ne zna kako stati.',o:[['Zapjevaj s njim','Svi dobiju +18 nerava i gube 5 života.',{nerv:18,hurt:5}],['Ubaci mu 20 KM','Svi vrate 20 % života.',{pay:20,heal:.2}]]},
- {n:'Kontrola karata',t:'„Karte na pregled.“ Nalaziš se u podrumu, ali uniforma izgleda uvjerljivo.',o:[['Plati kaznu od 30 KM','Dobiješ potvrdu, koja je suvenir.',{pay:30,gift:1}],['Raspravljaj se','50 %: +45 KM. Inače svi gube 10 nerava.',{coin:[{km:45},{nerv:-10}]}]]}
+ {n:'Kontrola karata',t:'„Karte na pregled.“ Nalaziš se u podrumu, ali uniforma izgleda uvjerljivo.',o:[['Plati kaznu od 30 KM','Dobiješ potvrdu, koja je suvenir.',{pay:30,gift:1}],['Raspravljaj se','50 %: +45 KM. Inače svi gube 10 nerava.',{coin:[{km:45},{nerv:-10}]}]]},
+  {n:'Zlatna vrata iza šanka',t:'Vrata bez kvake, ali s cjenikom. Iza njih nešto zvecka — ili reži.',o:[['Provali ramenom','50 %: +90 KM i suvenir. Inače svi gube 14 života.',{coin:[{km:90,gift:1},{hurt:14}]}],['Pokućaj pristojno','Netko otvori prorez: svi dobiju +10 nerava.',{nerv:10}]]},
+  {n:'Šah s kosturom',t:'Kostur sjedi za pločom već sto godina. Jedan potez, živi čovječe.',o:[['Uloži 35 KM','50 %: vrati se 120 KM i +10 nerava.',{pay:35,coin:[{km:120,nerv:10},{}]}],['Odustani od partije','Kostur kimne s poštovanjem: svi vrate 15 % života.',{heal:.15}]]},
+  {n:'Prokleti pladanj',t:'Na pladnju je sve što voliš. I jedna stvar koju ne prepoznaješ.',o:[['Uzmi sve','Svi gube 10 života, dobiješ suvenir i 40 KM.',{hurt:10,gift:1,km:40}],['Uzmi samo kruh','Sigurno: svi vrate 20 % života.',{heal:.2}]]},
+  {n:'Trkač s računom',t:'Konobar trči s računom od 1987. Gospodine, zaboravili ste platiti!',o:[['Bježi preko stolova','50 %: +70 KM. Inače svi gube 10 života i 8 nerava.',{coin:[{km:70},{hurt:10,nerv:-8}]}],['Plati stari dug od 25 KM','Konobar plače od sreće: svi vrate 25 % života i +12 nerava.',{pay:25,heal:.25,nerv:12}]]},
+  {n:'Tihi zbor iz podruma',t:'Ispod poda netko pjeva u četiri glasa. Pjesma zna tvoje ime.',o:[['Pjevaj s njima','Svi dobiju +20 nerava, ali gube 6 života.',{nerv:20,hurt:6}],['Slušaj sa stepenica','Mirno: svi vrate 12 % života.',{heal:.12}]]}
 ];
+/* risk label for an event option, so the choice reads before it is clicked */
+O.eventRisk=function(x){ x=x||{};
+  if(x.coin)return {k:'rizik',t:'Rizik 50 %',d:'Kovanica odlučuje: velika nagrada ili kazna.'};
+  if(x.pay)return {k:'ulog',t:'Ulog '+x.pay+' KM',d:'Plaćaš unaprijed, ishod je siguran.'};
+  if(x.hurt)return {k:'cijena',t:'Cijena u krvi',d:'Svi gube života, ali nagrada je sigurna.'};
+  return {k:'sigurno',t:'Sigurno',d:'Bez kocke i bez cijene.'}; };
+/* synergy hint for a souvenir given what the squad already carries and who is in it */
+var GIFT_PAIRS={cavao:['noz','glog'],mangal:['rakija2','energy'],rakija2:['mangal','cep'],zub:['glog','cavao'],
+ zvaka:['noz','energy'],noz:['cavao','zvaka'],djetelina:['gusle','karta'],karta:['djetelina','magnetic'],
+ konac:['kisobran','nazar'],krunica:['razgled','burek3'],magnetic:['karta','djetelina'],razgled:['krunica','gusle'],
+ spil:['cep','gusle'],cep:['spil','rakija2'],glog:['zub','cavao'],gusle:['spil','djetelina'],
+ energy:['zvaka','mangal'],kisobran:['konac','nazar'],nazar:['konac','kisobran'],burek3:['krunica','potkova'],potkova:['burek3','energy']};
+O.giftSynergy=function(id,owned,team){ var g=O.GIFTS[id]; if(!g)return ''; var fx=g[3],out=[],key=Object.keys(fx)[0];
+  (GIFT_PAIRS[id]||[]).forEach(function(q){ if((owned||[]).indexOf(q)>=0)out.push('Slaže se sa suvenirom '+O.GIFTS[q][0]+'.'); });
+  var stat={vatra:'vatru',krv:'krvarenje',pijan:'pijanstvo'}[key];
+  (team||[]).forEach(function(hid){ var h=O.HEROES[hid]; if(!h)return;
+    var cards=h.sk.concat([h.sp]);
+    if(stat&&cards.some(function(s){ return s.fx&&s.fx[key]; }))out.push(h.n+' već radi '+stat+' — ovo je pojačava.');
+    ['udarac','rez','ubod'].forEach(function(tp){ if(fx[tp]&&cards.filter(function(s){ return s.t===tp; }).length>=2)out.push(h.n+' ima više napada vrste '+O.TYPES[tp]+'.'); });
+    if(fx.sloga&&cards.some(function(s){ return s.v==='sevdah'; }))out.push('Sloga + '+h.n+': isti porok u potezu nosi još više.');
+    if(fx.guard&&h.role==='Štit')out.push(h.n+' je štit odreda — obrana mu vrijedi više.');
+    if(fx.hp&&h.role==='Štit')out.push('Više života za '+h.n+', koji prima udarce za sve.');
+    if(fx.startRes&&h.pas&&h.pas.startRes)out.push(h.n+' već puni poroke — specijali dolaze ranije.'); });
+  return out.filter(function(x,i,a){ return a.indexOf(x)===i; }).slice(0,2).join(' '); };
 O.TIPS=[
  'Sudar je najbolja obrana: neprijatelj koji izgubi sudar ne napadne uopće.',
  'Brži od neprijatelja? Možeš mu ukrasti napad koji je gađao nekog drugog.',
@@ -348,7 +377,9 @@ O.TIPS=[
  'Slabost neprijatelja piše pored njegova imena. Prava vrsta napada vrijedi više od jake karte.',
  'KM ostaju tvoje i kad izgubiš. Poraz je samo skuplji trening.',
  'Elite nose žetone. Teži put na karti brže puni pladanj.',
- 'Isti gost dvaput nije propao: Željko upiše recke, a za njih biraš koga hoćeš.'
+ 'Isti gost dvaput nije propao: Željko upiše recke, a za njih biraš koga hoćeš.',
+ 'Suvenir koji se slaže s odredom svijetli zlatno pri izboru — pročitaj zašto prije nego klikneš.',
+ 'Događaj s oznakom Rizik 50 % je kocka: uzmi ga kad si zdrav, preskoči kad jedva stojiš.'
 ];
 
 /* ---------- maths ---------- */

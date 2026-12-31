@@ -2719,6 +2719,7 @@ function drawBuddies(){
 }
 </script>
 <script src="assets/data/mastery.js"></script>
+<script src="assets/data/stats.js"></script>
 <script src="assets/data/costumes34.js"></script>
 <script src="assets/data/v34.js"></script>
 <script src="assets/data/v35.js"></script>
@@ -5565,5 +5566,534 @@ window.__smoringSaves={SaveSys:SaveSys,buildRunSave:buildRunSave,resumeSavedRun:
   }
 })();
 </script>
+<script>
+/* =====================================================================
+   MEGA PASS (campaign / Christmas / Daily) — systems, UI & feel only.
+   One self-contained module: it WRAPS existing global hooks and never
+   changes the save format (old saves load untouched; a resumed run
+   restores its mutators from a side key on the same device).
+   Adds: selectable run mutators, secret hint/tracker, synergy hints,
+   pedestal shop/deal QoL, shared achievements (SMORING_MASTERY),
+   juice, boss telegraphs, rare blessing/curse room events, minimap
+   legend, Christmas ease toggle, first-run tutorial, Karsiori CC0
+   food visuals, BDragon medals, and stats recording.
+   Stats shape for the stats page (localStorage 'smoring-stats'):
+   {v,deaths,wins,floors,floorsVisited,bosses,time,rooms,coins,
+    secrets,items,hits,runs,dailyRuns,christmasWins,mutatorWins,
+    events,achievements:{id:timestamp},lastRun:{...},updatedAt}
+   ===================================================================== */
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function wrap(name,factory){try{if(typeof window[name]==='function')window[name]=factory(window[name]);}catch(e){}}
+function mode(){try{if(window.run37&&run37.xmas)return 'christmas';if(window.run37&&run37.daily)return 'daily';}catch(e){}return 'campaign';}
+function mastery(pts,label){try{if(window.SMORING_MASTERY)SMORING_MASTERY.record(mode(),pts,(typeof CHAR!=='undefined'?CHAR:'ivek'),label);}catch(e){}}
+
+/* ---------- stats (smoring-stats) ---------- */
+var stats=lsGet('smoring-stats',null)||{};
+['deaths','wins','floors','floorsVisited','bosses','time','rooms','coins','secrets','items','hits','runs','dailyRuns','christmasWins','mutatorWins','events'].forEach(function(k){if(typeof stats[k]!=='number')stats[k]=0;});
+stats.v=1; if(!stats.achievements||typeof stats.achievements!=='object')stats.achievements={};
+var saveStatsT=0;
+function saveStats(force){var n=Date.now();if(!force&&n-saveStatsT<4000)return;saveStatsT=n;stats.updatedAt=n;lsSet('smoring-stats',stats);}
+
+/* ---------- achievements + BDragon medals ---------- */
+var ACH={
+ firstBoss:['Prvi boss','Sruši prvog bossa.'],boss5:['Pet glava','Sruši 5 bossova ukupno.'],
+ boss15:['Legenda kafane','Sruši 15 bossova ukupno.'],secret1:['Šuplji zid','Pronađi tajnu sobu.'],
+ secret5:['Lovac na tajne','Pronađi 5 tajnih soba.'],floor10:['Duboko dolje','Dođi do 10. kata.'],
+ floor15:['Heavenly Table','Dođi do 15. kata.'],win1:['Pun ko brod','Završi cijeli run.'],
+ mutatorWin:['Rizik se isplatio','Pobijedi run s mutatorom.'],xmasBoss:['Deda je pao','Sruši Deda Mraza.'],
+ daily1:['Dnevna doza','Pokreni Daily Run.'],items10:['Stack everything','Skupi 10 itema u runu.'],
+ coins100:['Gazda','Skupi 100 KM u runu.'],synergy1:['Sinergija!','Aktiviraj sinergiju hrane/itema.'],
+ event1:['Blagoslov ili kletva','Odaberi u događaju sobe.'],noHitFloor:['Čist kat','Prođi kat bez primljenog udarca.']};
+function medalFor(n){return n>=14?6:n>=11?5:n>=8?4:n>=5?3:n>=3?2:n>=1?1:0;}
+function achCount(){return Object.keys(stats.achievements).length;}
+function unlock(id){
+ if(!ACH[id]||stats.achievements[id])return;
+ stats.achievements[id]=Date.now();saveStats(true);
+ try{var m=window.SMORING_MASTERY;if(m){m.meta.ach=m.meta.ach||{};m.meta.ach[id]=stats.achievements[id];m.save();}}catch(e){}
+ mastery(15,'postignuće: '+ACH[id][0]);
+ var med=medalFor(achCount());
+ var t=$('megaAchToast');if(t){t.innerHTML=(med?'<img src="assets/design/medals/medal_'+med+'.png" alt=""/>':'<span style="font-size:26px">★</span>')
+   +'<div><b>POSTIGNUĆE — '+esc(ACH[id][0])+'</b><br><small>'+esc(ACH[id][1])+' ('+achCount()+'/'+Object.keys(ACH).length+')</small></div>';
+  t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},3600);}
+ refreshMenuMega();
+}
+
+/* ---------- mutators + Christmas ease ---------- */
+var MUT={
+ krvava:{icon:'🩸',name:'Krvava kafana',desc:'Neprijatelji +35% HP, boss +20% HP → puno više KM i masteryja.'},
+ brza:{icon:'💨',name:'Brzi ladovi',desc:'Neprijatelji +18% brzine i brže pucaju → više KM.'},
+ staklena:{icon:'🍷',name:'Staklena čaša',desc:'Svaki udarac boli +½ srca → sobe češće bacaju KM/heal.'},
+ posna:{icon:'🥗',name:'Posni dan',desc:'Neprijatelji −20% HP, ali manje KM. Za mirniji run.'}};
+var opts=lsGet('smoring-mega-opts',{mut:{},xmasEase:false})||{mut:{},xmasEase:false};
+if(!opts.mut)opts.mut={};
+var active=lsGet('smoring-mega-active',{mut:{},xmasEase:false})||{mut:{},xmasEase:false};
+if(!active.mut)active.mut={};
+var suppressMut=false,xmasPending=false,runEnded=false,floorHurt=false,lastFloorSeen=-1;
+var eventRooms={},secretCounted={},lastRunTime=0,lastRooms=0,lastCoins=0,runActive=false;
+function riskCount(m){return ['krvava','brza','staklena'].filter(function(k){return m[k];}).length;}
+function coinBonus(){var m=active.mut;return (m.krvava?0.55:0)+(m.brza?0.35:0)+(m.staklena?0.45:0)-(m.posna?0.25:0);}
+function isXmas(){return xmasPending||mode()==='christmas';}
+function easeOn(){return !!(active.xmasEase&&isXmas());}
+
+/* ---------- Karsiori CC0 food art ---------- */
+var KAR=['burger','cup_of_coffee','cup_of_tea','strawberry_cake','chocolate_croissant','croissant','cheese','meatballs','mushroom_stew','tomato_stew','carrot_stew','pumpkin_soup','avocado_toast','bacon_toast','egg_toast','jam_toast','toast','chocolate_doughnut','jam_doughnut','pistachio_doughnut','strawberry_doughnut','milk_and_cookies','jam_pastrie','peanut_butter_and_jelly_toast'];
+var KARIMG={};KAR.forEach(function(n){var i=new Image();i.src='assets/foods-karsiori/'+n+'.png';KARIMG[n]=i;});
+function karImg(n){var i=KARIMG[n];return(i&&i.complete&&i.naturalWidth>0)?i:null;}
+function randKar(){return KAR[Math.floor(Math.random()*KAR.length)];}
+
+/* ---------- CSS + DOM ---------- */
+var css=document.createElement('style');css.textContent=
+'.megaPanel{flex:none;width:min(560px,94vw);margin:2px auto;background:linear-gradient(180deg,rgba(58,17,22,.92),rgba(26,9,14,.94));border:2px solid rgba(212,175,55,.65);border-radius:14px;box-shadow:0 6px 22px rgba(0,0,0,.55),inset 0 0 24px rgba(0,0,0,.5);color:#f0ddbb;text-align:left}'
++'.megaPanel summary{cursor:pointer;list-style:none;padding:9px 14px;font-family:Georgia,serif;font-weight:700;letter-spacing:.06em;color:#ffe9a8;font-size:15px}'
++'.megaPanel summary::-webkit-details-marker{display:none}'
++'.megaBody{padding:2px 12px 12px}.megaHint{font-size:12px;color:#d9b887;margin:2px 2px 8px;line-height:1.4}'
++'.megaChips{display:grid;grid-template-columns:1fr 1fr;gap:7px}@media(max-width:480px){.megaChips{grid-template-columns:1fr}}'
++'.megaChip{display:flex;gap:8px;align-items:flex-start;text-align:left;background:rgba(20,8,12,.85);color:#f0ddbb;border:2px solid rgba(212,175,55,.35);border-radius:11px;padding:8px 10px;min-height:48px;font:600 13px "Space Grotesk",system-ui,sans-serif}'
++'.megaChip small{display:block;font-weight:500;color:#cbbb87;font-size:11.5px;line-height:1.35;margin-top:2px}'
++'.megaChip[aria-pressed="true"]{border-color:#ffd94d;background:linear-gradient(180deg,#4a2a10,#2e1608);box-shadow:0 0 14px rgba(255,201,60,.35)}'
++'.megaChip .box{flex:none;width:20px;height:20px;border:2px solid #d4af37;border-radius:5px;text-align:center;line-height:17px;color:#ffd94d;font-weight:900}'
++'.megaStatsLine{display:flex;align-items:center;gap:8px;justify-content:center;flex:none;font-size:12.5px;color:#e8cf8a;margin:2px auto;max-width:94vw;text-align:center;line-height:1.4}'
++'.megaStatsLine img{width:30px;height:30px;object-fit:contain;image-rendering:pixelated}'
++'.megaCredits{flex:none;font-size:10.5px;color:rgba(240,221,187,.55);margin:0 auto 4px}'
++'.megaLegend{margin-top:3px;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:rgba(255,233,168,.85);text-shadow:1px 1px 0 #000;text-align:right;line-height:1.5}'
++'.megaSecret{width:152px;margin-left:-64px;margin-top:2px;font-size:10px;font-weight:800;color:#cdb2ff;text-shadow:1px 1px 0 #000;text-align:right;line-height:1.35;max-width:150px;margin-left:auto}'
++'@media(max-width:560px){.megaLegend{display:none}.megaSecret{font-size:9px;width:112px;margin-left:-24px;position:absolute;right:0;top:118px}}'
++'#megaAchToast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translate(-50%,-16px);z-index:9998;display:flex;gap:10px;align-items:center;background:linear-gradient(180deg,#3a1020,#1d0a12);color:#ffe9b8;border:2px solid #d4af37;border-radius:14px;padding:8px 14px 8px 8px;font:600 14px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.3s;max-width:92vw}'
++'#megaAchToast.show{opacity:1;transform:translate(-50%,0)}#megaAchToast img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated}'
++'#megaTut{position:fixed;left:50%;bottom:calc(138px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9997;width:min(520px,94vw);background:linear-gradient(180deg,rgba(58,17,22,.97),rgba(26,9,14,.97));border:2px solid #d4af37;border-radius:14px;color:#f0ddbb;padding:12px 14px;font:600 14px/1.5 system-ui,sans-serif;box-shadow:0 12px 34px rgba(0,0,0,.65);display:none}'
++'#megaTut.show{display:block}#megaTut b{color:#ffe9a8}#megaTut button{float:right;margin:2px 0 6px 10px;background:#7a1f2b;color:#ffe9a8;border:2px solid #d4af37;border-radius:9px;padding:8px 14px;font-weight:800;min-height:42px}'
++'#megaEvent{position:fixed;inset:0;z-index:9996;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,2,6,.78)}'
++'#megaEvent.show{display:flex}.megaCard{width:min(440px,94vw);max-height:92dvh;overflow-y:auto;background:linear-gradient(180deg,#3a1116,#1d0a12);border:3px solid #d4af37;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.7),inset 0 0 40px rgba(0,0,0,.55);color:#f0ddbb;text-align:center;padding:18px}'
++'.megaCard h3{font-family:Georgia,serif;letter-spacing:.05em;color:#ffe9a8;margin:6px 0;font-size:23px}.megaCard p{line-height:1.55;font-size:14.5px}'
++'.megaCard img.food{width:74px;height:74px;object-fit:contain;image-rendering:pixelated}'
++'.megaChoice{display:block;width:100%;margin:9px 0;padding:12px;border-radius:12px;border:2px solid rgba(212,175,55,.7);background:rgba(20,8,12,.9);color:#f0ddbb;font:700 15px system-ui,sans-serif;min-height:52px;text-align:left}'
++'.megaChoice small{display:block;font-weight:500;color:#d9b887;margin-top:3px;line-height:1.4}.megaChoice:active{transform:translateY(1px)}'
++'.megaMedals{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}.megaMedals figure{margin:0;width:64px}'
++'.megaMedals img{width:52px;height:52px;object-fit:contain;image-rendering:pixelated}.megaMedals .off{filter:grayscale(1) brightness(.4)}'
++'.megaMedals figcaption{font-size:10px;color:#d9b887;line-height:1.3}';
+document.head.appendChild(css);
+
+var toast=document.createElement('div');toast.id='megaAchToast';toast.setAttribute('aria-live','polite');document.body.appendChild(toast);
+var tut=document.createElement('div');tut.id='megaTut';document.body.appendChild(tut);
+var evBox=document.createElement('div');evBox.id='megaEvent';document.body.appendChild(evBox);
+
+function chipHtml(k){var m=MUT[k];return '<button type="button" class="megaChip" data-mut="'+k+'" aria-pressed="'+!!opts.mut[k]+'"><span class="box">'+(opts.mut[k]?'✓':'')+'</span><span>'+m.icon+' '+m.name+'<small>'+m.desc+'</small></span></button>';}
+function buildMenu(){
+ var ov=$('ovStart');if(!ov||$('megaPanel'))return;
+ var panel=document.createElement('details');panel.className='megaPanel';panel.id='megaPanel';
+ panel.innerHTML='<summary>⚖ MUTATORI &amp; OPCIJE <span id="megaMutCount"></span></summary><div class="megaBody">'
+  +'<div class="megaHint">Odaberi prije runa — rizik nosi nagradu (više KM i masteryja). Daily Run ih ignorira radi fer ljestvice.</div>'
+  +'<div class="megaChips">'+Object.keys(MUT).map(chipHtml).join('')
+  +'<button type="button" class="megaChip" data-xmasease="1" aria-pressed="'+!!opts.xmasEase+'"><span class="box">'+(opts.xmasEase?'✓':'')+'</span><span>🎄 Božić lakši<small>Samo Christmas: neprijatelji −35% HP, Deda Mraz −25% HP, dulja neosjetljivost nakon udarca.</small></span></button>'
+  +'</div></div>';
+ var anchor=$('dailyLine')||$('bestLine');
+ if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(panel,anchor.nextSibling);else ov.appendChild(panel);
+ panel.addEventListener('click',function(e){
+  var b=e.target;while(b&&b!==panel&&b.tagName!=='BUTTON')b=b.parentNode;
+  if(!b||b.tagName!=='BUTTON')return;
+  if(b.dataset.mut){opts.mut[b.dataset.mut]=!opts.mut[b.dataset.mut];}
+  else if(b.dataset.xmasease){opts.xmasEase=!opts.xmasEase;}
+  else return;
+  lsSet('smoring-mega-opts',opts);refreshMenuMega();
+ });
+ var line=document.createElement('div');line.className='megaStatsLine';line.id='megaStatsLine';
+ panel.parentNode.insertBefore(line,panel.nextSibling);
+ var cred=document.createElement('div');cred.className='megaCredits';
+ cred.textContent='Hrana: Karsiori (CC0) • Medals: BDragon';
+ line.parentNode.insertBefore(cred,line.nextSibling);
+ /* minimap legend + secret tracker */
+ var mm=$('minimap');
+ if(mm&&mm.parentNode&&!$('megaLegend')){
+  var leg=document.createElement('div');leg.className='megaLegend';leg.id='megaLegend';
+  leg.innerHTML='★ blago · T shop · ☠ boss<br>🍷 podrum · ? tajna · $ arcade · ⚔ izazov';
+  mm.parentNode.insertBefore(leg,mm.nextSibling);
+  var sec=document.createElement('div');sec.className='megaSecret';sec.id='megaSecret';
+  var deal=$('hudDeal');if(deal&&deal.parentNode)deal.parentNode.insertBefore(sec,deal.nextSibling);else mm.parentNode.appendChild(sec);
+ }
+ refreshMenuMega();
+}
+function refreshMenuMega(){
+ var panel=$('megaPanel');if(!panel)return;
+ Array.prototype.forEach.call(panel.querySelectorAll('[data-mut]'),function(b){
+  var on=!!opts.mut[b.dataset.mut];b.setAttribute('aria-pressed',on);
+  var box=b.querySelector('.box');if(box)box.textContent=on?'✓':'';
+ });
+ Array.prototype.forEach.call(panel.querySelectorAll('[data-xmasease]'),function(b){
+  b.setAttribute('aria-pressed',!!opts.xmasEase);
+  var box=b.querySelector('.box');if(box)box.textContent=opts.xmasEase?'✓':'';
+ });
+ var n=Object.keys(MUT).filter(function(k){return opts.mut[k];}).length;
+ var c=$('megaMutCount');if(c)c.textContent=n?'· '+n+' aktivno':'';
+ var line=$('megaStatsLine');
+ if(line){var med=medalFor(achCount());
+  line.innerHTML=(med?'<img src="assets/design/medals/medal_'+med+'.png" alt="Medalja"/>':'')
+   +'<span>★ Postignuća '+achCount()+'/'+Object.keys(ACH).length
+   +' · ☠ '+stats.deaths+' smrti · 🏆 '+stats.wins+' pobjeda · 👑 '+stats.bosses+' bossova'
+   +' · 🗝 '+stats.secrets+' tajni · ⏱ '+Math.floor(stats.time/60)+' min</span>';
+ }
+}
+buildMenu();
+
+/* medals shelf inside Achievements overlay */
+wrap('openAch34',function(orig){return function(){var r=orig.apply(this,arguments);
+ try{var grid=$('achGrid');if(grid&&!$('megaMedalShelf')){
+  var thresholds=[1,3,5,8,12,16],n=achCount(),h='<div class="megaMedals" id="megaMedalShelf">';
+  thresholds.forEach(function(t,i){h+='<figure><img class="'+(n>=t?'':'off')+'" src="assets/design/medals/medal_'+(i+1)+'.png" alt="Medalja '+(i+1)+'"/><figcaption>'+(n>=t?'✓ ':'')+t+' postignuća</figcaption></figure>';});
+  h+='</div><p style="font-size:11px;color:#d9b887;margin:2px 0 8px">Medals: BDragon · Hrana: Karsiori (CC0)</p>';
+  grid.parentNode.insertBefore((function(){var d=document.createElement('div');d.innerHTML=h;return d;})(),grid);
+ }}catch(e){}
+ return r;};});
+
+/* ---------- run lifecycle / stats ---------- */
+function snapshotActive(){
+ active=suppressMut?{mut:{},xmasEase:!!opts.xmasEase}:{mut:JSON.parse(JSON.stringify(opts.mut||{})),xmasEase:!!opts.xmasEase};
+ lsSet('smoring-mega-active',active);
+}
+function beginRunStats(){
+ runEnded=false;runActive=true;eventRooms={};secretCounted={};floorHurt=false;lastFloorSeen=-1;
+ lastRunTime=0;lastRooms=0;lastCoins=0;stats.runs++;stats.floorsVisited++;
+ try{var f0=(typeof floorIdx!=='undefined'?floorIdx:0)+1;lastFloorSeen=floorIdx;
+  if(mode()!=='christmas'){if(f0>stats.floors)stats.floors=f0;
+   if(f0>=10)unlock('floor10');if(f0>=15)unlock('floor15');}}catch(e){}
+ saveStats(true);refreshMenuMega();
+ if(stats.runs<=2)showTutorial();
+}
+wrap('startGame',function(orig){return function(){runActive=false;snapshotActive();var r=orig.apply(this,arguments);beginRunStats();return r;};});
+wrap('startDaily37',function(orig){return function(){suppressMut=true;try{var r=orig.apply(this,arguments);}finally{suppressMut=false;}
+ stats.dailyRuns++;saveStats(true);unlock('daily1');return r;};});
+wrap('startChristmas39',function(orig){return function(){xmasPending=true;try{return orig.apply(this,arguments);}finally{xmasPending=false;}};});
+wrap('resumeSavedRun',function(orig){return function(){active=lsGet('smoring-mega-active',active)||active;if(!active.mut)active.mut={};
+ var r=orig.apply(this,arguments);if(r){runEnded=false;runActive=true;lastRunTime=(typeof runTime!=='undefined'?runTime:0);
+  lastRooms=(typeof roomsCleared!=='undefined'?roomsCleared:0);lastCoins=(window.player?player.coinsEarned||0:0);}return r;};});
+wrap('loadFloor',function(orig){return function(idx,first){
+ if(runActive&&lastFloorSeen>=0&&idx>lastFloorSeen&&!floorHurt)unlock('noHitFloor');
+ var r=orig.apply(this,arguments);
+ try{var f=(typeof floorIdx!=='undefined'?floorIdx:idx)+1;
+  if(runActive){stats.floorsVisited++;
+   if(mode()!=='christmas'){if(f>stats.floors)stats.floors=f;
+    if(f>=10)unlock('floor10');if(f>=15)unlock('floor15');}
+   saveStats();}
+  lastFloorSeen=idx;floorHurt=false;}catch(e){}
+ return r;};});
+function endRun(win){
+ if(runEnded)return;runEnded=true;runActive=false;
+ try{stats.lastRun={mode:mode(),win:!!win,floor:(typeof floorIdx!=='undefined'?floorIdx+1:1),
+  rooms:(typeof roomsCleared!=='undefined'?roomsCleared:0),time:Math.round(typeof runTime!=='undefined'?runTime:0),
+  mutators:Object.keys(active.mut).filter(function(k){return active.mut[k];}),at:Date.now()};}catch(e){}
+ if(win){stats.wins++;if(mode()==='christmas')stats.christmasWins++;
+  if(riskCount(active.mut)>0){stats.mutatorWins++;unlock('mutatorWin');}
+  mastery(10*riskCount(active.mut),'mutator bonus');unlock('win1');}
+ else stats.deaths++;
+ saveStats(true);refreshMenuMega();
+}
+wrap('gameOver',function(orig){return function(){endRun(false);return orig.apply(this,arguments);};});
+wrap('winGame',function(orig){return function(){endRun(true);return orig.apply(this,arguments);};});
+try{if(window.SaveSys&&SaveSys.recordBoss){var _rb=SaveSys.recordBoss;SaveSys.recordBoss=function(kind){
+ var before=0;try{before=Object.keys(SaveSys.slot().bossesBeaten||{}).length;}catch(e){}
+ var r=_rb.apply(this,arguments);
+ stats.bosses++;if(kind==='dedaMraz')unlock('xmasBoss');
+ unlock('firstBoss');if(stats.bosses>=5)unlock('boss5');if(stats.bosses>=15)unlock('boss15');
+ if(riskCount(active.mut)>0)mastery(4*riskCount(active.mut),'boss + mutator');
+ saveStats(true);return r;};}}catch(e){}
+
+/* ---------- mutator effects ---------- */
+wrap('makeEnemy',function(orig){return function(type,x,y){var e=orig.apply(this,arguments);if(!e)return e;
+ var m=active.mut,hp=1,sp=1;
+ if(m.krvava)hp*=1.35;if(m.posna)hp*=0.8;if(easeOn())hp*=0.65;
+ if(m.brza){sp*=1.18;if(e.shootCd)e.shootCd*=0.85;}if(easeOn())sp*=0.9;
+ if(typeof e.hp==='number'){e.hp*=hp;e.maxHp=e.hp;}
+ if(typeof e.speed==='number')e.speed*=sp;
+ return e;};});
+wrap('makeBoss',function(orig){return function(kind){var b=orig.apply(this,arguments);if(!b)return b;
+ var hp=1;if(active.mut.krvava)hp*=1.2;if(active.mut.posna)hp*=0.9;if(easeOn())hp*=0.75;
+ if(hp!==1&&typeof b.hp==='number'){b.hp=Math.round(b.hp*hp);b.maxHp=b.hp;}
+ return b;};});
+wrap('hurtPlayer',function(orig){return function(dmg,self){
+ var hpBefore=window.player?player.hp+((player.xh||[]).reduce(function(s,h){return s+(h.v||0);},0)):0;
+ var r=orig.apply(this,arguments);
+ try{if(window.player){var hpAfter=player.hp+((player.xh||[]).reduce(function(s,h){return s+(h.v||0);},0));
+  if(hpAfter<hpBefore){floorHurt=true;stats.hits++;saveStats();
+   if(active.mut.staklena&&!self&&hpAfter>0){/* extra half-heart of pain, once per hit */
+    if(player.hp>0)player.hp=Math.max(0,player.hp-1);else if(player.xh&&player.xh.length){var h=player.xh[player.xh.length-1];if(h.v>0)h.v--;}
+    try{addText(player.x,player.y-70,'🍷 STAKLO PUCA −½','#ff9d8a',13);updateHUD();}catch(e){}
+    try{if(typeof dead34==='function'&&dead34())gameOver();}catch(e){}
+   }
+   if(easeOn())player.invuln=Math.max(player.invuln||0,1.7);
+  }}}catch(e){}
+ return r;};});
+function extraCoins(x,y,chance){
+ var b=coinBonus();if(b<=0)return;
+ if(Math.random()<Math.min(0.9,chance*b)){try{pickups.push({type:'coin',val:Math.random()<0.25?5:1,x:x+(Math.random()-0.5)*44,y:y+(Math.random()-0.5)*36,t:0,drop:true});}catch(e){}}
+}
+wrap('roomReward',function(orig){return function(){var r=orig.apply(this,arguments);
+ try{extraCoins(player.x,player.y,0.85);
+  if(active.mut.staklena&&Math.random()<0.22)pickups.push({type:'heart',k:'red',kar:randKar(),x:player.x+34,y:player.y+20,t:0,drop:true});
+ }catch(e){}
+ return r;};});
+wrap('openChest',function(orig){return function(ch){var r=orig.apply(this,arguments);
+ try{extraCoins(ch.x,ch.y,1);}catch(e){}return r;};});
+
+/* ---------- juice ---------- */
+wrap('damageEnemy',function(orig){return function(e,dmg,ang,b){
+ var before=e?e.hp:1;var r=orig.apply(this,arguments);
+ try{if(e&&before>0&&e.hp<=0){ /* kill pop: micro hit-stop + ring + coins */
+   if(typeof juiceHitStop!=='undefined')juiceHitStop=Math.max(juiceHitStop,0.035);
+   if(typeof shake!=='undefined')shake=Math.max(shake,2.5);
+   burst(e.x,e.y,'#ffd94d',10);rings.push({x:e.x,y:e.y,r:8,max:46,hitDone:true});
+   if(!e.noDrop)extraCoins(e.x,e.y,0.5);
+  }else if(e&&dmg>=3){burst(e.x,e.y,'#ffffff',5);}}catch(err){}
+ return r;};});
+wrap('damageBoss',function(orig){return function(amount){
+ var b=window.boss,before=b?b.hp:0,ph=b&&b.maxHp?Math.ceil(before/b.maxHp*3):0;
+ var r=orig.apply(this,arguments);
+ try{if(b&&!b.dead&&b.maxHp){var ph2=Math.ceil(Math.max(0,b.hp)/b.maxHp*3);
+  if(ph2<ph&&b.hp>0){if(typeof juiceHitStop!=='undefined')juiceHitStop=Math.max(juiceHitStop,0.06);
+   if(typeof shake!=='undefined')shake=Math.max(shake,7);
+   burst(b.x,b.y,'#ffd94d',26);addText(b.x,b.y-b.r-26,'FAZA '+(4-ph2)+'!','#FFC400',18);}
+ }}catch(e){}
+ return r;};});
+wrap('onRoomCleared',function(orig){return function(){var r=orig.apply(this,arguments);
+ try{rings.push({x:player.x,y:player.y,r:14,max:120,hitDone:true});burst(player.x,player.y,'#75F94C',8);}catch(e){}
+ return r;};});
+
+/* ---------- boss telegraphs (generic wind-up layer) ---------- */
+wrap('drawBossTelegraph',function(orig){return function(){var r=orig.apply(this,arguments);
+ try{var b=window.boss;if(!b||b.dead||!window.player)return r;
+  var st=String(b.state||'');
+  if(!/wind|aim|charge|slam|leap|table|summon|gift|brim|transform/i.test(st)||st==='idle')return r;
+  var pu=0.5+0.5*Math.sin(performance.now()/60);
+  ctx.save();
+  ctx.strokeStyle='rgba(255,64,40,'+(0.55+0.4*pu)+')';ctx.lineWidth=3.5;
+  ctx.beginPath();ctx.arc(b.x,b.y,b.r+12+pu*5,0,7);ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.arc(b.x,b.y,b.r+7,0,7);ctx.stroke();
+  if(/charge|brim|aim/i.test(st)){var aa=Math.atan2(player.y-b.y,player.x-b.x);
+   ctx.strokeStyle='rgba(255,64,40,.35)';ctx.lineWidth=10;ctx.setLineDash([16,12]);
+   ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x+Math.cos(aa)*300,b.y+Math.sin(aa)*300);ctx.stroke();ctx.setLineDash([]);}
+  ctx.fillStyle='#ff4030';ctx.font='900 30px "Space Grotesk",sans-serif';ctx.textAlign='center';
+  ctx.lineWidth=5;ctx.strokeStyle='#1a0505';ctx.strokeText('!',b.x,b.y-b.r-16);
+  ctx.fillText('!',b.x,b.y-b.r-16);
+  ctx.restore();
+ }catch(e){}
+ return r;};});
+
+/* ---------- synergy hints on pickup text ---------- */
+function synergyLine(id,isFood){
+ var out=[];
+ try{
+  if(isFood&&typeof FOODSYN!=='undefined')FOODSYN.forEach(function(s){
+   if(s.a===id||s.b===id){var other=s.a===id?s.b:s.a;
+    out.push(player.foodsEaten&&player.foodsEaten[other]?'✦ SINERGIJA SPREMNA: '+s.msg:'✦ Sinergija: traži '+(FOODS[other]?FOODS[other].name:other));}});
+  if(!isFood&&typeof SYNERGIES!=='undefined')SYNERGIES.forEach(function(s){
+   if(s[0]===id||s[1]===id){var other=s[0]===id?s[1]:s[0];
+    out.push(has(other)?'✦ SINERGIJA SPREMNA: '+s[2]:'✦ Sinergija: traži '+((ITEMS[other]||{}).name||other));}});
+ }catch(e){}
+ return out.join(' ');
+}
+wrap('showItemToast',function(orig){return function(it,id){var r=orig.apply(this,arguments);
+ try{var line=synergyLine(id,false);if(line)$('toastDesc').textContent+=' '+line;
+  if(/SPREMNA/.test(line))unlock('synergy1');}catch(e){}
+ return r;};});
+wrap('showFoodToast',function(orig){return function(f,id){var r=orig.apply(this,arguments);
+ try{var line=synergyLine(id,true);if(line)$('toastDesc').textContent+=' '+line;
+  if(/SPREMNA/.test(line))unlock('synergy1');
+  /* Karsiori variety in the toast for plain heal foods */
+  var kar={sir:'cheese',krofna:'strawberry_doughnut',pita:'toast',corba:'pumpkin_soup',grah:'tomato_stew'}[id];
+  if(kar)$('toastImg').src='assets/foods-karsiori/'+kar+'.png';
+ }catch(e){}
+ return r;};});
+
+/* ---------- pedestal QoL: price / afford / synergy / downside ---------- */
+wrap('info36',function(orig){return function(){var r=orig.apply(this,arguments);
+ try{
+  var box=$('itemInfo');if(!box||!box.classList.contains('show')||box.dataset.megaKey===box.innerHTML)return r;
+  var best=null,bd=1e9;
+  (window.pedestals||[]).forEach(function(p){var d=dist(p.x,p.y,player.x,player.y);if(d<bd){bd=d;best=p;}});
+  if(!best||bd>220)return r;
+  var extra='';
+  if(best.price>0)extra+='<div class="'+(player.coins>=best.price?'up':'dn')+'">💰 '+best.price+' KM '+(player.coins>=best.price?'(imaš '+player.coins+')':'(fali '+(best.price-player.coins)+' KM)')+'</div>';
+  if(best.deal)extra+='<div class="set">⚖ Deal: plaćaš srcima — drži pritisnuto za kupnju.</div>';
+  var id=best.item,food=id==='__food'?best.food:null;
+  var line=synergyLine(food||id,!!food);
+  if(line)extra+='<div class="set">'+esc(line)+'</div>';
+  var it=!food&&window.ITEMS?ITEMS[id]:null;
+  if(it&&it.down)extra+='<div class="dn">⚠ DOWNSIDE: '+esc(it.down)+'</div>';
+  if(id==='__heart')extra+='<div>🍰 Heal pickup — pojedi i ozdravi.</div>';
+  if(extra){box.innerHTML+=extra;box.dataset.megaKey=box.innerHTML;}
+ }catch(e){}
+ return r;};});
+
+/* ---------- Karsiori visuals: heal pickups, shop/cellar decor, heart pedestal ---------- */
+wrap('drawPickup',function(orig){return function(p){
+ if(p&&p.kar){var img=karImg(p.kar);
+  if(img){try{var bob=Math.sin((p.t||0)*4)*3;ctx.save();ctx.imageSmoothingEnabled=false;
+   ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(p.x,p.y+11,12,4,0,0,7);ctx.fill();
+   var w=38,h=w*(img.naturalHeight/img.naturalWidth);if(h>40){h=40;w=h*(img.naturalWidth/img.naturalHeight);}
+   ctx.drawImage(img,p.x-w/2,p.y-h/2+bob,w,h);
+   ctx.font='13px sans-serif';ctx.textAlign='center';ctx.fillText('♥',p.x+13,p.y-9+bob);
+   ctx.restore();return;}catch(e){}}}
+ return orig.apply(this,arguments);};});
+wrap('drawPedestal',function(orig){return function(pd){var r=orig.apply(this,arguments);
+ try{if(pd&&pd.item==='__heart'){var img=karImg('strawberry_cake');
+  if(img){ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(img,pd.x+14,pd.y-52,34,34);ctx.restore();}}}catch(e){}
+ return r;};});
+wrap('render',function(orig){return function(){var r=orig.apply(this,arguments);
+ try{
+  if(!window.player||(state!=='playing'&&state!=='paused'&&state!=='megaevent'))return r;
+  var d=roomDef(room.c,room.r);if(!d)return r;
+  var spots=null;
+  if(d.t==='shop')spots=[[W/2-168,WALL+88,'burger'],[W/2-118,WALL+92,'cup_of_coffee'],[W/2+128,WALL+88,'strawberry_cake'],[W/2+178,WALL+92,'chocolate_croissant']];
+  else if(d.t==='cellar')spots=[[104,84,'cheese'],[612,84,'meatballs'],[150,364,'cup_of_tea']];
+  else if(d.t==='start')spots=[[W/2-190,H-92,'milk_and_cookies']];
+  if(!spots)return r;
+  ctx.save();ctx.imageSmoothingEnabled=false;
+  spots.forEach(function(s){var img=karImg(s[2]);if(!img)return;
+   var x=s[0]-(window.cam37?cam37.x:0),y=s[1]-(window.cam37?cam37.y:0);
+   ctx.globalAlpha=.95;ctx.drawImage(img,x-17,y-17,34,34);});
+  ctx.restore();
+ }catch(e){}
+ return r;};});
+
+/* ---------- rare blessing / curse room events ---------- */
+var EVENTS=[
+ {food:'strawberry_cake',title:'Babina torta',text:'Na stolu usred sobe: torta, još topla. Ispod tanjura papirić — „Jedi, sine. Ili plati.“',
+  a:['🍰 Blagoslov: pojedi','+1 srce i štit 15s.',function(){player.hp=Math.min(player.maxHp,player.hp+2);player.shieldT=Math.max(player.shieldT||0,15);addText(player.x,player.y-60,'BABIN BLAGOSLOV +♥','#75F94C',16);}],
+  b:['😈 Kletva: prodaj tortu','+14 KM, ali 2 lada dolaze po svoje.',function(){player.coins+=14;player.coinsEarned+=14;spawnEventEnemies(2);addText(player.x,player.y-60,'+14 KM — I NEVOLJA','#ff9d8a',16);}]},
+ {food:'cup_of_coffee',title:'Zlatno svetište',text:'Mali oltar od šalica. Kava miriše na sreću — i na dug.',
+  a:['☕ Plati 8 KM','Puno liječenje + sreća +1.',function(){if(player.coins>=8){player.coins-=8;player.hp=player.maxHp;player.luck=(player.luck||0)+1;addText(player.x,player.y-60,'SVETIŠTE: PUN I SRETAN','#ffd94d',16);}else{player.hp=Math.min(player.maxHp,player.hp+2);addText(player.x,player.y-60,'NEMAŠ 8 KM — BABA OPRAŠTA +½♥','#ffe9a8',14);}}],
+  b:['💣 Razbij oltar','+bomba +ključ, ali soba se trese i netko dolazi.',function(){player.bombs++;player.keys++;if(typeof shake!=='undefined')shake=Math.max(shake,10);spawnEventEnemies(1);addText(player.x,player.y-60,'+BOMBA +KLJUČ','#FFC400',16);}]},
+ {food:'mushroom_stew',title:'Prokleto ogledalo',text:'U ogledalu Ivek izgleda brže, jače… i gladnije.',
+  a:['🪞 Pogledaj se','+DMG i magnet za KM 30s, ali −½ srca.',function(){player.tempDmg=(player.tempDmg||0)+0.6;player.tempDmgT=30;if(player.foodFx)player.foodFx.magnet=true;try{hurtPlayer(1,true);}catch(e){}addText(player.x,player.y-60,'PROKLETA SNAGA!','#cdb2ff',16);}],
+  b:['🚪 Okreni se','Mirno odeš. +3 KM za pristojnost.',function(){player.coins+=3;player.coinsEarned+=3;addText(player.x,player.y-60,'+3 KM','#FFC400',15);}]},
+ {food:'burger',title:'Mehanički zalogaj',text:'Burger s zupčanicima. Hrana ili stroj? Zašto ne oboje.',
+  a:['⚙ Pojedi mehanizam','Suze navode (homing) do kraja runa, −½ srca.',function(){if(player.foodFx)player.foodFx.homing=true;try{hurtPlayer(1,true);}catch(e){}addText(player.x,player.y-60,'HOMING TEARS!','#fff6dd',16);}],
+  b:['🔧 Rastavi ga','+ključ +bomba +5 KM.',function(){player.keys++;player.bombs++;player.coins+=5;player.coinsEarned+=5;addText(player.x,player.y-60,'+KLJUČ +BOMBA +5 KM','#FFC400',15);}]}];
+function spawnEventEnemies(n){
+ for(var i=0;i<n;i++){try{var e=makeEnemy(i%2?'vampir':'drekavac',clamp(player.x+(i?150:-150),WALL+50,W-WALL-50),clamp(player.y-90,WALL+60,H-WALL-60));
+  enemies.push(e);burst(e.x,e.y,'#b07fe8',14);}catch(err){}}
+}
+function maybeEvent(){
+ try{
+  if(state!=='playing'||!window.player||mode()==='daily')return;
+  var d=roomDef(room.c,room.r);if(!d||d.t!=='combat')return;
+  var key=floorIdx+':'+room.c+','+room.r;
+  if(eventRooms[key]||cleared[key])return;
+  var h=((typeof runSeed!=='undefined'?runSeed:1)^Math.imul(floorIdx+1,7919)^Math.imul(room.c+3,104729)^Math.imul(room.r+5,1299709))>>>0;
+  if(h%100>=11)return; /* ~11% of combat rooms */
+  eventRooms[key]=true;
+  var ev=EVENTS[h%EVENTS.length];
+  state='megaevent';
+  evBox.innerHTML='<div class="megaCard"><img class="food" src="assets/foods-karsiori/'+ev.food+'.png" alt=""/>'
+   +'<h3>'+esc(ev.title)+'</h3><p>'+esc(ev.text)+'</p>'
+   +'<button type="button" class="megaChoice" data-ev="a">'+esc(ev.a[0])+'<small>'+esc(ev.a[1])+'</small></button>'
+   +'<button type="button" class="megaChoice" data-ev="b">'+esc(ev.b[0])+'<small>'+esc(ev.b[1])+'</small></button></div>';
+  evBox.classList.add('show');
+  Array.prototype.forEach.call(evBox.querySelectorAll('[data-ev]'),function(btn){
+   btn.addEventListener('click',function(){
+    evBox.classList.remove('show');if(state==='megaevent')state='playing';
+    try{(btn.dataset.ev==='a'?ev.a[2]:ev.b[2])();}catch(e){}
+    stats.events++;saveStats(true);unlock('event1');mastery(3,'događaj sobe');
+    try{updateHUD();}catch(e){}
+   },{once:true});
+  });
+ }catch(e){}
+}
+wrap('enterRoom',function(orig){return function(nc,nr,from){var r=orig.apply(this,arguments);
+ setTimeout(maybeEvent,650);contextHint();return r;};});
+
+/* ---------- tutorial + contextual hints ---------- */
+var tutFlags=lsGet('smoring-mega-hints',{})||{};
+function hintOnce(id,html){
+ if(tutFlags[id])return;tutFlags[id]=true;lsSet('smoring-mega-hints',tutFlags);
+ tut.innerHTML='<button type="button" id="megaTutOk">OK</button>'+html;
+ tut.classList.add('show');
+ var b=$('megaTutOk');if(b)b.addEventListener('click',function(){tut.classList.remove('show');},{once:true});
+ clearTimeout(tut._h);tut._h=setTimeout(function(){tut.classList.remove('show');},9000);
+}
+function showTutorial(){
+ var steps=[
+  '<b>🍺 Dobrodošao u kafanu!</b><br><b>WASD / lijevi stick</b> — kretanje. <b>Strelice, miš / desni stick</b> — pucanje suzama.',
+  '<b>🚪 Očisti sobu</b> da se vrata otvore. Na minimapi: <b>★</b> blago, <b>T</b> shop, <b>☠</b> boss, <b>🍷</b> podrum.',
+  '<b>🧱 Tajna soba</b> nema vrata — bomba uz pravi zid je otvara. Tracker ispod minimape daje trag.',
+  '<b>⚖ Prije runa</b> u meniju biraš <b>mutatore</b>: teže, ali više KM i masteryja. Sretno, Ivek!'];
+ var i=0;
+ function show(){
+  if(i>=steps.length){tut.classList.remove('show');return;}
+  tut.innerHTML='<button type="button" id="megaTutNext">'+(i===steps.length-1?'IGRAJ ▶':'DALJE ▶')+'</button>'+steps[i];
+  tut.classList.add('show');
+  var b=$('megaTutNext');if(b)b.addEventListener('click',function(){i++;show();},{once:true});
+ }
+ setTimeout(show,700);
+}
+function contextHint(){
+ try{var d=roomDef(room.c,room.r);if(!d)return;
+  if(d.t==='shop')hintOnce('shop','<b>🛒 Tisak shop:</b> stani uz pedestal — panel ispod minimape uspoređuje statse prije/poslije i cijenu.');
+  else if(d.t==='treasure')hintOnce('treasure','<b>★ Blago:</b> stani uz pedestal za opis, sinergije i usporedbu statsa prije uzimanja.');
+  else if(d.t==='boss')hintOnce('boss','<b>☠ Boss:</b> crveni prsten i „!“ znače wind-up — makni se iz linije! Faze se mijenjaju na 66% i 33% HP.');
+  else if(d.t==='secret')hintOnce('secret','<b>🗝 Tajna soba!</b> Ovako se nalaze: bomba uz šuplji zid. Tracker ih broji.');
+ }catch(e){}
+}
+
+/* ---------- secret tracker + periodic stats ---------- */
+function clearedOnFloor(){var n=0,p=floorIdx+':';try{Object.keys(cleared).forEach(function(k){if(k.indexOf(p)===0&&cleared[k])n++;});}catch(e){}return n;}
+function secretTick(){
+ var elx=$('megaSecret');if(!elx)return;
+ try{
+  if(!window.player||state==='menu'||state==='charselect'){elx.textContent='';return;}
+  var F=curFloor(),sc=F&&F.secretCell;
+  if(!sc){elx.textContent='🗝 Tajna: nema na ovom katu';return;}
+  if(secretOpen[floorIdx]){
+   elx.textContent='🗝 Tajna soba: PRONAĐENA ✓ ('+stats.secrets+' ukupno)';
+   if(runActive&&!secretCounted[floorIdx]){secretCounted[floorIdx]=true;stats.secrets++;saveStats(true);
+    unlock('secret1');if(stats.secrets>=5)unlock('secret5');mastery(8,'tajna soba');
+    try{burst(player.x,player.y,'#b07fe8',22);addText(player.x,player.y-66,'🗝 TAJNA PRONAĐENA!','#cdb2ff',16);}catch(e){}
+    refreshMenuMega();}
+   return;
+  }
+  var dx=sc.c-room.c,dy=sc.r-room.r,adj=Math.abs(dx)+Math.abs(dy)===1;
+  if(adj)elx.textContent='🗝 Zid ovdje šuplje zvuči… bomba uz zid!';
+  else if(clearedOnFloor()>=2){
+   var dir=(dy<0?'sjever':dy>0?'jug':'')+(dx<0?'ozapad':dx>0?'oistok':'');
+   if(!dir)dir='ovdje negdje';
+   elx.textContent='🗝 Tajna: trag vodi na '+dir+'…';
+  }else elx.textContent='🗝 Tajna: neotkrivena (trag nakon 2 sobe)';
+ }catch(e){}
+}
+setInterval(function(){
+ try{
+  secretTick();
+  /* tag some heart drops as Karsiori heal food (visual variety, same heal) */
+  (window.pickups||[]).forEach(function(p){
+   if(p&&p.type==='heart'&&!p.kar&&!p.karChecked){p.karChecked=true;
+    if(Math.random()<0.45)p.kar=randKar();}});
+  if(runActive&&window.player&&(state==='playing'||state==='bossintro'||state==='floorintro'||state==='megaevent')){
+   var rt=typeof runTime!=='undefined'?runTime:0;
+   if(rt>lastRunTime)stats.time+=rt-lastRunTime;
+   lastRunTime=rt;
+   var rc=typeof roomsCleared!=='undefined'?roomsCleared:0;
+   if(rc>lastRooms)stats.rooms+=rc-lastRooms;lastRooms=rc;
+   var ce=player.coinsEarned||0;
+   if(ce>lastCoins)stats.coins+=ce-lastCoins;lastCoins=ce;
+   var ic=0;try{ic=itemCount();}catch(e){}
+   if(ic>stats.items)stats.items=ic;
+   if(ic>=10)unlock('items10');
+   if(ce>=100)unlock('coins100');
+   saveStats();
+  }
+ }catch(e){}
+},300);
+window.addEventListener('beforeunload',function(){saveStats(true);});
+
+window.SMORING_MEGA={version:1,stats:stats,mutators:MUT,opts:opts,
+ active:function(){return active;},unlock:unlock,maybeEvent:maybeEvent,achievements:ACH,medalFor:medalFor};
+refreshMenuMega();
+})();
+</script>
+
 </body>
 </html>

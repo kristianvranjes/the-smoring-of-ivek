@@ -7,7 +7,9 @@ function out(p){ p=1-Math.min(1,Math.max(0,p)); return 1-p*p*p; }
 function snd(f){ try{ f(); }catch(e){} }
 function buzz(p){ try{ if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(p); }catch(e){} }
 window.ODRED_SHOW=function(o){
-  var el=document.createElement('div'),n=o.list.length; el.className='rvs';
+  var mo=(window.SMORING_MASTERY&&SMORING_MASTERY.opts())||{};
+  if(mo.lessShake&&!o.calm)o=Object.assign({},o,{calm:true}); /* manje tresenja: mirna tura */
+  var el=document.createElement('div'),n=o.list.length; el.className='rvs'+(mo.bigText?' bigtext':'')+(o.calm?' calm':'');
   el.innerHTML='<canvas aria-hidden="true"></canvas><button type="button" class="tapz" data-a="rtap"></button>'+(n>1?'<span class="rvn"></span>':'')+'<div class="rvi" aria-live="polite"></div><p class="rvh"></p><button type="button" class="btn ghost rvk" data-a="rskip">Preskoči</button>';
   Array.prototype.forEach.call(o.root.children,function(c){ c.inert=true; }); o.root.appendChild(el);
   var q=function(s){ return el.querySelector(s); },cv=q('canvas'),x=cv.getContext('2d'),low=document.createElement('canvas'),b=low.getContext('2d'),info=q('.rvi'),hint=q('.rvh'),tapz=q('.tapz');
@@ -22,12 +24,14 @@ window.ODRED_SHOW=function(o){
   function p(x0,y0,vx,vy,g,life,c,s,pic){ if(parts.length<420)parts.push({x:x0,y:y0,vx:vx,vy:vy,g:g,l:life,m:life,c:c,s:s,pic:pic,r:R(0,6)}); }
   function boom(x0,y0,k,sp,c,pic){ for(var i=0;i<k;i++){ var a=R(0,6.283),v=sp*Math.sqrt(R(.08,1)); p(x0,y0,Math.cos(a)*v,Math.sin(a)*v-sp*.25,sp*1.1,R(500,1200),i%4?c:'#fff6d8',R(.6,1.7),pic&&i%3===0?pic:null); } }
   function start(){ T=o.tier(o.list[at]); lvl=0; parts=[]; rings=[]; lid=null; white=null; told=false; next=0; fast=1; flash=0; info.innerHTML=''; el.classList.remove('up'); if(n>1)q('.rvn').textContent=(at+1)+' / '+n; tapz.setAttribute('aria-label','Digni poklopac'); hint.textContent=''; if(o.calm)go('idle'); else go('in'); }
-  function step(){ lvl++; pulse=1; shake=2+lvl*1.6; rings.push({r:14,v:70+lvl*16,l:1,c:col()}); var i,a,d; for(i=0;i<10+lvl*5;i++){ a=R(0,6.283); d=R(40,75)*Z; p(cx+Math.cos(a)*d,ty-18*Z+Math.sin(a)*d,-Math.cos(a)*d*2.1,-Math.sin(a)*d*2.1,0,420,col(),R(.7,1.5)); }
+  function step(){ lvl++; pulse=1; shake=o.calm?0:2+lvl*1.6; rings.push({r:14,v:70+lvl*16,l:1,c:col()}); var i,a,d; for(i=0;i<10+lvl*5;i++){ a=R(0,6.283); d=R(40,75)*Z; p(cx+Math.cos(a)*d,ty-18*Z+Math.sin(a)*d,-Math.cos(a)*d*2.1,-Math.sin(a)*d*2.1,0,420,col(),R(.7,1.5)); }
     var f=150*Math.pow(1.335,lvl); snd(function(){ tone(f,f*1.5,.2,'square',.05+lvl*.008); tone(f*2,f*3,.22,'triangle',.05,.04); noiseBurst(.12,.04+lvl*.012,'lowpass',500+lvl*300,150); }); buzz(12+lvl*9); }
   function burst(){ lvl=T; go('up'); var c=col(); el.classList.add('up'); lid={x:0,y:-14,vx:(Math.random()<.5?-1:1)*R(75,100),vy:-150-T*22,a:0,va:R(4,8)*(Math.random()<.5?-1:1)};
     if(!o.calm){ flash=.55+T*.08; shake=4+T*4; for(var i=0;i<Math.min(T,4);i++)rings.push({r:6-i*9,v:120+T*26,l:1,c:i%2?'#fff6d8':c}); boom(cx,ty-20*Z,18+T*26,(48+T*20)*Z,c,T>3?'star':null); buzz(T>4?[60,40,60,40,220]:T>3?[40,30,120]:20+T*20); }
     snd(function(){ tone(130+T*8,34,.3+T*.09,'sine',.14+T*.025); noiseBurst(.12+T*.07,.05+T*.02,'lowpass',900+T*500,140); [[392,523],[392,523,659],[523,659,784,1046],[440,554,659,880,1109],[523,659,784,1046,1318,1568,2093]][T-1].forEach(function(f,i){ tone(f,f,T>4?.5:.2+T*.04,'triangle',.09,.06+i*(T>4?.1:.07)); if(T>3)tone(f/2,f/2,.35,'square',.03,.06+i*.1); }); if(T>4)[262,330,392,523].forEach(function(f){ tone(f,f,1.6,'triangle',.07,.85); }); }); }
-  function tell(){ told=true; info.innerHTML=o.info(o.list[at]); hint.textContent=at<n-1?'Dodirni za sljedeći poklopac':n>1?'Dodirni za cijeli pladanj':'Dodirni za povratak'; tapz.setAttribute('aria-label',at<n-1?'Sljedeći poklopac':'Dalje'); }
+  function tell(){ told=true; el.dataset.tier=T; el.classList.toggle('rare',T>=4);
+    if(T>=4&&window.SMORING_MASTERY){ try{ SMORING_MASTERY.record('descent',T>4?15:8,o.list[at]&&o.list[at].id,'Tura: rijedak gost ispod poklopca'); }catch(e){} }
+    info.innerHTML=o.info(o.list[at]); hint.textContent=at<n-1?'Dodirni za sljedeći poklopac':n>1?'Dodirni za cijeli pladanj':'Dodirni za povratak'; tapz.setAttribute('aria-label',at<n-1?'Sljedeći poklopac':'Dalje'); }
   function tap(){ if(over)return; if(ph==='idle'){ hint.textContent=''; if(o.calm){ burst(); tell(); } else go('charge'); } else if(ph==='charge'){ if(t>250||lvl>1)fast=2.4; } else if(ph==='up'&&told&&t>(o.calm?0:T>4?1500:650)){ if(at<n-1){ at++; start(); } else end(); } }
   function end(){ if(over)return; over=true; el.remove(); o.done(); }
   function skip(){ if(over)return; if(n>1||ph==='up')return end(); burst(); tell(); }
@@ -66,7 +70,12 @@ window.ODRED_SHOW=function(o){
     if((ph==='idle'||ph==='charge')&&ready('star')){ for(var i=0;i<5;i++){ var on=i<lvl,d=Math.round((on&&i===lvl-1?9+pulse*8:9)*Z/ (Z>4?1.25:1)); x.globalAlpha=on?1:.16; var gap=12*Z/(Z>4?1.25:1); x.drawImage(img.star,Math.round(cx+(i-2)*gap-d/2),Math.round((side?Z*8:ty+27*Z)-d/2),d,d); } x.globalAlpha=1; }
     if(flash>0){ x.setTransform(1,0,0,1,0,0); x.globalAlpha=Math.min(.9,flash); x.fillStyle=T>3?'#fff6d8':c; x.fillRect(0,0,W,H); x.globalAlpha=1; } }
   function loop(now){ if(over||!el.isConnected||o.root.style.display==='none')return; var dt=Math.min(50,last?now-last:16); last=now; size(); tick(dt); draw(); requestAnimationFrame(loop); }
-  start(); if(o.calm)hint.textContent='Dodirni poklopac'; tapz.focus({preventScroll:true}); requestAnimationFrame(loop);
+  var firstTura=false;
+  try{ var st={}; try{ st=JSON.parse(localStorage.getItem('smoring-stats')||'{}')||{}; }catch(e){}
+    firstTura=!st.turaSeen; st.turaSeen=(st.turaSeen||0)+1; st.turaReveals=(st.turaReveals||0)+n;
+    localStorage.setItem('smoring-stats',JSON.stringify(st)); }catch(e){}
+  start(); if(o.calm)hint.textContent='Dodirni poklopac';
+  if(firstTura)hint.textContent='Prva tura: dodirni poklopac i drži — zvijezde kažu koliko je gost rijedak.'; tapz.focus({preventScroll:true}); requestAnimationFrame(loop);
   return {tap:tap,skip:skip,state:function(){ return {at:at,ph:ph,lvl:lvl,told:told,n:n}; }};
 };
 })();

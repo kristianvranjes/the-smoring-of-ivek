@@ -3,7 +3,14 @@
    SURVZVUK.music(ime)        petlja s prijelazom; ''=tisina */
 var SURVZVUK=(function(){
 'use strict';
-var SR=32000, PI2=Math.PI*2, bufs={}, songs={}, cur=null, curName='', want='', mGain=null, sGain=null, comp=null, vol={m:0.55,s:0.7}, live=0, last={}, seed=7;
+var SR=32000, PI2=Math.PI*2, bufs={}, songs={}, cur=null, curName='', want='', mGain=null, sGain=null, comp=null, master=null, vol={m:0.55,s:0.7}, live=0, last={}, seed=7;
+/* mute se pamti i ovdje (rezerva uz meta.audio u surviving.js); setVol s glasnocem ga gasi,
+   pa dva izvora nikad ne ostanu u sukobu */
+var MUTE_KEY='smoring-surviving-zvuk', muted=false;
+try{ var _mz=JSON.parse(localStorage.getItem(MUTE_KEY)||'null'); if(_mz)muted=!!_mz.muted; }catch(e){}
+function saveMute(){ try{ localStorage.setItem(MUTE_KEY,JSON.stringify({muted:muted})); }catch(e){} }
+function applyMute(){ if(master){ var c=ctx(); if(c)master.gain.setTargetAtTime(muted?0:0.92,c.currentTime,.015); } }
+function setMuted(m){ m=!!m; if(m===muted){ applyMute(); return muted; } muted=m; saveMute(); applyMute(); return muted; }
 function ctx(){ return typeof ac==='function'?ac():null; }
 function N(){ seed=(seed*16807)%2147483647; return seed/1073741823.5-1; }
 function cl(v,a,b){ return v<a?a:v>b?b:v; }
@@ -84,12 +91,31 @@ function luk2(d){ return function(t){ return Math.sin(Math.PI*cl(t/d,0,1)); }; }
 function bub(big){ return big?mix([tone(.5,118,48,[1,.25],E(.002,.13)),0,1],[noise(.05,1400,400,.8,0,E(.001,.012)),0,.7]):mix([modal(.12,[[430,.5,.03],[910,.4,.02],[1500,.2,.012]]),0],[noise(.05,4000,2500,.6,1,E(.001,.012)),0,.9]); }
 
 function toBuf(c,d,gain){ var b=c.createBuffer(1,d.length,SR),o=b.getChannelData(0),p=0,i; for(i=0;i<d.length;i++)p=Math.max(p,Math.abs(d[i])); p=p?gain/p:0; for(i=0;i<d.length;i++)o[i]=d[i]*p*Math.min(1,(d.length-i)/64); return b; }
-function graph(c){ if(mGain)return; comp=c.createDynamicsCompressor(); comp.threshold.value=-14; comp.ratio.value=5; comp.attack.value=.004; comp.release.value=.16; comp.connect(c.destination);
+/* lanac: glazba/zvukovi -> kompresor (limiter) -> master (mute) -> izlaz.
+   Kompresor drzi hordu+glazbu od klipanja kad sve svira odjednom. */
+function graph(c){ if(mGain)return;
+  master=c.createGain(); master.gain.value=muted?0:0.92; master.connect(c.destination);
+  comp=c.createDynamicsCompressor(); comp.threshold.value=-13; comp.knee.value=18; comp.ratio.value=8;
+  comp.attack.value=.003; comp.release.value=.18; comp.connect(master);
   mGain=c.createGain(); sGain=c.createGain(); mGain.gain.value=vol.m*.6; sGain.gain.value=vol.s; mGain.connect(comp); sGain.connect(comp); }
-function sfx(name,o){ var d=R[name],c; if(!d||!vol.s||!(c=ctx()))return; o=o||{}; var now=performance.now(); var grupa=name.replace(/\d$/,''); /* hit0-2 i smrt0-2 dijele razmak */ if(last[grupa]&&now-last[grupa]<d[1]||live>=22)return; last[grupa]=now;
-  try{ graph(c); var b=bufs[name]||(bufs[name]=toBuf(c,d[0](),1)),s=c.createBufferSource(),g=c.createGain(); s.buffer=b; s.playbackRate.value=(o.r||1)*(o.cisto?1:.95+Math.random()*.1); g.gain.value=d[2]*(o.v==null?1:o.v)*(.88+Math.random()*.12); s.connect(g);
-    if(c.createStereoPanner){ var p=c.createStereoPanner(); p.pan.value=cl(o.x||0,-.7,.7); g.connect(p); p.connect(sGain); } else g.connect(sGain);
-    live++; s.onended=function(){ live--; }; s.start(); }catch(e){} }
+/* veliki zvukovi kratko stisaju glazbu (ducking) da se cuju */
+var duckT=null;
+function duck(){ var c=ctx(); if(!c||!mGain)return; var t=c.currentTime;
+  mGain.gain.cancelScheduledValues(t); mGain.gain.setTargetAtTime(vol.m*.6*.45,t,.02);
+  if(duckT)clearTimeout(duckT);
+  duckT=setTimeout(function(){ duckT=null; if(mGain&&ctx())mGain.gain.setTargetAtTime(vol.m*.6,ctx().currentTime,.25); },650); }
+var VAZNI={bomba:1,bossdolje:1,najava:1,level:1,arkana:1,poraz:1,skrinja:1,elita:1,slam:1};
+/* glazbeni zvukovi jedva mijenjaju visinu, udarci vise — horda ne zvuci kao stroj */
+var CISTIJI={xp:1,novcic:1,level:1,klik:1,arkana:1,hrana:1,stit:1};
+function sfx(name,o){ var d=R[name],c; if(!d||muted||!vol.s||!(c=ctx()))return; o=o||{}; var now=performance.now(); var grupa=name.replace(/\d$/,''); /* hit0-2 i smrt0-2 dijele razmak */
+  if((last[grupa]&&now-last[grupa]<d[1])||live>=(VAZNI[name]?28:22))return; last[grupa]=now;
+  try{ graph(c); if(VAZNI[name]&&(name==='bomba'||name==='bossdolje'||name==='najava'))duck();
+    var b=bufs[name]||(bufs[name]=toBuf(c,d[0](),1)),s=c.createBufferSource(),g=c.createGain(); s.buffer=b;
+    var raspon=o.cisto?0:(CISTIJI[name]?.015:.08);
+    s.playbackRate.value=cl((o.r||1)*(1-raspon+Math.random()*raspon*2),.5,2);
+    g.gain.value=d[2]*cl(o.v==null?1:o.v,0,1.5)*(.88+Math.random()*.12); s.connect(g);
+    if(c.createStereoPanner){ var p=c.createStereoPanner(); p.pan.value=cl((o.x||0)+(o.x?(Math.random()-.5)*.08:0),-.75,.75); g.connect(p); p.connect(sGain); } else g.connect(sGain);
+    live++; s.onended=function(){ live=Math.max(0,live-1); }; s.start(); }catch(e){} }
 
 /* ---------- glazba: note -> OfflineAudioContext (izvan glavne niti) ---------- */
 var NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
@@ -160,11 +186,15 @@ function render(name){
     return o; });
 }
 function fade(m,to,s){ var c=ctx(),t=c.currentTime; m.g.gain.cancelScheduledValues(t); m.g.gain.setValueAtTime(m.g.gain.value,t); m.g.gain.linearRampToValueAtTime(to,t+s); if(!to)m.s.stop(t+s+.05); }
-function music(role){ if(role===want)return; want=role; var c=ctx(); if(!c)return; graph(c); if(cur&&(!role||ROLE[role]!==curName)){ fade(cur,0,.7); cur=null; curName=''; }
+function music(role){ if(muted)role=''; if(role===want)return; want=role; var c=ctx(); if(!c)return; graph(c); if(cur&&(!role||ROLE[role]!==curName)){ fade(cur,0,.7); cur=null; curName=''; }
   if(!role)return; var rate=role==='spellcard'?1.08:role==='midboss'?.96:1; if(cur){ cur.s.playbackRate.linearRampToValueAtTime(rate,c.currentTime+.6); return; }
   render(ROLE[role]).then(function(b){ if(want!==role||cur)return; var s=c.createBufferSource(),g=c.createGain(); s.buffer=b; s.loop=true; s.playbackRate.value=rate; g.gain.value=0; s.connect(g); g.connect(mGain); s.start(); cur={s:s,g:g}; curName=ROLE[role]; fade(cur,1,.8); }).catch(function(){}); }
 /* zvukovi se izracunaju unaprijed, jedan po jedan, da prvi put ne zastane slika */
 function pripremi(){ var c=ctx(),k=Object.keys(R); (function dalje(){ var n=k.shift(); if(!c)return; if(!n){ render('kolo').then(function(){ return render('juris'); }).catch(function(){}); return; } if(!bufs[n])bufs[n]=toBuf(c,R[n][0](),1); setTimeout(dalje,15); })(); }
-function setVol(m,s){ if(m===vol.m&&s===vol.s)return; vol.m=m; vol.s=s; if(mGain){ var t=ctx().currentTime; mGain.gain.setTargetAtTime(m*.6,t,.04); sGain.gain.setTargetAtTime(s,t,.02); } }
-return {sfx:sfx,music:music,pripremi:pripremi,setVol:setVol,_t:{R:R,SONG:SONG,render:render,line:line,SR:SR,state:function(){ return {want:want,song:curName,live:live,vol:vol}; }}};
+function setVol(m,s){ m=cl(+m||0,0,1); s=cl(+s||0,0,1);
+  /* surviving.js zove setVol(0,0) kad je mute i pravu glasnocu kad nije: to je istina o muteu */
+  if((m>0||s>0)&&muted)setMuted(false);
+  if(m===vol.m&&s===vol.s)return; vol.m=m; vol.s=s;
+  if(mGain&&ctx()){ var t=ctx().currentTime; if(!duckT)mGain.gain.setTargetAtTime(m*.6,t,.04); sGain.gain.setTargetAtTime(s,t,.02); } }
+return {sfx:sfx,music:music,pripremi:pripremi,setVol:setVol,setMuted:setMuted,isMuted:function(){ return muted; },toggleMute:function(){ return setMuted(!muted); },_t:{R:R,SONG:SONG,render:render,line:line,SR:SR,state:function(){ return {want:want,song:curName,live:live,vol:vol,muted:muted}; }}};
 })();
