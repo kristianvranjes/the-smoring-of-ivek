@@ -328,6 +328,71 @@
   .slotmsg{ font-size:12px; font-weight:700; color:#3E7D32; min-height:15px; text-align:center; line-height:1.35; }
   .slotmsg.err{ color:#C1270A; }
   @media (max-width:620px){ .slotcard{ width:100%; max-width:340px; } }
+
+  /* ===== MOBILE LAYOUT FIX (2026-12-31) — top never covered, no overlaps.
+     Toolbar leaves the centre (it sat on the hero portrait / title), menu
+     fits one phone screen, HUD zones stay in their corners, room sits
+     under the HUD in portrait instead of floating mid-screen. ===== */
+  @media (max-width:700px){
+    .toolbar{ left:auto; right:max(env(safe-area-inset-right,0px),8px); transform:none; top:max(env(safe-area-inset-top,0px),8px); }
+    body.ui-locked .toolbar{ display:none; } /* menus: nothing floats over the title */
+    .sbtn{ width:40px; height:40px; min-height:40px; font-size:15px; }
+    .overlay{ justify-content:flex-start; gap:7px;
+      padding:calc(env(safe-area-inset-top,0px) + 14px) calc(env(safe-area-inset-right,0px) + 14px)
+              calc(env(safe-area-inset-bottom,0px) + 18px) calc(env(safe-area-inset-left,0px) + 14px); }
+    .overlay > *:first-child{ margin-top:0; } .overlay > *:last-child{ margin-bottom:0; }
+    #ovStart .heroimg{ width:54px; height:54px; }
+    #ovStart .tag{ font-size:11px; padding:3px 9px; max-width:94vw; }
+    #ovStart .big{ font-size:38px; }
+    #ovStart .ovtext{ display:none; } /* long lore text pushed every button below the fold */
+    #ovStart .keys{ display:none; }
+    #ovStart .playbtn{ width:min(92vw,350px); font-size:18px !important; padding:10px 14px 7px !important; margin-top:0; }
+    #ovStart #playBtn{ font-size:25px !important; padding:12px 14px 9px !important; }
+    #ovStart .bestline{ font-size:12px; min-height:0; }
+    #ovStart .bestline:empty{ display:none; }
+    #ovStart #seedInput{ width:44vw; min-height:42px; font-size:14px; }
+    #ovStart #seedBtn{ width:auto; }
+    #ovStart .btnrow{ display:flex; gap:6px; justify-content:center; flex-wrap:wrap; width:min(92vw,350px); }
+    #ovStart .btnrow .playbtn{ flex:1 1 0; width:auto; font-size:15px !important; }
+    /* campaign HUD zones: hearts left, minimap right, toolbar clear of both */
+    .hudTL{ top:calc(env(safe-area-inset-top,0px) + 8px); }
+    .hudTR{ top:calc(env(safe-area-inset-top,0px) + 8px); }
+    .toolbar{ top:calc(env(safe-area-inset-top,0px) + 56px); } /* under minimap, right side */
+    #minimap{ width:64px; height:48px; }
+    .hudTR .sub{ display:none; } /* floor name is in the room tag; toolbar sits under minimap */
+    .padL{ left:max(calc(env(safe-area-inset-left,0px) + 6vw),34px); bottom:max(calc(env(safe-area-inset-bottom,0px) + 30px),6dvh); }
+    .padR{ right:max(calc(env(safe-area-inset-right,0px) + 6vw),34px); bottom:max(calc(env(safe-area-inset-bottom,0px) + 30px),6dvh); }
+    body.touch:not(.ui-locked) .hudStatus, body.touch:not(.ui-locked) .itembar{ bottom:calc(env(safe-area-inset-bottom,0px) + 178px); }
+    body.touch:not(.ui-locked) .itemtoast{ bottom:calc(env(safe-area-inset-bottom,0px) + 188px); }
+    body.touch:not(.ui-locked) .activePanel{ bottom:calc(env(safe-area-inset-bottom,0px) + 178px); }
+    body.touch:not(.ui-locked) .bossQuote{ bottom:calc(env(safe-area-inset-bottom,0px) + 196px); }
+  }
+  @media (orientation:portrait) and (max-width:700px){
+    /* room directly under the HUD band, controls in the space below it */
+    body:not(.wide) canvas#game{ margin:0 auto; top:calc(env(safe-area-inset-top,0px) + 102px); bottom:auto; }
+    .bosshp{ top:calc(env(safe-area-inset-top,0px) + 108px); width:78%; }
+    .roomtag{ top:calc(env(safe-area-inset-top,0px) + 102px); }
+  }
+  @media (orientation:landscape) and (max-height:500px){
+    .overlay{ justify-content:flex-start; gap:6px;
+      padding:calc(env(safe-area-inset-top,0px) + 10px) calc(env(safe-area-inset-right,0px) + 14px)
+              calc(env(safe-area-inset-bottom,0px) + 12px) calc(env(safe-area-inset-left,0px) + 14px); }
+    .overlay > *:first-child{ margin-top:0; } .overlay > *:last-child{ margin-bottom:0; }
+    #ovStart{ flex-direction:row; flex-wrap:wrap; justify-content:center; align-content:flex-start; }
+    #ovStart .heroimg, #ovStart .ovtext, #ovStart .keys{ display:none; }
+    #ovStart .tag{ flex:1 1 100%; font-size:11px; padding:2px 9px; }
+    #ovStart .big{ flex:1 1 100%; font-size:30px; }
+    #ovStart .big br{ display:none; } #ovStart .big .org::after{ content:' '; }
+    body.ui-locked .toolbar{ display:none; }
+    #ovStart .playbtn{ flex:1 1 230px; max-width:380px; font-size:16px !important; padding:8px 12px 6px !important; margin-top:0; }
+    #ovStart .bestline{ flex:1 1 100%; min-height:0; font-size:12px; }
+    #ovStart .bestline:empty{ display:none; }
+    #ovStart .btnrow{ display:flex; gap:6px; flex:1 1 230px; max-width:380px; }
+    #ovStart .btnrow .playbtn{ flex:1 1 0; }
+    .toolbar{ top:max(env(safe-area-inset-top,0px),6px); }
+    .bosshp{ top:calc(env(safe-area-inset-top,0px) + 6px); }
+    .roomtag{ top:calc(env(safe-area-inset-top,0px) + 40px); }
+  }
 </style>
 </head>
 <body class="ui-locked">
@@ -412,9 +477,11 @@
       <div class="bestline" id="dailyLine"></div>
       <div class="bestline" id="bestLine"></div>
       <div class="bestline" id="activeSlotLine" style="color:#e8cf8a"></div>
-      <button class="playbtn" id="savesBtn" type="button" style="font-size:16px;padding:8px 20px 5px;margin-top:0">🗄 SAVE FILES</button>
-      <button class="playbtn" id="achBtn" type="button" style="font-size:16px;padding:8px 20px 5px;margin-top:0">★ ACHIEVEMENTS</button>
-      <div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap">
+      <div class="btnrow">
+        <button class="playbtn" id="savesBtn" type="button" style="font-size:16px;padding:8px 20px 5px;margin-top:0">🗄 SAVE FILES</button>
+        <button class="playbtn" id="achBtn" type="button" style="font-size:16px;padding:8px 20px 5px;margin-top:0">★ ACHIEVEMENTS</button>
+      </div>
+      <div class="btnrow" style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap">
         <button class="playbtn" id="installBtn" type="button" style="background:#1d4d2b;color:#d8ffd8;font-size:16px;padding:8px 20px 5px;margin-top:0">📱 INSTALIRAJ APP</button>
         <button class="playbtn" id="pcDownloadBtn" type="button" style="background:#23406b;color:#dceaff;font-size:16px;padding:8px 20px 5px;margin-top:0">💻 DOWNLOAD ZA PC</button>
       </div>
