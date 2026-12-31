@@ -4,7 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#140607" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Smoring" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <title>The Smoring of Ivek — v39 Christmas Update</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -407,6 +414,11 @@
       <div class="bestline" id="activeSlotLine" style="color:#e8cf8a"></div>
       <button class="playbtn" id="savesBtn" type="button" style="font-size:16px;padding:8px 20px 5px;margin-top:0">🗄 SAVE FILES</button>
       <button class="playbtn" id="achBtn" type="button" style="font-size:16px;padding:8px 20px 5px;margin-top:0">★ ACHIEVEMENTS</button>
+      <div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap">
+        <button class="playbtn" id="installBtn" type="button" style="background:#1d4d2b;color:#d8ffd8;font-size:16px;padding:8px 20px 5px;margin-top:0">📱 INSTALIRAJ APP</button>
+        <button class="playbtn" id="pcDownloadBtn" type="button" style="background:#23406b;color:#dceaff;font-size:16px;padding:8px 20px 5px;margin-top:0">💻 DOWNLOAD ZA PC</button>
+      </div>
+      <div class="bestline" id="installLine">Instalirana app radi i offline 📴</div>
       <div class="keys">
         <span><b>WASD</b> move</span><span><b>Arrows / Mouse</b> shoot</span><span><b>E</b> bomb</span><span><b>Q</b> active</span><span><b>F</b> card / pill</span><span><b>P</b> pause</span><span><b>M</b> mute</span><span>Touch: left stick moves • right stick aims &amp; shoots • 💣 bomb • ✦ active</span>
       </div>
@@ -5333,6 +5345,73 @@ applyActiveSlotRuntime();
 renderSaveSlots();
 refreshMenuSaveUI();
 window.__smoringSaves={SaveSys:SaveSys,buildRunSave:buildRunSave,resumeSavedRun:resumeSavedRun,saveAndQuit:saveAndQuit,quitToMenu:quitToMenu,renderSaveSlots:renderSaveSlots,applyActiveSlotRuntime:applyActiveSlotRuntime};
+</script>
+
+<div id="installModal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(8,2,4,.82);align-items:center;justify-content:center;padding:16px">
+  <div style="background:#2a0d11;border:3px solid #1A0B0B;border-radius:16px;max-width:420px;width:100%;padding:20px;color:#F0DDBB;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.6)">
+    <img src="icon-192.png" alt="" style="width:84px;height:84px;border-radius:18px" />
+    <h3 style="margin:10px 0 6px;font-size:22px">📱 Instaliraj Smoring</h3>
+    <div id="installModalText" style="font-size:15px;line-height:1.55;text-align:left"></div>
+    <button id="installModalClose" type="button" class="playbtn gold" style="font-size:16px;padding:8px 26px 5px;margin-top:14px">OK, KUŽIM</button>
+  </div>
+</div>
+<script>
+/* ===== PWA install + PC download ===== */
+(function(){
+  var deferred=null;
+  var isStandalone = window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches) || window.navigator.standalone===true;
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  var isAndroid = /android/i.test(navigator.userAgent);
+  function btn(){ return document.getElementById('installBtn'); }
+  function line(t){ var el=document.getElementById('installLine'); if(el) el.textContent=t; }
+  if(isStandalone){ var b=btn(); if(b){ b.textContent='✅ APP INSTALIRANA'; } line('Igraš instaliranu app — radi i offline 📴'); }
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred=e; });
+  window.addEventListener('appinstalled', function(){ deferred=null; var b=btn(); if(b) b.textContent='✅ APP INSTALIRANA'; line('Instalirano! Nađi Smoring ikonu na home screenu 🎉'); });
+  function showModal(html){
+    var m=document.getElementById('installModal'), t=document.getElementById('installModalText');
+    if(!m||!t) return; t.innerHTML=html; m.style.display='flex';
+  }
+  window.smoringInstall=function(){
+    if(isStandalone){ showModal('✅ Već igraš <b>instaliranu app</b>. Radi i offline, bez interneta.'); return; }
+    if(deferred){
+      deferred.prompt();
+      deferred.userChoice.then(function(r){ if(r && r.outcome==='accepted'){ line('Instaliram… 🎉'); } deferred=null; }).catch(function(){});
+      return;
+    }
+    if(isIOS){
+      showModal('Na <b>iPhoneu</b> instalacija ide ovako:<br><br>1️⃣ Stisni <b>Share</b> gumb (kvadrat sa strelicom ⬆️) dolje u Safariju<br>2️⃣ Skrolaj i stisni <b>„Add to Home Screen“</b> (Dodaj na početni zaslon)<br>3️⃣ Stisni <b>Add</b> gore desno<br><br>Smoring ikona će biti na home screenu kao prava app i radit će offline 📴<br><br><small>Napomena: mora biti otvoreno u Safariju, ne u nekoj drugoj app.</small>');
+    } else if(isAndroid){
+      showModal('Na <b>Androidu</b>:<br><br>1️⃣ Stisni <b>⋮</b> (tri točkice) gore desno u Chromeu<br>2️⃣ Stisni <b>„Install app“</b> ili <b>„Add to Home screen“</b><br>3️⃣ Potvrdi <b>Install</b><br><br>Smoring će biti prava app na mobitelu i radit će offline 📴');
+    } else {
+      showModal('Na <b>računalu</b> (Chrome/Edge): stisni ikonu <b>install</b> (monitor sa strelicom) desno u adresnoj traci, pa <b>Install</b>.<br><br>Na <b>mobitelu</b> otvori ovu stranicu u pregledniku i odaberi <b>Install app / Add to Home Screen</b>.<br><br>Instalirana app radi i offline 📴');
+    }
+  };
+  var ib=btn(); if(ib) ib.addEventListener('click', window.smoringInstall);
+  var mc=document.getElementById('installModalClose');
+  if(mc) mc.addEventListener('click', function(){ document.getElementById('installModal').style.display='none'; });
+  var mm=document.getElementById('installModal');
+  if(mm) mm.addEventListener('click', function(e){ if(e.target===mm) mm.style.display='none'; });
+  /* PC download: ZIP pokraj igre ako postoji (itch/local), inače GitHub Releases */
+  var pc=document.getElementById('pcDownloadBtn');
+  if(pc) pc.addEventListener('click', function(){
+    var zip='The-Smoring-of-Ivek-PC.zip';
+    pc.textContent='⏳ TRAŽIM DOWNLOAD…';
+    fetch(zip,{method:'HEAD'}).then(function(r){
+      pc.textContent='💻 DOWNLOAD ZA PC';
+      if(r.ok){ var a=document.createElement('a'); a.href=zip; a.download=''; document.body.appendChild(a); a.click(); a.remove(); }
+      else window.open('https://github.com/kristianvranjes/the-smoring-of-ivek/releases','_blank');
+    }).catch(function(){
+      pc.textContent='💻 DOWNLOAD ZA PC';
+      window.open('https://github.com/kristianvranjes/the-smoring-of-ivek/releases','_blank');
+    });
+  });
+  /* Service worker — samo http/https, tiho padne gdje ne radi (npr. file://) */
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+})();
 </script>
 </body>
 </html>

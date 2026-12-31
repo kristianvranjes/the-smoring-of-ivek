@@ -713,6 +713,7 @@ function showIntro(){ audioMenu=true; updateMusic();
     +'<div style="font-size:13px;opacity:.9">'+(S.layout?S.layout.label:'')+'</div>'
     +'<div>🪙 Bankirano: <b>'+meta.coins+'</b> novčića za PowerUps</div>'
     +'<div style="font-size:12px;opacity:.75">🎵 Music: WAFU Sound Works · ✨ VFX: Vivid Motion, AteliZawa, The Cooked Works · 🔊/M = mute</div>'
+    +'<button class="survBtn" type="button" onclick="window.smoringInstall&&window.smoringInstall()" style="font-size:14px;padding:7px 18px">📱 INSTALIRAJ APP (offline)</button>'
     +'<button class="survBtn gold" id="survStart" type="button" style="font-size:20px;padding:12px 34px">▶ KRENI</button>'
     +'<button class="survBtn" id="survPowerBtn" type="button">⬆ POWERUPS (trajni upgradeovi)</button>'
     +'<button class="survBtn" id="survBack" type="button">✕ Natrag u meni</button>');
