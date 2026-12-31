@@ -429,6 +429,27 @@
     #ovStart #playBtn{ padding:10px 12px 7px !important; }
   }
   @media (orientation:landscape) and (max-height:500px){ .overlay::before{ border-width:10px; } }
+  /* JUICE: bounce easing na gumbima/karticama, stagger ulaz overlayja, boss letterbox */
+  .playbtn,.sbtn,.charcard,.slotcard,.dexcell{ transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s, filter .15s; }
+  @media (hover:hover) and (pointer:fine){
+    .playbtn:hover{ transform:translateY(-2px) scale(1.035); }
+    .sbtn:hover{ transform:translateY(-1px) scale(1.05); }
+    .charcard:hover,.slotcard:hover{ transform:translateY(-4px) scale(1.03) rotate(-.5deg); }
+  }
+  .playbtn:active,.sbtn:active,.charcard:active,.slotcard:active{ transform:scale(.93); transition-duration:.06s; }
+  @keyframes juicePopIn{ 0%{opacity:0; transform:translateY(14px) scale(.92);} 60%{opacity:1; transform:translateY(-3px) scale(1.02);} 100%{opacity:1; transform:none;} }
+  .overlay.show > *{ animation:juicePopIn .36s cubic-bezier(.34,1.56,.64,1) both; }
+  .overlay.show > *:nth-child(2){ animation-delay:.05s; } .overlay.show > *:nth-child(3){ animation-delay:.1s; }
+  .overlay.show > *:nth-child(4){ animation-delay:.15s; } .overlay.show > *:nth-child(5){ animation-delay:.2s; }
+  .overlay.show > *:nth-child(6){ animation-delay:.25s; } .overlay.show > *:nth-child(7){ animation-delay:.3s; }
+  #ovBoss::after{ content:""; position:absolute; left:0; right:0; top:0; height:8.5vh; background:#000; z-index:2;
+    box-shadow:0 100vh 0 0 #000; transform:translateY(-100%); pointer-events:none; }
+  @keyframes juiceLetterbox{ 0%{transform:translateY(-100%);} 25%,75%{transform:translateY(0);} 100%{transform:translateY(-100%);} }
+  #ovBoss.show::after{ animation:juiceLetterbox 3s ease-in-out both; }
+  @media (prefers-reduced-motion: reduce){
+    .overlay.show > *, #ovBoss.show::after{ animation:none !important; }
+    .playbtn,.sbtn,.charcard,.slotcard,.dexcell{ transition:none; }
+  }
 </style>
 </head>
 <body class="ui-locked">
@@ -1520,7 +1541,7 @@ var enemies=[],bullets=[],ebullets=[],pickups=[],parts=[],texts=[],rings=[],pool
    floor art. Purely visual; reset per room in spawnRoom. */
 var tearDecals=[];
 function pushTearDecal(x,y,color,r,big){ tearDecals.push({x:x,y:y,color:color,r:r||10,t:0,life:big?20:13,seed:Math.random()*7}); if(tearDecals.length>44)tearDecals.splice(0,tearDecals.length-44); }
-var boss=null,bossSeen=false,shake=0,runTime=0,roomsCleared=0,introTimer=0,winTimer=-1,trapdoor=false,floorTimer=-1,totalCoins=0,spikeT=0,cellarHatch={},roomFade=0;
+var boss=null,bossSeen=false,shake=0,juiceHitStop=0,runTime=0,roomsCleared=0,introTimer=0,winTimer=-1,trapdoor=false,floorTimer=-1,totalCoins=0,spikeT=0,cellarHatch={},roomFade=0;
 var roomWater=null,roomStamps=[],roomWalls=[],roomCurrent=null,stampFx=[];
 var filipHazards=[]; /* Filip falling-soup hazards: {x,y,t,phase:'warn'|'splash'|'puddle',pt} */
 var slipPuddles=[]; /* v26 DIARRHEA puddles: {x,y,t,life} — slippery for 6 s */
@@ -3160,7 +3181,7 @@ function update(dt){
      The transform state is explicitly excluded: a transforming Filip is
      never treated as dead. */
   if(boss&&!boss.dead&&boss.hp<=0&&boss.state!=='transform'){
-    boss.dead=true; shake=16; SFX.kill(); SFX.roar();
+    boss.dead=true; shake=16; juiceHitStop=0.12; SFX.kill(); SFX.roar();
     corpses.push({kind:boss.kind,x:boss.x,y:boss.y+18,t:0,fphase:boss.fphase||1}); /* death-animation corpse frame, lying on its side */
     burst(boss.x,boss.y,'#FFC400',40); burst(boss.x,boss.y,'#a85a24',26);
     cleared[floorIdx+':'+room.c+','+room.r]=true; roomsCleared++; delete bossMemory[floorIdx]; player.activeCd=Math.max(0,player.activeCd-1);
@@ -5212,6 +5233,7 @@ var lastT=0;
 function loop(ts){
   requestAnimationFrame(loop);
   var dt=Math.min(0.033,(ts-lastT)/1000||0.016); lastT=ts;
+  if(juiceHitStop>0&&state==='playing'){ juiceHitStop-=dt; dt*=0.08; } /* hit-stop na boss killu */
   if(state==='playing')update(dt);
   else if(state==='bossintro'){ introTimer-=dt; shake=Math.max(0,shake-dt*20); if(introTimer<=0){state='playing'; showOverlay(null); if(boss){boss.active=true; if(boss.kind==='pasuljFilip')showBossQuote('A BOWL FOR EVERYONE!',2600);} } }
   else if(state==='floorintro'){ floorTimer-=dt; if(floorTimer<=0){state='playing'; showOverlay(null);} }
