@@ -60,6 +60,9 @@ function setupArena39(hp){
   [[168,150],[552,150],[168,420],[552,420]].forEach(function(t){
     roomProps.push({kind:'table',x:t[0],y:t[1],r:42});
   });
+  roomProps.push({kind:'xmas',spr:'tree',x:110,y:285,r:24,seed:0},
+    {kind:'xmas',spr:'bor0',x:612,y:285,r:24,seed:0},
+    {kind:'brazier',x:110,y:150,r:16},{kind:'brazier',x:612,y:420,r:16});
   boss=makeBoss('dedaMraz'); boss.hp=hp; boss.maxHp=hp; boss.active=true;
   boss.x=W/2; boss.y=190; boss.phase=1; boss.atkCd=2.0; boss.state='idle';
   player.x=W/2; player.y=H-118; player.invuln=Math.max(player.invuln||0,1);
@@ -68,10 +71,10 @@ function setupArena39(hp){
   el('bossIntroText').textContent=BOSSINFO.dedaMraz.intro;
   if(typeof drawBossIntroArt==='function')drawBossIntroArt('dedaMraz');
   showOverlay('ovBoss'); SFX.roar(); shake=10;
-  showRoomTag('🎄 KAFANA — DEDA MRAZ 🎄');
+  showRoomTag('🎄 DEDA MRAZ 🎄');
   updateBossBar(); updateHUD();
 }
-/* Menu button: a whole short run on Floor 16 (Bozicna Kafana). You start without a build, so
+/* Menu button: a whole short run on Floor 16 (Christmas). You start without a build, so
    run37.xmas (kept in the saved run) makes everything there about as tough as Floor 2. */
 var XMAS_HP=(1+RUN_BALANCE.enemyFloorHpGrowth)/(1+15*RUN_BALANCE.enemyFloorHpGrowth), XMAS_BOSS_HP=450, XMAS_ROOM=3;
 function startChristmas39(){

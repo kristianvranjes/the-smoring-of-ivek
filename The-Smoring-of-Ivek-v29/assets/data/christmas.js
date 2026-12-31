@@ -1,7 +1,7 @@
 "use strict";
 /* ============ CHRISTMAS UPDATE — full spec expansion ============
    On top of v39 (Bozicni Ivek, Deda Mraz 3 phases, sobovi, kafana arena,
-   8 items, menu button): Floor 16 BOZICNA KAFANA with combat / treasure
+   8 items, menu button): Floor 16 (Christmas) with combat / treasure
    / kafana shop / secret / challenge / final boss rooms, 4 more enemies
    (ljuti poklon, snjegovic, kuglica, mini Deda), 10 named items (18
    Christmas items total in the pool), character + boss animation frames,
@@ -37,8 +37,8 @@ Object.assign(BONUS32,{
   dedaMrazovaKapa:{spd:12}, zadnjiBosovPecat:{dmg:1.2}
 });
 
-/* ---- Floor 16: BOZICNA KAFANA ---- */
-FLOORS.push({name:'FLOOR 16',title:'🎄 BOŽIĆNA KAFANA 🎄',wall:'#5a2d20',wall2:'#7a3a28',
+/* ---- Floor 16: Christmas ---- */
+FLOORS.push({name:'FLOOR 16',title:'🎄',wall:'#5a2d20',wall2:'#7a3a28',
   fa:'#3a2016',fb:'#2c170f',boss:'dedaMraz',start:[5,5],
   text:'Snow on the roof, rakija on the bar, sobovi at the tables — and at the head table, ZADNJI BOS DEDA MRAZ is waiting. Sretan Božić, sine. Now fight.',
   rooms:{},
@@ -125,7 +125,7 @@ function xmasBurst(x,y,n){
     if(idx===15)christmasMode='floor';
     else if(christmasMode==='floor')christmasMode=null;
     _load(idx,first);
-    if(idx===15)showRoomTag('🎄 FLOOR 16 — BOŽIĆNA KAFANA 🎄');
+    if(idx===15)showRoomTag('🎄 FLOOR 16 🎄');
   };
   var _start=startGame;
   startGame=function(seed,startFloor){
@@ -241,6 +241,221 @@ function updateXmasEnemies(dt){
   });
 }
 
+
+/* ---- Christmas room variety: 8 themes, deterministic per room+seed ----
+   Every combat room used to share one bg + four corner tables. Now the
+   theme (rotated by room coords so neighbours differ) drives the tint,
+   floor pattern, prop layout, enemy mix and room tag. Special rooms get
+   a fixed theme. Props reuse christmas/odred(rk_)/descent/karsiori art. */
+XIMG.prop={};
+[['sank','assets/surviving/rk_sank0.png'],['sank1','assets/surviving/rk_sank1.png'],
+ ['bor0','assets/surviving/rk_bor0.png'],['bor1','assets/surviving/rk_bor1.png'],
+ ['stablo','assets/surviving/rk_stablo0.png'],['poklon0','assets/surviving/rk_poklon0.png'],
+ ['poklon1','assets/surviving/rk_poklon1.png'],['poklon2','assets/surviving/rk_poklon2.png'],
+ ['kristal0','assets/surviving/rk_kristal0.png'],['kristal1','assets/surviving/rk_kristal1.png'],
+ ['bacva','assets/surviving/rk_bacva.png'],['gajba','assets/surviving/rk_gajba.png'],
+ ['stednjak','assets/surviving/rk_stednjak.png'],['hladnjak','assets/surviving/rk_hladnjak.png'],
+ ['lonac','assets/surviving/rk_lonac.png'],['bina','assets/surviving/rk_bina.png'],
+ ['zrtvenik','assets/surviving/rk_zrtvenik.png'],['stol','assets/surviving/rk_stol1.png'],
+ ['tree','assets/christmas/props/tree.png'],['chair','assets/christmas/props/chair.png'],
+ ['bar','assets/christmas/props/bar_counter.png'],['ginger','assets/descent/gingerbread.png'],
+ ['candy','assets/descent/candy.png'],['cookies','assets/foods-karsiori/milk_and_cookies.png'],
+ ['cake','assets/foods-karsiori/strawberry_cake.png'],['soup','assets/foods-karsiori/pumpkin_soup.png'],
+ ['giftR','assets/sprites/v39/gift_red.png'],['giftB','assets/sprites/v39/gift_blue.png'],
+ ['giftG','assets/sprites/v39/gift_green.png'],['giftP','assets/sprites/v39/gift_purple.png']
+].forEach(function(p){ var i=new Image(); i.src=p[1]; XIMG.prop[p[0]]=i; });
+
+/* layout entries: [kind, spr, x, y, r]  kind: table/barrel/crate/isaac_rock/
+   isaac_pot/isaac_fire/brazier/decor/xmas. Door lanes (centre of each wall)
+   and the room centre stay clear. */
+var XTHEMES=[
+ {id:'kafana',name:'🎄 KAFANA',tint:'rgba(120,40,20,.20)',glow:'#ffb84d',pat:'rug',
+  pool:['sob','miniDeda','ljutiPoklon','sob'],
+  lay:[['xmas','sank',150,118,36],['table',null,215,305,36],['table',null,505,305,36],
+       ['xmas','chair',150,380,14],['xmas','chair',570,380,14],['barrel',null,612,125,22],
+       ['xmas','tree',622,432,24],['decor','candles',110,205,13],['decor','candles',610,205,13]]},
+ {id:'snijeg',name:'❄ SNIJEŽNO DVORIŠTE',tint:'rgba(140,190,255,.20)',glow:'#aee9ff',pat:'snow',
+  pool:['snjegovic','sob','kuglica','snjegovic'],
+  lay:[['isaac_rock',null,175,155,20],['isaac_rock',null,545,155,20],
+       ['isaac_rock',null,175,405,20],['isaac_rock',null,545,405,20],
+       ['xmas','bor0',105,110,22],['xmas','bor1',615,110,22],
+       ['xmas','bor1',105,445,22],['xmas','bor0',615,445,22],['xmas','giftB',360,150,16]]},
+ {id:'kuhinja',name:'🍲 BOŽIĆNA KUHINJA',tint:'rgba(200,120,40,.18)',glow:'#ffd94d',pat:'tiles',
+  pool:['ljutiPoklon','miniDeda','snjegovic','ljutiPoklon'],
+  lay:[['xmas','stednjak',145,120,34],['xmas','hladnjak',585,125,26],
+       ['table',null,215,320,34],['table',null,505,320,34],
+       ['xmas','cookies',215,312,0],['xmas','cake',505,312,0],['xmas','soup',360,425,16],
+       ['crate',null,120,430,20],['xmas','lonac',600,430,20],['decor','candles',360,120,13]]},
+ {id:'suma',name:'🌲 BOROVA ŠUMA',tint:'rgba(20,80,40,.24)',glow:'#aef2b0',pat:'needles',
+  pool:['sob','snjegovic','ljutiPoklon','sob'],
+  lay:[['xmas','bor0',120,130,24],['xmas','bor1',250,105,24],['xmas','bor0',475,105,24],
+       ['xmas','bor1',600,130,24],['xmas','stablo',115,430,24],['xmas','bor0',605,430,24],
+       ['isaac_rock',null,215,300,18],['isaac_rock',null,505,300,18],['brazier',null,360,415,16]]},
+ {id:'poklon',name:'🎁 POKLON SOBA',tint:'rgba(150,48,200,.16)',glow:'#ff9ec6',pat:'confetti',
+  pool:['ljutiPoklon','kuglica','miniDeda','ljutiPoklon'],
+  lay:[['xmas','tree',150,150,28],['xmas','poklon0',245,120,16],['xmas','poklon1',480,120,16],
+       ['xmas','giftR',120,320,18],['xmas','giftP',600,320,18],['crate',null,185,435,20],
+       ['crate',null,535,435,20],['xmas','giftG',300,440,16],['xmas','giftB',425,440,16],
+       ['decor','candles',610,150,13]]},
+ {id:'ledena',name:'🧊 LEDENA SOBA',tint:'rgba(90,180,255,.26)',glow:'#cfefff',pat:'ice',
+  pool:['kuglica','snjegovic','kuglica','sob'],
+  lay:[['xmas','kristal0',140,140,20],['xmas','kristal1',580,140,20],
+       ['isaac_rock',null,230,290,19],['isaac_rock',null,490,290,19],
+       ['xmas','kristal1',140,425,20],['xmas','kristal0',580,425,20],
+       ['isaac_pot',null,360,140,17],['decor','candles',360,440,13]]},
+ {id:'svijece',name:'🕯 SOBA SVIJEĆA',tint:'rgba(60,30,90,.30)',glow:'#ffd94d',pat:'rug',
+  pool:['miniDeda','kuglica','ljutiPoklon','miniDeda'],
+  lay:[['brazier',null,150,150,16],['brazier',null,570,150,16],
+       ['brazier',null,150,420,16],['brazier',null,570,420,16],
+       ['xmas','zrtvenik',360,125,30],['decor','candles',245,300,13],
+       ['decor','candles',475,300,13],['decor','candles',360,445,13],['xmas','candy',110,285,14]]},
+ {id:'staja',name:'🦌 SOBOVSKA STAJA',tint:'rgba(140,100,40,.20)',glow:'#ffb199',pat:'straw',
+  pool:['sob','sob','miniDeda','ljutiPoklon'],
+  lay:[['xmas','bacva',130,140,22],['xmas','bacva',185,115,22],['xmas','gajba',560,125,20],
+       ['table',null,190,330,34],['table',null,530,330,34],
+       ['xmas','gajba',125,440,20],['barrel',null,600,440,22],
+       ['xmas','ginger',360,130,18],['decor','torch',105,225,0],['decor','torch',615,225,0]]}
+];
+var XTHEME_SPECIAL={treasure:'poklon',shop:'kafana',secret:'svijece',boss:'staja',
+  challenge:'ledena',cellar:'kuhinja',start:'snijeg',arcade:'poklon'};
+function xTheme(c,r){
+  var d=roomDef(c,r), t=d?d.t:'combat';
+  if(XTHEME_SPECIAL[t])return XTHEMES.filter(function(x){return x.id===XTHEME_SPECIAL[t];})[0];
+  var off=((runSeed>>>0)%XTHEMES.length+XTHEMES.length)%XTHEMES.length;
+  return XTHEMES[(off+c+r*3)%XTHEMES.length]; /* neighbours always differ */
+}
+function xRng(c,r){ return mulberry32(((runSeed^Math.imul(c+11,131)^Math.imul(r+7,17)^0x9e3779b9)>>>0)); }
+function xDressRoom(c,r){
+  var d=roomDef(c,r); if(!d)return;
+  var th=xTheme(c,r), rng=xRng(c,r);
+  /* drop the old uniform dressing, keep core specials (counter, braziers) */
+  roomProps=roomProps.filter(function(p){
+    return p.kind==='counter'||p.kind==='block37'||(d.t==='boss'&&p.kind==='brazier');
+  });
+  var lay=th.lay;
+  if(d.t==='shop')lay=lay.filter(function(p){return p[3]>240||p[2]<200||p[2]>520;});
+  if(d.t==='treasure'||d.t==='secret'||d.t==='start')
+    lay=lay.filter(function(p){return Math.abs(p[2]-W/2)>90||p[3]<170||p[3]>400;});
+  lay.forEach(function(p){
+    var jx=(rng()-0.5)*14, jy=(rng()-0.5)*10;
+    roomProps.push({kind:p[0],spr:p[1],x:p[2]+jx,y:p[3]+jy,r:p[4],
+      hp:p[0]==='isaac_fire'?4:2,seed:rng()*6.28});
+  });
+  /* enemy mix follows the theme (combat only, uncleared, count preserved) */
+  if(d.t==='combat'&&enemies.length&&!cleared['15:'+c+','+r]){
+    enemies=enemies.map(function(e,i){
+      if(th.pool.indexOf(e.type)>=0)return e;
+      var type=th.pool[Math.floor(rng()*th.pool.length)];
+      var n=makeEnemy(type,e.x,e.y);
+      if(e.el&&typeof ELITE37!=='undefined'&&ELITE37[e.el]){
+        var E=ELITE37[e.el]; n.el=e.el; n.hp*=E[1]; n.speed*=E[2]; n.r*=E[3]; n.hp0=n.hp;
+      }
+      n.noDrop=e.noDrop; return n;
+    });
+  }
+  if(d.t==='combat'||d.t==='challenge')showRoomTag(th.name);
+}
+function xDrawFloor(c,r){
+  var th=xTheme(c,r), rng=xRng(c,r), i,x,y;
+  ctx.fillStyle=th.tint; ctx.fillRect(WALL,WALL,W-2*WALL,H-2*WALL);
+  ctx.save(); ctx.beginPath(); ctx.rect(WALL,WALL,W-2*WALL,H-2*WALL); ctx.clip();
+  if(th.pat==='rug'){
+    ctx.strokeStyle='rgba(212,175,55,.5)'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.ellipse(W/2,H/2,215,140,0,0,7); ctx.stroke();
+    ctx.strokeStyle='rgba(160,30,45,.55)'; ctx.lineWidth=10;
+    ctx.beginPath(); ctx.ellipse(W/2,H/2,198,126,0,0,7); ctx.stroke();
+    ctx.strokeStyle='rgba(212,175,55,.35)'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.ellipse(W/2,H/2,150,92,0,0,7); ctx.stroke();
+  } else if(th.pat==='snow'){
+    for(i=0;i<16;i++){ x=WALL+rng()*(W-2*WALL); y=WALL+rng()*(H-2*WALL);
+      ctx.fillStyle='rgba(240,248,255,'+(0.16+rng()*0.2)+')';
+      ctx.beginPath(); ctx.ellipse(x,y,34+rng()*58,10+rng()*14,rng()*0.6-0.3,0,7); ctx.fill(); }
+    ctx.fillStyle='rgba(255,255,255,.8)';
+    for(i=0;i<40;i++)ctx.fillRect(WALL+rng()*(W-2*WALL),WALL+rng()*(H-2*WALL),2,2);
+  } else if(th.pat==='tiles'){
+    ctx.strokeStyle='rgba(255,220,180,.14)'; ctx.lineWidth=2;
+    for(x=WALL+54;x<W-WALL;x+=54){ctx.beginPath();ctx.moveTo(x,WALL);ctx.lineTo(x,H-WALL);ctx.stroke();}
+    for(y=WALL+54;y<H-WALL;y+=54){ctx.beginPath();ctx.moveTo(WALL,y);ctx.lineTo(W-WALL,y);ctx.stroke();}
+    for(i=0;i<10;i++){ x=WALL+rng()*(W-2*WALL); y=WALL+rng()*(H-2*WALL);
+      ctx.fillStyle='rgba(255,190,90,.10)'; ctx.beginPath(); ctx.ellipse(x,y,26,9,0,0,7); ctx.fill(); }
+  } else if(th.pat==='needles'){
+    ctx.strokeStyle='rgba(90,200,120,.35)'; ctx.lineWidth=2;
+    for(i=0;i<70;i++){ x=WALL+rng()*(W-2*WALL); y=WALL+rng()*(H-2*WALL);
+      ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+8-rng()*16,y+3-rng()*6); ctx.stroke(); }
+    for(i=0;i<12;i++){ x=WALL+rng()*(W-2*WALL); y=WALL+rng()*(H-2*WALL);
+      ctx.fillStyle='rgba(160,110,60,.5)'; ctx.beginPath(); ctx.ellipse(x,y,5,3,rng()*3,0,7); ctx.fill(); }
+  } else if(th.pat==='confetti'){
+    var cols=['#e8322a','#ffd94d','#53b5f9','#75f94c','#ff9ec6'];
+    for(i=0;i<60;i++){ ctx.fillStyle=cols[i%5]; ctx.globalAlpha=0.5;
+      ctx.fillRect(WALL+rng()*(W-2*WALL),WALL+rng()*(H-2*WALL),5,3); }
+    ctx.globalAlpha=1;
+  } else if(th.pat==='ice'){
+    ctx.strokeStyle='rgba(200,240,255,.4)'; ctx.lineWidth=2;
+    for(i=0;i<14;i++){ x=WALL+rng()*(W-2*WALL); y=WALL+rng()*(H-2*WALL);
+      ctx.beginPath(); ctx.moveTo(x,y);
+      for(var s=0;s<4;s++){ x+=(rng()-0.5)*90; y+=(rng()-0.5)*60; ctx.lineTo(x,y); } ctx.stroke(); }
+    ctx.fillStyle='rgba(190,230,255,.14)';
+    ctx.beginPath(); ctx.ellipse(W/2,H/2,240,150,0,0,7); ctx.fill();
+  } else if(th.pat==='straw'){
+    ctx.strokeStyle='rgba(230,190,90,.4)'; ctx.lineWidth=2;
+    for(i=0;i<80;i++){ x=WALL+rng()*(W-2*WALL); y=WALL+rng()*(H-2*WALL);
+      ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+14-rng()*28,y+2-rng()*4); ctx.stroke(); }
+  }
+  /* gothic arched windows with moon + snow on the north wall (outdoor themes) */
+  if(th.id==='snijeg'||th.id==='suma'||th.id==='ledena'||th.id==='svijece'){
+    [170,550].forEach(function(wx){
+      ctx.fillStyle='#0d1b33'; ctx.beginPath();
+      ctx.moveTo(wx-30,WALL+44); ctx.lineTo(wx-30,WALL+8);
+      ctx.quadraticCurveTo(wx,WALL-16,wx+30,WALL+8); ctx.lineTo(wx+30,WALL+44);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle='#d4af37'; ctx.lineWidth=2.5; ctx.stroke();
+      ctx.fillStyle='#f4f1e8'; ctx.beginPath(); ctx.arc(wx+12,WALL+12,7,0,7); ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.9)';
+      for(var s2=0;s2<8;s2++)ctx.fillRect(wx-24+((s2*37+Math.floor(performance.now()/90))%48),WALL+2+((s2*23)%38),2,2);
+      ctx.strokeStyle='rgba(212,175,55,.7)'; ctx.lineWidth=1.6;
+      ctx.beginPath(); ctx.moveTo(wx,WALL-4); ctx.lineTo(wx,WALL+44);
+      ctx.moveTo(wx-30,WALL+22); ctx.lineTo(wx+30,WALL+22); ctx.stroke();
+    });
+  }
+  /* icicles under the north wall for cold themes */
+  if(th.id==='snijeg'||th.id==='ledena'){
+    ctx.fillStyle='rgba(205,240,255,.85)';
+    for(i=0;i<22;i++){ x=WALL+14+i*((W-2*WALL-28)/21); var len=8+((i*37)%14);
+      ctx.beginPath(); ctx.moveTo(x-3,WALL); ctx.lineTo(x+3,WALL); ctx.lineTo(x,WALL+len);
+      ctx.closePath(); ctx.fill(); }
+  }
+  ctx.restore();
+  /* garland of coloured bulbs along the north wall, hue order per theme */
+  var bulbCols=['#e8322a','#ffd94d','#53b5f9','#75f94c','#ff9ec6'];
+  var shift=XTHEMES.indexOf(th);
+  ctx.strokeStyle='rgba(30,90,45,.9)'; ctx.lineWidth=2.5;
+  ctx.beginPath();
+  for(i=0;i<=40;i++){ x=WALL+8+i*((W-2*WALL-16)/40);
+    y=WALL+7+Math.sin(i/40*Math.PI*4)*5;
+    if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+  ctx.stroke();
+  for(i=0;i<20;i++){ x=WALL+22+i*((W-2*WALL-44)/19);
+    y=WALL+9+Math.sin((i+0.5)/20*Math.PI*4)*5;
+    var tw=0.65+0.35*Math.sin(performance.now()/260+i*1.7+shift);
+    ctx.save(); ctx.globalAlpha=tw; ctx.fillStyle=bulbCols[(i+shift)%5];
+    ctx.shadowColor=bulbCols[(i+shift)%5]; ctx.shadowBlur=9;
+    ctx.beginPath(); ctx.arc(x,y+4,3.4,0,7); ctx.fill(); ctx.restore(); }
+}
+function xDrawProps(){
+  roomProps.forEach(function(p){
+    if(p.kind!=='xmas')return;
+    var im=XIMG.prop[p.spr]; if(!xOk(im))return;
+    var w=im.naturalWidth*1.55, h=im.naturalHeight*1.55;
+    if(p.spr==='bina'||p.spr==='zrtvenik'){ w=im.naturalWidth*1.25; h=im.naturalHeight*1.25; }
+    if(p.spr==='cookies'||p.spr==='cake'||p.spr==='soup'||p.spr==='candy'){ w=h=40; }
+    ctx.save(); ctx.imageSmoothingEnabled=false;
+    ctx.fillStyle='rgba(0,0,0,.32)';
+    ctx.beginPath(); ctx.ellipse(p.x,p.y+h*0.34,w*0.36,6,0,0,7); ctx.fill();
+    ctx.drawImage(im,p.x-w/2,p.y-h*0.72,w,h);
+    ctx.restore();
+  });
+}
+
 /* later-defined functions: wrap once every script has loaded (after v39) */
 document.addEventListener('DOMContentLoaded',function(){
   var _mods=computeTearMods;
@@ -282,12 +497,10 @@ document.addEventListener('DOMContentLoaded',function(){
     _spawn(c,r);
     if(isXmasFloor()){
       var d=roomDef(c,r);
-      /* kafana dressing: tables as cover in combat/boss, bar in shop */
-      if(d&&(d.t==='combat'||d.t==='boss'||d.t==='challenge')){
-        [[168,150],[552,150],[168,420],[552,420]].forEach(function(t){
-          if(!roomProps.some(function(p){return p.kind==='table'&&Math.abs(p.x-t[0])<4&&Math.abs(p.y-t[1])<4;}))
-            roomProps.push({kind:'table',x:t[0],y:t[1],r:42});
-        });
+      xDressRoom(c,r); /* 8 themes: layout + enemy mix + room tag */
+      if(d&&d.t==='boss'){
+        roomProps.push({kind:'xmas',spr:'bina',x:W/2,y:104,r:0,seed:0});
+        roomProps.push({kind:'table',x:190,y:430,r:36},{kind:'table',x:530,y:430,r:36});
       }
       if(d&&d.t==='boss'&&boss&&boss.kind==='dedaMraz'&&!boss.phaseSet){
         boss.phaseSet=true; boss.phase=1; boss.atkCd=2.0; boss.state='idle';
@@ -308,6 +521,7 @@ document.addEventListener('DOMContentLoaded',function(){
         ctx.save(); ctx.imageSmoothingEnabled=false;
         ctx.drawImage(im,0,0,W,H);
         ctx.restore();
+        xDrawFloor(room.c,room.r);
         /* wreath doors on real exits */
         var nb=neighbors(room.c,room.r), locked=player?roomLocked():false;
         var doorIm=XIMG.door[locked?'shut':'open'];
@@ -327,6 +541,8 @@ document.addEventListener('DOMContentLoaded',function(){
     }
     _drawRoom();
   };
+  var _drawProps=drawProps;
+  drawProps=function(){ _drawProps(); if(isXmasFloor()||christmasMode)xDrawProps(); };
   var _drawPlayer=drawPlayer;
   drawPlayer=function(){
     _drawPlayer();

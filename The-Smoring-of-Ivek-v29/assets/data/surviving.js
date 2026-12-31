@@ -289,7 +289,7 @@ var CHARACTERS = {
 };
 var MAPS = {
   kafana:  {size:[4200,3200], accent:'#e8a33d',name:'ZADNJA KAFANA', bg:'assets/surviving/bg_zadnja.png', floor:['#2a1c26','#211521'], diff:1, coin:1, xp:1, boss:'assets/surviving/boss_zmaj.png', bossName:'ZMAJ IZ KAFANE', bias:['pijani','konobar_e','kockar','izbacivac'], unlock:null, desc:'Klasik. Balansirana horda.'},
-  bozic:   {size:[4000,3400], accent:'#9fd8ff',name:'BOŽIĆNA KAFANA', bg:'assets/surviving/bg_bozic.png', floor:['#1c2a33','#16222b'], diff:1.15, coin:1.15, xp:1.1, boss:'assets/surviving/boss_deda.png', bossName:'DEDA MRAZ', bias:['sob','snjegolovac','krampus','zohar'], unlock:{coins:100}, desc:'Snijeg, sobovi, pokloni.'},
+  bozic:   {size:[4000,3400], accent:'#9fd8ff',name:'🎄 BOŽIĆ', bg:'assets/surviving/bg_bozic.png', floor:['#1c2a33','#16222b'], diff:1.15, coin:1.15, xp:1.1, boss:'assets/surviving/boss_deda.png', bossName:'DEDA MRAZ', bias:['sob','snjegolovac','krampus','zohar'], unlock:{coins:100}, desc:'Snijeg, sobovi, pokloni.'},
   kuhinja: {size:[3800,3000], accent:'#ffb35e',name:'FILIPOVA KUHINJA', bg:'assets/surviving/bg_kuhinja.png', floor:['#33241c','#2a1d16'], diff:1.3, coin:1.25, xp:1.15, boss:'assets/surviving/boss_mesar.png', bossName:'SMRZNUTI MESAR', bias:['lubenica','kuga','farmer','seljak'], unlock:{time:600}, desc:'Hrana te napada. Brza horda.'},
   sava:    {size:[4600,3000], accent:'#4fc3d8',name:'FLOODED SAVA', bg:'assets/surviving/bg_sava.png', floor:['#16262e','#101d24'], diff:1.5, coin:1.4, xp:1.25, boss:'assets/surviving/boss_som.png', bossName:'SAVA SOM', bias:['duh','vjestica','lovac','stranac'], unlock:{wins:1}, desc:'Mocvara, duhovi, teleporterke.'},
   pakao:   {size:[4200,3600], accent:'#ff6a2a',name:'PAKAO', bg:'assets/surviving/bg_pakao.png', floor:['#331414','#281010'], diff:1.8, coin:1.7, xp:1.4, boss:'assets/surviving/boss_davo.png', bossName:'KAFANSKI ĐAVO', bias:['krampus','drekavac','vampir_e','grobar'], unlock:{wins:2}, desc:'Vatra i eksploderi.'},
@@ -541,7 +541,7 @@ function buildLayout(mapId){
     for(i=0;i<5;i++)light(.2+i*.15,.5,'255,180,90',320);
   } else if(mapId==='bozic'){
     L.label='Kafana gore · trg u sredini · ledeno jezero dolje desno';
-    zone(.28,.05,.44,.20,'building','BOŽIĆNA KAFANA'); zone(.22,.34,.56,.36,'plaza','TRG');
+    zone(.28,.05,.44,.20,'building','KAFANA'); zone(.22,.34,.56,.36,'plaza','TRG');
     zone(.465,.25,.07,.62,'path',''); zone(.08,.74,.34,.18,'snowfield','');
     zone(.60,.72,.32,.20,'ice','LEDENO JEZERO');
     solid(.50,.14,95,'assets/surviving/b_kafana_3.png',560,300,'building');

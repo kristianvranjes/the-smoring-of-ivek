@@ -1309,9 +1309,7 @@ function gCombatRoom(rng,fIdx,distFromStart,name){
   var cells=L.cells; if(L.scatter)cells=scatterCells(rng,L.scatter);
   cells.forEach(function(p){ if(p[0]==='S'){ (room.spikes||(room.spikes=[])).push([mx2(p[1]),my2(p[2])]); } else props.push({kind:KIND[p[0]],fx:mx2(p[1]),fy:my2(p[2])}); });
   room.props=props;
-  var dset=DEC[fIdx]||DEC[0]; room.decor=[];
-  var nd=2+Math.floor(rng()*2);
-  for(var di=0;di<nd;di++)room.decor.push({spr:dset[Math.floor(rng()*dset.length)],fx:Math.round((0.22+rng()*0.56)*100)/100,fy:Math.round((0.24+rng()*0.52)*100)/100});
+  room.decor=[]; /* no random floor PNGs: props must collide, be usable, or be floor texture */
   return room;
 }
 function secretCandidates(rooms){
@@ -2784,11 +2782,11 @@ function spawnRoom(c,r){
      decor never collides (r:0) and sits at the walls/corners so lanes and
      the centre stay clear. Candles/torches/lanterns are real light sources
      for drawLighting. */
-  if(d.t==='treasure'){ roomProps.push({kind:'decor',spr:'candles',x:fx(.10),y:fy(.16),r:0},{kind:'decor',spr:'candles',x:fx(.90),y:fy(.16),r:0},{kind:'decor',spr:'jug',x:fx(.90),y:fy(.86),r:0},{kind:'decor',spr:'sack',x:fx(.08),y:fy(.84),r:0}); }
-  if(d.t==='secret'){ roomProps.push({kind:'decor',spr:'lantern',x:fx(.12),y:fy(.2),r:0},{kind:'decor',spr:'bones',x:fx(.85),y:fy(.8),r:0}); }
-  if(d.t==='start'){ roomProps.push({kind:'decor',spr:'lantern',x:fx(.08),y:fy(.14),r:0},{kind:'decor',spr:'sack',x:fx(.93),y:fy(.85),r:0}); }
-  if(d.t==='shop'){ roomProps.push({kind:'decor',spr:'jug',x:fx(.06),y:fy(.85),r:0},{kind:'decor',spr:'sack',x:fx(.95),y:fy(.82),r:0}); }
-  if(d.t==='cellar'){ roomProps.push({kind:'decor',spr:'sack',x:fx(.55),y:fy(.14),r:0},{kind:'decor',spr:'jug',x:fx(.38),y:fy(.88),r:0},{kind:'decor',spr:'bones',x:fx(.9),y:fy(.5),r:0}); }
+  if(d.t==='treasure'){ roomProps.push({kind:'decor',spr:'candles',x:fx(.10),y:fy(.16),r:13},{kind:'decor',spr:'candles',x:fx(.90),y:fy(.16),r:13},{kind:'decor',spr:'jug',x:fx(.90),y:fy(.86),r:12},{kind:'decor',spr:'sack',x:fx(.08),y:fy(.84),r:15}); }
+  if(d.t==='secret'){ roomProps.push({kind:'decor',spr:'lantern',x:fx(.12),y:fy(.2),r:12}); }
+  if(d.t==='start'){ roomProps.push({kind:'decor',spr:'lantern',x:fx(.08),y:fy(.14),r:12},{kind:'decor',spr:'sack',x:fx(.93),y:fy(.85),r:15}); }
+  if(d.t==='shop'){ roomProps.push({kind:'decor',spr:'jug',x:fx(.06),y:fy(.85),r:12},{kind:'decor',spr:'sack',x:fx(.95),y:fy(.82),r:15}); }
+  if(d.t==='cellar'){ roomProps.push({kind:'decor',spr:'sack',x:fx(.55),y:fy(.14),r:15},{kind:'decor',spr:'jug',x:fx(.38),y:fy(.88),r:12}); }
   (d.spikes||[]).forEach(function(s){spikes.push({x:fx(s[0]),y:fy(s[1])});});
   if(d.chest && !openedChests[key]) chests.push({type:d.chest,x:W/2,y:H/2-40,opened:false});
   if(d.npc) npcs.push({kind:d.npc,x:W/2-120,y:H/2+40,t:0,talked:!!usedNpc[key]});
@@ -2816,7 +2814,7 @@ function spawnRoom(c,r){
        neighbouring rooms don't repeat the same corner */
     var chz=mulberry32(((runSeed^Math.imul(c+7,131)^Math.imul(r+3,17)^Math.imul(floorIdx+1,7919))>>>0));
     if(floorIdx===1||floorIdx===6||floorIdx===9||floorIdx===10||floorIdx===13)roomProps.push({kind:'decor',spr:'torch',x:fx(.045),y:fy(.3+chz()*0.3),r:0});
-    roomProps.push({kind:'decor',spr:chz()<0.5?'sack':'jug',x:fx(chz()<0.5?.07:.93),y:fy(.88),r:0}); }
+    var _ds=chz()<0.5?'sack':'jug'; roomProps.push({kind:'decor',spr:_ds,x:fx(chz()<0.5?.07:.93),y:fy(.88),r:_ds==='sack'?15:12}); }
   if(d.t==='boss'&&!cleared[key]){
     boss=makeBoss(curFloor().boss);
     var bm=bossMemory[floorIdx]; /* restore the SAME boss after a mid-fight exit — HP and Filip's phase carry over */
@@ -5942,22 +5940,7 @@ wrap('drawPedestal',function(orig){return function(pd){var r=orig.apply(this,arg
  try{if(pd&&pd.item==='__heart'){var img=karImg('strawberry_cake');
   if(img){ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(img,pd.x+14,pd.y-52,34,34);ctx.restore();}}}catch(e){}
  return r;};});
-wrap('render',function(orig){return function(){var r=orig.apply(this,arguments);
- try{
-  if(!window.player||(state!=='playing'&&state!=='paused'&&state!=='megaevent'))return r;
-  var d=roomDef(room.c,room.r);if(!d)return r;
-  var spots=null;
-  if(d.t==='shop')spots=[[W/2-168,WALL+88,'burger'],[W/2-118,WALL+92,'cup_of_coffee'],[W/2+128,WALL+88,'strawberry_cake'],[W/2+178,WALL+92,'chocolate_croissant']];
-  else if(d.t==='cellar')spots=[[104,84,'cheese'],[612,84,'meatballs'],[150,364,'cup_of_tea']];
-  else if(d.t==='start')spots=[[W/2-190,H-92,'milk_and_cookies']];
-  if(!spots)return r;
-  ctx.save();ctx.imageSmoothingEnabled=false;
-  spots.forEach(function(s){var img=karImg(s[2]);if(!img)return;
-   var x=s[0]-(window.cam37?cam37.x:0),y=s[1]-(window.cam37?cam37.y:0);
-   ctx.globalAlpha=.95;ctx.drawImage(img,x-17,y-17,34,34);});
-  ctx.restore();
- }catch(e){}
- return r;};});
+/* no Karsiori food PNGs on floors — food is a pickup/pedestal or it is not there */
 
 /* ---------- rare blessing / curse room events ---------- */
 var EVENTS=[
