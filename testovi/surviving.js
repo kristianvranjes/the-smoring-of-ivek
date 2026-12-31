@@ -21,6 +21,15 @@ console.log('zmaj',JSON.stringify(zmaj)); if(!/chase,pije,bljuje,chase/.test(zma
 await ev(`document.getElementById('survNextFloor').click()`); if(await ev(`${T}.getState().floor`)!==2) bad('sljedeci floor');
 /* sve mape: start nije u opasnosti ni u predmetu */
 for(const m of ['kafana','bozic','kuhinja','sava','pakao','svemir']){ const h=await ev(`(()=>{const T=${T}; T.getMeta().sel.map='${m}'; T.newRun(); const S=T.getState(); ${mirno} const h=S.p.hp; for(let i=0;i<60;i++)T.update(1/60); T.draw(); return h-S.p.hp;})()`); if(h) bad(m+': steta odmah na startu '+h); }
+/* svaka mapa: slike postoje, finalni boss zamahne pa napadne, pogodi onoga tko stoji, umre kako treba */
+for(const m of ['kafana','bozic','kuhinja','sava','pakao','svemir']) for(const faza of [1,3]){
+  const b=JSON.parse(await ev(`(async()=>{const T=${T}; T.getMeta().sel.map='${m}'; T.getMeta().sel.pet='none'; T.newRun(); const S=T.getState(); ${mirno} S.weapons={}; S.p.hp=S.p.maxhp=1e6; const o={st:[],lose:[]}, B=T.BOSS_LIST[T.MAPS['${m}'].boss];
+   const url=[B.src,'assets/surviving/tlo_${m}.png'].concat(Object.values(T.TLO['${m}'].props).flatMap(p=>p[1]>1?Array.from({length:p[1]},(_,i)=>'assets/surviving/'+p[0]+i+'.png'):['assets/surviving/'+p[0]+'.png']),['fx_satara','fx_val','fx_rupa','rk_lava','rk_ploca','rk_poklon2'].map(x=>'assets/surviving/'+x+'.png'));
+   await Promise.all(url.map(u=>new Promise(r=>{const i=new Image(); i.onload=r; i.onerror=()=>{o.lose.push(u); r();}; i.src=u;})));
+   const e=T.spawnEnemy('krampus',false,{spr:T.MAPS['${m}'].boss,name:'BOSS',hp:1e6,dmg:38,spd:78,r:64,xp:1,final:true}); e.phase=${faza}; if(${faza}===3)e.hp=2.5e5; e.x=S.p.x+230; e.y=S.p.y+10; e.fireT=0; const h=S.p.hp;
+   for(let i=0;i<60*5;i++){ e.touchCd=e.chargeT=e.addT=e.shootT=e.slamT=9; if(e.state==='chase'&&o.st.length>2)e.fireT=9; S.floorTime=1; T.update(1/60); S.paused=false; if(i%20===0)T.draw(); if(o.st[o.st.length-1]!==e.state)o.st.push(e.state); }
+   o.steta=Math.round(h-S.p.hp); o.ostalo=S.eprojs.length+S.rings.length; o.nan=!isFinite(S.p.x+S.p.y+S.p.hp+e.x+e.y); T.killEnemy(e); e.hp=0; for(let i=0;i<60;i++){T.update(1/60);} T.draw(); o.tijelo=S.tijela.length; return JSON.stringify(o);})()`));
+  console.log('boss',m.padEnd(8),faza,JSON.stringify(b)); if(b.lose.length) bad(m+': nema slike '+b.lose); if(!/pije,bljuje,chase$/.test(b.st.join())) bad(m+': napad ne ide redom'); if(!b.steta) bad(m+': napad ne boli onoga tko stoji'); if(b.nan||b.ostalo||b.tijelo!==1) bad(m+': ostaci nakon napada ili pada'); }
 /* zvuk: svaka uloga ima pjesmu, klizac se sprema */
 await ev(`SURVIVING._test.showIntro()`); await ev(`(()=>{const i=document.querySelector('[data-vol=vol]'); i.value=0.2; i.dispatchEvent(new Event('input',{bubbles:true}));})()`);
 if(await ev(`JSON.parse(localStorage.getItem('smoring-surviving-meta')).audio.vol`)!==0.2) bad('klizac glazbe se ne sprema');

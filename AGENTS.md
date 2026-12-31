@@ -55,8 +55,8 @@ U `odred.css` sve klase dijele isti prostor. Prije nove klase provjeri postoji l
 `surviving.js` je cijeli mod (preživljavanje valova), a `surviving-zvuk.js` njegov zvuk. Slike su u `assets/surviving/`.
 
 - Glazba i zvukovi nastaju u kodu, bez audio datoteka. Novi zvuk dodaj u `R`, pjesmu u `SONG`, a koja pjesma kada svira piše u `ROLE`.
-- Pod mape opisan je u `TLO`. Mapa bez zapisa crta se po starom.
-- Boss s animacijom ima zapis u `BOSS_LIST` (hod 0-3, zamah 4-5, napad 6-7, pad 8-10, drugi red je 3. faza). Ostali su jedna sličica.
+- Pod i predmeti mape opisani su u `TLO`. Nevidljivi krugovi `sire(...)` u `buildLayout` prate širinu slike, pa ih uskladi kad mijenjaš veličinu predmeta.
+- Boss s animacijom ima zapis u `BOSS_LIST` (hod 0-3, zamah 4-5, napad 6-7, pad 8-10, drugi red je 3. faza), a njegov posebni napad je u `NAPAD`. Zamah mora pokazati kamo napad ide. Gazda Tame i Ljubičasti Čuvar još su jedna sličica.
 - Pet ima list od 12 sličica 56x40 (`pet_<id>_list.png`). Kretanje je u `petKretanje`.
 
 ## Spremljene igre
@@ -73,7 +73,9 @@ python alati-za-crtanje/art38.py contact pregled.png
 python -P alati-za-crtanje/art_odred.py The-Smoring-of-Ivek-v29 pregled.png
 python -P alati-za-crtanje/art_bozicni.py The-Smoring-of-Ivek-v29 pregled.png
 python -P alati-za-crtanje/art_portret.py The-Smoring-of-Ivek-v29 pregled.png
-python -P alati-za-crtanje/art_surviving.py The-Smoring-of-Ivek-v29 pregled.png
+python -P alati-za-crtanje/art_surviving.py The-Smoring-of-Ivek-v29 pregled.png          # petovi, Zmaj, Zadnja kafana
+python -P alati-za-crtanje/art_surviving_mape.py The-Smoring-of-Ivek-v29 pregled.png     # ostale mape
+python -P alati-za-crtanje/art_surviving_bossovi.py The-Smoring-of-Ivek-v29 pregled.png  # ostali finalni bossovi
 ```
 
 - `build` prepisuje slike u igri. Prvo pogledaj `contact` pregled, a nakon gradnje `git status`.
@@ -94,7 +96,7 @@ node testovi/preglednik.mjs testovi/odred-vodic.js     # vodič, miš, tipkovnic
 node testovi/preglednik.mjs testovi/odred-tura.js      # šanse, žetoni, recke, ponuda za KM, mobitel
 node testovi/preglednik.mjs testovi/odred-fajront.js   # nova poglavlja, nasumični bossovi, Bez fajronta
 node testovi/preglednik.mjs testovi/odred-prolaz.js    # odigra poglavlja 0, 4 i 6
-node testovi/preglednik.mjs testovi/surviving.js       # Surviving Ivek: petovi, Zmaj, mape, zvuk
+node testovi/preglednik.mjs testovi/surviving.js       # Surviving Ivek: petovi, bossovi, mape, zvuk
 node testovi/odred-ravnoteza.cjs                       # postoci pobjeda po poglavlju
 ```
 

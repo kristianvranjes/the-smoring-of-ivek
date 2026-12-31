@@ -36,8 +36,8 @@ class Lik:
         x, y = round(x), round(y)
         if 0 <= x < s.w and 0 <= y < s.h: s.p[x, y] = rgb(c) if isinstance(c, str) else c
     def rect(s, x, y, w, h, c):
-        for j in range(h):
-            for i in range(w): s.dot(round(x)+i, round(y)+j, c)
+        for j in range(round(h)):
+            for i in range(round(w)): s.dot(round(x)+i, round(y)+j, c)
     def done(s):
         o = s.im.copy(); q = o.load()
         for y in range(s.h):
