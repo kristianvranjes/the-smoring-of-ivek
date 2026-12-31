@@ -2858,6 +2858,26 @@ function drawBuddies(){
 <script>
 "use strict";
 /* ============ SPAWNING ============ */
+var PHOTOIMG={}; ['slot_bigwin','party_guy'].forEach(function(n){var i=new Image(); i.src='assets/photos/'+n+'.png'; PHOTOIMG[n]=i;});
+function paroKey(){return floorIdx+':'+room.c+','+room.r;}
+function wakeParo(why){
+  var d=roomDef(room.c,room.r); if(!d||d.t!=='secret')return;
+  var key=paroKey(), st=usedNpc[key+':paro'];
+  if(st==='awake'||st==='dead')return;
+  var prop=null; roomProps.forEach(function(q){if(q.kind==='paro')prop=q;});
+  if(!prop)return;
+  usedNpc[key+':paro']='awake';
+  roomProps.splice(roomProps.indexOf(prop),1);
+  var e=makeEnemy('bk',prop.x,prop.y-10);
+  e.type='paro'; e.beh='paro'; e.r=40; e.speed=88; e.noDrop=true;
+  e.hp=e.maxHp=Math.round(Math.max(650,(typeof HP34!=='undefined'?HP34[floorIdx]:400)*1.35));
+  e.paroState='chase'; e.paroT=0; e.atkCd=1.6; e.chargeAng=0;
+  enemies.push(e);
+  shake=Math.max(shake,14); SFX.roar(); burst(e.x,e.y,'#E93323',34);
+  addText(W/2,H/2-110,'😡 PARO SE PROBUDIO! ('+why+')','#E93323',24);
+  addText(W/2,H/2-82,'Jači je od bossa ovog kata. Sretno.','#fff6dd',14);
+}
+function paroNoise(why){ wakeParo(why); }
 function fx(f){return WALL+40+f*(W-2*WALL-80);}
 function fy(f){return WALL+40+f*(H-2*WALL-80);}
 function spawnRoom(c,r){
@@ -2904,7 +2924,15 @@ function spawnRoom(c,r){
      the centre stay clear. Candles/torches/lanterns are real light sources
      for drawLighting. */
   if(d.t==='treasure'){ roomProps.push({kind:'decor',spr:'candles',x:fx(.10),y:fy(.16),r:13},{kind:'decor',spr:'candles',x:fx(.90),y:fy(.16),r:13},{kind:'decor',spr:'jug',x:fx(.90),y:fy(.86),r:12},{kind:'decor',spr:'sack',x:fx(.08),y:fy(.84),r:15}); }
-  if(d.t==='secret'){ roomProps.push({kind:'decor',spr:'lantern',x:fx(.12),y:fy(.2),r:12}); }
+  if(d.t==='secret'){ roomProps.push({kind:'decor',spr:'lantern',x:fx(.12),y:fy(.2),r:12});
+    /* SLOT + PARO: placed, colliding, interactable — not floor clutter.
+       Quiet = safe loot. Noise (shoot/bomb/slot) wakes Paro. */
+    roomProps.push({kind:'parosign',x:W/2,y:WALL+34,r:0});
+    roomProps.push({kind:'slotbigwin',x:150,y:225,r:36,used:!!usedNpc[key+':slot']});
+    var _ps=usedNpc[key+':paro'];
+    if(_ps!=='dead'&&_ps!=='awake')roomProps.push({kind:'paro',x:515,y:345,r:46,looted:_ps==='looted'});
+    else if(_ps==='awake'){ /* re-entry mid-fight: Paro is still awake */ setTimeout(function(){ if(roomDef(room.c,room.r).t==='secret'&&!enemies.some(function(e){return e.type==='paro';})){ usedNpc[key+':paro']='looted'; roomProps.push({kind:'paro',x:515,y:345,r:46,looted:true}); wakeParo('još je budan'); } },50); }
+  }
   if(d.t==='start'){ roomProps.push({kind:'decor',spr:'lantern',x:fx(.08),y:fy(.14),r:12},{kind:'decor',spr:'sack',x:fx(.93),y:fy(.85),r:15}); }
   if(d.t==='shop'){ roomProps.push({kind:'decor',spr:'jug',x:fx(.06),y:fy(.85),r:12},{kind:'decor',spr:'sack',x:fx(.95),y:fy(.82),r:15}); }
   if(d.t==='cellar'){ roomProps.push({kind:'decor',spr:'sack',x:fx(.55),y:fy(.14),r:15},{kind:'decor',spr:'jug',x:fx(.38),y:fy(.88),r:12}); }
@@ -3141,7 +3169,7 @@ function update(dt){
     player.haloT=(player.haloT||0)+dt;
     if(player.haloT>=18){ player.haloT=0; if(player.shieldT<=0){ player.shieldT=6; addText(player.x,player.y-54,'GRACE: SHIELD RESTORED','#ffe98a',13); SFX.heart(); } }
   }
-  for(var bi2=bombsPlaced.length-1;bi2>=0;bi2--){var bo=bombsPlaced[bi2]; bo.t-=dt; if(bo.t<=0){bombsPlaced.splice(bi2,1); shake=Math.max(shake,10); SFX.explode(); burst(bo.x,bo.y,'#ff7a3c',22); blastProps(bo.x,bo.y,100); enemies.forEach(function(e){if(dist(e.x,e.y,bo.x,bo.y)<110)damageEnemy(e,5,Math.atan2(e.y-bo.y,e.x-bo.x));}); if(boss&&dist(boss.x,boss.y,bo.x,bo.y)<130)damageBoss(5); rings.push({x:bo.x,y:bo.y,r:20,max:110,hitDone:true});
+  for(var bi2=bombsPlaced.length-1;bi2>=0;bi2--){var bo=bombsPlaced[bi2]; bo.t-=dt; if(bo.t<=0){bombsPlaced.splice(bi2,1); shake=Math.max(shake,10); SFX.explode(); paroNoise('bomba'); burst(bo.x,bo.y,'#ff7a3c',22); blastProps(bo.x,bo.y,100); enemies.forEach(function(e){if(dist(e.x,e.y,bo.x,bo.y)<110)damageEnemy(e,5,Math.atan2(e.y-bo.y,e.x-bo.x));}); if(boss&&dist(boss.x,boss.y,bo.x,bo.y)<130)damageBoss(5); rings.push({x:bo.x,y:bo.y,r:20,max:110,hitDone:true});
     /* SECRET WALL — a bomb detonating against the secret room's shared wall, and
        ONLY that wall, blasts it open. Bombs anywhere else reveal nothing. */
     var Fs=curFloor();
@@ -3159,6 +3187,25 @@ function update(dt){
     if(n.kind==='tisak'){ /* TISAK shopkeeper — interactable repeatedly, behind his counter */
       if(dist(n.x,n.y,player.x,player.y)<76&&runTime-(n.lastTalk||-9)>3.2){ n.lastTalk=runTime; var msgs=['TISAK: Novine, sok, grickalice? Items below — walk in to buy!','TISAK: Prices are in KM. Workers drop KM, sine.','TISAK: Treasure room is FREE. My shop is not. Fair is fair.','TISAK: Try the Jogurt. Everyone screams about the Jogurt.']; addText(n.x,n.y-46,msgs[n.msgIdx++%msgs.length],'#FFDD46',13); SFX.pickup(); } return; }
     if(!n.talked&&dist(n.x,n.y,player.x,player.y)<52){n.talked=true; usedNpc[floorIdx+':'+room.c+','+room.r]=true; if(n.kind==='baba'){player.hp=Math.min(player.maxHp,player.hp+2); addText(n.x,n.y-54,'BABA: Eat, sine! +HEART','#75F94C',14);} else if(n.kind==='ina'){player.coins+=5; addText(n.x,n.y-54,'INA CLERK: +5 KM, sretan put!','#FFC400',14);} else {player.bombs++; addText(n.x,n.y-54,'BAKER: Fresh burek! +BOMB','#FFC400',14);} SFX.heart();}});
+  /* SECRET ROOM: slot (noise!) + Paro (quiet loot) */
+  (function(){ var d2=roomDef(room.c,room.r); if(!d2||d2.t!=='secret')return; var key2=paroKey();
+    roomProps.slice().forEach(function(p){
+      if(p.kind==='slotbigwin'&&!p.used&&dist(p.x,p.y,player.x,player.y)<96){
+        p.used=true; usedNpc[key2+':slot']=true;
+        var win=Math.random()<0.45?101:Math.random()<0.8?33:0;
+        if(win){player.coins+=win;player.coinsEarned=(player.coinsEarned||0)+win;addText(p.x,p.y-86,'🎰 BIG WIN! +'+win+' KM','#FFDD46',20);burst(p.x,p.y-30,'#ffe97a',36);}
+        else addText(p.x,p.y-86,'🎰 Mašina šuti...','#fff6dd',15);
+        SFX.chest(); if(window.updateHUD)updateHUD();
+        paroNoise('slot mašina'); /* the machine is LOUD */
+      }
+      if(p.kind==='paro'&&!p.looted&&dist(p.x,p.y,player.x,player.y)<112){
+        p.looted=true; usedNpc[key2+':paro']='looted';
+        player.hp=Math.min(player.maxHp,player.hp+2); player.coins+=12;
+        addText(p.x,p.y-70,'🤫 Tiho... Paro spava. +2 HP, +12 KM','#75F94C',15);
+        SFX.pickup(); if(window.updateHUD)updateHUD();
+      }
+    });
+  })();
   /* prop collision — barrels / crates / braziers (circles) & the Tisak counter (rect) push Ivek out */
   roomProps.forEach(function(p){ var prr=playerR()*0.8;
     if(p.r&&p.kind!=='island'&&p.kind!=='isaac_fire'&&!(canFly()&&isObstacle(p))){ var dd=dist(player.x,player.y,p.x,p.y), mn=p.r+prr; if(dd>0&&dd<mn){var ux=(player.x-p.x)/dd,uy=(player.y-p.y)/dd; player.x=p.x+ux*mn; player.y=p.y+uy*mn;} }
@@ -3247,7 +3294,7 @@ function update(dt){
     if(firing){ player.aimHoldT=(player.aimHoldT||0)+dt; } else player.aimHoldT=0;
     if(firing&&player.fireCd<=0){
       player.fireCd=st.fireMs; player.clawT=0.24; player.clawAng=aimAng;
-      SFX.claw();
+      SFX.claw(); paroNoise('pucanje');
       var mx=player.x+Math.cos(aimAng)*(pr+MELEE_RANGE*0.55), my=player.y+Math.sin(aimAng)*(pr+MELEE_RANGE*0.55);
       slashFx.push({x:mx,y:my,ang:aimAng,t:0,life:0.22});
       var mdmg=st.dmg*MELEE_MUL, hitAny=false;
@@ -3295,7 +3342,7 @@ function update(dt){
       var _cdT=customCharDef(CHAR), _tc=null;
       if(_cdT)_tc={macevacki:['#cfd8ff','line',0],boksacki:['#ff5a3c','square',0],
         brzi:['#7ae0ff','line',0],teski:['#ffb35e','square',55],
-        magijski:['#b45eff','star',-38],vatreni:['#ff6a2a','circle',-66],
+        magijski:['#ffe97a','bolt',0],vatreni:['#ff6a2a','circle',-66],
         ledeni:['#9fe8ff','square',22],otrovni:['#7ae05a','circle',-22],
         sveti:['#ffe97a','star',-52],divlji:['#ff3c6e','line',0]}[_cdT.attack||'macevacki'];
       if(_tc)parts.push({x:b.x,y:b.y,vx:-b.vx*0.05,vy:_tc[2]-b.vy*0.05,life:0.34,t:0,
@@ -3327,6 +3374,9 @@ function update(dt){
       var nCoins=e3.noDrop?0:(Math.random()<0.45?1:0)+(Math.random()<0.15?1:0);
       for(var ci=0;ci<nCoins;ci++) pickups.push({type:'coin',val:1,x:e3.x+(Math.random()-0.5)*36,y:e3.y+(Math.random()-0.5)*36,t:Math.random()*6,drop:true});
       if(!e3.noDrop&&Math.random()<RUN_BALANCE.enemyCoinDropChance*0.5)pickups.push({type:'coin',val:5,x:e3.x,y:e3.y,t:0,drop:true});
+      if(e3.type==='paro'){ usedNpc[paroKey()+':paro']='dead'; player.coins+=101; player.coinsEarned=(player.coinsEarned||0)+101;
+        player.hp=Math.min(player.maxHp,player.hp+2); player.bombs+=1; player.keys+=1;
+        addText(W/2,H/2-90,'😴 PARO OPET SPAVA. +101 KM, +2 HP, +BOMBA, +KLJUČ','#FFDD46',18); shake=Math.max(shake,12); if(window.updateHUD)updateHUD(); }
       enemies.splice(i,1); onKill35(e3); onKill37(e3);
       if(e3.type==='lubenica')splitMelon(e3);
       if(enemies.length===0&&!wave37&&roomDef(room.c,room.r).t!=='boss')onRoomCleared();
@@ -3552,7 +3602,7 @@ function tearColorOf(b){
   if(b.kind==='rainbow')return 'hsl('+Math.floor((runTime*170+(b.seed||0)*40)%360)+',92%,66%)';
   return TEAR_KIND_COLORS[b.kind]||'#53B5F9';
 }
-function fireTear(ang,st){var pr=playerR(); var b=mkBullet(player,player.x+Math.cos(ang)*(pr+9),player.y+Math.sin(ang)*(pr+9),ang,st,st.dmg,false); bullets.push(b); return b;}
+function fireTear(ang,st){paroNoise('pucanje'); var pr=playerR(); var b=mkBullet(player,player.x+Math.cos(ang)*(pr+9),player.y+Math.sin(ang)*(pr+9),ang,st,st.dmg,false); bullets.push(b); return b;}
 /* Truncate composed beam segments to a maximum length (Pivek's mini beam,
    Garfield's claw brimstone) — direction and composition are preserved. */
 function truncateBeams(segs,len){
@@ -3622,6 +3672,35 @@ function updateEnemies(dt){
   enemies.forEach(function(e){
     e.t+=dt; var slow=(e.slowT>0?0.45:1)*(has('tromiSat')?0.7:1); if(e.slowT>0)e.slowT-=dt;
     if(e.stunT>0){ e.stunT-=dt; return; }
+    if(e.type==='paro'){ /* PARO BUDAN — stronger than the floor boss, telegraphed */
+      var pang=Math.atan2(player.y-e.y,player.x-e.x), pd=dist(e.x,e.y,player.x,player.y);
+      e.face=player.x>=e.x?1:-1; e.flash=Math.max(0,(e.flash||0)-dt);
+      var enr=e.hp<e.maxHp*0.35, psp=(enr?116:88)*slow;
+      e.paroT-=dt;
+      if(e.paroState==='chase'){
+        e.x+=Math.cos(pang)*psp*dt; e.y+=Math.sin(pang)*psp*dt;
+        e.atkCd-=dt*(enr?1.35:1);
+        if(e.atkCd<=0){
+          if(pd>175){e.paroState='chargeWind'; e.paroT=0.75; e.chargeAng=pang; addText(e.x,e.y-64,'PARO: KO JE TO?!','#E93323',16); SFX.roar();}
+          else if(pd<155){e.paroState='slamWind'; e.paroT=0.8; addText(e.x,e.y-64,'PARO DIŽE BOCU…','#E93323',15);}
+          else {e.paroState='volleyWind'; e.paroT=0.6; addText(e.x,e.y-64,'PARO BACA BOCE!','#E93323',15);}
+        }
+      }
+      else if(e.paroState==='chargeWind'){ e.chargeAng=pang; if(e.paroT<=0){e.paroState='charge'; e.paroT=0.55; SFX.swing();} }
+      else if(e.paroState==='charge'){ e.x+=Math.cos(e.chargeAng)*465*dt; e.y+=Math.sin(e.chargeAng)*465*dt;
+        if(e.paroT<=0||e.x<WALL+e.r+2||e.x>W-WALL-e.r-2||e.y<WALL+e.r+2||e.y>H-WALL-e.r-2){e.paroState='stunned'; e.paroT=0.9; shake=Math.max(shake,10); SFX.slam(); burst(e.x,e.y,'#a9743f',16);} }
+      else if(e.paroState==='slamWind'){ if(e.paroT<=0){e.paroState='chase'; e.atkCd=enr?1.5:2.1; shake=Math.max(shake,13); SFX.slam();
+        rings.push({x:e.x,y:e.y,r:24,max:165,hitDone:false});
+        for(var pv=0;pv<12;pv++)ebullets.push({x:e.x,y:e.y,vx:Math.cos(pv/12*Math.PI*2)*215,vy:Math.sin(pv/12*Math.PI*2)*215,r:7,dmg:1,kind:'grease'});
+        if(pd<150)hurtPlayer(2); } }
+      else if(e.paroState==='volleyWind'){ if(e.paroT<=0){e.paroState='chase'; e.atkCd=enr?1.6:2.3;
+        for(var pv2=-4;pv2<=4;pv2++)ebullets.push({x:e.x,y:e.y-10,vx:Math.cos(pang+pv2*0.16)*285,vy:Math.sin(pang+pv2*0.16)*285,r:7,dmg:1,kind:'grease'});
+        SFX.spit(); } }
+      else if(e.paroState==='stunned'){ if(e.paroT<=0){e.paroState='chase'; e.atkCd=1.2;} }
+      e.x=clamp(e.x,WALL+e.r,W-WALL-e.r); e.y=clamp(e.y,WALL+e.r,H-WALL-e.r);
+      if(pd<e.r+playerR()*0.85)hurtPlayer(2);
+      return;
+    }
     var ang=Math.atan2(player.y-e.y,player.x-e.x), d=dist(e.x,e.y,player.x,player.y);
     e.face=player.x>=e.x?1:-1;
     var sp=e.speed*slow;
@@ -3920,6 +3999,9 @@ function drawLighting(){
       var fl=0.82+Math.sin(now/110+p.x*1.7)*0.16+Math.sin(now/47+p.x)*0.06;
       punch(p.x,p.y-8,132*fl,0.88);
     } else if(p.kind==='decor'&&(p.spr==='candle'||p.spr==='lantern'||p.spr==='candles'))punch(p.x,p.y,82,0.62);
+    else if(p.kind==='slotbigwin')punch(p.x,p.y-30,120,0.75);
+    else if(p.kind==='paro')punch(p.x,p.y,130,0.7);
+    else if(p.kind==='parosign')punch(p.x,p.y,150,0.55);
     else if(p.kind==='decor'&&p.spr==='torch'){ var tf2=0.85+Math.sin(now/100+p.x*2.1)*0.15; punch(p.x,p.y-14,120*tf2,0.8); }
   });
   bullets.forEach(function(b){ punch(b.x,b.y,30,0.38); });
@@ -4038,6 +4120,7 @@ function render(){
     else if(p.img==='bubble'&&dOk(DESIGNIMG.fx.pot_bubble)){var bu9=DESIGNIMG.fx.pot_bubble; ctx.drawImage(bu9,p.x-8,p.y-8,16,16);}
     else if(p.shape==='line'){ ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot||0); ctx.strokeStyle=p.color; ctx.lineWidth=Math.max(1.6,p.r*0.8); ctx.beginPath(); ctx.moveTo(-p.r*3.2,0); ctx.lineTo(p.r*1.2,0); ctx.stroke(); ctx.restore(); }
     else if(p.shape==='square'){ ctx.save(); ctx.translate(p.x,p.y); ctx.rotate((p.rot||0)+p.t*7); ctx.fillStyle=p.color; ctx.fillRect(-p.r,-p.r*0.7,p.r*2,p.r*1.4); ctx.restore(); }
+    else if(p.shape==='bolt'){ ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot||0); ctx.lineJoin='round'; ctx.lineCap='round'; ctx.strokeStyle='#b45eff'; ctx.lineWidth=3.4; ctx.beginPath(); ctx.moveTo(-p.r*3.4,-p.r*1.2); ctx.lineTo(-p.r*1.6,p.r*0.8); ctx.lineTo(-p.r*2.2,p.r*0.9); ctx.lineTo(0,-p.r*0.5); ctx.stroke(); ctx.strokeStyle=p.color; ctx.lineWidth=1.8; ctx.beginPath(); ctx.moveTo(-p.r*3.4,-p.r*1.2); ctx.lineTo(-p.r*1.6,p.r*0.8); ctx.lineTo(-p.r*2.2,p.r*0.9); ctx.lineTo(0,-p.r*0.5); ctx.stroke(); ctx.restore(); }
     else if(p.shape==='star'){ ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.t*9); ctx.strokeStyle=p.color; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-p.r*1.8,0); ctx.lineTo(p.r*1.8,0); ctx.moveTo(0,-p.r*1.8); ctx.lineTo(0,p.r*1.8); ctx.stroke(); ctx.restore(); }
     else { ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill(); } });
   ctx.globalAlpha=1;
@@ -4059,7 +4142,20 @@ function drawProps(){
     if(p.kind==='counter')return; /* drawn as part of the Tisak kiosk in drawRoom */
     ctx.save(); ctx.translate(p.x,p.y);
     ctx.fillStyle='rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(0,p.r*0.8,p.r,5,0,0,7); ctx.fill();
-    if(p.kind==='decor'){ var dk='v27_'+p.spr;
+    if(p.kind==='parosign'){ ctx.fillStyle='#2a1608'; roundRect(-190,-20,380,40,8); ctx.fill(); ctx.strokeStyle='#D4AF37'; ctx.lineWidth=2.5; roundRect(-190,-20,380,40,8); ctx.stroke();
+      ctx.fillStyle='#ffe97a'; ctx.font='700 15px "Space Grotesk",sans-serif'; ctx.textAlign='center';
+      ctx.fillText('TIHO! Paro spava — pucanje/bomba/slot ga budi!',0,5); }
+    else if(p.kind==='slotbigwin'){ var si=PHOTOIMG.slot_bigwin;
+      if(!p.used){ var gl=0.5+Math.sin(performance.now()/280)*0.25; ctx.fillStyle='rgba(80,255,140,'+(gl*0.35)+')'; ctx.beginPath(); ctx.arc(0,-18,62,0,7); ctx.fill(); }
+      ctx.globalAlpha=p.used?0.55:1; ctx.imageSmoothingEnabled=false;
+      if(si&&si.complete&&si.naturalWidth>0)ctx.drawImage(si,-48,-96,96,120);
+      ctx.globalAlpha=1; ctx.fillStyle='#fff6dd'; ctx.font='700 12px "Space Grotesk",sans-serif'; ctx.textAlign='center';
+      ctx.fillText(p.used?'🎰 SLOT ✓':'🎰 SLOT — BIG WIN (bučno!)',0,42); }
+    else if(p.kind==='paro'){ var pi2=PHOTOIMG.party_guy; ctx.imageSmoothingEnabled=false;
+      if(pi2&&pi2.complete&&pi2.naturalWidth>0)ctx.drawImage(pi2,-85,-48,170,96);
+      ctx.fillStyle='#fff6dd'; ctx.font='700 13px "Space Grotesk",sans-serif'; ctx.textAlign='center';
+      ctx.fillText(p.looted?'😴 Paro spava ✓':'😴 Paro spava — tiho za loot',0,62); }
+    else if(p.kind==='decor'){ var dk='v27_'+p.spr;
       if(p.spr==='torch'&&rOk('prop_torch')){ var tf=1+Math.sin(performance.now()/90+p.x)*0.07; ctx.drawImage(ROOMIMG.prop_torch,-11*tf,-34,22*tf,44); }
       else if(p.spr==='candles'){ if(!animEnv(1,0,17,40,7,p.x))ctx.drawImage(ROOMIMG.prop_candles,-17,-19,34,34); }
       else if(p.spr==='sack'&&rOk('prop_sack')){ ctx.drawImage(ROOMIMG.prop_sack,-17,-20,34,38); }
@@ -4628,6 +4724,26 @@ function drawFolkloreEnemy(e){
   ctx.restore(); if(e.hp<e.maxHp)hpBar(e.x,e.y-e.r-16,36,e.hp/e.maxHp);
 }
 function drawEnemy(e){
+  if(e.type==='paro'){
+    /* telegraphs first */
+    ctx.save();
+    if(e.paroState==='chargeWind'){ ctx.translate(e.x,e.y); ctx.rotate(e.chargeAng);
+      ctx.fillStyle='rgba(233,51,35,.28)'; ctx.fillRect(0,-30,340,60);
+      ctx.strokeStyle='rgba(233,51,35,.9)'; ctx.lineWidth=2; ctx.strokeRect(0,-30,340,60); }
+    else if(e.paroState==='slamWind'){ ctx.strokeStyle='rgba(233,51,35,.95)'; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.arc(e.x,e.y,150,0,7); ctx.stroke();
+      ctx.fillStyle='rgba(233,51,35,.14)'; ctx.beginPath(); ctx.arc(e.x,e.y,150,0,7); ctx.fill(); }
+    else if(e.paroState==='volleyWind'){ ctx.strokeStyle='rgba(255,221,70,.8)'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.arc(e.x,e.y-10,54,0,7); ctx.stroke(); }
+    ctx.restore();
+    e.type='bk'; drawLad(e); e.type='paro';
+    ctx.save(); ctx.textAlign='center';
+    ctx.font='700 15px "Space Grotesk",sans-serif'; ctx.lineWidth=4; ctx.strokeStyle='#0d091f';
+    ctx.strokeText('😡 PARO (BUDAN!)',e.x,e.y-e.r-34); ctx.fillStyle='#ff6b5e';
+    ctx.fillText('😡 PARO (BUDAN!)',e.x,e.y-e.r-34); ctx.restore();
+    hpBar(e.x,e.y-e.r-24,120,Math.max(0,e.hp/e.maxHp));
+    return;
+  }
   if(V31ENEMY[e.type]){drawV31Enemy(e); return;}
   if(V27IMG[e.type]){drawV27Enemy(e); return;}
   if(FOLK_TYPES.indexOf(e.type)>=0){drawFolkloreEnemy(e); return;}

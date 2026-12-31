@@ -2523,7 +2523,7 @@ function update(dt){
     if(_chT&&_chT.attack&&pr.vx!==undefined&&R()<0.75&&S.parts.length<CAPS.parts-30){
       var _tc={macevacki:['#cfd8ff','line',2.2,0],boksacki:['#ff5a3c','square',3.4,0],
         brzi:['#7ae0ff','line',1.8,0],teski:['#ffb35e','square',4.2,60],
-        magijski:['#b45eff','star',3.2,-40],vatreni:['#ff6a2a','circle',4,-70],
+        magijski:['#ffe97a','bolt',3.2,0],vatreni:['#ff6a2a','circle',4,-70],
         ledeni:['#9fe8ff','square',2.8,25],otrovni:['#7ae05a','circle',3.6,-25],
         sveti:['#ffe97a','star',3,-55],divlji:['#ff3c6e','line',2.6,0]}[_chT.attack];
       if(_tc)S.parts.push({x:pr.x,y:pr.y,vx:-pr.vx*0.06,vy:(_tc[3]||0)-pr.vy*0.06,
@@ -3800,6 +3800,16 @@ function draw(){
       ctx.globalAlpha=clamp(pt.t*4,0,1); ctx.strokeStyle=pt.color; ctx.lineWidth=pt.r;
       ctx.beginPath(); ctx.moveTo(pt.x,pt.y); ctx.lineTo(pt.x-pt.vx*0.035,pt.y-pt.vy*0.035); ctx.stroke();
       ctx.globalAlpha=1;
+    } else if(pt.shape==='bolt'){
+      ctx.save(); ctx.translate(pt.x,pt.y); ctx.rotate(pt.rot||0);
+      ctx.globalAlpha=clamp(pt.t*2.6,0,1); ctx.lineJoin='round'; ctx.lineCap='round';
+      ctx.strokeStyle='#b45eff'; ctx.lineWidth=3.4;
+      ctx.beginPath(); ctx.moveTo(-pt.r*3.4,-pt.r*1.2); ctx.lineTo(-pt.r*1.6,pt.r*0.8);
+      ctx.lineTo(-pt.r*2.2,pt.r*0.9); ctx.lineTo(0,-pt.r*0.5); ctx.stroke();
+      ctx.strokeStyle=pt.color; ctx.lineWidth=1.8;
+      ctx.beginPath(); ctx.moveTo(-pt.r*3.4,-pt.r*1.2); ctx.lineTo(-pt.r*1.6,pt.r*0.8);
+      ctx.lineTo(-pt.r*2.2,pt.r*0.9); ctx.lineTo(0,-pt.r*0.5); ctx.stroke();
+      ctx.restore(); ctx.globalAlpha=1;
     } else if(pt.shape==='star'){
       ctx.save(); ctx.translate(pt.x,pt.y); ctx.rotate((pt.rot||0)+VT*6);
       ctx.globalAlpha=clamp(pt.t*2.4,0,1); ctx.strokeStyle=pt.color; ctx.lineWidth=2;

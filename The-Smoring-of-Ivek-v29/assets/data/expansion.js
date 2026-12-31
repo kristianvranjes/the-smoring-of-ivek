@@ -211,7 +211,9 @@ var RARE_EVENTS=[
  {id:'toilet',name:'🚽 Zlatni WC',desc:'Poseban heal ili curse.'},
  {id:'recipe',name:'📖 Tajni recept',desc:'Otključava food synergy.'},
  {id:'machine',name:'🎰 Kockarska mašina',desc:'Nasumični rezultat.'},
- {id:'door',name:'🚪 Mistična vrata',desc:'Bonus loot iza vrata.'}
+ {id:'door',name:'🚪 Mistična vrata',desc:'Bonus loot iza vrata.'},
+ {id:'slotbigwin',name:'🎰 SLOT — BIG WIN!',desc:'Mašina svijetli zeleno. Povuci ručicu: veliki dobitak ili ništa.',img:'assets/photos/slot_bigwin.png'},
+ {id:'partyguy',name:'😴 Paro spava',desc:'Paro spava na krevetu s bocom u ruci. Tiho uzmi sitniš s noćnog ormarića — buka ga budi, a budan je jači od bossa.',img:'assets/photos/party_guy.png'}
 ];
 /* ---------- lore ---------- */
 var LORE=[
@@ -295,7 +297,7 @@ var ATTACK_STYLES={
   boksacki:{name:'Boksački',icon:'🥊',weapon:'gusle',hp:15,spd:1.08,dmg:1.15,trail:'#ff5a3c',vfx:'atk_boksacki',role:'Štit',donor:'ivboksac',desc:'Valovi, +HP i damage'},
   brzi:{name:'Brzi',icon:'💨',weapon:'noz',hp:-10,spd:1.18,dmg:1.05,trail:'#7ae0ff',vfx:'atk_brzi',role:'Napadač',donor:'bajker',desc:'+18% brzina, krhak'},
   teski:{name:'Teški',icon:'🪨',weapon:'burek',hp:40,spd:0.9,dmg:1.2,trail:'#ffb35e',vfx:'atk_teski',role:'Štit',donor:'filip',desc:'Orbitalni bureci, tank'},
-  magijski:{name:'Magijski',icon:'🔮',weapon:'zvono',hp:0,spd:1,dmg:1.15,trail:'#b45eff',vfx:'atk_magijski',role:'Ometač',donor:'znanstvenik',desc:'Munje, +15% damage'},
+  magijski:{name:'Magijski',icon:'⚡',weapon:'zvono',hp:0,spd:1,dmg:1.15,trail:'#ffe97a',vfx:'atk_magijski',role:'Ometač',donor:'znanstvenik',desc:'Munje ⚡ +15% damage'},
   vatreni:{name:'Vatreni',icon:'🔥',weapon:'rakija',hp:0,spd:1,dmg:1.12,trail:'#ff6a2a',vfx:'atk_vatreni',role:'Napadač',donor:'ivek',desc:'Rakija molotov, vatra'},
   ledeni:{name:'Ledeni',icon:'❄',weapon:'mreza',hp:5,spd:1.03,dmg:1.02,trail:'#9fe8ff',vfx:'atk_ledeni',role:'Ometač',donor:'duh',desc:'Mreže usporavaju hordu'},
   otrovni:{name:'Otrovni',icon:'☠',weapon:'ajvar',hp:0,spd:1.04,dmg:1.08,trail:'#7ae05a',vfx:'atk_otrovni',role:'Ometač',donor:'kemicar',desc:'Ajvar aura, otrov'},
@@ -999,13 +1001,15 @@ function startMakerAnim(){
     if(_atkPrev){
       var _st=ATTACK_STYLES[maker.attack]||ATTACK_STYLES.macevacki;
       var _shape={macevacki:'line',boksacki:'square',brzi:'line',teski:'square',
-        magijski:'star',vatreni:'circle',ledeni:'square',otrovni:'circle',
+        magijski:'bolt',vatreni:'circle',ledeni:'square',otrovni:'circle',
         sveti:'star',divlji:'line'}[maker.attack]||'circle';
       var _x0=104,_x1=192,_ty=150,_cyc=ATK_REDUCED?0:(t%1.25);
       function _trailPt(px,py,r,alpha){
         x.save();x.globalAlpha=alpha;x.fillStyle=_st.trail;
         x.strokeStyle=_st.trail;x.lineWidth=2.4;x.lineCap='round';
-        if(_shape==='line'){x.beginPath();x.moveTo(px-r*2.4,py);x.lineTo(px,py);x.stroke();}
+        if(_shape==='bolt'){x.beginPath();x.moveTo(px-r*2.6,py-r*1.1);x.lineTo(px-r*1.2,py+r*0.7);x.lineTo(px-r*1.7,py+r*0.8);x.lineTo(px,py-r*0.4);x.stroke();
+          x.strokeStyle='#b45eff';x.beginPath();x.moveTo(px-r*1.8,py+r*1.3);x.lineTo(px-r*0.6,py+r*0.2);x.stroke();}
+        else if(_shape==='line'){x.beginPath();x.moveTo(px-r*2.4,py);x.lineTo(px,py);x.stroke();}
         else if(_shape==='square'){x.fillRect(px-r,py-r,r*2,r*2);}
         else if(_shape==='star'){x.beginPath();
           x.moveTo(px,py-r*1.7);x.lineTo(px+r*0.45,py-r*0.45);x.lineTo(px+r*1.7,py);
@@ -1019,19 +1023,40 @@ function startMakerAnim(){
         var _tx=_x0+(_x1-_x0)*_e;
         for(var _i=6;_i>=1;_i--){
           var _bp=Math.max(0,_e-_i*0.055);
-          _trailPt(_x0+(_x1-_x0)*_bp,_ty+(maker.attack==='vatreni'||maker.attack==='magijski'||maker.attack==='sveti'?-_i*1.6:maker.attack==='teski'||maker.attack==='ledeni'?_i*1.4:0),
+          _trailPt(_x0+(_x1-_x0)*_bp,_ty+(maker.attack==='vatreni'||maker.attack==='sveti'?-_i*1.6:maker.attack==='magijski'?(_i%2?2.2:-2.2):maker.attack==='teski'||maker.attack==='ledeni'?_i*1.4:0),
             4.6-_i*0.45,0.85-_i*0.11);
         }
         /* tear: mala kaplja u boji stila, tamni obrub, bijeli odsjaj */
         x.save();
-        x.fillStyle=_st.trail;x.strokeStyle='#160a0a';x.lineWidth=2.4;
-        x.beginPath();x.arc(_tx,_ty,8,0,7);x.fill();x.stroke();
-        x.fillStyle='rgba(255,255,255,.9)';
-        x.beginPath();x.arc(_tx-2.4,_ty-2.6,2.1,0,7);x.fill();
+        if(maker.attack==='magijski'){ /* tear = mala munja */
+          x.fillStyle='#ffe97a';x.strokeStyle='#2a0a4a';x.lineWidth=2;x.lineJoin='round';
+          x.beginPath();x.moveTo(_tx+7,_ty-15);x.lineTo(_tx-6,_ty+1);x.lineTo(_tx,_ty+1);
+          x.lineTo(_tx-7,_ty+15);x.lineTo(_tx+6,_ty-1);x.lineTo(_tx,_ty-1);x.closePath();x.fill();x.stroke();
+          x.strokeStyle='#ffffff';x.lineWidth=1.6;x.beginPath();x.moveTo(_tx+2,_ty-7);x.lineTo(_tx-1,_ty);x.lineTo(_tx-2,_ty+6);x.stroke();
+        }else{
+          x.fillStyle=_st.trail;x.strokeStyle='#160a0a';x.lineWidth=2.4;
+          x.beginPath();x.arc(_tx,_ty,8,0,7);x.fill();x.stroke();
+          x.fillStyle='rgba(255,255,255,.9)';
+          x.beginPath();x.arc(_tx-2.4,_ty-2.6,2.1,0,7);x.fill();
+        }
         x.restore();
       }else if(_cyc<1.0){
         /* impact: mala 4-kraka zvijezda + slash, raste i blijedi */
         var _ip=(_cyc-0.62)/0.38, _ir=8+_ip*15;
+        if(maker.attack==='magijski'){ /* udar munje odozgo na tocku pogotka */
+          x.save();x.globalAlpha=1-_ip*0.8;x.lineJoin='round';x.lineCap='round';
+          var _bx=_x1+10,_by=_ty-58;
+          x.strokeStyle='#b45eff';x.lineWidth=6;x.beginPath();
+          x.moveTo(_bx,_by);x.lineTo(_x1-4,_ty-30);x.lineTo(_x1+5,_ty-28);x.lineTo(_x1,_ty);x.stroke();
+          x.strokeStyle='#ffe97a';x.lineWidth=3.4;x.beginPath();
+          x.moveTo(_bx,_by);x.lineTo(_x1-4,_ty-30);x.lineTo(_x1+5,_ty-28);x.lineTo(_x1,_ty);x.stroke();
+          x.strokeStyle='#ffffff';x.lineWidth=1.6;x.beginPath();
+          x.moveTo(_bx,_by);x.lineTo(_x1-4,_ty-30);x.lineTo(_x1+5,_ty-28);x.lineTo(_x1,_ty);x.stroke();
+          x.strokeStyle='#ffe97a';x.lineWidth=2;
+          [[-13,-6],[13,-9],[-9,7],[11,6]].forEach(function(_d){
+            x.beginPath();x.moveTo(_x1,_ty);x.lineTo(_x1+_d[0]*(0.5+_ip),_ty+_d[1]*(0.5+_ip));x.stroke();});
+          x.restore();
+        }else{
         x.save();x.translate(_x1,_ty);x.globalAlpha=1-_ip*0.85;
         x.fillStyle=_st.trail;x.strokeStyle='#160a0a';x.lineWidth=2;
         x.beginPath();
@@ -1040,7 +1065,8 @@ function startMakerAnim(){
         x.quadraticCurveTo(-2.6,-2.6,0,-_ir);x.closePath();x.fill();x.stroke();
         x.strokeStyle='#ffffff';x.lineWidth=3;x.lineCap='round';
         x.beginPath();x.moveTo(-_ir*0.62,_ir*0.55);x.lineTo(_ir*0.62,-_ir*0.55);x.stroke();
-        x.restore();
+        x.restore();}
+
       }
       /* 1.0-1.25s: pauza pa loop */
     }
@@ -1074,7 +1100,7 @@ function startMakerAnim(){
 function stopMakerAnim(){if(maker.raf)cancelAnimationFrame(maker.raf);maker.raf=0;}
 /* ---------- gameplay tick: SURVIVING ---------- */
 var sv={lastKills:0,lastWave:0,env:null,envNext:75,ultCd:0,fusionCd:0,treasureWave:0,
-        invasionNext:420,rematchSeen:{},overSeen:false,goldenSeen:{},streakMark:0,endlessMark:0};
+        invasionNext:420,rematchSeen:{},overSeen:false,goldenSeen:{},streakMark:0,endlessMark:0,photoNext:150};
 function survState(){try{return SURVIVING._test.getState();}catch(e){return null;}}
 function survTick(dt){
   var S=survState();var root=document.getElementById('survRoot');
@@ -1191,6 +1217,19 @@ function survTick(dt){
     if(sv.env.id==='bloodmoon'&&Math.random()<dt*0.15){var be=T.spawnEnemy('drekavac',true);}
     if(sv.envT<=0){sv.env=null;fog.style.display='none';}
   }
+  /* photo eventi: slot BIG WIN / Paro spava (originalni pixel spriteovi) */
+  sv.photoNext-=dt;
+  if(sv.photoNext<=0){sv.photoNext=rnd(240,360);
+    var ph=Math.random()<0.5?'slot':'party';
+    save.collection['rare:'+(ph==='slot'?'slotbigwin':'partyguy')]=1;persist();
+    var img=document.createElement('img');
+    img.src=ph==='slot'?'assets/photos/slot_bigwin.png':'assets/photos/party_guy.png';
+    img.style.cssText='position:fixed;left:50%;top:18%;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;z-index:60;max-width:220px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.7))';
+    document.body.appendChild(img);setTimeout(function(){img.remove();},2600);
+    if(ph==='slot'){var w=Math.random()<0.5?101:33;S.coins+=w;toast('🎰 SLOT BIG WIN! +'+w+' 🪙');
+      try{T.burst(S.p.x,S.p.y-40,'#ffe97a',50);}catch(e){}}
+    else{S.p.hp=Math.min(S.p.maxhp,S.p.hp+25);S.coins+=12;toast('😴 Paro spava: +25 HP, +12 🪙');}
+  }
   /* endless modifiers */
   if(S.endless&&S.floorTime>sv.endlessMark+120){sv.endlessMark=S.floorTime;
     toast('♾ ENDLESS MODIFIER: horde +brzina, +loot');
@@ -1281,7 +1320,7 @@ function campTick(dt){
 function showRareEvent(ev){
   var box=document.getElementById('expBox');
   ov.classList.add('on');
-  box.innerHTML='<h2>'+esc(ev.name)+'</h2><p style="text-align:center">'+esc(ev.desc)+'</p>'
+  box.innerHTML='<h2>'+esc(ev.name)+'</h2>'+(ev.img?'<div style="text-align:center"><img src="'+ev.img+'" alt="" style="image-rendering:pixelated;max-width:min(320px,80vw);max-height:240px"></div>':'')+'<p style="text-align:center">'+esc(ev.desc)+'</p>'
     +'<div class="expRow"><button type="button" class="expBtn" id="rareYes">Prihvati rizik</button>'
     +'<button type="button" class="expBtn" id="rareNo">Odbij</button></div>';
   document.getElementById('rareNo').onclick=closeOv;
@@ -1294,6 +1333,8 @@ function showRareEvent(ev){
       else if(ev.id==='traveller'){player.keys+=1;toast('🚶 Putnik: +1 ključ, quest zapisan');awardXp(window.CHAR||'ivek',15,'npc:'+Date.now(),'Secret NPC');}
       else if(ev.id==='festival'){player.regenT=60;toast('🍲 Festival: regen buff');}
       else if(ev.id==='mirror'){if(window.makeEnemy&&window.enemies){var m=makeEnemy('domovoj',player.x+140,player.y);m.hp*=2.5;m.maxhp=m.hp;enemies.push(m);}toast('🪞 Kopija te napada!');}
+      else if(ev.id==='slotbigwin'){var win=r<0.45?101:r<0.8?33:0;if(win){player.coins+=win;player.coinsEarned=(player.coinsEarned||0)+win;toast('🎰 BIG WIN! +'+win+' KM 🪙🪙🪙');}else toast('🎰 Mašina šuti... sreća drugi put');}
+      else if(ev.id==='partyguy'){if(r<0.6){player.hp=Math.min(player.maxHp,player.hp+2);player.coins+=12;toast('😴 Paro spava: „još pet minuta...“ +2 HP, +12 KM');}else{player.tempDmg=(player.tempDmg||0)+0.2;player.tempDmgT=60;toast('🍾 Boca je prazna, ali inat je pun: +damage buff');}}
       else if(ev.id==='recipe'){player.tempFireT=60;toast('📖 Tajni recept: +fire rate');}
       else{player.coins+=20;player.bombs+=1;toast('✨ Nagrada: +20 KM, +1 bomba');}
       if(window.updateHUD)updateHUD();
