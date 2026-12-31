@@ -102,6 +102,95 @@ try{ var mm=JSON.parse(localStorage.getItem(META_KEY)||'null'); if(mm&&mm.power)
 function saveMeta(){ try{ localStorage.setItem(META_KEY,JSON.stringify(meta)); }catch(e){} }
 function power(k){ return meta.power[k]||0; }
 function powerCost(k){ return Math.round(POWERUPS[k].cost*Math.pow(1.9,power(k))); }
+/* ---------- glazba + zvuk (WAFU Vol.22 Japanese Bullet Hell, royalty-free) ---------- */
+if(!meta.audio)meta.audio={muted:false,vol:0.55};
+var MUSIC={menu:'assets/surviving/music_menu.ogg',stage1:'assets/surviving/music_stage1.ogg',
+  stage2:'assets/surviving/music_stage2.ogg',midboss:'assets/surviving/music_midboss.ogg',
+  boss:'assets/surviving/music_boss.ogg',spellcard:'assets/surviving/music_spellcard.ogg',
+  victory:'assets/surviving/music_victory.ogg'};
+var CUES={powerup1:'assets/surviving/cue_powerup_01.ogg',powerup2:'assets/surviving/cue_powerup_02.ogg',
+  hit:'assets/surviving/cue_hit_01.ogg',bomb:'assets/surviving/cue_bomb_01.ogg',
+  bossdown:'assets/surviving/cue_bossdown_01.ogg'};
+/* iOS Safari slabo podrzava OGG Vorbis -> tamo MP3, drugdje OGG (manji). */
+var AUDIO_EXT=(function(){ try{ var a=document.createElement('audio');
+  var mp3=a.canPlayType('audio/mpeg'), ogg=a.canPlayType('audio/ogg; codecs="vorbis"');
+  var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||
+    (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios&&mp3)return 'mp3';
+  if(ogg)return 'ogg';
+  if(mp3)return 'mp3';
+}catch(e){} return 'mp3'; })();
+function audioSrc(p){ return p.replace(/\.ogg$/,'.'+AUDIO_EXT); }
+var musEl=null,musName='',musFade=null,audioMenu=true,powerAlt=false,sfxCtx=null,lastSfx={};
+function audioOn(){ return !meta.audio.muted; }
+function setMusic(name){
+  if(!name||name===musName&&musEl&&!musEl.paused)return;
+  var old=musEl;
+  musName=name;
+  musEl=new Audio(audioSrc(MUSIC[name])); musEl.loop=true; musEl.preload='auto';
+  musEl.onerror=function(){ /* ako format ipak ne radi, probaj drugi jednom */
+    if(this===musEl&&AUDIO_EXT!=='mp3'){ AUDIO_EXT='mp3'; musEl.src=audioSrc(MUSIC[name]);
+      var p2=musEl.play(); if(p2&&p2.catch)p2.catch(function(){}); } };
+  musEl.volume=0;
+  var target=0;
+  var pr=musEl.play(); if(pr&&pr.catch)pr.catch(function(){});
+  if(musFade)clearInterval(musFade);
+  var step=0;
+  musFade=setInterval(function(){ step++;
+    target=audioOn()?meta.audio.vol:0;
+    if(musEl)musEl.volume=Math.min(target,step*target/12);
+    if(old)old.volume=Math.max(0,old.volume-0.05);
+    if(step>=12){ clearInterval(musFade); musFade=null; if(old){old.pause();old.src='';} }
+  },60);
+}
+function stopMusic(){ if(musFade)clearInterval(musFade); musFade=null;
+  if(musEl){musEl.pause();musEl.src='';musEl=null;} musName=''; }
+function desiredMusic(){
+  if(!openFlag)return '';
+  if(audioMenu)return 'menu';
+  if(S&&S.over)return S.won?'victory':'menu';
+  if(S&&S.floorWon&&S.paused)return 'victory';
+  if(S&&S.enemies){ for(var i=0;i<S.enemies.length;i++){ var e=S.enemies[i];
+    if(e.final&&e.hp>0)return (e.phase>=3)?'spellcard':'boss'; } }
+  if(S&&S.boss&&S.boss.hp>0)return 'midboss';
+  if(S&&(S.floor>=2||S.wave>=50))return 'stage2';
+  return 'stage1';
+}
+function updateMusic(){ var d=desiredMusic(); if(d)setMusic(d);
+  if(musEl&&(!musFade||!audioOn()))musEl.volume=audioOn()?(S&&S.paused?meta.audio.vol*0.45:meta.audio.vol):0; }
+function cue(name,vol){
+  if(!audioOn()||!CUES[name])return;
+  var a=new Audio(audioSrc(CUES[name])); a.volume=vol==null?0.7:vol;
+  a.onerror=function(){ if(AUDIO_EXT!=='mp3'){ AUDIO_EXT='mp3';
+    a.src=audioSrc(CUES[name]); var p2=a.play(); if(p2&&p2.catch)p2.catch(function(){}); } };
+  var pr=a.play(); if(pr&&pr.catch)pr.catch(function(){});
+}
+function sfx(kind){
+  if(!audioOn())return;
+  var now=performance.now();
+  var gap={shoot:140,pickup:70,coin:90,dash:200,hit:250}[kind]||100;
+  if(lastSfx[kind]&&now-lastSfx[kind]<gap)return; lastSfx[kind]=now;
+  try{
+    if(!sfxCtx)sfxCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(sfxCtx.state==='suspended')sfxCtx.resume();
+    var t=sfxCtx.currentTime,o=sfxCtx.createOscillator(),g=sfxCtx.createGain();
+    var cfg={shoot:[720,420,0.07,'square',0.035],pickup:[880,1320,0.09,'sine',0.06],
+      coin:[1180,1560,0.08,'triangle',0.05],dash:[300,900,0.16,'sawtooth',0.04],
+      hit:[180,70,0.14,'sawtooth',0.09]}[kind]||[440,440,0.1,'sine',0.05];
+    o.type=cfg[3]; o.frequency.setValueAtTime(cfg[0],t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(30,cfg[1]),t+cfg[2]);
+    g.gain.setValueAtTime(cfg[4],t);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+cfg[2]);
+    o.connect(g); g.connect(sfxCtx.destination); o.start(t); o.stop(t+cfg[2]+0.02);
+  }catch(e){}
+}
+function toggleMute(){
+  meta.audio.muted=!meta.audio.muted; saveMeta();
+  var b=$('survMuteBtn'); if(b)b.textContent=meta.audio.muted?'🔇':'🔊';
+  if(musEl)musEl.volume=audioOn()?meta.audio.vol:0;
+  if(audioOn())updateMusic();
+}
+
 
 /* ===== likovi/klase, mape, tezina (najnovije odred grafike iz ZIP-a) ===== */
 var CHARACTERS = {
@@ -120,12 +209,12 @@ var CHARACTERS = {
   gazda:   {name:'GAZDA', cls:'Vlasnik kafane', spr:'assets/surviving/h_gazda.png', port:'assets/surviving/p_gazda.png', weapon:'zvono', hp:30, spd:0.93, dmg:1.18, trait:'Zvoncic munja, +30 HP, +18% damage. Spor ali gazda.', unlock:{finalEnd:true}}
 };
 var MAPS = {
-  kafana:  {size:[4200,3200], accent:'#e8a33d',name:'ZADNJA KAFANA', bg:'assets/surviving/bg_zadnja.png', floor:['#2a1c26','#211521'], diff:1, coin:1, xp:1, boss:'assets/mega/boss_dragonOfKafana_0.png', bossName:'ZMAJ IZ KAFANE', bias:['pijani','konobar_e','kockar','izbacivac'], unlock:null, desc:'Klasik. Balansirana horda.'},
-  bozic:   {size:[4000,3400], accent:'#9fd8ff',name:'BOŽIĆNA KAFANA', bg:'assets/surviving/bg_bozic.png', floor:['#1c2a33','#16222b'], diff:1.15, coin:1.15, xp:1.1, boss:'assets/mega/boss_dedaMraz_0.png', bossName:'DEDA MRAZ', bias:['sob','snjegolovac','krampus','zohar'], unlock:{coins:100}, desc:'Snijeg, sobovi, pokloni.'},
-  kuhinja: {size:[3800,3000], accent:'#ffb35e',name:'FILIPOVA KUHINJA', bg:'assets/surviving/bg_kuhinja.png', floor:['#33241c','#2a1d16'], diff:1.3, coin:1.25, xp:1.15, boss:'assets/mega/boss_frozenButcher_0.png', bossName:'SMRZNUTI MESAR', bias:['lubenica','kuga','farmer','seljak'], unlock:{time:600}, desc:'Hrana te napada. Brza horda.'},
-  sava:    {size:[4600,3000], accent:'#4fc3d8',name:'FLOODED SAVA', bg:'assets/surviving/bg_sava.png', floor:['#16262e','#101d24'], diff:1.5, coin:1.4, xp:1.25, boss:'assets/mega/boss_forestMonster_0.png', bossName:'SAVA SOM', bias:['duh','vjestica','lovac','stranac'], unlock:{wins:1}, desc:'Mocvara, duhovi, teleporterke.'},
-  pakao:   {size:[4200,3600], accent:'#ff6a2a',name:'PAKAO', bg:'assets/surviving/bg_pakao.png', floor:['#331414','#281010'], diff:1.8, coin:1.7, xp:1.4, boss:'assets/mega/boss_kafanaDevil_0.png', bossName:'KAFANSKI ĐAVO', bias:['krampus','drekavac','vampir_e','grobar'], unlock:{wins:2}, desc:'Vatra i eksploderi.'},
-  svemir:  {size:[4400,3600], accent:'#b45eff',name:'SVEMIR', bg:'assets/surviving/bg_svemir.png', floor:['#141426','#0f0f1e'], diff:2.2, coin:2.2, xp:1.7, boss:'assets/mega/boss_finalUnknown_0.png', bossName:'NEPOZNATI', bias:['znanstvenik','kemicar','duh','zombi'], unlock:{wins:3}, desc:'Krajnji powerscaling test.'}
+  kafana:  {size:[4200,3200], accent:'#e8a33d',name:'ZADNJA KAFANA', bg:'assets/surviving/bg_zadnja.png', floor:['#2a1c26','#211521'], diff:1, coin:1, xp:1, boss:'assets/surviving/boss_zmaj.png', bossName:'ZMAJ IZ KAFANE', bias:['pijani','konobar_e','kockar','izbacivac'], unlock:null, desc:'Klasik. Balansirana horda.'},
+  bozic:   {size:[4000,3400], accent:'#9fd8ff',name:'BOŽIĆNA KAFANA', bg:'assets/surviving/bg_bozic.png', floor:['#1c2a33','#16222b'], diff:1.15, coin:1.15, xp:1.1, boss:'assets/surviving/boss_deda.png', bossName:'DEDA MRAZ', bias:['sob','snjegolovac','krampus','zohar'], unlock:{coins:100}, desc:'Snijeg, sobovi, pokloni.'},
+  kuhinja: {size:[3800,3000], accent:'#ffb35e',name:'FILIPOVA KUHINJA', bg:'assets/surviving/bg_kuhinja.png', floor:['#33241c','#2a1d16'], diff:1.3, coin:1.25, xp:1.15, boss:'assets/surviving/boss_mesar.png', bossName:'SMRZNUTI MESAR', bias:['lubenica','kuga','farmer','seljak'], unlock:{time:600}, desc:'Hrana te napada. Brza horda.'},
+  sava:    {size:[4600,3000], accent:'#4fc3d8',name:'FLOODED SAVA', bg:'assets/surviving/bg_sava.png', floor:['#16262e','#101d24'], diff:1.5, coin:1.4, xp:1.25, boss:'assets/surviving/boss_som.png', bossName:'SAVA SOM', bias:['duh','vjestica','lovac','stranac'], unlock:{wins:1}, desc:'Mocvara, duhovi, teleporterke.'},
+  pakao:   {size:[4200,3600], accent:'#ff6a2a',name:'PAKAO', bg:'assets/surviving/bg_pakao.png', floor:['#331414','#281010'], diff:1.8, coin:1.7, xp:1.4, boss:'assets/surviving/boss_davo.png', bossName:'KAFANSKI ĐAVO', bias:['krampus','drekavac','vampir_e','grobar'], unlock:{wins:2}, desc:'Vatra i eksploderi.'},
+  svemir:  {size:[4400,3600], accent:'#b45eff',name:'SVEMIR', bg:'assets/surviving/bg_svemir.png', floor:['#141426','#0f0f1e'], diff:2.2, coin:2.2, xp:1.7, boss:'assets/surviving/boss_nepoznati.png', bossName:'NEPOZNATI', bias:['znanstvenik','kemicar','duh','zombi'], unlock:{wins:3}, desc:'Krajnji powerscaling test.'}
 };
 var DIFFS = {
   normal:{name:'NORMAL', hp:1, dmg:1, spd:1, count:1, coin:1, xp:1, unlock:null},
@@ -244,16 +333,14 @@ var ENEMY_TYPES = {
   svirac:  {spr:'assets/surviving/h_svirac.png', name:'Svirac', hp:70, dmg:15, spd:92, r:17, xp:14, kind:'zigzag', from:680, frames:3}
 };
 var MINI_BOSSES = [
-  {spr:'assets/mega/boss_drunkenGiant_0.png', name:'PIJANI DIV'},
-  {spr:'assets/mega/boss_cursedLandlord_0.png', name:'PROKLETI STANODAVAC'},
-  {spr:'assets/mega/boss_ancientSnowman_0.png', name:'DREVNI SNJEGOVIĆ'},
-  {spr:'assets/mega/boss_dragonOfKafana_0.png', name:'ZMAJ IZ KAFANE'},
-  {spr:'assets/mega/boss_blacksmithDemon_0.png', name:'KOVAČ DEMON'},
-  {spr:'assets/mega/boss_corruptedIveek_0.png', name:'POKVARENI IVEEK'},
-  {spr:'assets/mega/boss_forgottenKing_0.png', name:'ZABORAVLJENI KRALJ'},
-  {spr:'assets/mega/boss_ghostOfVillage_0.png', name:'DUH SELA'},
-  {spr:'assets/mega/boss_goldenGambler_0.png', name:'ZLATNI KOCKAR'},
-  {spr:'assets/mega/boss_headlessGeneral_0.png', name:'GENERAL BEZ GLAVE'}
+  {spr:'assets/surviving/boss_zmaj.png', name:'ZMAJ IZ KAFANE'},
+  {spr:'assets/surviving/boss_deda.png', name:'MRAČNI DEDA MRAZ'},
+  {spr:'assets/surviving/boss_mesar.png', name:'SMRZNUTI MESAR'},
+  {spr:'assets/surviving/boss_som.png', name:'SAVA SOM'},
+  {spr:'assets/surviving/boss_davo.png', name:'KAFANSKI ĐAVO'},
+  {spr:'assets/surviving/boss_nepoznati.png', name:'NEPOZNATI'},
+  {spr:'assets/surviving/boss_gazdatame.png', name:'GAZDA TAME'},
+  {spr:'assets/surviving/boss_cuvac.png', name:'LJUBIČASTI ČUVAR'}
 ];
 var PHASES = [
   {t:0,   name:'MIRNA KAFANA'}, {t:90,  name:'GUŽVA'}, {t:180, name:'TUČA'},
@@ -424,7 +511,7 @@ function newRun(){
        dashCd:0,dashT:0,invuln:0,walkT:0,moving:false},
     char:meta.sel.char, map:meta.sel.map, diff:meta.sel.diff, shields:0, shieldT:0, formT:50, layout:buildLayout(meta.sel.map), hazardT:0,
     weapons:{}, passives:{}, stageBonus:{}, evolved:{}, arcanas:{}, cds:{dim:0,burek:0,rakija:0,lopta:0,zvono:0,noz:0,gusle:0,laser:0,papuca:0,kuhaca:0,mreza:0,petarda:0},
-    enemies:[], projs:[], eprojs:[], gems:[], drops:[], pools:[], parts:[], nums:[], chests:[],
+    enemies:[], projs:[], eprojs:[], gems:[], drops:[], pools:[], parts:[], nums:[], chests:[], vfx:[],
     braziers:[], stageItems:[],
     spawnT:0.6, eliteT:70, miniT:150, bossEvents:[600,1200], finalT:1500, endlessBossT:0, wave:1, banner:'', bannerT:0, rings:[],
     purpleEvents:[660,1260], chestT:40, shrineT:95, shake:0, boss:null,
@@ -561,7 +648,7 @@ function ensureRoot(){
     +'<div class="survHud"><div class="survBar"><i id="survXp"></i></div>'
     +'<div class="survRow"><span id="survLvl">Lv 1</span><span id="survTimer">0:00</span>'
     +'<span id="survWave" style="color:#ffe97a">🌊 WAVE 1/100</span><span id="survPhase">MIRNA KAFANA</span><span id="survKills">💀 0</span><span id="survCoins">🪙 0</span>'
-    +'<button class="survBtn" id="survPauseBtn" type="button">⏸</button></div>'
+    +'<button class="survBtn" id="survMuteBtn" type="button" title="Glazba/zvuk (M)">'+(meta.audio.muted?'🔇':'🔊')+'</button><button class="survBtn" id="survPauseBtn" type="button">⏸</button></div>'
     +'<div class="survBar hp"><i id="survHp"></i></div>'
     +'<div class="survRow"><span id="survHpTxt">100/100</span><span id="survStreak"></span><span id="survToast" style="color:#e8cf8a"></span></div>'
     +'<div id="survBoss" style="display:none;margin-top:6px"><div style="text-align:center;font-weight:900;color:#ff9a9a;text-shadow:0 2px 3px #000" id="survBossName">BOSS</div>'
@@ -574,6 +661,7 @@ function ensureRoot(){
   document.body.appendChild(root);
   cv=$('survCv'); ctx=cv.getContext('2d');
   $('survPauseBtn').onclick=function(){ if(S&&!S.over)togglePause(); };
+  $('survMuteBtn').onclick=function(){ toggleMute(); };
   $('survDash').addEventListener('pointerdown',function(e){ e.preventDefault(); tryDash(); });
   cv.addEventListener('pointerdown',function(e){
     if(e.pointerType==='mouse')return;
@@ -595,6 +683,7 @@ function ensureRoot(){
     if([' ','arrowup','arrowdown','arrowleft','arrowright'].indexOf(k)>=0)e.preventDefault();
     if(k===' '||k==='shift')tryDash();
     if((k==='escape'||k==='p')&&S&&!S.over&&!S.pendingLevels)togglePause();
+    if(k==='m')toggleMute();
   });
   document.addEventListener('keyup',function(e){ keys[e.key.toLowerCase()]=false; });
   window.addEventListener('resize',resize);
@@ -604,12 +693,12 @@ function resize(){
   var dpr=Math.min(window.devicePixelRatio||1,1.5);
   cv.width=Math.floor(window.innerWidth*dpr); cv.height=Math.floor(window.innerHeight*dpr);
 }
-function open(){ ensureRoot(); root.style.display='block'; openFlag=true; resize(); newRun(); renderBuild(); showIntro(); }
-function close(){ openFlag=false; if(root)root.style.display='none'; cancelAnimationFrame(raf); keys={}; joy.active=false; }
+function open(){ ensureRoot(); root.style.display='block'; openFlag=true; audioMenu=true; resize(); newRun(); renderBuild(); showIntro(); updateMusic(); }
+function close(){ openFlag=false; stopMusic(); if(root)root.style.display='none'; cancelAnimationFrame(raf); keys={}; joy.active=false; }
 function startLoop(){ lastT=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop); }
 
 function panel(html){ $('survPanel').innerHTML=html?'<div class="survPanel">'+html+'</div>':''; }
-function showIntro(){
+function showIntro(){ audioMenu=true; updateMusic();
   panel('<img src="assets/sprites/v31/portrait_ivek.png" alt="Ivek Jr." style="width:110px;image-rendering:pixelated">'
     +'<h2>🏃 SURVIVING IVEK</h2>'
     +'<div style="max-width:560px">Ivek puca sam — ti se samo krećeš i izbjegavaš.<br>'
@@ -623,6 +712,7 @@ function showIntro(){
     +'<div>Lik: <b>'+curChar().name+'</b> · Pet: <b>'+(curPet()?curPet().name:'bez peta')+'</b> · Mapa: <b>'+selMap().name+'</b> ('+selMap().size[0]+'x'+selMap().size[1]+') · Tezina: <b>'+curDiff().name+'</b></div>'
     +'<div style="font-size:13px;opacity:.9">'+(S.layout?S.layout.label:'')+'</div>'
     +'<div>🪙 Bankirano: <b>'+meta.coins+'</b> novčića za PowerUps</div>'
+    +'<div style="font-size:12px;opacity:.75">🎵 Music: WAFU Sound Works · ✨ VFX: Vivid Motion, AteliZawa, The Cooked Works · 🔊/M = mute</div>'
     +'<button class="survBtn gold" id="survStart" type="button" style="font-size:20px;padding:12px 34px">▶ KRENI</button>'
     +'<button class="survBtn" id="survPowerBtn" type="button">⬆ POWERUPS (trajni upgradeovi)</button>'
     +'<button class="survBtn" id="survBack" type="button">✕ Natrag u meni</button>');
@@ -673,7 +763,7 @@ function showSelect(){
       meta.sel[kind]=id; saveMeta(); newRun(); renderBuild(); showSelect(); draw();
     };
   });
-  $('survGo').onclick=function(){ newRun(); renderBuild(); panel(''); S.paused=false; startLoop(); };
+  $('survGo').onclick=function(){ newRun(); renderBuild(); panel(''); S.paused=false; audioMenu=false; updateMusic(); startLoop(); };
   $('survSelBack').onclick=function(){ newRun(); renderBuild(); showIntro(); draw(); };
 }
 function showPowerUps(){
@@ -730,6 +820,7 @@ function showPause(confirmEnd){
   }
 }
 function endRun(title){
+  if(S.won)cue('bossdown',0.8);
   S.over=true; S.paused=false; saveBest(); bankCoins();
   panel(summaryHtml(title)
     +'<button class="survBtn gold" id="survAgain" type="button" style="font-size:18px">🔁 Opet!</button>'
@@ -802,10 +893,10 @@ function spawnWave(dt){
     var mb=pick(MINI_BOSSES);
     spawnEnemy('krampus',false,{spr:mb.spr,name:mb.name,hp:bossHp(1800),dmg:22,spd:62,r:44,xp:60}); }
   if(S.bossEvents.length&&t>=S.bossEvents[0]){ var bt=S.bossEvents.shift();
-    spawnEnemy('krampus',false,{spr:'assets/mega/boss_finalUnknown_0.png',
+    spawnEnemy('krampus',false,{spr:'assets/surviving/boss_gazdatame.png',
       name:'GAZDA TAME',hp:bossHp(6500),dmg:30,spd:70,r:56,xp:300,bossChest:true}); }
   if(S.purpleEvents.length&&t>=S.purpleEvents[0]){ S.purpleEvents.shift();
-    spawnEnemy('vjestica',false,{spr:'assets/mega/boss_cursedLandlord_0.png',
+    spawnEnemy('vjestica',false,{spr:'assets/surviving/boss_cuvac.png',
       name:'LJUBIČASTI ČUVAR',hp:bossHp(2000),dmg:24,spd:76,r:42,xp:80,purple:true});
     toast('🟣 LJUBIČASTI ČUVAR — arkana!'); }
   if(!S.floorWon&&S.wave>=100&&!S.finalSpawned){ S.finalSpawned=true;
@@ -815,7 +906,7 @@ function spawnWave(dt){
     banner('☠ WAVE 100 — FINAL BOSS: '+curMap().bossName+'! ☠'); S.shake=Math.max(S.shake,16);
     burst(fb.x,fb.y-30,'#ff4040',70); }
   if(S.endless&&t>S.endlessBossT){ S.endlessBossT=t+300;
-    spawnEnemy('krampus',false,{spr:'assets/mega/boss_finalUnknown_0.png',
+    spawnEnemy('krampus',false,{spr:'assets/surviving/boss_gazdatame.png',
       name:'GAZDA TAME — OPET',hp:bossHp(6500),dmg:34,spd:72,r:56,xp:400,bossChest:true}); }
   if(t>S.chestT){ S.chestT=t+rnd(45,65);
     var pos=spawnPos(); pos.x=clamp(S.p.x+rnd(-520,520),60,AW()-60); pos.y=clamp(S.p.y+rnd(-520,520),60,AH()-60);
@@ -840,6 +931,18 @@ function burst(x,y,color,n){
   for(var i=0;i<n;i++){ var a=rnd(0,Math.PI*2),s=rnd(40,190);
     S.parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:rnd(0.25,0.6),color:color,r:rnd(2,5)}); }
 }
+/* VFX packovi: Vivid Motion, AteliZawa, The Cooked Works (game-ready stripovi 128px) */
+var VFX={
+  void_scythe:[12,30],void_singularity:[10,20],sonic_slash:[9,30],thunder:[10,30],thunder_static:[8,30],
+  fire_cast:[12,30],fire_impact:[10,20],arcane_cast:[16,30],acid:[11,20],ice:[7,30],lightning:[4,30],
+  poison:[8,10],curse:[8,10],curse_slash:[8,10],explosion:[12,12],slam:[12,12],slash:[8,12],crit:[8,12],
+  heal:[12,12],magic_burst:[12,24],slash_x:[17,24]};
+function spawnVfx(name,x,y,size,rot){
+  if(!S||!VFX[name])return;
+  if(!S.vfx)S.vfx=[];
+  if(S.vfx.length>42)S.vfx.shift();
+  S.vfx.push({name:name,x:x,y:y,size:size||190,rot:rot||0,t:0,dur:VFX[name][0]/VFX[name][1]});
+}
 function damageEnemy(e,amount,ang,kb){
   if(e.hp<=0)return;
   var crit=Math.random()<Math.min(0.35,0.05+0.10*stat('crit')+(S.pet&&S.pet.id==='macka'?0.05:0));
@@ -850,6 +953,7 @@ function damageEnemy(e,amount,ang,kb){
   e.hp-=dmg; e.flash=0.09;
   if(kb&&!e.boss){ e.kx+=Math.cos(ang)*kb; e.ky+=Math.sin(ang)*kb; }
   addNum(e.x,e.y,Math.round(dmg),crit?'#ffd23e':'#ffffff',crit);
+  if(crit&&Math.random()<0.55)spawnVfx('crit',e.x,e.y-30,170);
   if(crit&&S.arcanas.boom&&!S._exploding){ S._exploding=true;
     burst(e.x,e.y,'#ff9a3e',16);
     S.enemies.forEach(function(o){ if(o!==e&&o.hp>0&&d2(e.x,e.y,o.x,o.y)<120*120)
@@ -865,6 +969,9 @@ function killEnemy(e){
     S.vampHealed+=vh; S.p.hp=Math.min(S.p.maxhp,S.p.hp+vh); }
   if(S.streak>S.bestStreak)S.bestStreak=S.streak;
   burst(e.x,e.y,e.elite||e.boss?'#ffd23e':'#c9a0ff',e.boss?60:(e.elite?26:10));
+  if(e.boss){ spawnVfx('void_singularity',e.x,e.y-40,430); spawnVfx('explosion',e.x,e.y-30,380); spawnVfx('curse',e.x,e.y-10,460); }
+  else if(e.elite)spawnVfx('explosion',e.x,e.y-24,240);
+  else if(Math.random()<0.10)spawnVfx('magic_burst',e.x,e.y-20,150);
   if(e.boss)S.shake=Math.max(S.shake,10);
   dropGem(e.x,e.y,e.xp);
   if(Math.random()<(e.elite?1:0.14)||e.boss)
@@ -882,7 +989,7 @@ function killEnemy(e){
     if(e.final&&!S.floorWon){ S.floorWon=true; S.won=true; best.wins++;
       best.floorWins[S.floor]=(best.floorWins[S.floor]||0)+1;
       saveBest(); bankCoins(); showVictory(); }
-    else toast('🏆 '+e.name+' PAO! Otvori škrinju!');
+    else { cue('bossdown',0.7); toast('🏆 '+e.name+' PAO! Otvori škrinju!'); }
   }
 }
 function gemTier(v){ return v<=2?'zeljanica':(v<=9?'sirnica':'burek'); }
@@ -903,7 +1010,7 @@ function hurtPlayer(dmg){
   if(p.invuln>0||p.dashT>0||S.over)return;
   if(S.shields>0){ S.shields--; p.invuln=0.7; addNum(p.x,p.y,'🛡 BLOK','#7ec8e3',true); burst(p.x,p.y,'#7ec8e3',14); return; }
   dmg=Math.max(1,dmg-2*stat('oklop')-power('oklop')-(S.arcanas.deka?3:0));
-  p.hp-=dmg; p.invuln=0.55; S.shake=Math.max(S.shake,5);
+  p.hp-=dmg; p.invuln=0.55; S.shake=Math.max(S.shake,5); cue('hit',0.55);
   addNum(p.x,p.y,'-'+Math.round(dmg),'#ff6b6b',true);
   burst(p.x,p.y,'#ff6b6b',8);
   if(p.hp<=0){
@@ -925,6 +1032,7 @@ function tryDash(){
   if(!S||S.paused||S.over||S.pendingLevels)return;
   var p=S.p;
   if(p.dashCd>0)return;
+  sfx('dash');
   p.dashT=0.18; p.dashCd=2.1*Math.pow(0.82,stat('dashcd'))*(S.pet&&S.pet.id==='koza'?0.92:1); p.invuln=Math.max(p.invuln,0.28);
   burst(p.x,p.y,'#e8cf8a',10);
 }
@@ -1009,7 +1117,7 @@ function updatePet(dt){
   if(pt.id==='vuk'){
     resetCd(); S.petBuffT=S.synergy?6:4.5;
     toast('🐺 ZAVIJANJE: +damage i brzina!');
-    burst(pt.x,pt.y-20,'#aeb8cc',34);
+    burst(pt.x,pt.y-20,'#aeb8cc',34); spawnVfx('magic_burst',pt.x,pt.y-26,250);
     S.enemies.forEach(function(e){
       if(d2(pt.x,pt.y,e.x,e.y)<230*230)
         damageEnemy(e,petDmg(def.dmg*0.7),Math.atan2(e.y-pt.y,e.x-pt.x),300); });
@@ -1020,21 +1128,21 @@ function updatePet(dt){
   pt.face=Math.cos(ang)>0?1:-1;
   if(pt.id==='macka'){
     resetCd();
-    S.parts.push({x:pt.x,y:pt.y,vx:0,vy:0,t:0.2,color:'#ffb35e',r:5,arc:{ang:ang,r:86}});
+    S.parts.push({x:pt.x,y:pt.y,vx:0,vy:0,t:0.2,color:'#ffb35e',r:5,arc:{ang:ang,r:86}}); spawnVfx('slash',tgt.x,tgt.y-24,190,ang);
     S.enemies.slice().forEach(function(e){
       if(e.hp>0&&d2(pt.x,pt.y,e.x,e.y)<(105+e.r)*(105+e.r))
         damageEnemy(e,petDmg(def.dmg)*(Math.random()<0.3?2:1),ang,200); });
   } else if(pt.id==='tux'){
     resetCd();
     S.gems.forEach(function(g){ if(d2(pt.x,pt.y,g.x,g.y)<420*420)g.vacuum=true; });
-    burst(pt.x,pt.y-16,'#ffd23e',22); addNum(pt.x,pt.y,'🧲','#ffd23e',true);
+    burst(pt.x,pt.y-16,'#ffd23e',22); spawnVfx('arcane_cast',pt.x,pt.y-24,260); addNum(pt.x,pt.y,'🧲','#ffd23e',true);
     damageEnemy(tgt,petDmg(def.dmg),ang,120);
   } else if(pt.id==='pas'){
     resetCd();
     S.projs.push({kind:'wave',x:pt.x,y:pt.y,r:20,maxR:185*areaMult(),dmg:petDmg(def.dmg),t:0.6,hit:{},pet:true});
     S.enemies.forEach(function(e){
       if(e.hp>0&&!e.boss&&d2(pt.x,pt.y,e.x,e.y)<200*200)e.stunT=Math.max(e.stunT,1.1); });
-    addNum(pt.x,pt.y,'🐶 VAU!','#ffd23e',true);
+    addNum(pt.x,pt.y,'🐶 VAU!','#ffd23e',true); spawnVfx('sonic_slash',pt.x,pt.y-24,300,ang);
   } else if(pt.id==='sova'){
     resetCd(); petProj('petbolt',tgt.x,tgt.y,petDmg(def.dmg),620,{pierce:2+Math.floor(pt.lv/4),color:'#c9a0ff',spr:def.spr});
   } else if(pt.id==='kokos'){
@@ -1042,14 +1150,14 @@ function updatePet(dt){
     if(Math.random()<0.4)S.drops.push({x:pt.x+rnd(-24,24),y:pt.y+16,kind:'food',v:S.synergy?30:18});
   } else if(pt.id==='zmija'){
     resetCd(); petProj('petpoison',tgt.x,tgt.y,petDmg(def.dmg*0.5),560,
-      {poison:petDmg(def.dmg)*(S.synergy?0.55:0.4),color:'#7ee787'});
+      {poison:petDmg(def.dmg)*(S.synergy?0.55:0.4),color:'#7ee787'}); spawnVfx('acid',tgt.x,tgt.y-16,190);
   } else if(pt.id==='papiga'){
     resetCd();
     var n=1+Math.floor(pt.lv/5);
     for(var i=0;i<n;i++)
       petProj('dim',tgt.x+rnd(-30,30),tgt.y+rnd(-30,30),petDmg(def.dmg),460,{pierce:1,r:11,t:1.1});
   } else if(pt.id==='koza'){
-    resetCd(); pt.chargeT=0.55; pt.cdx=Math.cos(ang); pt.cdy=Math.sin(ang); pt.hitSet={};
+    resetCd(); spawnVfx('slash_x',pt.x,pt.y-24,240,ang); pt.chargeT=0.55; pt.cdx=Math.cos(ang); pt.cdy=Math.sin(ang); pt.hitSet={};
     addNum(pt.x,pt.y,'🐐 JURIŠ!','#e8cf8a',true);
   }
 }
@@ -1060,7 +1168,7 @@ function fireWeapons(dt){
   Object.keys(S.cds).forEach(function(k){ S.cds[k]-=dt; });
   if(w.dim&&S.cds.dim<=0){
     var tgt=nearest(p.x,p.y,470);
-    if(tgt){ S.cds.dim=Math.max(0.32,0.52-0.04*w.dim)*cdMult();
+    if(tgt){ sfx('shoot'); S.cds.dim=Math.max(0.32,0.52-0.04*w.dim)*cdMult();
       var n=Math.min(5,1+Math.floor(w.dim/3)+multiEff()+(S.arcanas.duplo?1:0)+2*evo('dim'));
       for(var i=0;i<n;i++){ var a=Math.atan2(tgt.y-p.y,tgt.x-p.x)+(i-(n-1)/2)*0.14;
         S.projs.push({kind:'dim',x:p.x,y:p.y-14,vx:Math.cos(a)*460,vy:Math.sin(a)*460,
@@ -1094,18 +1202,18 @@ function fireWeapons(dt){
       for(var c=0;c<chain&&cur;c++){
         burst(cur.x,cur.y-10,'#ffe97a',12);
         S.parts.push({x:cur.x,y:cur.y-90,vx:0,vy:0,t:0.16,color:'#fff6b0',r:3,bolt:cur});
-        damageEnemy(cur,(17+8*w.zvono)*(evo('zvono')?1.55:1),-Math.PI/2,60);
+        damageEnemy(cur,(17+8*w.zvono)*(evo('zvono')?1.55:1),-Math.PI/2,60); if(evo('zvono'))spawnVfx('lightning',cur.x,cur.y-34,240);
         seen[cur.seed+'_'+cur.x]=true;
         cur=nearest(cur.x,cur.y,240,cur);
         if(cur&&seen[cur.seed+'_'+cur.x])cur=null;
       } }
   }
   if(w.gusle&&S.cds.gusle<=0){ S.cds.gusle=Math.max(1.0,2.2-0.18*w.gusle)*cdMult();
-    S.projs.push({kind:'wave',x:p.x,y:p.y,r:24,maxR:(190+26*w.gusle)*areaMult()*(evo('gusle')?1.5:1),
+    if(evo('gusle'))spawnVfx('sonic_slash',p.x,p.y-24,330,Math.atan2(p.fy,p.fx)); S.projs.push({kind:'wave',x:p.x,y:p.y,r:24,maxR:(190+26*w.gusle)*areaMult()*(evo('gusle')?1.5:1),
       dmg:(15+8*w.gusle)*(evo('gusle')?1.55:1),t:0.75,hit:{}}); }
   if(w.laser&&S.cds.laser<=0){ var lt2=nearest(p.x,p.y,640);
     if(lt2){ S.cds.laser=Math.max(0.75,1.6-0.13*w.laser)*cdMult();
-      var la=Math.atan2(lt2.y-p.y,lt2.x-p.x), beams=Math.min(3,1+Math.floor(w.laser/3)+evo('laser'));
+      var la=Math.atan2(lt2.y-p.y,lt2.x-p.x); if(evo('laser'))spawnVfx('thunder',lt2.x,lt2.y-30,280,la); var beams=Math.min(3,1+Math.floor(w.laser/3)+evo('laser'));
       for(var bi2=0;bi2<beams;bi2++){ var ba=la+(bi2-(beams-1)/2)*0.22;
         S.parts.push({x:p.x,y:p.y-20,vx:0,vy:0,t:0.18,color:'#7ec8e3',r:4,beam:{x:p.x,y:p.y-20,ang:ba,len:640}});
         S.enemies.slice().forEach(function(e){ if(e.hp<=0)return;
@@ -1171,7 +1279,7 @@ function update(dt){
   }
   /* final boss slam prstenovi (telegrafirani) */
   if(S.rings&&S.rings.length){ S.rings.forEach(function(rg){ rg.t-=dt;
-    if(rg.t<=0&&!rg.done){ rg.done=true; burst(rg.x,rg.y,'#ff6a2a',36); S.shake=Math.max(S.shake,7);
+    if(rg.t<=0&&!rg.done){ rg.done=true; burst(rg.x,rg.y,'#ff6a2a',36); spawnVfx('slam',rg.x,rg.y,rg.r*2.5); spawnVfx('fire_impact',rg.x,rg.y-20,rg.r*1.7); S.shake=Math.max(S.shake,7);
       if(d2(p.x,p.y,rg.x,rg.y)<rg.r*rg.r)hurtPlayer(rg.dmg); } });
     S.rings=S.rings.filter(function(rg){return !rg.done;}); }
   if(S.toastT>0)S.toastT-=dt;
@@ -1229,7 +1337,7 @@ function update(dt){
       e.chargeT-=dt;
       if(e.state==='chase'&&e.chargeT<=0&&d<430&&d>90){ e.state='windup'; e.stateT=(e.final&&e.phase===3)?0.42:0.55; e.cdx=dx/d; e.cdy=dy/d; }
       else if(e.state==='windup'){ vx=0; vy=0; e.stateT-=dt;
-        if(e.stateT<=0){ e.state='charge'; e.stateT=0.5; } }
+        if(e.stateT<=0){ e.state='charge'; e.stateT=0.5; if(e.boss)spawnVfx('void_scythe',e.x,e.y-36,300,Math.atan2(e.cdy,e.cdx)); } }
       else if(e.state==='charge'){ vx=e.cdx*es*4.4; vy=e.cdy*es*4.4; e.stateT-=dt;
         if(e.stateT<=0){ e.state='chase'; e.chargeT=e.final?(e.phase===3?rnd(2.2,3.2):rnd(3,4.2)):(e.boss?rnd(3.2,4.6):rnd(2.4,3.8)); } }
     }
@@ -1237,7 +1345,7 @@ function update(dt){
       if(e.final){ var ph=e.hp>e.maxhp*0.66?1:(e.hp>e.maxhp*0.33?2:3);
         if(ph!==(e.phase||1)){ e.phase=ph; S.shake=Math.max(S.shake,14);
           banner('☠ '+curMap().bossName+' — FAZA '+ph+'/3'+(ph===3?' — ENRAGE!':'')+' ☠');
-          burst(e.x,e.y-30,'#ff4040',60);
+          burst(e.x,e.y-30,'#ff4040',60); spawnVfx(ph===3?'curse':'arcane_cast',e.x,e.y-40,520); spawnVfx('void_singularity',e.x,e.y-40,420);
           for(var se=0;se<(ph===3?3:2);se++){ var sm2=spawnEnemy(pick(curMap().bias.filter(function(k){return ENEMY_TYPES[k];})),true);
             sm2.x=e.x+rnd(-160,160); sm2.y=e.y+rnd(-120,120); }
           e.spd=(e.baseSpd||78)*(ph===2?1.15:1.35); e.dmg=(e.baseDmg||e.dmg)*(ph===2?1.12:1.25); }
@@ -1254,6 +1362,7 @@ function update(dt){
       if(e.shootT<=0){ var ph2=e.final?(e.phase||1):(e.hp<e.maxhp*0.4?2:1);
         e.shootT=e.final?(ph2===3?1.7:(ph2===2?2.1:2.6)):(e.hp<e.maxhp*0.4?2.0:2.8);
         var n=e.final?(ph2===3?24:(ph2===2?18:12)):(e.hp<e.maxhp*0.4?14:10), off=rnd(0,6.28);
+        if(e.final)spawnVfx(ph2===3?'curse_slash':'arcane_cast',e.x,e.y-40,360);
         for(var i=0;i<n;i++){ var a=off+i/n*Math.PI*2;
           S.eprojs.push({x:e.x,y:e.y-20,vx:Math.cos(a)*(e.final?232:205),vy:Math.sin(a)*(e.final?232:205),dmg:e.dmg*0.7,r:11,t:3.6}); }
         if(e.final&&ph2>=2){ for(var sp2=-2;sp2<=2;sp2++){ var aa=Math.atan2(p.y-e.y,p.x-e.x)+sp2*0.16;
@@ -1382,7 +1491,7 @@ function update(dt){
     else if(d<mr){ var pull=620*(1-d/(mr*1.6))+160;
       g.x+=(p.x-g.x)/Math.max(d,1)*pull*dt; g.y+=(p.y-g.y)/Math.max(d,1)*pull*dt; }
     else { g.x+=g.vx*dt; g.y+=g.vy*dt; g.vx*=0.9; g.vy*=0.9; }
-    if(d<30){ g.dead=true; gainXp(g.v); }
+    if(d<30){ g.dead=true; sfx('pickup'); gainXp(g.v); }
   });
   S.gems=S.gems.filter(function(g){ return !g.dead; });
   /* dropovi */
@@ -1390,9 +1499,9 @@ function update(dt){
     var d=Math.sqrt(d2(p.x,p.y,dr.x,dr.y));
     if(d<mr*0.8){ dr.x+=(p.x-dr.x)/Math.max(d,1)*430*dt; dr.y+=(p.y-dr.y)/Math.max(d,1)*430*dt; }
     if(d<32){ dr.dead=true;
-      if(dr.kind==='coin'){ var cv2=dr.v*coinMult(); S.coins+=cv2; addNum(p.x,p.y,'+'+cv2+' 🪙','#ffd23e'); }
+      if(dr.kind==='coin'){ sfx('coin'); var cv2=dr.v*coinMult(); S.coins+=cv2; addNum(p.x,p.y,'+'+cv2+' 🪙','#ffd23e'); }
       else if(dr.kind==='vacuum')vacuumGems();
-      else if(dr.kind==='rosary'){ toast('✝ KRIŽ — svi neprijatelji padaju!');
+      else if(dr.kind==='rosary'){ cue('bomb',0.85); toast('✝ KRIŽ — svi neprijatelji padaju!');
         S.enemies.slice().forEach(function(e){ if(!e.boss)damageEnemy(e,99999,0,0); });
         burst(p.x,p.y,'#fff6b0',60); }
       else if(dr.kind==='freeze'){ S.frozenT=4; toast('❄ SVI ZAMRZNUTI 4s!'); }
@@ -1441,6 +1550,7 @@ function update(dt){
   /* cestice i brojevi */
   S.parts.forEach(function(pt){ pt.t-=dt; pt.x+=pt.vx*dt; pt.y+=pt.vy*dt; });
   S.parts=S.parts.filter(function(pt){ return pt.t>0; });
+  if(S.vfx){ S.vfx.forEach(function(v){ v.t+=dt; }); S.vfx=S.vfx.filter(function(v){ return v.t<v.dur; }); }
   S.nums.forEach(function(n){ n.t-=dt; n.y-=44*dt; });
   S.nums=S.nums.filter(function(n){ return n.t>0; });
 }
@@ -1451,8 +1561,8 @@ function eligibleEvolution(){
   });
   return found;
 }
-function openChestPanel(isBoss,canEvolve){
-  S.paused=true; S.chestOpen=true;
+function openChestPanel(isBoss,canEvolve){ if(S&&S.p){ spawnVfx(isBoss?'magic_burst':'heal',S.p.x,S.p.y-30,320); if(isBoss)spawnVfx('curse',S.p.x,S.p.y-10,380); }
+  S.paused=true; S.chestOpen=true; powerAlt=!powerAlt; cue(powerAlt?'powerup2':'powerup1',0.7);
   var lines=[], coinsGain=(isBoss?irnd(30,60):irnd(8,20))*coinMult();
   S.coins+=coinsGain; lines.push('🪙 +'+coinsGain+' novčića');
   var evoKey=canEvolve?eligibleEvolution():null;
@@ -1539,8 +1649,9 @@ function applyUpgrade(o,fromStage){
   S.buildLog.push(o.name+' Lv'+o.lv);
   renderBuild();
 }
-function showLevelUp(){
+function showLevelUp(){ if(S&&S.p)spawnVfx('heal',S.p.x,S.p.y-24,260);
   if(S.over)return;
+  powerAlt=!powerAlt; cue(powerAlt?'powerup1':'powerup2',0.65);
   S.paused=true;
   var opts=upgradeOptions().filter(function(o){ return !(S.banished&&S.banished[o.id]); });
   var nCards=(Math.random()<luckStat())?4:3;
@@ -1621,7 +1732,7 @@ function summaryHtml(title){
 }
 function gameOver(){ endRun('💀 IVEK JE PAO — FLOOR '+S.floor); }
 function showVictory(){
-  S.paused=true; saveBest();
+  S.paused=true; saveBest(); cue('bossdown',0.85); updateMusic();
   var gazdaLocked=!meta.unlocked['char:gazda'];
   var nf=S.floor+1, fm=floorMults(nf), nm=MAPS[nextMapId(S.map)];
   panel(summaryHtml('👑 FLOOR '+S.floor+' POBIJEĐEN!')
@@ -1986,9 +2097,15 @@ function draw(){
     if(e.state==='windup'){ ctx.strokeStyle='rgba(255,60,60,0.8)'; ctx.lineWidth=3;
       ctx.beginPath(); ctx.arc(e.x,e.y-e.r,e.r+8+Math.sin(S.time*30)*3,0,6.29); ctx.stroke(); }
     var frames=e.boss?1:(e.frames||2), fr=e.boss?0:(Math.floor(S.time*7+e.seed)%frames);
-    var w=e.boss?e.r*2.1:e.r*2.5, h=e.boss?e.r*1.85:e.r*2.7;
+    var w=e.boss?e.r*2.9:e.r*2.5, h=e.boss?e.r*2.9:e.r*2.7;
+    if(e.boss){ var aura=ctx.createRadialGradient(e.x,e.y-h*0.45,10,e.x,e.y-h*0.45,e.r*2.5);
+      aura.addColorStop(0,e.final?'rgba(150,30,60,0.42)':'rgba(110,50,180,0.34)');
+      aura.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=aura;
+      ctx.beginPath(); ctx.arc(e.x,e.y-h*0.45,e.r*2.5+Math.sin(S.time*5+e.seed)*8,0,6.29); ctx.fill(); }
     if(e.buried)ctx.globalAlpha=0.35;
-    drawSprite(e.spr,e.x,e.y+6,w,h,fr,frames,p.x<e.x);
+    var spr=e.spr;
+    if(e.boss&&((e.final&&(e.phase||1)>=3)||(!e.final&&e.hp<e.maxhp*0.33)))spr=spr.replace('.png','_p3.png');
+    drawSprite(spr,e.x,e.y+6,w,h,fr,frames,p.x<e.x);
     ctx.globalAlpha=1;
     if(e.shield>0){ ctx.strokeStyle='rgba(126,200,227,0.85)'; ctx.lineWidth=3;
       ctx.beginPath(); ctx.arc(e.x,e.y-h/2,e.r+9,0,6.29); ctx.stroke(); }
@@ -2108,6 +2225,21 @@ function draw(){
       ctx.beginPath(); ctx.arc(pt.x,pt.y,pt.r,0,6.29); ctx.fill(); ctx.globalAlpha=1;
     }
   });
+  /* VFX stripovi (additive) */
+  if(S.vfx&&S.vfx.length){ ctx.save(); ctx.globalCompositeOperation='lighter';
+    S.vfx.forEach(function(v){ var def=VFX[v.name]; if(!def)return;
+      var im=img('assets/surviving/vfx_'+v.name+'.png');
+      if(!im.complete||!im.naturalWidth)return;
+      var frame=Math.min(def[0]-1,Math.floor(v.t*def[1]));
+      ctx.save(); ctx.translate(v.x,v.y); if(v.rot)ctx.rotate(v.rot);
+      ctx.globalAlpha=clamp(1.15-v.t/v.dur,0,1);
+      ctx.imageSmoothingEnabled=true;
+      ctx.drawImage(im,frame*128,0,128,128,-v.size/2,-v.size/2,v.size,v.size);
+      ctx.restore(); });
+    ctx.restore(); ctx.globalAlpha=1; }
+  /* boss arena dim */
+  if(S.boss&&S.boss.final){ ctx.fillStyle='rgba(24,4,20,'+(0.14+0.05*Math.sin(S.time*3))+')';
+    ctx.fillRect(camX-40,camY-40,W/scale+80,H/scale+80); }
   /* damage brojevi */
   ctx.textAlign='center';
   S.nums.forEach(function(n){
@@ -2181,6 +2313,7 @@ function loop(t){
   if(!openFlag)return;
   var dt=clamp((t-lastT)/1000,0,0.05); if(!isFinite(dt))dt=0.016; lastT=t;
   if(S&&!S.paused&&!S.over)update(dt);
+  updateMusic();
   draw();
   raf=requestAnimationFrame(loop);
 }
@@ -2197,12 +2330,12 @@ return {open:open,close:close,_test:{
   setTime:function(t){ S.time=t; S.floorTime=t; }, nextFloor:nextFloor,
   showVictory:showVictory, endRun:endRun, effTime:effTime, floorMults:floorMults,
   bossHp:bossHp, playerPowerScale:playerPowerScale, enemyArmor:enemyArmor, start:function(){ panel(''); S.paused=false; startLoop(); },
-  dropGem:dropGem, openChestPanel:openChestPanel, showArcanaChoice:showArcanaChoice,
+  dropGem:dropGem, openChestPanel:openChestPanel, spawnVfx:spawnVfx, VFX:VFX, showArcanaChoice:showArcanaChoice,
   showPowerUps:showPowerUps, showIntro:showIntro, vacuumGems:vacuumGems,
   eligibleEvolution:eligibleEvolution, xpForLevel:xpForLevel, growthMult:growthMult,
   EVOLUTIONS:EVOLUTIONS, ARCANAS:ARCANAS, POWERUPS:POWERUPS,
   getMeta:function(){ return meta; }, setMetaCoins:function(n){ meta.coins=n; saveMeta(); },
   hurtPlayer:hurtPlayer, killEnemy:killEnemy, CHARACTERS:CHARACTERS, MAPS:MAPS, DIFFS:DIFFS,
-  ENEMY_TYPES:ENEMY_TYPES, PETS:PETS, updatePet:updatePet, petGainXp:petGainXp, showSelect:showSelect, diffScale:diffScale, AW:AW, AH:AH, buildLayout:buildLayout, fmtTime:fmtTime
+  ENEMY_TYPES:ENEMY_TYPES, PETS:PETS, audioState:function(){ return {name:musName,ext:AUDIO_EXT,src:musEl?musEl.src:'',paused:musEl?musEl.paused:true,vol:musEl?musEl.volume:0,dur:musEl?musEl.duration:0,muted:meta.audio.muted}; }, toggleMute:toggleMute, setMusic:setMusic, desiredMusic:desiredMusic, updatePet:updatePet, petGainXp:petGainXp, showSelect:showSelect, diffScale:diffScale, AW:AW, AH:AH, buildLayout:buildLayout, fmtTime:fmtTime
 }};
 })();
