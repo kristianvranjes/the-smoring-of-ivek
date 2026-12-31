@@ -450,6 +450,26 @@
     .overlay.show > *, #ovBoss.show::after{ animation:none !important; }
     .playbtn,.sbtn,.charcard,.slotcard,.dexcell{ transition:none; }
   }
+
+  /* ===== DESIGN POLISH (2026-12-31) — one gothic palette everywhere ===== */
+  body.ui-locked .toolbar{ display:none !important; } /* desktop: no icons over portrait/title */
+  /* mode buttons: dark burgundy family, accent only in text/glow (inline rainbow removed) */
+  #christmasBtn{ background:linear-gradient(180deg,#571423,#330a14) !important; color:#ffc9c2 !important; box-shadow:0 5px 0 #000,0 0 20px rgba(200,40,60,.35) !important; }
+  #descentBtn{ background:linear-gradient(180deg,#33244d,#1d1430) !important; color:#e8cf8a !important; box-shadow:0 5px 0 #000,0 0 20px rgba(120,90,200,.3) !important; }
+  #survivingBtn{ background:linear-gradient(180deg,#5c1730,#360b1c) !important; color:#ffd9e8 !important; box-shadow:0 5px 0 #000,0 0 20px rgba(220,60,110,.32) !important; }
+  #installBtn,#pcDownloadBtn{ background:linear-gradient(180deg,#2a1018,#170810) !important; color:#d9c8a8 !important; opacity:.92; }
+  #ovStart .playbtn{ letter-spacing:.04em; text-shadow:0 2px 0 rgba(0,0,0,.55); }
+  #ovStart .big{ letter-spacing:.02em; text-shadow:0 3px 0 #000,0 0 34px rgba(255,160,60,.35); }
+  .ovtext{ max-width:620px; line-height:1.6; color:#e6d7ba; }
+  #ovStart input{ background:rgba(20,8,14,.85) !important; color:#f3dcc0 !important; border:1px solid rgba(212,175,55,.55) !important; border-radius:8px; }
+  #ovStart input::placeholder{ color:rgba(243,220,192,.55); }
+  /* character/dex cards: dark gothic instead of light tan */
+  .charcard,.slotcard,.dexcell{ background:linear-gradient(180deg,#33121e,#1c0a12) !important; color:#f0dfc2; box-shadow:0 6px 0 #000,0 0 22px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,220,150,.12); }
+  .charcard .cname{ color:#f3d27a; text-shadow:0 2px 0 #000; }
+  .charcard .cdesc{ color:#e2d2b2; }
+  .charcard .cstat{ color:#e8b64c; }
+  .charcard.locked .cname{ color:#a08b6d; }
+  .dexcell{ color:#f0dfc2; }
 </style>
 </head>
 <body class="ui-locked">

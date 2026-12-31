@@ -1,7 +1,7 @@
 /* The Smoring of Ivek — service worker (PWA / offline)
    Precache samo jezgru; slike i glazba se keširaju runtime kako se učitavaju,
    pa nakon prvog igranja radi offline bez da prvi load skine svih ~35 MB. */
-var CACHE = 'smoring-v7-20261231-juice-scroll';
+var CACHE = 'smoring-v9-20261231-design';
 var CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
