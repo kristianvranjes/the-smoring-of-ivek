@@ -678,3 +678,35 @@ body.od-open{overflow:hidden}
   .od .tab{min-height:54px;padding:5px 2px;gap:4px}.od .tab .ic{display:none}
   .od .tab span{text-align:center}.od .tab b{font-size:14px}.od .tab small{font-size:10px}
 }
+
+/* ===== Ivekova Utvrda: isometric fortress HUD (reference layout, original) ===== */
+.od .vilwrap{background:#2a0f18}
+.od .utvtop{position:absolute;left:0;right:0;top:0;z-index:7;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px;pointer-events:none;background:linear-gradient(180deg,rgba(10,4,10,.72),transparent)}
+.od .utvtitle{display:flex;align-items:center;gap:10px;color:#f0ddbb;text-shadow:0 2px 6px #000}
+.od .utvtitle b{font-family:'Titan One',sans-serif;font-size:clamp(17px,3.4vw,26px);color:#ffd977;display:block;line-height:1}
+.od .utvtitle small{color:#cdb08a;font-size:11px}
+.od .utvshield{display:grid;place-items:center;width:46px;height:52px;flex:none;background:linear-gradient(180deg,#a31621,#5c0f18);border:3px solid #d4af37;border-radius:8px 8px 18px 18px;font-family:'Titan One',sans-serif;font-size:20px;color:#ffe97a;box-shadow:0 4px 0 rgba(0,0,0,.55)}
+.od .utvres{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.od .utvres span{padding:5px 12px;border:2px solid #8a6a2a;border-radius:999px;background:rgba(16,7,12,.88);color:#f0ddbb;font-weight:800;font-size:14px;white-space:nowrap}
+.od .utvmenu{position:absolute;left:10px;top:92px;z-index:7;display:grid;gap:6px}
+.od .utvmenu button{display:flex;align-items:center;gap:9px;min-height:46px;padding:8px 16px 8px 12px;border:2px solid #8a6a2a;border-radius:10px;background:rgba(22,9,14,.92);color:#f0ddbb;font-weight:800;text-align:left;box-shadow:0 3px 0 rgba(0,0,0,.55)}
+.od .utvmenu button:hover{border-color:#ffdd46;background:rgba(58,16,32,.95);color:#ffd977}
+.od .utvnext{position:absolute;left:12px;bottom:142px;z-index:6;display:grid;gap:1px;padding:10px 14px;border:2px solid #8a6a2a;border-radius:12px;background:rgba(16,7,12,.9);color:#f0ddbb;pointer-events:none}
+.od .utvnext small{color:#c9a86a}.od .utvnext b{color:#ffd977}
+.od .utvnext em{color:#ff8f80;font-style:normal;letter-spacing:2px}
+.od .utvdescent{position:absolute;right:14px;bottom:16px;z-index:7;min-height:60px;padding:12px 30px;border:3px solid #d4af37;border-radius:14px;background:linear-gradient(180deg,#8c1d2c,#4a0d16);color:#ffe97a;font-family:'Titan One',sans-serif;font-size:24px;box-shadow:0 5px 0 rgba(0,0,0,.6),0 0 24px rgba(200,40,50,.45)}
+.od .utvdescent:hover{filter:brightness(1.18)}
+.od .utvdescent:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.6)}
+.od .vilact{bottom:88px}
+@media (max-width:820px){
+  .od .utvmenu{top:118px;left:8px}
+  .od .utvmenu button{padding:8px 10px;min-height:44px}
+  .od .utvmenu button span{display:none}
+  .od .utvnext{display:none}
+  .od .utvtitle small{display:none}
+  .od .utvshield{width:38px;height:44px;font-size:17px}
+  .od .utvres span{padding:4px 8px;font-size:12px}
+  .od .utvdescent{min-height:54px;padding:10px 20px;font-size:20px;bottom:14px;right:10px}
+  .od .vilact{bottom:80px;right:10px}
+}
+@media (prefers-reduced-motion:reduce){.od .utvdescent{box-shadow:0 5px 0 rgba(0,0,0,.6)}}
