@@ -647,7 +647,17 @@ function ensureRoot(){
     +'.survCard{box-sizing:border-box;background:linear-gradient(180deg,rgba(38,40,54,.96),rgba(18,19,28,.96));border:1px solid rgba(212,175,55,.8);border-radius:18px;padding:16px 12px;width:190px;max-width:82vw;cursor:pointer;color:#f2e8d8;font-family:inherit;box-shadow:0 12px 34px rgba(0,0,0,.5);transition:transform .12s}'
     +'.survCard:hover{transform:translateY(-3px);background:linear-gradient(180deg,rgba(52,54,72,.97),rgba(24,25,38,.97))}.survCard img{width:56px;height:56px;object-fit:contain;image-rendering:pixelated}'
     +'.survCard b{display:block;font-size:16px;margin:8px 0 2px}.survCard span{font-size:13px;opacity:.9}'
-    +'.survCard .lv{color:#e8cf8a;font-weight:800}';
+    +'.survCard .lv{color:#e8cf8a;font-weight:800}'
+    +'.survPanel{background:radial-gradient(ellipse at 50% 34%,rgba(58,18,28,.96),rgba(8,4,8,.98) 74%)}'
+    +'.survPanel::before{content:"";position:absolute;inset:6px;pointer-events:none;border:16px solid transparent;border-image:url(assets/surviving/ui_frame_gold.png) 16 stretch;opacity:.9;image-rendering:pixelated}'
+    +'.survPanel>*{position:relative;z-index:1}'
+    +'.survCard{border:8px solid transparent;border-image:url(assets/surviving/ui_frame_antique.png) 16 stretch;border-radius:4px;background:linear-gradient(180deg,rgba(44,16,24,.97),rgba(18,8,14,.97))}'
+    +'.survCard:hover{background:linear-gradient(180deg,rgba(62,22,34,.97),rgba(26,10,18,.97));box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 24px rgba(255,170,60,.35)}'
+    +'.survBtn{border:6px solid transparent;border-image:url(assets/surviving/ui_frame_antique.png) 16 stretch;border-radius:4px;background:linear-gradient(180deg,rgba(52,18,28,.94),rgba(24,8,14,.94));color:#f3dcc0}'
+    +'.survBtn.gold{border-image:url(assets/surviving/ui_frame_gold.png) 16 stretch}'
+    +'.survBar{border:5px solid transparent;border-image:url(assets/surviving/ui_frame_burgundy.png) 16 stretch;border-radius:3px;background:rgba(10,4,8,.72)}'
+    +'.survSlot{border:5px solid transparent;border-image:url(assets/surviving/ui_frame_antique.png) 16 stretch;border-radius:3px;background:rgba(20,8,14,.78)}'
+    +'@media (max-width:640px){.survPanel::before{inset:3px;border-width:11px}}';
   document.head.appendChild(st);
   root=document.createElement('div'); root.id='survRoot';
   root.innerHTML='<canvas id="survCv"></canvas>'
@@ -718,7 +728,7 @@ function showIntro(){ audioMenu=true; updateMusic();
     +'<div>Lik: <b>'+curChar().name+'</b> · Pet: <b>'+(curPet()?curPet().name:'bez peta')+'</b> · Mapa: <b>'+selMap().name+'</b> ('+selMap().size[0]+'x'+selMap().size[1]+') · Tezina: <b>'+curDiff().name+'</b></div>'
     +'<div style="font-size:13px;opacity:.9">'+(S.layout?S.layout.label:'')+'</div>'
     +'<div>🪙 Bankirano: <b>'+meta.coins+'</b> novčića za PowerUps</div>'
-    +'<div style="font-size:12px;opacity:.75">🎵 Music: WAFU Sound Works · ✨ VFX: Vivid Motion, AteliZawa, The Cooked Works · 🔊/M = mute</div>'
+    +'<div style="font-size:12px;opacity:.75">🎵 Music: WAFU Sound Works · ✨ VFX/UI: Vivid Motion, AteliZawa, The Cooked Works, BDragon1727, AshenThrone · 🔊/M = mute</div>'
     +'<button class="survBtn gold" id="survStart" type="button" style="font-size:20px;padding:12px 34px">▶ KRENI</button>'
     +'<button class="survBtn" id="survPowerBtn" type="button">⬆ POWERUPS (trajni upgradeovi)</button>'
     +'<button class="survBtn" type="button" onclick="window.smoringInstall&&window.smoringInstall()" style="font-size:14px;padding:7px 18px">📱 INSTALIRAJ APP (offline)</button>'
@@ -943,7 +953,7 @@ var VFX={
   void_scythe:[12,30],void_singularity:[10,20],sonic_slash:[9,30],thunder:[10,30],thunder_static:[8,30],
   fire_cast:[12,30],fire_impact:[10,20],arcane_cast:[16,30],acid:[11,20],ice:[7,30],lightning:[4,30],
   poison:[8,10],curse:[8,10],curse_slash:[8,10],explosion:[12,12],slam:[12,12],slash:[8,12],crit:[8,12],
-  heal:[12,12],magic_burst:[12,24],slash_x:[17,24]};
+  heal:[12,12],gothic_ring:[13,24],gothic_swirl:[12,24],gothic_burst:[10,24],gothic_sun:[16,24],magic_burst:[12,24],slash_x:[17,24]};
 function spawnVfx(name,x,y,size,rot){
   if(!S||!VFX[name])return;
   if(!S.vfx)S.vfx=[];
@@ -1568,7 +1578,7 @@ function eligibleEvolution(){
   });
   return found;
 }
-function openChestPanel(isBoss,canEvolve){ if(S&&S.p){ spawnVfx(isBoss?'magic_burst':'heal',S.p.x,S.p.y-30,320); if(isBoss)spawnVfx('curse',S.p.x,S.p.y-10,380); }
+function openChestPanel(isBoss,canEvolve){ if(S&&S.p){ spawnVfx(isBoss?'gothic_ring':'heal',S.p.x,S.p.y-30,340); if(isBoss)spawnVfx('curse',S.p.x,S.p.y-10,380); }
   S.paused=true; S.chestOpen=true; powerAlt=!powerAlt; cue(powerAlt?'powerup2':'powerup1',0.7);
   var lines=[], coinsGain=(isBoss?irnd(30,60):irnd(8,20))*coinMult();
   S.coins+=coinsGain; lines.push('🪙 +'+coinsGain+' novčića');
@@ -1656,7 +1666,7 @@ function applyUpgrade(o,fromStage){
   S.buildLog.push(o.name+' Lv'+o.lv);
   renderBuild();
 }
-function showLevelUp(){ if(S&&S.p)spawnVfx('heal',S.p.x,S.p.y-24,260);
+function showLevelUp(){ if(S&&S.p){ spawnVfx('heal',S.p.x,S.p.y-24,260); spawnVfx('gothic_swirl',S.p.x,S.p.y-24,300); }
   if(S.over)return;
   powerAlt=!powerAlt; cue(powerAlt?'powerup1':'powerup2',0.65);
   S.paused=true;

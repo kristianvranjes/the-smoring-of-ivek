@@ -393,6 +393,42 @@
     .bosshp{ top:calc(env(safe-area-inset-top,0px) + 6px); }
     .roomtag{ top:calc(env(safe-area-inset-top,0px) + 40px); }
   }
+
+  /* ===== GOTHIC MENU (2026-12-31) — BDragon borders + AshenThrone swirls,
+     dark burgundy/black/gold, still Ivek. Frames are processed selections
+     in assets/surviving/ui_*.png; CSS gradients remain the fallback. ===== */
+  .overlay{ background:
+      radial-gradient(260px 340px at 4% -4%, rgba(255,140,40,.26), rgba(255,140,40,0) 70%),
+      radial-gradient(260px 340px at 96% -4%, rgba(255,140,40,.26), rgba(255,140,40,0) 70%),
+      radial-gradient(720px 340px at 50% 112%, rgba(150,20,40,.28), rgba(150,20,40,0) 70%),
+      radial-gradient(120% 90% at 50% 42%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 2px, rgba(0,0,0,0) 2px 46px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 2px, rgba(0,0,0,0) 2px 92px),
+      linear-gradient(180deg,#1d0a10 0%, #12060a 55%, #0a0407 100%); }
+  .overlay::before{ content:""; position:absolute; inset:6px; pointer-events:none; z-index:0;
+    border:16px solid transparent; border-image:url(assets/surviving/ui_frame_gold.png) 16 stretch; opacity:.9; image-rendering:pixelated; }
+  .overlay > *{ position:relative; z-index:1; }
+  #ovStart .heroimg{ border:8px solid transparent; border-image:url(assets/surviving/ui_frame_gold.png) 16 stretch;
+    border-radius:4px; background:radial-gradient(circle at 50% 35%, #3a1420, #160810); box-shadow:0 0 34px rgba(255,150,50,.35), 0 6px 0 #000; }
+  .big{ color:#f3d27a; }
+  .tag{ border:6px solid transparent; border-image:url(assets/surviving/ui_frame_blood.png) 16 stretch; border-radius:4px;
+    background:linear-gradient(180deg,#4a1020,#2a0812) !important; color:#f3dcc0 !important; box-shadow:0 0 22px rgba(180,30,50,.35); }
+  .playbtn{ border:7px solid transparent; border-image:url(assets/surviving/ui_frame_antique.png) 16 stretch; border-radius:4px;
+    background:linear-gradient(180deg,#3d1220,#200a12); color:#f3dcc0; box-shadow:0 5px 0 #000, 0 0 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,220,150,.25); }
+  .playbtn:hover{ box-shadow:0 5px 0 #000, 0 0 26px rgba(255,170,60,.45), inset 0 1px 0 rgba(255,220,150,.4); }
+  #playBtn{ background:linear-gradient(180deg,#7a5a14,#4a3408); color:#ffeec0; border-image:url(assets/surviving/ui_frame_gold.png) 16 stretch; }
+  .playbtn.gold{ background:linear-gradient(180deg,#5a4210,#332408); color:#ffeec0; }
+  .charcard,.slotcard,.statbox,.howto,.dexcell{ border:8px solid transparent; border-image:url(assets/surviving/ui_frame_antique.png) 16 stretch; border-radius:4px; }
+  .charcard,.slotcard,.dexcell{ background:linear-gradient(180deg,#e8d3ac,#c8a878); }
+  .btrack{ border:5px solid transparent; border-image:url(assets/surviving/ui_frame_burgundy.png) 16 stretch; border-radius:3px; }
+  @media (max-width:700px){
+    .overlay::before{ inset:3px; border-width:11px; }
+    #ovStart{ gap:5px; }
+    #ovStart .heroimg{ width:48px; height:48px; }
+    #ovStart .playbtn{ padding:8px 12px 5px !important; }
+    #ovStart #playBtn{ padding:10px 12px 7px !important; }
+  }
+  @media (orientation:landscape) and (max-height:500px){ .overlay::before{ border-width:10px; } }
 </style>
 </head>
 <body class="ui-locked">
