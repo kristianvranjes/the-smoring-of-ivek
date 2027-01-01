@@ -262,7 +262,7 @@ function startVillage(){
   houses.forEach(function(h){ if(h.k)img(A+'odred/b_'+h.k+'_'+Math.max(1,meta.build[h.k]||1)+'.png'); });
   img(A+'anim-descent/hero_ivek.png'); npcs.forEach(function(n){ img(A+'anim-descent/hero_'+n.id+'.png'); }); animals.forEach(function(a){ img(A+'surviving/pet_'+a.t+'_list.png'); }); npcs.forEach(function(n){ n.hx=n.x; n.hy=n.y; });
   var V={cv:cv,ctx:ctx,keys:{},joy:{x:0,y:0,on:false},target:null,near:null,nearNpc:null,t:0,last:performance.now(),raf:0,houses:houses,npcs:npcs,animals:animals,trees:trees,lamps:lamps,img:img,W:W,H:H};
-  VIL=V;
+  VIL=V; vilTiles(V);
   if(vilSolid(V,vilPos.x,vilPos.y)){ vilPos.x=630; vilPos.y=673; }
   function resize(){ var r=cv.parentElement.getBoundingClientRect(); cv.width=Math.max(320,Math.round(r.width)); cv.height=Math.max(420,Math.round(r.height)); }
   resize(); V.resize=resize;
@@ -296,6 +296,8 @@ function startVillage(){
 function vilCam(V){ var z=V.cv.width<560?.60:.78; return {z:z,x:Math.max(0,Math.min(V.W-V.cv.width/z,vilPos.x-V.cv.width/z/2)),y:Math.max(0,Math.min(V.H-V.cv.height/z,vilPos.y-V.cv.height/z/2))}; }
 function vilSolid(V,x,y){
   for(var i=0;i<V.houses.length;i++){ var h=V.houses[i]; if(!h.k)continue; if(x>h.x+8&&x<h.x+h.w-8&&y>h.y+18&&y<h.y+h.h-4)return true; }
+  if(vilTileAt(V,'path',x,y)===2)return false; /* door frontage */
+  if(vilTileAt(V,'fence',x,y)||vilTileAt(V,'props',x,y))return true;
   if(Math.hypot(x-630,y-1140)<42)return true; /* spomenik */
   for(var j=0;j<V.trees.length;j++)if(Math.hypot(x-V.trees[j].x,y-(V.trees[j].y+34))<20)return true;
   return x<98||y<182||x>1162||y>1212;
@@ -448,6 +450,121 @@ function vilWallRun(ctx,x1,y1,x2,y2,hgt){ /* crenellated stone wall along a line
   ctx.strokeStyle='rgba(212,175,55,.35)'; ctx.lineWidth=2;
   ctx.beginPath(); ctx.moveTo(x1,y1-hgt+3); ctx.lineTo(x2,y2-hgt+3); ctx.stroke();
 }
+
+/* Rogue Adventure/tilemap PCG principi (originalno): strogi modul 30px,
+   slojevi ground/path/fence/building/roof/props, occupancy, autotile
+   prijelazi po susjedima, door frontage i BFS validacija vrata->vrata grada. */
+var VIL_TILE=30,VIL_OX=60,VIL_OY=150,VIL_COLS=40,VIL_ROWS=37;
+function vilTiles(V){
+  var n=VIL_COLS*VIL_ROWS,L={ground:new Uint8Array(n),path:new Uint8Array(n),fence:new Uint8Array(n),
+    building:new Uint8Array(n),roof:new Uint8Array(n),props:new Uint8Array(n),occ:new Uint8Array(n)};
+  function id(cx,cy){ return cy*VIL_COLS+cx; }
+  function cell(x,y){ return [Math.floor((x-VIL_OX)/VIL_TILE),Math.floor((y-VIL_OY)/VIL_TILE)]; }
+  function put(layer,x,y,v){ var c=cell(x,y); if(c[0]>=0&&c[1]>=0&&c[0]<VIL_COLS&&c[1]<VIL_ROWS)L[layer][id(c[0],c[1])]=v; }
+  function rect(layer,x,y,w,h,v){ for(var yy=y;yy<y+h;yy+=15)for(var xx=x;xx<x+w;xx+=15)put(layer,xx,yy,v); }
+  function line(layer,x1,y1,x2,y2,w,v){ var d=Math.max(Math.abs(x2-x1),Math.abs(y2-y1)),steps=Math.max(1,Math.ceil(d/10));
+    for(var i=0;i<=steps;i++)rect(layer,x1+(x2-x1)*i/steps-w/2,y1+(y2-y1)*i/steps-w/2,w,w,v); }
+  /* ground: trava / zemlja cetvrti / vrt / trg */
+  VIL_DISTRICTS.forEach(function(dz,di){ rect('ground',dz[0],dz[1],dz[2],dz[3],di%2?2:1); });
+  [545,745].forEach(function(gx){ rect('ground',gx-78,902,156,118,3); });
+  rect('ground',480,1080,300,160,4);
+  /* path mreza: glavna ulica, avenije, trg, vrata grada */
+  line('path',630,190,630,1245,58,1);
+  VIL_AVENUES.forEach(function(ay){ line('path',90,ay,1170,ay,48,1); });
+  rect('path',510,1095,240,145,1);
+  /* building/roof occupancy + ograda parcele s prolazom ispred vrata */
+  V.houses.forEach(function(h){
+    rect('building',h.doorX-62,h.doorY-78,124,78,1);
+    rect('roof',h.doorX-70,h.doorY-136,140,62,1);
+    var x0=h.doorX-78,x1=h.doorX+78,y0=h.doorY-102,y1=h.doorY+14;
+    line('fence',x0,y0,x1,y0,8,1); line('fence',x0,y0,x0,y1,8,1); line('fence',x1,y0,x1,y1,8,1);
+    line('fence',x0,y1,h.doorX-34,y1,8,1); line('fence',h.doorX+34,y1,x1,y1,8,1);
+    /* door frontage: 2 tilea ispred vrata + L odvojak do mreze */
+    rect('path',h.doorX-28,h.doorY+2,56,34,2);
+    var ry=VIL_AVENUES[0]; VIL_AVENUES.concat([1155]).forEach(function(r){ if(Math.abs(r-h.doorY)<Math.abs(ry-h.doorY))ry=r; });
+    if(Math.abs(h.doorX-630)<Math.abs(ry-h.doorY)){ line('path',h.doorX,h.doorY+18,630,h.doorY+18,28,1); }
+    else { line('path',h.doorX,h.doorY+18,h.doorX,ry,28,1); }
+  });
+  /* props occupancy: stabla, lampe, standovi, spomenik (nikad na path/door) */
+  V.trees.forEach(function(tr){ rect('props',tr.x-14,tr.y+48,28,28,1); });
+  V.lamps.forEach(function(l){ put('props',l[0],l[1],1); });
+  [[300,1168],[850,1168],[265,760],[1010,760],[452,985],[838,985]].forEach(function(pr){ rect('props',pr[0]-24,pr[1]-10,48,36,1); });
+  rect('props',596,1096,68,58,1);
+  for(var i=0;i<n;i++){ if(L.path[i]){ L.fence[i]=0; L.props[i]=0; }
+    L.occ[i]=(L.building[i]||L.fence[i]||L.props[i])?1:0; }
+  /* validacija: BFS po path sloju od gradskih vrata do svakih vrata kuce;
+     ako vrata nisu spojena, urezi L put i ponovi (PCG repair). */
+  function bfs(){ var seen=new Uint8Array(n),q=[],g=cell(630,1235),s=id(g[0],g[1]);
+    if(!L.path[s])return seen; seen[s]=1; q.push(s);
+    while(q.length){ var cur=q.pop(),cx=cur%VIL_COLS,cy=(cur/VIL_COLS)|0;
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){ var nx=cx+d[0],ny=cy+d[1];
+        if(nx<0||ny<0||nx>=VIL_COLS||ny>=VIL_ROWS)return; var ni=id(nx,ny);
+        if(!seen[ni]&&L.path[ni]){ seen[ni]=1; q.push(ni); } }); }
+    return seen; }
+  var seen=bfs(),ok=0;
+  V.houses.forEach(function(h){ var c=cell(h.doorX,h.doorY+18);
+    if(!seen[id(c[0],c[1])]){ line('path',h.doorX,h.doorY+18,630,h.doorY+18,28,1);
+      for(var j=0;j<n;j++)if(L.path[j]){ L.fence[j]=0; L.props[j]=0; L.occ[j]=L.building[j]?1:0; } } });
+  seen=bfs();
+  V.houses.forEach(function(h){ var c=cell(h.doorX,h.doorY+18); if(seen[id(c[0],c[1])])ok++; });
+  V.tiles=L; V.tileReport={doors:V.houses.length,connected:ok,module:VIL_TILE};
+  return L;
+}
+function vilTileAt(V,layer,x,y){ if(!V.tiles)return 0;
+  var cx=Math.floor((x-VIL_OX)/VIL_TILE),cy=Math.floor((y-VIL_OY)/VIL_TILE);
+  if(cx<0||cy<0||cx>=VIL_COLS||cy>=VIL_ROWS)return 0;
+  return V.tiles[layer][cy*VIL_COLS+cx]; }
+function vilDrawTiles(V,layer){
+  var ctx=V.ctx,L=V.tiles; if(!L)return;
+  function at(cx,cy){ if(cx<0||cy<0||cx>=VIL_COLS||cy>=VIL_ROWS)return 0; return L[layer][cy*VIL_COLS+cx]; }
+  for(var cy=0;cy<VIL_ROWS;cy++)for(var cx=0;cx<VIL_COLS;cx++){
+    var v=at(cx,cy); if(!v&&layer!=='ground')continue;
+    var x=VIL_OX+cx*VIL_TILE,y=VIL_OY+cy*VIL_TILE,hash=(cx*37+cy*61)%7;
+    if(layer==='ground'){
+      ctx.fillStyle=v===3?'#2e4a2c':v===4?'#4a4238':v===2?'#3f442c':(hash<3?'#3d3d2a':'#41412d');
+      ctx.fillRect(x,y,VIL_TILE,VIL_TILE);
+      if(v===3&&hash<4){ ctx.fillStyle=['#c94a6e','#e8a13a','#b06ec9','#e8e2d4'][hash];
+        ctx.beginPath(); ctx.arc(x+8+hash*4,y+9+hash*3,4,0,7); ctx.fill(); }
+      else if(hash===0){ ctx.fillStyle='rgba(20,34,18,.35)'; ctx.fillRect(x+6,y+20,16,4); }
+      /* prijelaz trava->put: tamni rub + buseni uz susjeda-put */
+      ctx.fillStyle='rgba(24,36,20,.55)';
+      if(L.path[cy*VIL_COLS+cx]===0){ var nb=[[0,-1],[0,1],[-1,0],[1,0]];
+        for(var d=0;d<4;d++){ var nx=cx+nb[d][0],ny=cy+nb[d][1];
+          if(nx>=0&&ny>=0&&nx<VIL_COLS&&ny<VIL_ROWS&&L.path[ny*VIL_COLS+nx]){
+            if(d===0)ctx.fillRect(x,y,VIL_TILE,5); if(d===1)ctx.fillRect(x,y+VIL_TILE-5,VIL_TILE,5);
+            if(d===2)ctx.fillRect(x,y,5,VIL_TILE); if(d===3)ctx.fillRect(x+VIL_TILE-5,y,5,VIL_TILE); } } }
+    } else if(layer==='path'){
+      ctx.fillStyle=v===2?'#6e5a40':(hash<3?'#5d4c36':'#63533f'); ctx.fillRect(x,y,VIL_TILE,VIL_TILE);
+      ctx.fillStyle='rgba(255,235,200,.14)';
+      ctx.beginPath(); ctx.ellipse(x+9+hash*3,y+10+hash*2,7,4,hash*.4,0,7); ctx.fill();
+      /* autotile rubovi: strana bez susjeda-puta dobiva kameni rub */
+      ctx.fillStyle='#463826';
+      if(!at(cx,cy-1))ctx.fillRect(x,y,VIL_TILE,4);
+      if(!at(cx,cy+1))ctx.fillRect(x,y+VIL_TILE-4,VIL_TILE,4);
+      if(!at(cx-1,cy))ctx.fillRect(x,y,4,VIL_TILE);
+      if(!at(cx+1,cy))ctx.fillRect(x+VIL_TILE-4,y,4,VIL_TILE);
+      ctx.fillStyle='rgba(212,175,55,.28)';
+      if(!at(cx,cy-1)&&!at(cx-1,cy))ctx.fillRect(x,y,7,7);
+      if(!at(cx,cy-1)&&!at(cx+1,cy))ctx.fillRect(x+VIL_TILE-7,y,7,7);
+      if(!at(cx,cy+1)&&!at(cx-1,cy))ctx.fillRect(x,y+VIL_TILE-7,7,7);
+      if(!at(cx,cy+1)&&!at(cx+1,cy))ctx.fillRect(x+VIL_TILE-7,y+VIL_TILE-7,7,7);
+    } else if(layer==='fence'){
+      /* autotile ograda: letve prema susjedima + stup na kutu/kraju */
+      var px=x+VIL_TILE/2,py=y+VIL_TILE/2;
+      ctx.strokeStyle='#6e4c2c'; ctx.lineWidth=5; ctx.lineCap='round';
+      ctx.beginPath();
+      if(at(cx-1,cy)||at(cx+1,cy)){ ctx.moveTo(x,py-4); ctx.lineTo(x+VIL_TILE,py-4);
+        ctx.moveTo(x,py+6); ctx.lineTo(x+VIL_TILE,py+6); }
+      if(at(cx,cy-1)||at(cx,cy+1)){ ctx.moveTo(px-4,y); ctx.lineTo(px-4,y+VIL_TILE);
+        ctx.moveTo(px+6,y); ctx.lineTo(px+6,y+VIL_TILE); }
+      ctx.stroke();
+      var ends=(at(cx-1,cy)?1:0)+(at(cx+1,cy)?1:0)+(at(cx,cy-1)?1:0)+(at(cx,cy+1)?1:0);
+      if(ends!==2||(at(cx-1,cy)&&at(cx,cy-1))||hash===0){
+        ctx.fillStyle='#7a5636'; ctx.fillRect(px-4,py-13,8,26);
+        ctx.strokeStyle='#120a06'; ctx.lineWidth=2; ctx.strokeRect(px-4,py-13,8,26); }
+    }
+  }
+}
 function vilDraw(V){
   var ctx=V.ctx,cam=vilCam(V),t=V.t; V.cam=cam; V.labels=[];
   ctx.imageSmoothingEnabled=false;
@@ -469,53 +586,13 @@ function vilDraw(V){
   ctx.fillStyle='#33242b'; vilRR(ctx,48,118,1164,1158,20); ctx.fill();
   ctx.fillStyle='#3d3d2a'; ctx.fillRect(70,150,1120,1090);
   ctx.save(); ctx.beginPath(); ctx.rect(70,150,1120,1090); ctx.clip();
-  /* organske mrlje trave/zemlje, bez sahovnice */
-  for(var gp=0;gp<46;gp++){ ctx.fillStyle=gp%3?'rgba(255,240,200,.045)':'rgba(20,34,18,.16)';
-    ctx.beginPath(); ctx.ellipse(100+(gp*173)%1060,185+(gp*271)%1010,55+(gp%5)*22,24+(gp%4)*13,(gp%7)*.45,0,7); ctx.fill(); }
-  ctx.fillStyle='#1d241a';
-  for(var i=0;i<110;i++)ctx.fillRect(90+(i*173)%1080,180+(i*291)%1030,16,5);
-  /* cetvrti: blagi tonovi tla iz VIL_DISTRICTS, da se grad cita kao grad */
+  /* slojevi: ground -> path (autotile) -> fence; building/roof/props idu
+     u y-sortiranim drawables ispod, occupancy cuva hodanje i wander */
+  vilDrawTiles(V,'ground');
   VIL_DISTRICTS.forEach(function(dz){ ctx.fillStyle=dz[4]; vilRR(ctx,dz[0]+6,dz[1]+6,dz[2]-12,dz[3]-12,22); ctx.fill();
     ctx.strokeStyle='rgba(212,175,55,.20)'; ctx.lineWidth=2; ctx.stroke(); });
-  /* zakrivljeni putevi: glavna vijugava ulica + poprecne + odvojci do vrata */
-  function vilPath(pts,w,col){ ctx.strokeStyle=col; ctx.lineWidth=w; ctx.lineCap='round'; ctx.lineJoin='round';
-    ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
-    for(var pi=1;pi<pts.length-1;pi++){ var mx=(pts[pi][0]+pts[pi+1][0])/2,my=(pts[pi][1]+pts[pi+1][1])/2;
-      ctx.quadraticCurveTo(pts[pi][0],pts[pi][1],mx,my); }
-    ctx.lineTo(pts[pts.length-1][0],pts[pts.length-1][1]); ctx.stroke(); }
-  vilPath([[630,1245],[605,1080],[655,920],[615,760],[650,600],[618,455],[640,320],[630,165]],50,'#4c3f31');
-  vilPath([[630,1245],[605,1080],[655,920],[615,760],[650,600],[618,455],[640,320],[630,165]],40,'#665744');
-  VIL_AVENUES.forEach(function(ay){
-    vilPath([[82,ay+10],[320,ay-8],[560,ay+8],[820,ay-8],[1040,ay+8],[1178,ay-10]],38,'#4c3f31');
-    vilPath([[82,ay+10],[320,ay-8],[560,ay+8],[820,ay-8],[1040,ay+8],[1178,ay-10]],29,'#63533f'); });
-  V.houses.forEach(function(h,hi){ /* odvojak od vrata do najblize ceste */
-    var roads=VIL_AVENUES.concat([1155]),ry=roads[0];
-    roads.forEach(function(r){ if(Math.abs(r-(h.doorY+30))<Math.abs(ry-(h.doorY+30)))ry=r; });
-    if(Math.abs(h.doorX-630)<Math.abs(ry-h.doorY))vilPath([[h.doorX,h.doorY+18],[(h.doorX+630)/2,h.doorY+34],[630+(hi%2?14:-14),h.doorY+52]],15,'rgba(94,79,59,.8)');
-    else vilPath([[h.doorX,h.doorY+18],[h.doorX+((hi%3)-1)*18,(h.doorY+ry)/2+10],[h.doorX,ry]],15,'rgba(94,79,59,.8)'); });
-  ctx.fillStyle='rgba(255,235,200,.13)';
-  for(var cb=0;cb<80;cb++){ ctx.beginPath();
-    ctx.ellipse(90+(cb*157)%1080,210+(cb*239)%990,12,6,(cb%5)*.6,0,7); ctx.fill(); }
-  ctx.strokeStyle='rgba(212,175,55,.22)'; ctx.lineWidth=3; ctx.setLineDash([14,18]);
-  ctx.beginPath(); ctx.moveTo(630,1240); ctx.quadraticCurveTo(600,900,655,630); ctx.quadraticCurveTo(610,380,630,170); ctx.stroke(); ctx.setLineDash([]);
-  /* plot pads: one neat block per building */
-  V.houses.forEach(function(h,hi){
-    ctx.save(); ctx.translate(h.doorX,h.doorY-60); ctx.rotate(((hi*37)%9-4)*.012);
-    ctx.fillStyle=hi%2?'rgba(0,0,0,.16)':'rgba(255,240,200,.05)';
-    vilRR(ctx,-72,-58,144,116,16); ctx.fill();
-    ctx.strokeStyle='rgba(18,10,6,.5)'; ctx.lineWidth=2; ctx.stroke(); ctx.restore();
-    /* cvijece/buseni oko parcele */
-    for(var pf=0;pf<2;pf++){ ctx.fillStyle=['#c94a6e','#e8a13a','#7fae4c'][(hi+pf)%3];
-      ctx.beginPath(); ctx.arc(h.doorX-62+((hi*53+pf*41)%124),h.doorY+6+(pf%2)*8,4,0,7); ctx.fill(); } });
-  /* gardens in the two free bottom-centre blocks */
-  [545,745].forEach(function(gx2,gi){
-    ctx.fillStyle='rgba(44,68,38,.6)'; vilRR(ctx,gx2-78,902,156,118,12); ctx.fill();
-    ctx.strokeStyle='#1c2f1a'; ctx.lineWidth=4; ctx.stroke();
-    for(var fl3=0;fl3<26;fl3++){ ctx.fillStyle=['#c94a6e','#e8a13a','#b06ec9','#e8e2d4'][(fl3+gi)%4];
-      ctx.beginPath(); ctx.arc(gx2-66+(fl3*37)%132,919+(fl3*29)%86,5,0,7); ctx.fill(); }
-    ctx.strokeStyle='rgba(92,64,40,.85)'; ctx.lineWidth=3;
-    ctx.beginPath(); ctx.moveTo(gx2-78,1020); ctx.lineTo(gx2+78,1020); ctx.stroke();
-    for(var fp=0;fp<6;fp++){ ctx.fillStyle='rgba(110,76,46,.95)'; ctx.fillRect(gx2-74+fp*30,1011,5,16); } });
+  vilDrawTiles(V,'path');
+  vilDrawTiles(V,'fence');
   VIL_DISTRICTS.forEach(function(dz){ if(!dz[6]||V.cv.width<700)return;
     ctx.font='700 16px "Space Grotesk",sans-serif'; ctx.textAlign='center';
     var tw=ctx.measureText(dz[5]).width+26;
@@ -960,5 +1037,5 @@ function openMode(){ if(!root)build(); load(); rev=film=null; shown=true; root.s
 function close(){ stopVillage(); shown=false; B=null; if(root)root.style.display='none'; document.body.classList.remove('od-open'); }
 function init(){ var b=document.getElementById('descentBtn'); if(b)b.onclick=openMode; }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
-window.ODRED={open:openMode,close:close,_t:{meta:function(){ return meta; },battle:function(){ return B; },busy:function(){ return busy; },act:ACT,show:show,atkStyleFor:atkStyleFor,atkFxAt:atkFxAt,speed:function(n){ speed=n; },end:end,enter:enter,finish:finish,film:function(){ return film; },C:C}};
+window.ODRED={open:openMode,close:close,_t:{meta:function(){ return meta; },battle:function(){ return B; },busy:function(){ return busy; },tiles:function(){ return VIL?VIL.tileReport:null; },act:ACT,show:show,atkStyleFor:atkStyleFor,atkFxAt:atkFxAt,speed:function(n){ speed=n; },end:end,enter:enter,finish:finish,film:function(){ return film; },C:C}};
 })();
