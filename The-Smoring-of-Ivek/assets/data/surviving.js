@@ -42,8 +42,8 @@ function flashFx(color,a){ if(S&&!REDUCED){ S.flashColor=color; S.flashA=Math.ma
 /* ---------- oruzja i pasivi (max lv 5) ---------- */
 var WEAPONS = {
   dim:    {name:'DIM IZ CIGARETE', icon:'assets/descent/i_smoke.png', desc:'Auto-puffovi dima na najblizeg neprijatelja.'},
-  burek:  {name:'ORBITALNI BURECI', icon:'assets/foods/burek.png', desc:'Bureci kruze oko Iveka i mlate sve sto dotaknu.'},
-  ajvar:  {name:'AJVAR AURA', icon:'assets/foods/ajvar.png', desc:'Ljuta aura oko Iveka: damage + slow neprijateljima unutra.'},
+  burek:  {name:'ORBITALNI BURECI', icon:'assets/foods34/burek.png', desc:'Bureci kruze oko Iveka i mlate sve sto dotaknu.'},
+  ajvar:  {name:'AJVAR AURA', icon:'assets/foods34/ajvar.png', desc:'Ljuta aura oko Iveka: damage + slow neprijateljima unutra.'},
   rakija: {name:'RAKIJA MOLOTOV', icon:'assets/descent/i_rakija.png', desc:'Baca boce rakije koje gore na podu (AoE).'},
   lopta:  {name:'NOGOMETNA LOPTA', icon:'assets/descent/i_ricochet.png', desc:'Lopta se odbija od neprijatelja do neprijatelja.'},
   zvono:  {name:'ZVONČIĆ MUNJA', icon:'assets/items/zvoncic.png', desc:'Munja udara neprijatelje, skace na susjede.'},
@@ -55,7 +55,7 @@ var WEAPONS = {
   mreza:  {name:'MREŽA', icon:'assets/items/mreza.png', desc:'Baca mreze koje usporavaju i ranjavaju grupu.'},
   petarda:{name:'PETARDE', icon:'assets/items/petarda.png', desc:'Eksplozivne petarde u svim smjerovima.'},
   svijeca:{name:'SVIJEĆA', icon:'assets/items/svijeca.png', desc:'Plamenovi sami traze neprijatelje (homing) i probijaju.'},
-  cevapi: {name:'ĆEVAPI NA RAŽNJU', icon:'assets/foods/cevapi.png', desc:'Raznjevi cevapa u smjeru kretanja, probijaju hordu.'},
+  cevapi: {name:'ĆEVAPI NA RAŽNJU', icon:'assets/foods34/cevapi.png', desc:'Raznjevi cevapa u smjeru kretanja, probijaju hordu.'},
   gemist: {name:'GEMIŠT', icon:'assets/items/gemist.png', desc:'Baca gemist: lokva usporava i pali grupu (kontrola horde).'}
 };
 var PASSIVES = {
@@ -83,10 +83,10 @@ var PASSIVES = {
   aura2:  {name:'🩸 KRVAVA AURA', icon:'assets/surviving/i_krv.png', desc:'MEHANIKA: ispod 50% HP aura ozljeđuje i liječi Iveka.'},
   gembum: {name:'💎 GEM EKSPLOZIJA', icon:'assets/items/energy.png', desc:'MEHANIKA: skupljeni XP gemovi ponekad eksplodiraju.'},
   petheal:{name:'🐾 PET LIJEČI', icon:'assets/descent/i_heart.png', desc:'MEHANIKA: killovi blizu peta liječe Iveka.'},
-  critburek:{name:'🥟 KRIT BUREK', icon:'assets/foods/burek.png', desc:'MEHANIKA: critovi ponekad izbace mini burek (heal).'},
+  critburek:{name:'🥟 KRIT BUREK', icon:'assets/foods34/burek.png', desc:'MEHANIKA: critovi ponekad izbace mini burek (heal).'},
   posljednja:{name:'🍺 POSLJEDNJA RUNDA', icon:'assets/items/pivo.png', desc:'MEHANIKA: ispod 30% HP +8% damage i +4% brzina po levelu.'},
   kolo:   {name:'💃 KOLO', icon:'assets/surviving/i_sevdah.png', desc:'MEHANIKA: svakih ~11s kolo val oko Iveka gura i ranjjava hordu.'},
-  kotlic: {name:'🍲 KOTLIĆ', icon:'assets/foods/corba.png', desc:'MEHANIKA: killovi ponekad izbace hranu (heal), elite uvijek.'},
+  kotlic: {name:'🍲 KOTLIĆ', icon:'assets/foods34/corba.png', desc:'MEHANIKA: killovi ponekad izbace hranu (heal), elite uvijek.'},
   baksa:  {name:'🪙 BAKŠIŠ', icon:'assets/surviving/i_zeton.png', desc:'MEHANIKA: skupljeni novcici pune +damage buff (do 5 stackova).'},
   nocna:  {name:'🌙 NOĆNA SMJENA', icon:'assets/surviving/i_osamucen.png', desc:'MEHANIKA: dash kroz neprijatelje ih ranjjava i usporava.'}
 };
@@ -106,7 +106,7 @@ var EVOLUTIONS = {
   mreza:  {passive:'magnet', name:'RIBARSKA MREŽA',      icon:'assets/items/mreza.png'},
   petarda:{passive:'sreca',  name:'NOVA GODINA',         icon:'assets/items/petarda.png'},
   svijeca:{passive:'mir',    name:'VJEČNO SVJETLO',      icon:'assets/items/svijeca.png'},
-  cevapi: {passive:'pohlepa',name:'ĆEVAPDŽINICA',        icon:'assets/foods/cevapi.png'},
+  cevapi: {passive:'pohlepa',name:'ĆEVAPDŽINICA',        icon:'assets/foods34/cevapi.png'},
   gemist: {passive:'vampir', name:'GAZDIN GEMIŠT',       icon:'assets/items/gemist.png'}
 };
 var ARCANAS = {
@@ -188,7 +188,7 @@ function mut(){ return MUTATORS[(S&&S.mutator)||meta.sel.mutator]||MUTATORS.none
 var SECRETS={
   kafana:{name:'🎵 KAFANSKI JUKEBOX',icon:'assets/items/gusle.png',hint:'Negdje u kafani svira jukebox...'},
   bozic:{name:'🎁 SKRIVENI POKLON',icon:'assets/items/eksplozivniPoklon.png',hint:'Deda je sakrio jedan poklon...'},
-  kuhinja:{name:'🧊 FILIPOV HLADNJAK',icon:'assets/foods/burek.png',hint:'U kuhinji zuji stari hladnjak...'},
+  kuhinja:{name:'🧊 FILIPOV HLADNJAK',icon:'assets/foods34/burek.png',hint:'U kuhinji zuji stari hladnjak...'},
   sava:{name:'🍾 PORUKA U BOCI',icon:'assets/descent/i_rakija.png',hint:'Sava nosi bocu s porukom...'},
   pakao:{name:'🕯 PAKLENI OLTAR',icon:'assets/items/jesusCross.png',hint:'U paklu gori oltar...'},
   svemir:{name:'🔮 SVEMIRSKI KRISTAL',icon:'assets/items/energy.png',hint:'Kristal pjeva u svemiru...'}
@@ -1416,32 +1416,84 @@ function partCap(){
     S.parts.splice(idx<0?0:idx,1);
   }
 }
-function burst(x,y,color,n){
+/* ===== VFX PRECISE: kontrolirana randomizacija =====
+   Random smije mijenjati samo sitne cestice (iskre, velicina, mala
+   rotacija/brzina), nikad mjesto/smjer/vrijeme udara. Za ponovljive
+   efekte seed dolazi iz eventId-a napada + instance, pa isti dogadaj
+   uvijek izgleda isto; bez seeda varijacija je i dalje ogranicena. */
+function vfxRng(seed){
+  if(seed==null)return R;
+  return seededRand(hashSeed(String(seed)));
+}
+function burst(x,y,color,n,opts){
+  opts=opts||{}; var rr=vfxRng(opts.seed!=null?opts.seed:opts.eventId);
   n=REDUCED?Math.ceil(n/3):n;
-  for(var i=0;i<n;i++){ var a=rnd(0,Math.PI*2),s=rnd(40,190);
-    S.parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:rnd(0.25,0.6),color:color,r:rnd(2,5),grav:260}); }
+  for(var i=0;i<n;i++){ var a=rr()*Math.PI*2,sp=40+rr()*150;
+    S.parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:0.25+rr()*0.35,color:color,r:2+rr()*3,grav:260,eventId:opts.eventId||null}); }
   partCap();
 }
-function sparks(x,y,ang,color,n){ /* hit sparks u smjeru udarca */
+function sparks(x,y,ang,color,n,opts){ /* hit sparks: tocno na kontaktu, u smjeru udarca */
+  opts=opts||{}; var rr=vfxRng(opts.seed!=null?opts.seed:opts.eventId);
   if(REDUCED)n=Math.ceil(n/3);
-  for(var i=0;i<n;i++){ var a=ang+rnd(-0.7,0.7),s=rnd(160,420);
-    S.parts.push({x:x,y:y-18,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,t:rnd(0.12,0.3),color:color||'#ffe97a',r:rnd(1.6,3.4),grav:520,line:true}); }
+  for(var i=0;i<n;i++){ var a=ang+(rr()-0.5)*1.4,sp=160+rr()*260;
+    S.parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-40,t:0.12+rr()*0.18,color:color||'#ffe97a',r:1.6+rr()*1.8,grav:520,line:true,eventId:opts.eventId||null}); }
   partCap();
 }
-function crumbs(x,y,n){ /* mrvice hrane */
+function crumbs(x,y,n,opts){
+  opts=opts||{}; var rr=vfxRng(opts.seed!=null?opts.seed:opts.eventId);
   var cols=['#e8b96a','#c98a3e','#f2d8a0','#a85a24'];
-  for(var i=0;i<(REDUCED?3:n);i++){ var a=rnd(0,Math.PI*2),s=rnd(50,210);
-    S.parts.push({x:x,y:y-16,vx:Math.cos(a)*s,vy:Math.sin(a)*s-130,t:rnd(0.35,0.75),color:pick(cols),r:rnd(2.4,4.6),grav:640,square:true,rot:rnd(0,6.28)}); }
+  for(var i=0;i<(REDUCED?3:n);i++){ var a=rr()*Math.PI*2,sp=50+rr()*160;
+    S.parts.push({x:x,y:y-16,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-130,t:0.35+rr()*0.4,color:cols[Math.floor(rr()*cols.length)],r:2.4+rr()*2.2,grav:640,square:true,rot:rr()*6.28,eventId:opts.eventId||null}); }
   partCap();
 }
-function poof(x,y,big){ /* death poof: dimni oblacici */
-  for(var i=0;i<(REDUCED?3:(big?16:7));i++){ var a=rnd(0,Math.PI*2),s=rnd(18,big?120:70);
-    S.parts.push({x:x+rnd(-12,12),y:y-rnd(4,34),vx:Math.cos(a)*s,vy:Math.sin(a)*s-46,t:rnd(0.4,0.85),
-      color:'rgba(205,195,220,0.75)',r:rnd(7,big?20:13),grow:26,grav:-60}); }
+function poof(x,y,big,opts){
+  opts=opts||{}; var rr=vfxRng(opts.seed!=null?opts.seed:opts.eventId);
+  for(var i=0;i<(REDUCED?3:(big?16:7));i++){ var a=rr()*Math.PI*2,sp=18+rr()*(big?102:52);
+    S.parts.push({x:x+(rr()-0.5)*24,y:y-4-rr()*30,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-46,t:0.4+rr()*0.45,
+      color:'rgba(205,195,220,0.75)',r:7+rr()*(big?13:6),grow:26,grav:-60,eventId:opts.eventId||null}); }
   partCap();
 }
-function trailDot(x,y,color,r){ if(REDUCED)return; if(S.parts.length<CAPS.parts-20)
-  S.parts.push({x:x+rnd(-5,5),y:y+rnd(-5,5),vx:rnd(-14,14),vy:rnd(-30,-6),t:0.32,color:color,r:r||3,grav:0}); }
+function trailDot(x,y,color,r,opts){ if(REDUCED)return; opts=opts||{};
+  var rr=vfxRng(opts.seed!=null?opts.seed:opts.eventId);
+  if(S.parts.length<CAPS.parts-20)
+  S.parts.push({x:x+(rr()-0.5)*10,y:y+(rr()-0.5)*10,vx:(rr()-0.5)*28,vy:-30+rr()*24,t:0.32,color:color,r:r||3,grav:0,eventId:opts.eventId||null}); }
+/* Tocna tocka kontakta: rub mete prema napadacu (ili eksplicitna
+   pozicija projektila/sudara iz opts). Bez pogotka nema impacta:
+   impact se spawna samo iz damageEnemy / wall-hit grane. */
+function contactPoint(e,ang,opts){
+  opts=opts||{};
+  if(opts.x!=null&&opts.y!=null)return {x:opts.x,y:opts.y};
+  var rr=Math.max(8,(e.r||24)*0.62);
+  return {x:e.x-Math.cos(ang||0)*rr,y:e.y-18-Math.sin(ang||0)*rr*0.55};
+}
+function wallImpact(x,y,ang,color,eventId){
+  /* udarac u zid/solid: efekt tocno na mjestu sudara, iskre natrag */
+  sparks(x,y,(ang||0)+Math.PI,color||'#ffe9a8',REDUCED?2:5,{eventId:eventId});
+  burst(x,y,color||'#c9b896',REDUCED?2:5,{eventId:eventId});
+}
+function projWallHit(pr,px,py){
+  /* vraca {x,y,ang,nx,ny} ako je segment px,py -> pr.x,pr.y pogodio
+     rub arene ili solid; inace null. Lopta se odbija, ostali stanu. */
+  var W=AW(),H=AH(),m=26;
+  if(pr.x<m||pr.x>W-m||pr.y<m||pr.y>H-m){
+    var cx=clamp(pr.x,m,W-m),cy=clamp(pr.y,m,H-m);
+    return {x:cx,y:cy,ang:Math.atan2(pr.vy,pr.vx),
+      nx:pr.x<m?1:(pr.x>W-m?-1:0),ny:pr.y<m?1:(pr.y>H-m?-1:0)};
+  }
+  if(S.layout&&S.layout.solids){
+    for(var i=0;i<S.layout.solids.length;i++){ var sol=S.layout.solids[i];
+      var rr=sol.r+(pr.r||8)*0.45;
+      if(Math.abs(pr.x-sol.x)>rr||Math.abs(pr.y-sol.y)>rr)continue;
+      var dx=pr.x-sol.x,dy=pr.y-sol.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<rr&&d>0.01){
+        /* kontakt na rubu solida prema dolazecem projektilu */
+        return {x:sol.x+dx/d*sol.r,y:sol.y+dy/d*sol.r-10,
+          ang:Math.atan2(pr.vy,pr.vx),nx:dx/d,ny:dy/d};
+      }
+    }
+  }
+  return null;
+}
 /* VFX: vlastiti generirani stripovi 128px */
 var VFX={
   void_scythe:[12,30],void_singularity:[10,20],sonic_slash:[9,30],thunder:[10,30],thunder_static:[8,30],
@@ -1657,9 +1709,19 @@ function vfxMeta(name,opts){
   return {layer:layer,blend:blend,priority:priority,
           critical:!!opts.critical||priority>=100};
 }
-var lastAtkVfx=-9, vfxSeq=0;
+var lastAtkVfx=-9, vfxSeq=0, vfxEventSeq=0;
+function nextVfxEvent(prefix){ return (prefix||'ev')+'_'+(++vfxEventSeq); }
 function spawnVfx(name,x,y,size,rot,opts){
   if(!S||!VFX[name])return null;
+  opts=opts||{};
+  /* dedupe: isti eventId+efekt ne smije se pojaviti dvaput
+     (dupli listener/poziv). Vraca postojeci efekt. */
+  if(opts.eventId){
+    if(!S._vfxEvents)S._vfxEvents={};
+    var dk=opts.eventId+'|'+name, prev=S._vfxEvents[dk];
+    if(prev&&prev.v&&S.vfx&&S.vfx.indexOf(prev.v)>=0)return prev.v;
+    if(prev&&VT-prev.t<0.05)return null;
+  }
   var meta=vfxMeta(name,opts);
   if(REDUCED&&!meta.critical){
     /* reduced motion pokriva SVE stripove: ambijent/tragovi/cestice se gase,
@@ -1688,12 +1750,41 @@ function spawnVfx(name,x,y,size,rot,opts){
       return null; /* ne izbacuj vazniji efekt zbog slabijeg */
     } else S.vfx.splice(lowIdx,1);
   }
-  var v={name:name,x:x,y:y,size:size||190,rot:rot||0,t:0,
+  var v={name:name,x:x,y:y,size:size||190,rot:rot||0,t:0,frame:0,
     dur:(VFX[name][0]/VFX[name][1])*(REDUCED&&!meta.critical?0.85:1),
     layer:meta.layer,blend:meta.blend,priority:meta.priority,
-    critical:meta.critical,seq:++vfxSeq};
+    critical:meta.critical,seq:++vfxSeq,
+    eventId:opts.eventId||null,seed:opts.seed!=null?opts.seed:(opts.eventId||null),
+    loop:!!opts.loop,
+    attach:opts.attach||null,attachDx:opts.attachDx||0,attachDy:opts.attachDy||0,
+    killOnDetach:!!opts.killOnDetach};
+  if(v.attach){ v.x=v.attach.x+v.attachDx; v.y=v.attach.y+v.attachDy; }
   S.vfx.push(v);
+  if(opts.eventId)S._vfxEvents[opts.eventId+'|'+name]={v:v,t:VT};
   return v;
+}
+/* Lifecycle: elapsed delta-time (ne render frameovi), attach prati
+   objekt (aura/stit), loop samo gdje je namijenjen, cleanup na kraju
+   + timeout zastita i ciscenje dedupe registra. */
+function updateVfx(dt){
+  if(!S||!S.vfx)return;
+  for(var i=S.vfx.length-1;i>=0;i--){ var v=S.vfx[i];
+    if(v.attach){
+      if(v.attach.dead||(v.attach.hp!=null&&v.attach.hp<=0&&v.attach!==S.p)){
+        if(v.killOnDetach){ S.vfx.splice(i,1); continue; }
+        v.attach=null;
+      } else { v.x=v.attach.x+v.attachDx; v.y=v.attach.y+v.attachDy; }
+    }
+    v.t+=dt;
+    if(!v.loop&&v.t>=v.dur){ S.vfx.splice(i,1); continue; }
+    if(v.t>30){ S.vfx.splice(i,1); } /* nikad zauvijek */
+  }
+  if(S._vfxEvents){
+    for(var k in S._vfxEvents){
+      var rec=S._vfxEvents[k];
+      if(VT-rec.t>2&&(!rec.v||S.vfx.indexOf(rec.v)<0))delete S._vfxEvents[k];
+    }
+  }
 }
 function drawVfxLayer(layer,inView){
   if(!S.vfx||!S.vfx.length)return;
@@ -1710,21 +1801,29 @@ function drawVfxLayer(layer,inView){
     if(!def||!inView(v.x,v.y,v.size/2))return;
     var im=img(def[2]||('assets/surviving/vfx_'+v.name+'.png'));
     if(!im.complete||!im.naturalWidth)return;
+    if(v.attach&&!v.attach.dead){ v.x=v.attach.x+v.attachDx; v.y=v.attach.y+v.attachDy; }
     var frame;
-    if(REDUCED&&!v.critical){
+    if(v.loop)frame=Math.floor(v.t*def[1])%def[0];
+    else if(REDUCED&&!v.critical){
       /* mirniji korak: svaki drugi okvir, ali animacija i dalje zavrsi */
       frame=Math.min(def[0]-1,Math.floor(clamp(v.t/v.dur,0,0.999)*def[0]/2)*2);
     } else frame=Math.min(def[0]-1,Math.floor(v.t*def[1]));
+    if(!v.loop)frame=Math.max(v.frame||0,frame); /* nikad natrag/preskakanje unatrag */
+    v.frame=frame;
+    /* atlas validacija: sirina framea iz stvarne slike, ne pretpostavka
+       128 — krivi source rect rasteze sprite */
+    var fw=im.naturalWidth/def[0], fh=im.naturalHeight;
     ctx.save(); ctx.translate(v.x,v.y); if(v.rot)ctx.rotate(v.rot);
     ctx.globalCompositeOperation=v.blend||vfxMeta(v.name).blend;
-    ctx.globalAlpha=clamp(1.15-v.t/v.dur,0,1)*(REDUCED&&!v.critical?0.85:1);
+    ctx.globalAlpha=(v.loop?1:clamp(1.15-v.t/v.dur,0,1))*(REDUCED&&!v.critical?0.85:1);
     ctx.imageSmoothingEnabled=false;
-    ctx.drawImage(im,frame*128,0,128,128,-v.size/2,-v.size/2,v.size,v.size);
+    ctx.drawImage(im,frame*fw,0,fw,fh,-v.size/2,-v.size/2,v.size,v.size);
     ctx.restore();
   });
   ctx.restore(); ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
 }
-function damageEnemy(e,amount,ang,kb){
+function damageEnemy(e,amount,ang,kb,opts){
+  opts=opts||{}; var contact=contactPoint(e,ang,opts);
   if(e.hp<=0)return;
   var crit=R()<critChance();
   var dmg=amount*dmgMult()*(crit?2:1)*rnd(0.9,1.1)/(1+enemyArmor(e));
@@ -1735,7 +1834,7 @@ function damageEnemy(e,amount,ang,kb){
   var praviHit=crit||(kb||0)>=60; /* aura/lokva tickovi ne smiju drzati metu stalno bijelom i spljostenom */
   e.flash=Math.max(e.flash||0,praviHit?0.09:0.035);
   e.squash=praviHit?1:Math.max(e.squash||0,0.4);
-  sparks(e.x,e.y,ang||0,crit?'#ffd23e':'#fff2c8',crit?10:4);
+  sparks(contact.x,contact.y,ang||0,crit?'#ffd23e':'#fff2c8',crit?10:4,{eventId:opts.eventId});
   /* IMPACT VFX na neprijatelju (ne na napadacu): stil custom lika ili
      zadnje oruzje koje je pucalo; throttle global + po neprijatelju,
      samo pravi hitovi (kb>=60), ne aura/DoT tickovi. */
@@ -1744,7 +1843,7 @@ function damageEnemy(e,amount,ang,kb){
     if(_chI&&_chI.attack&&VFX['atk_'+_chI.attack])_iv='atk_'+_chI.attack;
     else if(S._impactVfx&&VT-S._impactVfx.t<1.2)_iv=S._impactVfx.name;
     if(_iv){ S._impactCd=VT+0.14; e._ivfx=VT+0.35;
-      spawnVfx(_iv,e.x,e.y-24,crit?80:64,ang||0); }
+      spawnVfx(_iv,contact.x,contact.y,crit?80:64,ang||0,{eventId:opts.eventId?opts.eventId+'_impact':null}); }
   }
   if(kb){ /* otpor: elita/boss/windup se ne bacaju kao trash, ali boss vise nije zid */
     var otpor=e.final?0.05:(e.boss?0.10:(e.elite?0.45:1));
@@ -1767,7 +1866,7 @@ function damageEnemy(e,amount,ang,kb){
        drzi igru u stalnom slow-mou i jitteru */
     if(VT>=(S._critJuiceCd||0)){ S._critJuiceCd=VT+0.45;
       juiceShake(e.boss?4:2.5); if(e.elite||e.boss)hitStop(0.03); }
-    if(R()<0.55)spawnVfx(R()<0.5?'crit':'mega_hit_bljesak',e.x,e.y-30,88); }
+    if(R()<0.55)spawnVfx(R()<0.5?'crit':'mega_hit_bljesak',contact.x,contact.y,88,ang||0,{eventId:opts.eventId?opts.eventId+'_crit':null}); }
   if(crit&&S.arcanas.boom&&!S._exploding){ S._exploding=true;
     burst(e.x,e.y,'#ff9a3e',16);
     gridQuery(e.x,e.y,150,function(o){ if(o!==e&&d2(e.x,e.y,o.x,o.y)<120*120)
@@ -1857,7 +1956,7 @@ function hurtPlayer(dmg,source){
   }
   if(p.invuln>0||p.dashT>0||S.over||S.winT>0)return;
   S.waveHit=true;
-  if(S.shields>0){ S.shields--; p.invuln=0.7; sfx('stit'); addNum(p.x,p.y,'🛡 BLOK','#7ec8e3',true); burst(p.x,p.y,'#7ec8e3',14); spawnVfx('mega_status_stit',p.x,p.y-36,220); return; }
+  if(S.shields>0){ S.shields--; p.invuln=0.7; sfx('stit'); addNum(p.x,p.y,'🛡 BLOK','#7ec8e3',true); burst(p.x,p.y,'#7ec8e3',14); spawnVfx('mega_status_stit',p.x,p.y-36,220,0,{attach:p,attachDx:0,attachDy:-36,killOnDetach:true}); return; }
   dmg=Math.max(1,dmg-2*stat('oklop')-power('oklop')-(S.arcanas.deka?3:0));
   if(window.SMORING_MASTERY&&SMORING_MASTERY.opts().assist)dmg*=0.75;
   dmg=Math.min(dmg,Math.max(12,p.maxhp*0.38)); /* no-beheading rule: jedan udarac ne ubija iz punog HP */
@@ -1865,7 +1964,7 @@ function hurtPlayer(dmg,source){
   S.lastHitBy=source; S.dmgTaken+=dmg; if(dmg>S.biggestHit)S.biggestHit=Math.round(dmg);
   p.hp-=dmg;
   if(p.hp>0&&p.hp<p.maxhp*0.25&&!S.inatUsed){ S.inatUsed=true; S.inatT=6;
-    banner('🔥 INAT! +30% damage i brzina 6s — ne daj se, Ivek!'); sfx('arkana'); spawnVfx('mega_aura_crvena',p.x,p.y+6,320); spawnVfx('mega_status_buff',p.x,p.y-60,220); } p.invuln=0.55; p.squash=1; p.hurtT=0.32; spawnVfx('hurtfx',p.x,p.y-30,190); juiceShake(6); flashFx('#ff2038',0.22); sfx('boli');
+    banner('🔥 INAT! +30% damage i brzina 6s — ne daj se, Ivek!'); sfx('arkana'); spawnVfx('mega_aura_crvena',p.x,p.y+6,320,0,{attach:p,attachDx:0,attachDy:6,killOnDetach:true}); spawnVfx('mega_status_buff',p.x,p.y-60,220,0,{attach:p,attachDx:0,attachDy:-60,killOnDetach:true}); } p.invuln=0.55; p.squash=1; p.hurtT=0.32; spawnVfx('hurtfx',p.x,p.y-30,190); juiceShake(6); flashFx('#ff2038',0.22); sfx('boli');
   addNum(p.x,p.y,'-'+Math.round(dmg),'#ff6b6b',true);
   burst(p.x,p.y,'#ff6b6b',8);
   if(p.hp<=0){
@@ -2176,7 +2275,7 @@ function fireWsWeapon(k,lv){
       if(d2(p.x,p.y,e.x,e.y)<(ar+e.r)*(ar+e.r)){ e.slowT=Math.max(e.slowT,0.6);
         damageEnemy(e,dmg*0.55,Math.atan2(e.y-p.y,e.x-p.x),d.knockback||90); } });
     if(pat==='shield'&&S.shields<2)S.shields++;
-    spawnVfx(d.vfx||'mega_aura_zlatna',p.x,p.y-16,ar*2.1);
+    spawnVfx(d.vfx||'mega_aura_zlatna',p.x,p.y-16,ar*2.1,0,{attach:p,attachDx:0,attachDy:-16,killOnDetach:true});
   } else if(pat==='orbit'){
     var cnt=Math.min(9,1+lv+(evo(k)?3:0)), orad=(86+8*lv)*(S.arcanas.aura?1.4:1);
     for(var o=0;o<cnt;o++){ var oa=VT*2.4+o*(Math.PI*2/cnt), ox=p.x+Math.cos(oa)*orad, oy=p.y+Math.sin(oa)*orad;
@@ -2655,7 +2754,21 @@ function update(dt){
       if(pr.phase>0.8){ var ba3=Math.atan2(S.p.y-pr.y,S.p.x-pr.x);
         pr.vx=Math.cos(ba3)*560; pr.vy=Math.sin(ba3)*560; pr.ang=ba3;
         if(d2(pr.x,pr.y,S.p.x,S.p.y)<38*38)pr.dead=true; } }
-    pr.t-=dt; pr.x+=pr.vx*dt; pr.y+=pr.vy*dt;
+    pr.t-=dt; var _px=pr.x,_py=pr.y; pr.x+=pr.vx*dt; pr.y+=pr.vy*dt;
+    if(!pr._eid)pr._eid=nextVfxEvent(pr.kind||'proj');
+    var _wall=projWallHit(pr,_px,_py);
+    if(_wall){
+      if(pr.kind==='lopta'&&pr.bounces>0){
+        pr.bounces--; pr.x=_wall.x; pr.y=_wall.y;
+        if(_wall.nx)pr.vx=Math.abs(pr.vx)*_wall.nx;
+        if(_wall.ny)pr.vy=Math.abs(pr.vy)*_wall.ny;
+        wallImpact(_wall.x,_wall.y,_wall.ang,'#ffd23e',pr._eid+'_wall'+pr.bounces);
+      } else {
+        wallImpact(_wall.x,_wall.y,_wall.ang,pr.kind==='dim'?'#d8d8e2':'#ffe9a8',pr._eid+'_wall');
+        if(pr.explode||pr.kind==='petarda')burst(_wall.x,_wall.y,'#ff9a3e',14,{eventId:pr._eid+'_wallburst'});
+        pr.dead=true; return;
+      }
+    }
     if((pr.kind==='wsproj'||pr.kind==='cevap'||pr.kind==='petpoison')&&R()<0.65)
       trailDot(pr.x,pr.y,'#ffe9a8',2.6);
     /* trail po stilu napada custom lika: oblik+boja+ponasanje po stilu */
@@ -2691,7 +2804,7 @@ function update(dt){
         var id=e.seed+'_'+e.x.toFixed(0);
         if(pr.hit[id])return;
         pr.hit[id]=true;
-        damageEnemy(e,pr.dmg,Math.atan2(pr.vy,pr.vx),pr.kb||(pr.kind==='dim'||pr.kind==='svijeca'?90:130));
+        damageEnemy(e,pr.dmg,Math.atan2(pr.vy,pr.vx),pr.kb||(pr.kind==='dim'||pr.kind==='svijeca'?90:130),{x:pr.x,y:pr.y-14,eventId:pr._eid+'_'+(e.seed||e.x)});
         if(pr.kind==='petpoison'&&e.hp>0){ spawnVfx('mega_status_otrov',e.x,e.y-44,170); e.poisonT=3; e.poisonDps=Math.max(e.poisonDps,pr.poison||5); }
         if(pr.pierce>0)pr.pierce--; else { pr.dead=true; return false; }
       } });
@@ -2712,7 +2825,9 @@ function update(dt){
   S.pools=S.pools.filter(function(pool){ return pool.t>0; });
   /* neprijateljski projektili */
   S.eprojs.forEach(function(pr){
-    pr.t-=dt; pr.x+=pr.vx*dt; pr.y+=pr.vy*dt;
+    pr.t-=dt; var _epx=pr.x,_epy=pr.y; pr.x+=pr.vx*dt; pr.y+=pr.vy*dt;
+    if(!pr.vrati){ var _ew=projWallHit(pr,_epx,_epy);
+      if(_ew){ wallImpact(_ew.x,_ew.y,_ew.ang,'#ff9a8a',null); pr.dead=true; return; } }
     if((pr.kind==='dim'||pr.kind==='noz'||pr.kind==='lopta')&&S.parts.length<CAPS.parts-40)
       S.parts.push({x:pr.x,y:pr.y,vx:-pr.vx*0.05,vy:-pr.vy*0.05,t:0.28,
         color:pr.kind==='dim'?'rgba(220,220,230,0.8)':'#ffe97a',r:pr.kind==='dim'?7:3});
@@ -2811,7 +2926,7 @@ function update(dt){
     if(pt.grav)pt.vy+=pt.grav*dt; if(pt.grow)pt.r+=pt.grow*dt; if(pt.rot!=null)pt.rot+=dt*9;
     pt.vx*=Math.pow(0.12,dt); });
   S.parts=S.parts.filter(function(pt){ return pt.t>0; });
-  if(S.vfx){ S.vfx.forEach(function(v){ v.t+=dt; }); S.vfx=S.vfx.filter(function(v){ return v.t<v.dur; }); }
+  updateVfx(dt);
   S.nums.forEach(function(n){ n.t-=dt; n.age=(n.age||0)+dt; n.y-=(n.age<0.16?95:40)*dt; });
   S.nums=S.nums.filter(function(n){ return n.t>0; });
   S.tijela.forEach(function(b){ b.t+=dt; }); S.tijela=S.tijela.filter(function(b){ return b.t<2.8; });
@@ -2962,7 +3077,7 @@ function showLevelUp(){ sfx('levelup'); if(S&&S.p){ spawnVfx('levelup',S.p.x,S.p
     }
   } else S.sinceSynergy=0;
   if(choices.length<nCards)
-    choices.push({kind:'heal',id:'heal',name:'BUREK!',icon:'assets/foods/burek.png',desc:'Heal 40 HP i +20 🪙.',lv:0});
+    choices.push({kind:'heal',id:'heal',name:'BUREK!',icon:'assets/foods34/burek.png',desc:'Heal 40 HP i +20 🪙.',lv:0});
   if(choices.length<nCards)
     choices.push({kind:'coins',id:'coins',name:'VREĆA NOVACA',icon:'assets/master/pickup_coins.png',desc:'+35 🪙.',lv:0});
   var html='<h2>⬆ LEVEL '+S.level+'!</h2><div>Izaberi upgrade:</div><div class="survCards">';
@@ -3399,7 +3514,7 @@ function drawMapGround(camX,camY,vw,vh){
       ctx.fillStyle='#5a3d26'; ctx.beginPath(); ctx.arc(sol.x,sol.y-14,46,0,6.29); ctx.fill();
       ctx.fillStyle='#77522f'; ctx.beginPath(); ctx.arc(sol.x,sol.y-20,42,0,6.29); ctx.fill();
       ctx.strokeStyle='rgba(212,175,55,0.55)'; ctx.lineWidth=3; ctx.stroke();
-      drawSprite('assets/foods/burek.png',sol.x,sol.y+2,46,36,0,1,false);
+      drawSprite('assets/foods34/burek.png',sol.x,sol.y+2,46,36,0,1,false);
       drawSprite('assets/descent/i_rakija.png',sol.x+24,sol.y-8,30,30,0,1,false);
     } else if(sol.kind==='pine'||sol.kind==='tree'){
       ctx.fillStyle='#4a3220'; ctx.fillRect(sol.x-7,sol.y-16,14,34);
@@ -3422,7 +3537,7 @@ function drawMapGround(camX,camY,vw,vh){
         ctx.beginPath(); ctx.arc(sol.x+off,sol.y-38,27,0,6.29); ctx.fill();
         ctx.strokeStyle='rgba(255,120,50,'+(0.6+0.4*Math.sin(VT*8+sol.x))+')';
         ctx.lineWidth=4; ctx.beginPath(); ctx.arc(sol.x+off,sol.y-38,19,0,6.29); ctx.stroke(); });
-      drawSprite('assets/foods/pasulj.png',sol.x-38,sol.y-6,52,42,0,1,false);
+      drawSprite('assets/foods34/pasulj.png',sol.x-38,sol.y-6,52,42,0,1,false);
     } else if(sol.kind==='prep-table'||sol.kind==='counter'||sol.kind==='altar'){
       ctx.fillStyle=sol.kind==='altar'?'#3a2438':'#5a4028';
       roundRectPath(sol.x-sol.w/2,sol.y-sol.h/2,sol.w,sol.h,12); ctx.fill();
@@ -3647,7 +3762,7 @@ function draw(){
     else if(dr.kind==='vacuum')drawSprite('assets/items/magnet.png',dr.x,dr.y+10+bob3,44,44,0,1,false);
     else if(dr.kind==='rosary')drawSprite('assets/items/jesusCross.png',dr.x,dr.y+12+bob3,46,46,0,1,false);
     else if(dr.kind==='freeze')drawSprite('assets/descent/i_ice.png',dr.x,dr.y+10+bob3,44,44,0,1,false);
-    else drawSprite(dr.spr||'assets/foods/burek.png',dr.x,dr.y+10,46,40,0,1,false); /* Karsiori CC0 hrana */
+    else drawSprite(dr.spr||'assets/foods34/burek.png',dr.x,dr.y+10,46,40,0,1,false); /* Karsiori CC0 hrana */
   });
   S.tijela.forEach(function(b){ var l=b.l; ctx.globalAlpha=clamp((2.8-b.t)*1.6,0,1);
     drawCell(l.src,b.t<0.3?8:(b.t<0.65?9:10),b.red,l.w,l.h,b.x,b.y+l.tlo*l.s*b.k,l.s*b.k,b.flip); ctx.globalAlpha=1; });
@@ -3780,7 +3895,7 @@ function draw(){
     var count=1+S.weapons.burek+3*evo('burek'), orad=(82+8*S.weapons.burek+20*evo('burek'))*(S.arcanas.aura?1.5:1);
     for(var o=0;o<count;o++){
       var oa=S.orbitA+o*(Math.PI*2/count);
-      drawSprite('assets/foods/burek.png',p.x+Math.cos(oa)*orad,p.y-14+Math.sin(oa)*orad,52,40,0,1,false);
+      drawSprite('assets/foods34/burek.png',p.x+Math.cos(oa)*orad,p.y-14+Math.sin(oa)*orad,52,40,0,1,false);
     }
   }
   /* pet */
@@ -3882,7 +3997,7 @@ function draw(){
       drawSprite('assets/items/svijeca.png',pr.x,pr.y+14,36,44,0,1,false);
     } else if(pr.kind==='cevap'){
       ctx.save(); ctx.translate(pr.x,pr.y); ctx.rotate(pr.ang);
-      var cim=img('assets/foods/cevapi.png');
+      var cim=img('assets/foods34/cevapi.png');
       if(cim.complete&&cim.naturalWidth){ ctx.imageSmoothingEnabled=false; ctx.drawImage(cim,-26,-16,52,32); }
       ctx.restore();
     } else if(pr.kind==='gemist'){
@@ -4116,7 +4231,7 @@ function updateHud(){
 function advanceVisual(dt){
   /* samo vizualno (VFX/cestice/brojevi/tijela) — gameplay stoji u pauzi */
   if(!S)return;
-  if(S.vfx){ S.vfx.forEach(function(v){ v.t+=dt; }); S.vfx=S.vfx.filter(function(v){ return v.t<v.dur; }); }
+  updateVfx(dt);
   S.parts.forEach(function(pt){ pt.t-=dt; pt.x+=(pt.vx||0)*dt; pt.y+=(pt.vy||0)*dt; });
   S.parts=S.parts.filter(function(pt){ return pt.t>0; });
   S.nums.forEach(function(n){ n.t-=dt; n.age=(n.age||0)+dt; n.y-=40*dt; });
@@ -4150,7 +4265,7 @@ return {open:open,close:close,_test:{
   setTime:function(t){ VT=t; S.floorTime=t; }, nextFloor:nextFloor,
   showVictory:showVictory, endRun:endRun, effTime:effTime, floorMults:floorMults,
   bossHp:bossHp, playerPowerScale:playerPowerScale, enemyArmor:enemyArmor, start:function(){ panel(''); S.paused=false; startLoop(); },
-  dropGem:dropGem, openChestPanel:openChestPanel, spawnVfx:spawnVfx, VFX:VFX, vfxMeta:vfxMeta, VFX_LAYER:VFX_LAYER, drawVfxLayer:drawVfxLayer, partCap:partCap, showArcanaChoice:showArcanaChoice,
+  dropGem:dropGem, openChestPanel:openChestPanel, spawnVfx:spawnVfx, updateVfx:updateVfx, contactPoint:contactPoint, projWallHit:projWallHit, wallImpact:wallImpact, vfxRng:vfxRng, nextVfxEvent:nextVfxEvent, sparks:sparks, VFX:VFX, vfxMeta:vfxMeta, VFX_LAYER:VFX_LAYER, drawVfxLayer:drawVfxLayer, partCap:partCap, showArcanaChoice:showArcanaChoice,
   showPowerUps:showPowerUps, showIntro:showIntro, vacuumGems:vacuumGems,
   eligibleEvolution:eligibleEvolution, xpForLevel:xpForLevel, growthMult:growthMult,
   EVOLUTIONS:EVOLUTIONS, ARCANAS:ARCANAS, POWERUPS:POWERUPS,

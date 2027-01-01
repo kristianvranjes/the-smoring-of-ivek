@@ -771,7 +771,16 @@ function overlaySpawn(e, x, y, size, rot, opts) {
     ov.list.splice(low, 1);
   }
   overlayCanvas();
+  if (opts.eventId) {
+    var dup = ov.list.filter(function (o) {
+      return o.eventId === opts.eventId && o.e.id === e.id;
+    })[0];
+    if (dup) return dup;
+  }
   var v = { e: e, x: x, y: y, size: size || e.size, rot: rot || 0, t: 0,
+    eventId: opts.eventId || null, frame: 0,
+    attach: opts.attach || null, attachDx: opts.attachDx || 0,
+    attachDy: opts.attachDy || 0, killOnDetach: !!opts.killOnDetach,
     dur: (e.frames / e.fps) * (reduced && !critical ? 0.85 : 1),
     layer: opts.layer != null ? opts.layer : e.layer,
     blend: opts.blend || e.blend, priority: pri, critical: critical,
@@ -794,8 +803,14 @@ function overlayTick(now) {
   ctx.clearRect(0, 0, w, h);
   ctx.imageSmoothingEnabled = false;
   ov.list = ov.list.filter(function (v) {
+    if (v.attach) {
+      if (v.attach.dead || (v.attach.hp != null && v.attach.hp <= 0)) {
+        if (v.killOnDetach) return false;
+        v.attach = null;
+      } else { v.x = v.attach.x + v.attachDx; v.y = v.attach.y + v.attachDy; }
+    }
     v.t += dt;
-    return v.loop || v.t < v.dur;
+    return v.t <= 30 && (v.loop || v.t < v.dur);
   });
   ov.list.slice().sort(function (a, b) {
     return (a.layer - b.layer) || (a.priority - b.priority) || (a.seq - b.seq);
@@ -806,6 +821,8 @@ function overlayTick(now) {
                                : v.t * v.e.fps));
     if (reduced && !v.critical && !v.loop) f = Math.floor(f / 2) * 2;
     f = Math.max(0, Math.min(v.e.frames - 1, f));
+    if (!v.loop) f = Math.max(v.frame || 0, f);
+    v.frame = f;
     ctx.save();
     ctx.translate(v.x, v.y);
     if (v.rot) ctx.rotate(v.rot);
@@ -813,7 +830,7 @@ function overlayTick(now) {
     ctx.globalAlpha = v.loop ? 1
       : Math.max(0, Math.min(1, 1.15 - v.t / v.dur)) *
         (reduced && !v.critical ? 0.85 : 1);
-    ctx.drawImage(im, f * 128, 0, 128, 128,
+    ctx.drawImage(im, f * (im.naturalWidth / v.e.frames), 0, im.naturalWidth / v.e.frames, im.naturalHeight,
                   -v.size / 2, -v.size / 2, v.size, v.size);
     ctx.restore();
   });
@@ -835,7 +852,12 @@ function spawn(id, x, y, size, rot, opts) {
       layer: opts.layer != null ? opts.layer : e.layer,
       blend: opts.blend || e.blend,
       priority: opts.priority != null ? opts.priority : e.priority,
-      critical: !!opts.critical || e.priority >= 100
+      critical: !!opts.critical || e.priority >= 100,
+      eventId: opts.eventId || null, seed: opts.seed,
+      loop: !!opts.loop || e.loop,
+      attach: opts.attach || null,
+      attachDx: opts.attachDx || 0, attachDy: opts.attachDy || 0,
+      killOnDetach: !!opts.killOnDetach
     });
   }
   return overlaySpawn(e, x, y, size, rot, opts);
@@ -864,7 +886,7 @@ function drawPreview(ctx, id, frame, x, y, size) {
   var f = Math.max(0, Math.min(e.frames - 1, frame | 0));
   ctx.save(); ctx.imageSmoothingEnabled = false;
   ctx.globalCompositeOperation = e.blend;
-  ctx.drawImage(im, f * 128, 0, 128, 128, x - size / 2, y - size / 2, size, size);
+  ctx.drawImage(im, f * (im.naturalWidth / v.e.frames), 0, im.naturalWidth / v.e.frames, im.naturalHeight, x - size / 2, y - size / 2, size, size);
   ctx.restore();
   return true;
 }

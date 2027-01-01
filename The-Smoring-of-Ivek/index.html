@@ -2337,7 +2337,16 @@ function winGame(){
   try{if(window.SMORING_MASTERY)SMORING_MASTERY.record(run37&&run37.daily?'daily':'campaign',200,CHAR,'pobjeda!');}catch(e){}
   el('winBest').textContent=(END34[curFloor().alt]?END34[curFloor().alt]+' ':'')+(isBest?'★ NEW BEST TIME!':'★ Best clear time: '+fmtTime(getBest())); refreshBestLine(); showOverlay('ovWin');
 }
-function burst(x,y,color,n){for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,s=40+Math.random()*130; parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-30,life:0.5+Math.random()*0.4,t:0,color:color,r:2+Math.random()*3.5});}}
+/* VFX PRECISE (Campaign): random samo za sitne cestice; mjesto/smjer/
+   vrijeme udara dolaze iz gameplay dogadaja. Seed iz eventId-a. */
+function vfxSeedRng(seed){ if(seed==null)return Math.random; var h=2166136261; seed=String(seed); for(var i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619);} var t=h>>>0; return function(){ t+=0x6D2B79F5; var r=Math.imul(t^t>>>15,1|t); r^=r+Math.imul(r^r>>>7,61|r); return ((r^r>>>14)>>>0)/4294967296; }; }
+var vfxEventSeqC=0;
+function burst(x,y,color,n,opts){ opts=opts||{}; var rr=vfxSeedRng(opts.seed!=null?opts.seed:opts.eventId);
+  if(opts.eventId){ if(window._vfxEvC&&window._vfxEvC[opts.eventId])return; (window._vfxEvC=window._vfxEvC||{})[opts.eventId]=performance.now();
+    for(var k in window._vfxEvC)if(performance.now()-window._vfxEvC[k]>2000)delete window._vfxEvC[k]; }
+  for(var i=0;i<n;i++){var a=rr()*Math.PI*2,sp=40+rr()*130; parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-30,life:0.5+rr()*0.4,t:0,color:color,r:2+rr()*3.5,eventId:opts.eventId||null});}
+  if(parts.length>320)parts.splice(0,parts.length-320); }
+function contactC(e,ang,b){ if(b&&b.x!=null)return {x:b.x,y:b.y}; var rr=Math.max(8,(e.r||24)*0.62); return {x:e.x-Math.cos(ang||0)*rr,y:e.y-Math.sin(ang||0)*rr*0.55}; }
 function addText(x,y,str,color,size){texts.push({x:x,y:y,str:str,color:color,size:size||16,t:0,life:1.1});}
 function hurtPlayer(dmg,self){ /* self: your own item did it, which costs no deal chance */
   if(player.invuln>0||state!=='playing'||(!self&&still38>0))return; /* the first second in a room is safe */
@@ -3400,7 +3409,7 @@ function update(dt){
         color:_tc[0],r:Math.max(2,_tr),shape:_tc[1],rot:Math.atan2(b.vy,b.vx)});
       else parts.push({x:b.x,y:b.y,vx:_tf.style===1?(Math.random()-0.5)*36:0,vy:_tf.style===1?-34:0,life:(_tf.style===2?0.34:0.2)*(b.kind==='tear'?1.6:1),t:0,color:tearColorOf(b),r:(_tf.style===2?_tr*1.5:_tr)*(b.kind==='tear'?1.3:1)}); } /* tear trail: custom stil = vlastiti oblik/boja; inace kind colour + run flair */
     var hitWall=b.x<WALL-4||b.x>W-WALL+4||b.y<WALL-4||b.y>H-WALL+4;
-    if(hitWall){ if(b.bounce>0){b.bounce--; if(b.x<WALL-4||b.x>W-WALL+4)b.vx*=-1; if(b.y<WALL-4||b.y>H-WALL+4)b.vy*=-1; b.x=clamp(b.x,WALL,W-WALL); b.y=clamp(b.y,WALL,H-WALL); if(b.football){ starFx.push({x:b.x,y:b.y,t:0}); SFX.slam(); } } else { burst(b.x,b.y,tearColorOf(b),5); parts.push({x:b.x,y:b.y,vx:0,vy:0,life:0.18,t:0,color:tearColorOf(b),r:8,img:'splash'}); if(Math.random()<0.4)pushTearDecal(clamp(b.x,WALL+8,W-WALL-8),clamp(b.y,WALL+8,H-WALL-8),tearColorOf(b),6+Math.random()*5); if(b.explode)explode(b.x,b.y,b.dmg); bullets.splice(i,1); continue; } }
+    if(hitWall){ if(b.bounce>0){b.bounce--; if(b.x<WALL-4||b.x>W-WALL+4)b.vx*=-1; if(b.y<WALL-4||b.y>H-WALL+4)b.vy*=-1; b.x=clamp(b.x,WALL,W-WALL); b.y=clamp(b.y,WALL,H-WALL); if(b.football){ starFx.push({x:b.x,y:b.y,t:0}); SFX.slam(); } } else { b.x=clamp(b.x,WALL-4,W-WALL+4); b.y=clamp(b.y,WALL-4,H-WALL+4); burst(b.x,b.y,tearColorOf(b),5,{eventId:'wall_'+(++vfxEventSeqC)}); parts.push({x:b.x,y:b.y,vx:0,vy:0,life:0.18,t:0,color:tearColorOf(b),r:8,img:'splash'}); if(Math.random()<0.4)pushTearDecal(clamp(b.x,WALL+8,W-WALL-8),clamp(b.y,WALL+8,H-WALL-8),tearColorOf(b),6+Math.random()*5); if(b.explode)explode(b.x,b.y,b.dmg); bullets.splice(i,1); continue; } }
     var op=propAt(b.x,b.y,b.r*0.35);
     if(op){ shotProp(op); burst(b.x,b.y,tearColorOf(b),4); if(b.explode)explode(b.x,b.y,b.dmg); bullets.splice(i,1); continue; }
     var hit=false;
@@ -3670,11 +3679,11 @@ function damageEnemy(e,dmg,ang,b){
   var _cdI=customCharDef(CHAR);
   if(_cdI&&b&&!ANIM_REDUCED&&atkFx.length<10&&performance.now()-(player._atkFxT||0)>300){
     player._atkFxT=performance.now();
-    atkFx.push({x:e.x,y:e.y-14,ang:ang||0,t0:performance.now(),style:_cdI.attack||'macevacki'});
-  } e.animKbAng=ang; SFX.hit(); burst(e.x,e.y,'#53B5F9',3); afterHit35(e,b); onHit35(e,b,dmg); hit37(e,b);
+    var _ct=contactC(e,ang,b); atkFx.push({x:_ct.x,y:_ct.y-8,ang:ang||0,t0:performance.now(),style:_cdI.attack||'macevacki'});
+  } e.animKbAng=ang; SFX.hit(); var _ct2=contactC(e,ang,b); burst(_ct2.x,_ct2.y,'#53B5F9',3); afterHit35(e,b); onHit35(e,b,dmg); hit37(e,b);
   /* v29 IMPACT: the tear's own splash sprite bursts at the hit point in the
      tear's colour, a splat decal stays on the floor, and heavy hits shake. */
-  if(b){ parts.push({x:e.x,y:e.y,vx:0,vy:0,life:0.22,t:0,color:tearColorOf(b),r:10,img:'splash'}); if(Math.random()<0.55)pushTearDecal(e.x+(Math.random()-0.5)*14,e.y+e.r*0.5,tearColorOf(b),7+Math.random()*6); if(dmg>=2.5)shake=Math.max(shake,3); }
+  if(b){ var _ct3=contactC(e,ang,b); parts.push({x:_ct3.x,y:_ct3.y,vx:0,vy:0,life:0.22,t:0,color:tearColorOf(b),r:10,img:'splash'}); if(Math.random()<0.55)pushTearDecal(e.x+(Math.random()-0.5)*14,e.y+e.r*0.5,tearColorOf(b),7+Math.random()*6); if(dmg>=2.5)shake=Math.max(shake,3); }
   if(Math.random()<0.35) addText(e.x+(Math.random()-0.5)*16,e.y-e.r-8,'-'+Math.round(dmg*10)/10,'#FFDD46',12);
   var kb=(has('krompirusa')?7:2.5)*((player.foodFx&&player.foodFx.knock)?1.8:1)*(has('matijaFootball')?2.2:1)*(has('mostAmulet')?1.8:1)*(has('papuca')?2.6:1); /* Football: double knockback; Stari Most Amulet: heavy stone knockback */
   e.x+=Math.cos(ang)*kb; e.y+=Math.sin(ang)*kb;
