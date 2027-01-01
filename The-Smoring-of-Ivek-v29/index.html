@@ -294,7 +294,7 @@
   .dexgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:8px; max-width:640px; width:100%; }
   .dexcell{ background:linear-gradient(180deg,#F0DDBB,#D9B887); border:2px solid #C9A227; border-radius:12px; padding:8px 5px; text-align:center; color:#2A1A08; box-shadow:inset 0 0 0 1px rgba(122,74,16,.3); }
   .dexcell img{ width:46px; height:46px; object-fit:contain; }
-  .dexcell img.sil{ filter:brightness(0); opacity:.5; }
+  .dexcell img.sil{ filter:brightness(0) invert(.6); opacity:.6; }
   .pitems{ display:flex; gap:5px; flex-wrap:wrap; justify-content:center; max-width:560px; }
   .itemchip{ display:inline-flex; align-items:center; gap:5px; background:var(--panel2); border:2px solid var(--line); border-radius:999px; padding:2px 9px 2px 3px; font-size:12px; font-weight:700; }
   .itemchip .dot{ width:18px; height:18px; border-radius:50%; border:2px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:10px; color:#17102e; font-weight:800; }
@@ -1532,7 +1532,7 @@ function collectFood(id){
 function renderDex(){
   var g=el('dexGrid'); if(!g)return; var found=0,total=0,h='';
   Object.keys(FOODS).forEach(function(id){var f=FOODS[id]; total++; var hasF=!!dexSet[id]; if(hasF)found++;
-    h+='<div class="dexcell"><img src="assets/foods34/'+id+'.png" alt="'+(hasF?f.name:'Undiscovered food')+'" class="'+(hasF?'':'sil')+'"/><div style="font-weight:800;font-size:12px;color:'+(hasF?RARITY_COL[f.rar]:'#6a5a4a')+'">'+(hasF?f.name:'???')+'</div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:'+RARITY_COL[f.rar]+'">'+RARITY_NAME[f.rar]+'</div><div style="font-size:11px;color:#4a2a12;line-height:1.3">'+(hasF?f.desc:'Not yet tasted…')+'</div></div>';});
+    h+='<div class="dexcell"><img src="assets/foods34/'+id+'.png" alt="'+(hasF?f.name:'Undiscovered food')+'" class="'+(hasF?'':'sil')+'"/><div style="font-weight:800;font-size:12px;color:'+(hasF?RARITY_COL[f.rar]:'#b09c80')+'">'+(hasF?f.name:'???')+'</div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:'+RARITY_COL[f.rar]+'">'+RARITY_NAME[f.rar]+'</div><div style="font-size:11px;color:#e2d2b2;line-height:1.3">'+(hasF?f.desc:'Not yet tasted…')+'</div></div>';});
   /* DEAL ITEMS (v22) — collection entries for the Matija / Jesus items.
      Discovered = seen in the active save slot's item collection (or held
      right now). */
@@ -1542,7 +1542,7 @@ function renderDex(){
       var it=ITEMS[id]; if(!it)return;
       var hasI=!!disc[id]||!!(typeof player!=='undefined'&&player&&player.owned&&player.owned[id]);
       var side=DEVIL_POOL.indexOf(id)>=0?"MATIJA'S FORMAL":"JESUS'S LOVE";
-      h+='<div class="dexcell"><img src="'+(FOODIMG[id]||ITEMIMG32[id]).src+'" alt="" style="image-rendering:pixelated"/><div style="font-weight:800;font-size:12px;color:'+(hasI?'#7a2a10':'#6a5a4a')+'">'+(hasI?it.name:'???')+'</div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:#7a4a10">'+side+' • DEAL ITEM</div><div style="font-size:11px;color:#4a2a12;line-height:1.3">'+(hasI?it.desc:'Offered in a deal room.')+'</div></div>';
+      h+='<div class="dexcell"><img src="'+(FOODIMG[id]||ITEMIMG32[id]).src+'" alt="" style="image-rendering:pixelated"/><div style="font-weight:800;font-size:12px;color:'+(hasI?'#f3d27a':'#b09c80')+'">'+(hasI?it.name:'???')+'</div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:#e8b64c">'+side+' • DEAL ITEM</div><div style="font-size:11px;color:#e2d2b2;line-height:1.3">'+(hasI?it.desc:'Offered in a deal room.')+'</div></div>';
     });
   }
   /* RISKY ITEMS (v26) — the items with real DOWNSIDES. Their entries show
@@ -1552,7 +1552,7 @@ function renderDex(){
     ['rakija','cevapi','ajvar','pecenje','rakija2','cigare','trava','pivo','hotdog','kartica'].forEach(function(id){
       var it=ITEMS[id]; if(!it||!it.down)return;
       var hasI=!!disc[id]||!!(typeof player!=='undefined'&&player&&player.owned&&player.owned[id]);
-      h+='<div class="dexcell"><img src="'+(FOODIMG[id]||ITEMIMG32[id]).src+'" alt="" style="image-rendering:pixelated"/><div style="font-weight:800;font-size:12px;color:'+(hasI?'#a82a1a':'#6a5a4a')+'">'+(hasI?it.name:'???')+'</div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:#a82a1a">⚠ RISKY — '+it.down+'</div><div style="font-size:11px;color:#4a2a12;line-height:1.3">'+(hasI?it.desc:'A strong item with a real downside…')+'</div></div>';
+      h+='<div class="dexcell"><img src="'+(FOODIMG[id]||ITEMIMG32[id]).src+'" alt="" style="image-rendering:pixelated"/><div style="font-weight:800;font-size:12px;color:'+(hasI?'#ff8a78':'#b09c80')+'">'+(hasI?it.name:'???')+'</div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:#ff8a78">⚠ RISKY — '+it.down+'</div><div style="font-size:11px;color:#e2d2b2;line-height:1.3">'+(hasI?it.desc:'A strong item with a real downside…')+'</div></div>';
     });
   }
   h+=setsHtml35(disc);

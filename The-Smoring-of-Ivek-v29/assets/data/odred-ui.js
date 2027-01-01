@@ -275,7 +275,7 @@ function startVillage(){
   if(joy)joy.addEventListener('pointermove',function(e){ if(V.joy.on)setJoy(e); });
   function joyEnd(){ V.joy.on=false; V.joy.x=V.joy.y=0; knob.style.transform=''; }
   if(joy){ joy.addEventListener('pointerup',joyEnd); joy.addEventListener('pointercancel',joyEnd); }
-  cv.addEventListener('pointerdown',function(e){ var r=cv.getBoundingClientRect(),cam=vilCam(V);
+  cv.addEventListener('click',function(e){ /* not pointerdown: a swipe over the map scrolls the page */ var r=cv.getBoundingClientRect(),cam=vilCam(V);
     var wx=cam.x+(e.clientX-r.left)/r.width*cv.width/cam.z,wy=cam.y+(e.clientY-r.top)/r.height*cv.height/cam.z;
     var plot=null; V.houses.forEach(function(h){ if(wx>h.x-14&&wx<h.x+h.w+14&&wy>h.y-46&&wy<h.y+h.h+18)plot=h; });
     if(plot&&!plot.k){ vilPlotTap(V,plot); return; }
@@ -1014,5 +1014,5 @@ function openMode(){ if(!root)build(); load(); rev=film=null; shown=true; root.s
 function close(){ stopVillage(); shown=false; B=null; if(root)root.style.display='none'; document.body.classList.remove('od-open'); }
 function init(){ var b=document.getElementById('descentBtn'); if(b)b.onclick=openMode; }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
-window.ODRED={open:openMode,close:close,_t:{meta:function(){ return meta; },battle:function(){ return B; },busy:function(){ return busy; },tiles:function(){ return VIL?VIL.tileReport:null; },act:ACT,show:show,atkStyleFor:atkStyleFor,atkFxAt:atkFxAt,speed:function(n){ speed=n; },end:end,enter:enter,finish:finish,film:function(){ return film; },C:C}};
+window.ODRED={open:openMode,close:close,_t:{vil:function(){ return {x:vilPos.x,y:vilPos.y,cilj:!!(VIL&&VIL.target)}; },meta:function(){ return meta; },battle:function(){ return B; },busy:function(){ return busy; },tiles:function(){ return VIL?VIL.tileReport:null; },act:ACT,show:show,atkStyleFor:atkStyleFor,atkFxAt:atkFxAt,speed:function(n){ speed=n; },end:end,enter:enter,finish:finish,film:function(){ return film; },C:C}};
 })();
