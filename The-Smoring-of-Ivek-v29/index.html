@@ -1631,15 +1631,15 @@ function canFly(){return has('burek')||has('jesusMantle')||has('vila')||tf35('zd
 function itemCount(){return Object.keys(player.owned).length;}
 var FOOD_ITEMS=['burek','jogurt','pecenje','cevapi','sarma','baklava','kajmak','ajvar','grah','krompirusa','sirnica','zeljanica','tufahija','luk','gigacevap','sarmaking','krofnaGlaze','ajvarJar','pljeskavica','pita','nudli','hotdog','krastavci','bijeliUmak','pivo'];
 function fatItemCount(){return Object.keys(player.owned).filter(function(id){return FOOD_ITEMS.indexOf(id)>=0;}).length;}
-function fatScale(){return 1+Math.min(fatItemCount()*0.012,0.12)+Math.min((player&&player.growth?player.growth:0)*0.004,0.08);} /* Isaac's size hardly changes with items; a bigger hitbox made late bosses unfair */
+function fatScale(){return 1+Math.min(fatItemCount()*0.006,0.06)+Math.min((player&&player.growth?player.growth:0)*0.002,0.04);} /* Isaac's size hardly changes with items; a bigger hitbox made late bosses unfair */
 /* ============ DAMAGE SCALING (v22) — NOT OP UNTIL AFTER FLOOR 9 ============
    Raw damage is computed exactly as before (v21 base: 1 + 0.13 per item,
    plus per-item bonuses — the new OP deal items included), then passed
    through a floor-based soft cap:
    • Damage up to the soft cap (2.2) is NEVER scaled — the early game feels
      exactly as good as it did, and floors 1–3 play identically.
-   • Floors 1–5: damage ABOVE the cap counts at 45%.
-   • Floors 6–9: damage above the cap counts at 55%.
+   • Floors 1–5: damage ABOVE the cap counts at 25%.
+   • Floors 6–9: damage above the cap counts at 40%.
    • Floors 10–12: NO scaling — the full raw damage lands. This is where a
      stacked build (deal items included) finally goes fully OP, against
      bosses whose HP was written for it (1020 / 1180).
@@ -1650,9 +1650,9 @@ function fatScale(){return 1+Math.min(fatItemCount()*0.012,0.12)+Math.min((playe
    in full for the postgame floors. */
 function dmgSoftCap(){ return 2.2; }
 function dmgExcessFactor(fl){
-  if(fl>=9)return 0.7;          /* floors 10–15 */
-  if(fl>=5)return 0.5;          /* floors 6–9 */
-  return 0.35;                  /* floors 1–5 */
+  if(fl>=9)return 0.6;          /* floors 10–15 */
+  if(fl>=5)return 0.4;          /* floors 6–9 */
+  return 0.25;                  /* floors 1–5 */
 }
 function scaleDamage(raw,fl){
   var cap=dmgSoftCap();
@@ -1687,7 +1687,7 @@ function stats(){
   /* v26 ITEM NERF: per-item damage 0.13 → 0.10 and the big individual
      bonuses trimmed ~20% (see the lines below) — the v22 soft-cap curve
      still applies on top, so builds grow noticeably slower. */
-  var dmg=1+itemCount()*0.07, fire=366, spd=174; /* 2.7 tears a second to start with */
+  var dmg=1+itemCount()*0.04, fire=366, spd=174; /* 2.7 tears a second to start with */
   if(CHAR==='garfield'){dmg+=0.9; spd-=26;} /* lazy paws, heavy hits — melee claw dmg is dmg×1.6 at half range (see CHAR KITS) */
   if(CHAR==='filip'){spd+=20; fire-=15;} /* ladle arms never rest */
   if(CHAR==='pivek'){dmg+=0.5; spd-=10;} /* v23: slightly slower, harder-hitting close beam */
@@ -1706,7 +1706,7 @@ function stats(){
   var shotMul=1; if(has('energy'))shotMul+=0.15; if(has('pecat'))shotMul+=0.1;
   var b32=itemBonus32(); dmg+=b32.dmg; spd+=b32.spd; fire-=b32.fire; shotMul+=b32.shot;
   spd-=itemCount()*1.5;
-  if(player.foodStats){dmg+=player.foodStats.dmg*0.6; spd+=player.foodStats.spd; fire-=player.foodStats.fire*0.6;}
+  if(player.foodStats){dmg+=player.foodStats.dmg*0.4; spd+=player.foodStats.spd; fire-=player.foodStats.fire*0.6;}
   if(player.tempDmgT>0)dmg+=player.tempDmg; if(player.tempSpdT>0)spd+=player.tempSpd; if(player.tempFireT>0)fire-=player.tempFire;
   if(player.foodsEaten&&player.foodsEaten['burek']&&player.foodsEaten['jogurt'])dmg+=0.8;
   if(player.foodsEaten&&player.foodsEaten['cevapi']&&player.foodsEaten['somun'])dmg+=0.5;
@@ -2713,7 +2713,7 @@ function drawPlayer(){
     }
   } else if(v31Ok(img)){
     var fat=ch==='ivek'?fatItemCount()+(player.growth||0)/2:0; /* Ivek gets wider with food */
-    var fatB=1+Math.min(0.18,fat*0.018), fatH=1+Math.min(0.06,fat*0.006), bob=(moving&&frame%4===2)?-k*0.4:0, worn=costumes34();
+    var fatB=1+Math.min(0.08,fat*0.006), fatH=1+Math.min(0.03,fat*0.002), bob=(moving&&frame%4===2)?-k*0.4:0, worn=costumes34();
     var wear=function(part,d,wide,by){ ctx.save(); ctx.scale(wide,1); drawCostumes34(worn,part,d,k,by); ctx.restore(); };
     if(aimg&&aRow>=0){
       if(walkDir!==2)wear('back',walkDir,fatB,0);
@@ -2964,7 +2964,7 @@ function spawnRoom(c,r){
   /* THE one home for the sent food items: a pedestal in the cellar, every floor. The treasure room has only its 1-2 items. */
   if(d.t==='cellar'&&!roomFoodTaken[key]) pedestals.push({item:'__food',food:assignedShopFood(key+':treasure'),rk:key,x:fx(.78),y:fy(.35),price:0,t:0});
   if(d.t==='shop'){
-    var slots=[['item',W/2-200,H/2-30,18],['heart',W/2-68,H/2-30,5],['key',W/2+68,H/2-30,5],['bomb',W/2+200,H/2-30,6]]; /* balance pass: item 15→18 KM (a floor's coin income affords ~1 item OR the small goods, not both), bomb 7→6. No sent food items in the shop — treasure room only */
+    var slots=[['item',W/2-200,H/2-30,22],['heart',W/2-68,H/2-30,5],['key',W/2+68,H/2-30,5],['bomb',W/2+200,H/2-30,6]]; /* balance pass: item 15→18 KM (a floor's coin income affords ~1 item OR the small goods, not both), bomb 7→6. No sent food items in the shop — treasure room only */
     slots.forEach(function(s,i){ var bk=key+':'+i; if(boughtShop[bk])return;
       if(s[0]==='item'){ var it=assignedItem(key+':shop'); if(it)pedestals.push({item:it,x:s[1],y:s[2],price:price32(s[3]),shop:i,t:0,ak:key+':shop'}); }
       else pedestals.push({item:s[0]==='heart'?'__heart':s[0]==='bomb'?'__bomb':'__key',x:s[1],y:s[2],price:price32(s[3]),shop:i,t:0});
@@ -4096,6 +4096,17 @@ var PIX=(function(){
     g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,w,h); g.save(); g.setTransform(0.5,0,0,0.5,ox,oy); dirty=false; ctx=g;
     try{ draw(); flush(); }finally{ g.restore(); ctx=main; } };
 })();
+/* other modes zoom their world, so they can't share the PIX layer: there circles become staircases on a 2px grid */
+function stepCircles(c){ var P=CanvasRenderingContext2D.prototype;
+  c.ellipse=function(x,y,rx,ry,rot,a,b,ccw){ if(rot||ccw)return P.ellipse.apply(this,arguments);
+    rx=Math.max(rx,1)/2; ry=Math.max(ry,1)/2; var n=Math.max(8,Math.ceil(Math.abs(b-a)*Math.max(rx,ry))), px, py, d=0; /* only corners go into the path: d 1 = along x, 2 = along y */
+    for(var i=0;i<=n;i++){ var t=a+(b-a)*i/n, X=x+Math.round(Math.cos(t)*rx)*2, Y=y+Math.round(Math.sin(t)*ry)*2;
+      if(!i){ px=X; py=Y; this.lineTo(X,Y); continue; }
+      if(X!==px){ if(d!==1){ this.lineTo(px,py); d=1; } px=X; }
+      if(Y!==py){ if(d!==2){ this.lineTo(px,py); d=2; } py=Y; } }
+    this.lineTo(px,py); };
+  c.arc=function(x,y,r,a,b,ccw){ if(ccw)return P.arc.apply(this,arguments); this.ellipse(x,y,r,r,0,a,b); };
+  return c; }
 /* ground shadow as a small ready-made picture: an ellipse here would cost a full PIX copy per enemy */
 var SHADOWS={};
 function groundShadow(x,y,r){ r=Math.round(r/2); if(!(r>0))return; /* wall decor has no radius */ var c=SHADOWS[r]; if(!c){ c=SHADOWS[r]=document.createElement('canvas'); c.width=r*2; c.height=5; var g=c.getContext('2d'); g.fillStyle='rgba(0,0,0,.34)';
@@ -5756,6 +5767,9 @@ function resumeSavedRun(){
   itemPool=r.itemPool||[]; poolIdx=r.poolIdx||0;
   visited=r.visited||{}; cleared=r.cleared||{}; openedChests=r.openedChests||{}; takenPed=r.takenPed||{}; boughtShop=r.boughtShop||{};
   roomItemAssign=r.roomItemAssign||{}; roomFoodAssign=r.roomFoodAssign||{}; roomFoodTaken=r.roomFoodTaken||{};
+  /* items that no longer exist in the base game (Surviving weapons, ws_*) */
+  itemPool=(Array.isArray(itemPool)?itemPool:[]).filter(function(id,i){ var ok=!!ITEMS[id]; if(!ok&&i<(r.poolIdx||0))poolIdx--; return ok; });
+  [player.owned,roomItemAssign].forEach(function(o,i){ Object.keys(o).forEach(function(k){ if(typeof(i?o[k]:k)==='string'&&!ITEMS[i?o[k]:k])delete o[k]; }); });
   cellarHatch=r.cellarHatch||{}; secretOpen=r.secretOpen||{}; dealPortals=r.dealPortals||{};
   if(typeof bossMemory!=='undefined'){ for(var bk in bossMemory)delete bossMemory[bk]; var rbm=r.bossMemory||{}; for(var bk2 in rbm)bossMemory[bk2]=rbm[bk2]; }
   dealState=r.dealState||{devilBonus:0,angelBonus:0,devilTaken:false,angelTaken:false};

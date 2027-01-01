@@ -32,6 +32,32 @@ def o(i, m, c, s=None, h=None):
     if h: put(i, {(x, y) for x, y in m if (x-1, y-1) not in m and (x+1, y+2) in m}, h)
 def crta(i, pts, c, w=1): ImageDraw.Draw(i).line(pts, fill=c+(255,), width=w)
 
+# ---------- tuđi i stari crteži svedeni na istu mrežu; već sređena slika ostaje ista ----------
+def na_mrezi(im): return im.resize((im.width//2, im.height//2), Image.NEAREST).resize(im.size, Image.NEAREST).tobytes() == im.tobytes()
+def efekt(im, boja=10):
+    """mekani efekt -> mreža od 2 px, najviše `boja` boja, dvije razine prozirnosti i tamni obrub"""
+    if na_mrezi(im): return im
+    m = im.convert("RGBa").resize((im.width//2, im.height//2), Image.BOX).convert("RGBA")
+    a = m.getchannel("A").point(lambda v: 255 if v > 130 else 130 if v > 56 else 0)
+    vid = [p[:3] for p, q in zip(m.getdata(), a.getdata()) if q]; uz = Image.new("RGB", (len(vid), 1)); uz.putdata(vid)
+    r = m.convert("RGB").quantize(palette=uz.quantize(boja), dither=Image.Dither.NONE).convert("RGB"); r.putalpha(a)
+    px, al = r.load(), a.load(); w, h = r.size
+    for y in range(h):
+        for x in range(w):
+            if not al[x, y] and any(0 <= x+d < w and 0 <= y+e < h and (x+d)//64 == x//64 and al[x+d, y+e] == 255 for d, e in ((1,0),(-1,0),(0,1),(0,-1))): px[x, y] = INK+(255,)
+    return r.resize(im.size, Image.NEAREST)
+def soba(im): return im.resize((360, 270), Image.NEAREST)
+STARO = {"christmas/rooms/bg_%s.png" % k: soba for k in ("combat","shop","boss","challenge","treasure","secret")}
+STARO.update({"surviving/vfx_%s.png" % k: efekt for k in ("void_scythe","void_singularity","sonic_slash","thunder","thunder_static","fire_cast","fire_impact","arcane_cast","acid","ice","lightning")})
+STARO.update({"anim-surviving/vfx2_%s.png" % k: efekt for k in ("fusion_oluja","fusion_inferno","fusion_thunder","pet_evo","dash","boss_phase","frost")})
+
+@slika("master/fx_spark", 22, 18)
+def _(i): put(i, poly([(11,0),(13,7),(21,9),(13,11),(11,17),(9,11),(1,9),(9,7)]), GOLD_H); put(i, ell(11,9,2,2), (255,255,244)); put(i, {(3,3),(18,3),(4,15),(18,14)}, GOLD)
+@slika("master/fx_burst", 22, 17)
+def _(i): o(i, poly([(11,1),(14,4),(19,3),(18,8),(21,11),(16,12),(14,15),(10,13),(5,15),(5,11),(1,8),(6,6),(6,2)]), (222,124,48), (170,74,34)); put(i, ell(11,8,3.5,3), GOLD_H)
+@slika("master/fx_blood", 30, 16)
+def _(i): o(i, ell(15,8,6.4,5.6)|ell(21,11,2.6,2), RED, RED_S, RED_H); [o(i, ell(x,y,1.2,1.2), RED, None) for x, y in ((3,5),(6,12),(26,4))]
+
 # ---------- rekviziti: ime -> pola veličine u kojoj ih igra crta ----------
 R = "design/rooms/"
 @slika(R+"v27_lantern", 24, 24)
@@ -314,6 +340,7 @@ def sve():
 
 if __name__ == "__main__":
     igra, pregled = sys.argv[1:3]; slike = sve()
+    for k, f in STARO.items(): slike[k] = f(Image.open(os.path.join(igra, "assets", k)).convert("RGBA"))
     if "--pregled" not in sys.argv:
         for k, i in slike.items(): p = os.path.join(igra, "assets", k); os.makedirs(os.path.dirname(p), exist_ok=True); i.save(p, optimize=True)
     K, C = 12, 130; sh = Image.new("RGB", (K*C, C*(len(slike)//K+6)), (74,60,58)); x = y = 0

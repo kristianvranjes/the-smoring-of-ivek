@@ -17,3 +17,6 @@ ok('arene bossova',await ev(`(()=>{try{for(let i=0;i<FLOORS.length;i++){floorIdx
 /* Descent: popis likova zauzima stupac, a ne uski okvir iz borbe */
 await sleep(150); await shot('stil-deda.png');
 await ev(`ODRED.open();ODRED._t.meta().tut=true;ODRED._t.act.tab('odred')`); await sleep(400); await shot('stil-odred.png'); ok('popis likova u Descentu je sirok',await ev(`document.querySelector('.sqv .roster').getBoundingClientRect().width`)>300);
+/* stepCircles: krug u drugim modovima ima samo vodoravne i okomite rubove, a kut ostaje kut */
+const kr=JSON.parse(await ev(`(()=>{ const c=stepCircles(document.createElement('canvas').getContext('2d')); const t=[]; c.lineTo=(x,y)=>t.push([x,y]); c.arc(50,50,20,0,6.29); let koso=0; for(let i=1;i<t.length;i++)if(t[i][0]!==t[i-1][0]&&t[i][1]!==t[i-1][1])koso++; const xs=t.map(p=>p[0]); return JSON.stringify([koso,Math.min(...xs),Math.max(...xs),t.length]); })()`));
+if(kr[0]||kr[1]!==30||kr[2]!==70||kr[3]>90){ console.log('BAD stepCircles',kr); errors.push('stepCircles'); } else console.log('ok   stepCircles',kr.join());

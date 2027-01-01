@@ -118,7 +118,7 @@ function room37(d,key){
   if(d.t==='treasure'){ var two=rng37(key,4111)()<0.4;
     [':item',':item2'].forEach(function(tk,i){ if(i&&!two||takenPed[key+tk])return; var ak=key+(i?':2':''), it=assignedItem(ak); if(it)pedestals.push({item:it,x:W/2+(two?(i?85:-85):0),y:H/2-10,price:0,t:0,tk:tk,ak:ak}); }); }
   if(d.t==='shop'){ var r=rng37(key,929), sl=key+':p';
-    if(r()<0.5&&!boughtShop[key+':4']){ var i2=assignedItem(key+':shop2'); if(i2)pedestals.push({item:i2,x:W/2-110,y:H/2+90,price:price32(18),shop:4,t:0,ak:key+':shop2'}); }
+    if(r()<0.25&&!boughtShop[key+':4']){ var i2=assignedItem(key+':shop2'); if(i2)pedestals.push({item:i2,x:W/2-110,y:H/2+90,price:price32(22),shop:4,t:0,ak:key+':shop2'}); }
     if(!boughtShop[key+':5']){ if(!okPickup37(roomItemAssign[sl]))roomItemAssign[sl]=r()<0.25?rndTrk37(r):rndPocket37(r); var q=roomItemAssign[sl]; pedestals.push({item:'__p37',p:q,x:W/2+110,y:H/2+90,price:price32(q.type==='trk'?12:5),shop:5,t:0}); } }
   if(d.t==='challenge'&&!takenPed[key+':item']){ var ci=assignedItem(key); if(ci)pedestals.push({item:ci,x:W/2,y:H/2-10,price:0,t:0,ak:key,chal:true}); }
   if(d.t==='arcade'){ var ar=rng37(key,77), ks=['slot','klad'].concat(gShuffle(ar,['krv','prosjak']).slice(0,ar()<0.5?1:2));
@@ -131,7 +131,7 @@ function updateWave37(dt){
   if(!wave37||enemies.length)return;
   if(wave37.n>=3){ wave37=null; for(var i=0;i<5;i++)pickups.push({type:'coin',val:1,x:W/2+(i-2)*26,y:H/2+60,t:0,drop:true}); drop37(rndPocket37(),W/2,H/2+100); onRoomCleared(); return; }
   wave37.t-=dt; if(wave37.t>0)return; wave37.t=0.9; wave37.n++; addText(W/2,H/2-90,'WAVE '+wave37.n+' / 3','#ffd94d',18);
-  enemyMix(Math.random,floorIdx,run37.xmas?1+wave37.n:Math.min(6,2+wave37.n+Math.floor(floorIdx/5))).forEach(function(t){ var s=freeAway34(170,320), e=makeEnemy(t,s.x,s.y); e.noDrop=true; e.stunT=1; burst(s.x,s.y,'#c9a6ff',12); enemies.push(e); });
+  enemyMix(Math.random,floorIdx,run37.xmas?1+wave37.n:Math.min(6,2+wave37.n+Math.floor(floorIdx/5))).forEach(function(t){ var s=wallSpot34(), e=makeEnemy(t,s.x,s.y); e.noDrop=true; e.stunT=1; burst(s.x,s.y,'#c9a6ff',12); enemies.push(e); });
 }
 /* ---- arcade: bump into a machine to play ---- */
 var MACH37={slot:['APARAT','1 KM a pull. KM, hearts, keys, bombs, cards, or nothing. It can break.',1],klad:['KLADIONICA','Bet 5 KM on the evening match: 10 back, 25 if you guess the exact score, or nothing.',5],

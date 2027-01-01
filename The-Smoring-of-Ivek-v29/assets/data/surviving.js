@@ -987,7 +987,7 @@ function ensureRoot(){
     +'<button class="survBtn gold" id="survDash" type="button">DASH</button>'
     +'<div id="survPanel"></div>';
   document.body.appendChild(root);
-  cv=$('survCv'); ctx=cv.getContext('2d');
+  cv=$('survCv'); ctx=stepCircles(cv.getContext('2d'));
   root.addEventListener('pointerdown',function(e){
     if(e.target.closest&&e.target.closest('.survBtn,.survCard'))sfx('ui'); });
   root.addEventListener('mouseover',function(e){
@@ -2830,7 +2830,7 @@ function showLevelUp(){ sfx('levelup'); if(S&&S.p){ spawnVfx('levelup',S.p.x,S.p
   if(choices.length<nCards)
     choices.push({kind:'heal',id:'heal',name:'BUREK!',icon:'assets/foods34/burek.png',desc:'Heal 40 HP i +20 🪙.',lv:0});
   if(choices.length<nCards)
-    choices.push({kind:'coins',id:'coins',name:'VREĆA NOVACA',icon:'assets/master/pickup_coins.png',desc:'+35 🪙.',lv:0});
+    choices.push({kind:'coins',id:'coins',name:'VREĆA NOVACA',icon:'assets/sprites/v34/coin5.png',desc:'+35 🪙.',lv:0});
   var html='<h2>⬆ LEVEL '+S.level+'!</h2><div>Izaberi upgrade:</div><div class="survCards">';
   choices.forEach(function(o,i){
     html+='<button class="survCard" type="button" data-i="'+i+'"><img src="'+o.icon+'" alt="">'
@@ -3424,7 +3424,7 @@ function draw(){
   /* stage itemi na pedestalu */
   S.stageItems.forEach(function(si){ if(!inView(si.x,si.y))return;
     var bob2=Math.sin(VT*3.4+si.x)*4;
-    drawSprite('assets/master/pedestal.png',si.x,si.y+16,64,54,0,1,false);
+    drawSprite('assets/sprites/v34/pedestal.png',si.x,si.y+16,80,56,0,1,false);
     /* no decorative food PNG beside pedestal items (Matija) */
     drawSprite(PASSIVES[si.id].icon,si.x,si.y-6+bob2,52,52,0,1,false);
     ctx.fillStyle='#ffe97a'; ctx.font='900 15px sans-serif'; ctx.textAlign='center';
@@ -3435,7 +3435,7 @@ function draw(){
     var sec=S.secret, sbob=Math.sin(VT*3.2)*5;
     ctx.fillStyle='rgba(255,233,122,'+(0.14+0.08*Math.sin(VT*4))+')';
     ctx.beginPath(); ctx.arc(sec.x,sec.y-26+sbob,52,0,6.29); ctx.fill();
-    drawSprite('assets/master/pedestal.png',sec.x,sec.y+18,66,56,0,1,false);
+    drawSprite('assets/sprites/v34/pedestal.png',sec.x,sec.y+18,80,56,0,1,false);
     drawSprite(sec.def.icon,sec.x,sec.y-8+sbob,56,56,0,1,false);
     ctx.fillStyle='#ffe97a'; ctx.font='900 22px sans-serif'; ctx.textAlign='center';
     ctx.fillText('🔎 ?',sec.x,sec.y+44);
@@ -3455,7 +3455,7 @@ function draw(){
     if(c.kind==='chest'||c.kind==='bosschest'||c.kind==='purple'){
       if(c.kind==='purple'){ ctx.fillStyle='rgba(180,94,255,0.4)';
         ctx.beginPath(); ctx.arc(c.x,c.y-22+bob,42,0,6.29); ctx.fill(); }
-      drawSprite(c.kind==='chest'?'assets/master/chest_brown.png':'assets/master/chest_gold.png',c.x,c.y+bob,58,58,0,1,false);
+      drawSprite(c.kind==='chest'?'assets/sprites/v34/chest_brown.png':'assets/sprites/v34/chest_gold.png',c.x,c.y+bob,70,56,0,1,false);
       ctx.fillStyle=c.kind==='purple'?'#e0b0ff':'#ffd23e'; ctx.font='900 19px sans-serif'; ctx.textAlign='center';
       ctx.fillText(c.kind==='chest'?c.cost+' 🪙':(c.kind==='purple'?'🟣 ARKANA':'👑 BOSS ŠKRINJA'),c.x,c.y+30);
     } else {
@@ -3477,8 +3477,8 @@ function draw(){
   });
   S.drops.forEach(function(dr){ if(!inView(dr.x,dr.y))return;
     var bob3=Math.sin(VT*5+dr.x)*3;
-    if(dr.kind==='coin')drawSprite('assets/master/pickup_coin.png',dr.x,dr.y+8,30,30,0,1,false);
-    else if(dr.kind==='coinbag')drawSprite('assets/master/pickup_coins.png',dr.x,dr.y+10+bob3,44,44,0,1,false);
+    if(dr.kind==='coin')drawSprite('assets/sprites/v34/coin.png',dr.x,dr.y+8,30,30,0,1,false);
+    else if(dr.kind==='coinbag')drawSprite('assets/sprites/v34/coin5.png',dr.x,dr.y+10+bob3,44,44,0,1,false);
     else if(dr.kind==='vacuum')drawSprite('assets/items/magnet.png',dr.x,dr.y+10+bob3,44,44,0,1,false);
     else if(dr.kind==='rosary')drawSprite('assets/items/jesusCross.png',dr.x,dr.y+12+bob3,46,46,0,1,false);
     else if(dr.kind==='freeze')drawSprite('assets/descent/i_ice.png',dr.x,dr.y+10+bob3,44,44,0,1,false);
@@ -3866,7 +3866,7 @@ function draw(){
   /* strelice na rubu ekrana za stage iteme i posebne škrinje */
   var targets=S.stageItems.map(function(si){ return {x:si.x,y:si.y,icon:PASSIVES[si.id].icon}; })
     .concat(S.chests.filter(function(c){ return c.kind==='purple'||c.kind==='bosschest'; })
-      .map(function(c){ return {x:c.x,y:c.y,icon:'assets/master/chest_gold.png'}; }));
+      .map(function(c){ return {x:c.x,y:c.y,icon:'assets/sprites/v34/chest_gold.png'}; }));
   targets.forEach(function(tg){
     var sx=(tg.x-camX)*scale, sy=(tg.y-camY)*scale;
     if(sx>40&&sx<W-40&&sy>40&&sy<H-40)return;

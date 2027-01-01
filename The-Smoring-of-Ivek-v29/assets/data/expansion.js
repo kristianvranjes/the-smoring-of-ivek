@@ -1238,29 +1238,22 @@ function survTick(dt){
 }
 
 /* ---------- gameplay tick: CAMPAIGN ---------- */
-var cp={roomKey:'',eventDone:{},envNext:120,env:null,npcDone:{},mimicDone:{},overSeen:false};
+var cp={roomKey:'',eventDone:{},envNext:120,env:null,npcDone:{},overSeen:false};
 function campTick(dt){
   try{
     if(typeof state==='undefined'||state!=='playing'||!window.player)return;
     var key=floorIdx+':'+room.c+','+room.r;
     if(key!==cp.roomKey){cp.roomKey=key;
-      /* mimic pedestal */
-      if(window.pedestals&&pedestals.length&&Math.random()<0.06&&!cp.mimicDone[key]){
-        cp.mimicDone[key]=true;var pd=pedestals[0];
-        toast('😈 MIMIC! Pedestal je neprijatelj!');
-        if(window.makeEnemy&&window.enemies){var m=makeEnemy('drekavac',pd.x,pd.y);m.hp*=2;m.maxhp=m.hp;enemies.push(m);}
-        pedestals.splice(0,1);
-      }
       /* cursed treasure */
       if(Math.random()<0.05&&!cp.eventDone['curse'+key]){cp.eventDone['curse'+key]=true;
-        player.coins+=30;player.coinsEarned=(player.coinsEarned||0)+30;
+        player.coins+=8;player.coinsEarned=(player.coinsEarned||0)+8;
         if(player.hp>2)player.hp-=1;
-        toast('☠ CURSED TREASURE: +30 KM, -1 HP');}
+        toast('☠ CURSED TREASURE: +8 KM, -1 HP');}
       /* Matija: bez 'Prihvati rizik' popupa pri ulasku u sobu u base modu */
       /* boss invasion */
       if(Math.random()<0.03&&floorIdx>=2&&window.enemies&&!enemies.some(function(e){return e.boss;})){
         toast('⚔ BOSS INVAZIJA u običnoj sobi!');
-        if(window.makeEnemy){var b=makeEnemy('krampus',player.x+180,player.y-120);b.hp*=3;b.maxhp=b.hp;b.boss=true;enemies.push(b);}
+        if(window.makeEnemy){var bs=wallSpot34(),b=makeEnemy('krampus',bs.x,bs.y);b.stunT=1;b.hp*=3;b.maxhp=b.hp;b.boss=true;enemies.push(b);}
       }
       /* food combinations */
       var owned=Object.keys(player.owned||{});
@@ -1305,7 +1298,7 @@ function campTick(dt){
       toast(cp.env.name+' — '+cp.env.desc);
       fog.style.display=cp.env.id==='fog'?'block':'none';
       setTimeout(function(){fog.style.display='none';},20000);
-      if(cp.env.id==='goldrain'){player.coins+=15;toast('🪙 +15 KM');}
+      if(cp.env.id==='goldrain'){player.coins+=5;toast('🪙 +5 KM');}
       if(cp.env.id==='quake'&&window.enemies)enemies.forEach(function(e){if(window.damageEnemy)damageEnemy(e,1,0,null);});
     }
   }catch(e){}
@@ -1400,22 +1393,6 @@ function selStandDef(){
   var id=selStandId();
   return id&&window.SMORING_WS&&SMORING_WS.STANDS?SMORING_WS.STANDS[id]:null;
 }
-/* podskup oruzja kao campaign pedestal itemi (treasure pool, pravi sprite) */
-(function registerCampaignWeapons(){
-  try{
-    if(!window.SMORING_WS||!window.ITEMS||!window.POOL)return;
-    var ids=Object.keys(SMORING_WS.WEAPONS).filter(function(id,i){return i%3===0;});
-    ids.forEach(function(id){
-      var d=SMORING_WS.WEAPONS[id], cid='ws_'+id;
-      if(ITEMS[cid])return;
-      ITEMS[cid]={name:d.name,col:d.color||'#d4af37',sym:'⚔',
-        desc:d.desc+' (+DMG, oruzje iz Weapon Packa)'};
-      POOL.push(cid);
-      if(window.BONUS32)BONUS32[cid]={dmg:0.25};
-      if(window.ITEMIMG32){var im=new Image();im.src=d.icon;ITEMIMG32[cid]=im;}
-    });
-  }catch(e){}
-})();
 /* stand familiar u campaignu: lebdi iza igraca, povremeno udara */
 var campStand={x:0,y:0,cd:3,img:null,sheet:'',attT:0,finT:0};
 (function wrapDrawPlayer(){
