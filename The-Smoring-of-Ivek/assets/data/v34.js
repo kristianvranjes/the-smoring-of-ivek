@@ -535,8 +535,8 @@ function check34(quiet){ var s=SaveSys.slot(); Object.keys(ACH34).forEach(functi
 function openAch34(){
   check34(true); var s=SaveSys.slot(), n=0, h='';
   Object.keys(ACH34).forEach(function(k){ var a=ACH34[k], ok=!!s.ach[k]; if(ok)n++;
-    h+='<div class="dexcell"><img src="assets/items/'+a[2]+'.png" alt="'+(ok?ITEMS[a[2]].name:'Locked item')+'" class="'+(ok?'':'sil')+'"/><div style="font-size:11px;font-weight:800">'+(ok?'★ ':'🔒 ')+a[0]+'</div><div style="font-size:10px;line-height:1.25">'+(ok?ITEMS[a[2]].name:a[1])+'</div></div>'; });
-  el('achGrid').innerHTML=h; el('achCount').textContent=n+' / '+Object.keys(ACH34).length+' achievements — each one adds an item to the game'; showOverlay('ovAch');
+    h+='<div class="achOldCard"><img src="assets/items/'+a[2]+'.png" alt="'+(ok?ITEMS[a[2]].name:'Locked item')+'" class="'+(ok?'':'sil')+'"/><div class="achBody"><div class="achName">'+a[0]+'</div><div class="achHow">'+a[1]+(ok?' — '+ITEMS[a[2]].name:'')+'</div><div class="achOldBar"><i style="width:'+(ok?100:0)+'%"></i></div><div class="achState">'+(ok?'✔ Osvojeno · 1 / 1':'🔒 Zaključano · 0 / 1')+'</div></div></div>'; });
+  el('achGrid').innerHTML=h; el('achCount').textContent=n+' / '+Object.keys(ACH34).length+' osvojeno'; showOverlay('ovAch');
 }
 function unlockedPool34(){ return POOL.filter(function(id){return !locked34(id);}); }
 

@@ -11,7 +11,7 @@ LOOP: GRAD -> RECRUIT -> PRIPREMA -> EKSPEDICIJA -> BOSS -> NAGRADE -> GRAD
   oglasna ploca, riznica, opcina, zbirka, pivovara, farma, strazarnica),
   3 razine, vidljive promjene, proizvodnja bez cekanja. Zivotinjice s
   bozicnim kapicama lutaju gradom; selo od medenjaka se otkljucava trofejom.
-- Ekipa: 8 likova (Ivek, Pivek, Mafija, Filip, Mijo Mačak, Bozicni, Baba Mara,
+- Ekipa: 8 likova (Ivek, Pivek, Mafija, Filip, Garfich Mačak, Bozicni, Baba Mara,
   Konobar Zeljko), role, lead + 2 companiona (prate, pucaju, support lijeci),
   ozljede + ambulanta, permadeath toggle (default OFF), bozicni kostim-kapice
   za trofeje (kozmetika).

@@ -301,6 +301,18 @@
   .dexcell{ background:linear-gradient(180deg,#F0DDBB,#D9B887); border:2px solid #C9A227; border-radius:12px; padding:8px 5px; text-align:center; color:#2A1A08; box-shadow:inset 0 0 0 1px rgba(122,74,16,.3); }
   .dexcell img{ width:46px; height:46px; object-fit:contain; }
   .dexcell img.sil{ filter:brightness(0); opacity:.5; }
+  /* stari achievement look: široke tamne kartice, ikona lijevo, zlatni progress */
+  #achGrid{ display:grid; grid-template-columns:1fr; gap:10px; max-width:640px; width:100%; }
+  .achOldCard{ display:flex; gap:14px; align-items:center; text-align:left; background:linear-gradient(180deg,#3a1420,#2a0e18); border:2px solid #C9A227; border-radius:14px; padding:12px 16px; color:#f3e2b3; box-shadow:inset 0 0 0 1px rgba(201,162,39,.35); }
+  .achOldCard img{ width:52px; height:52px; object-fit:contain; image-rendering:pixelated; flex:0 0 auto; }
+  .achOldCard img.sil{ filter:brightness(0); opacity:.45; }
+  .achOldCard .achBody{ flex:1; min-width:0; }
+  .achOldCard .achName{ font-size:17px; font-weight:800; color:#ffe9a8; }
+  .achOldCard .achHow{ font-size:13px; opacity:.9; margin:2px 0 7px; }
+  .achOldBar{ height:10px; border:1px solid #C9A227; border-radius:6px; overflow:hidden; background:#1a0a10; }
+  .achOldBar i{ display:block; height:100%; background:linear-gradient(90deg,#b8860b,#ffd94d); }
+  .achOldCard .achState{ font-size:13px; margin-top:5px; color:#e8cf8a; }
+
   .pitems{ display:flex; gap:5px; flex-wrap:wrap; justify-content:center; max-width:560px; }
   .itemchip{ display:inline-flex; align-items:center; gap:5px; background:var(--panel2); border:2px solid var(--line); border-radius:999px; padding:2px 9px 2px 3px; font-size:12px; font-weight:700; }
   .itemchip .dot{ width:18px; height:18px; border-radius:50%; border:2px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:10px; color:#17102e; font-weight:800; }
@@ -638,7 +650,7 @@
         </button>
         <button class="charcard" id="charGarfild" type="button">
           <canvas id="garfCardCv" width="76" height="76"></canvas>
-          <div class="cname" style="font-size:17px">Garfild<br>Mačak</div>
+          <div class="cname" style="font-size:17px">Garfich<br>Mačak</div>
           <div class="cdesc">The CLAW cat. Melee swipes only — half range, heavy claw damage, claws that extend on every swipe. Pick up 5 items and his claws start SHOOTING TEARS from their tips. Two extra bombs too.</div>
           <div class="cstat">SPD ●○○ · DMG ●●●</div>
 
@@ -682,8 +694,8 @@
     </div>
 
     <div class="overlay" id="ovAch">
-      <span class="tag gold">ACHIEVEMENTS</span>
-      <h2 class="big">UNLOCK <span class="org">SHELF</span></h2>
+      <span class="tag gold">🏆 POSTIGNUĆA</span>
+      <h2 class="big">POSTIGNUĆA</h2>
       <p class="ovtext" id="achCount"></p>
       <div class="dexgrid" id="achGrid"></div>
       <button class="playbtn" id="achBackBtn" type="button">✕ BACK</button>
@@ -1693,9 +1705,9 @@ function scaleDamage(raw,fl){
   if(raw<=cap)return raw;
   return cap+(raw-cap)*dmgExcessFactor(fl);
 }
-/* ============ CHARACTER KITS (v23) — Garfild Mačak claws, Pivek mini-brimstone, Mafija football + cats ============
+/* ============ CHARACTER KITS (v23) — Garfich Mačak claws, Pivek mini-brimstone, Mafija football + cats ============
    NORMAL_RANGE is the nominal full tear range the other characters' reach is
-   measured against. Garfild Mačak's range is exactly HALF of it — his claw tears
+   measured against. Garfich Mačak's range is exactly HALF of it — his claw tears
    fizzle after GARF_RANGE px, and his melee swipe reaches MELEE_RANGE px.
    His melee damage is his (already heavy) tear damage × MELEE_MUL, the price
    and payoff of having to stand next to things. Pivek's mini-brimstone is
@@ -1876,7 +1888,7 @@ function drawBossIntroArt(kind){
 }
 function showRoomTag(name){var t=el('roomTag'); t.textContent=name; t.classList.add('show'); clearTimeout(showRoomTag._h); showRoomTag._h=setTimeout(function(){t.classList.remove('show');},1600);}
 function showOverlay(id){['ovStart','ovChar','ovPause','ovBoss','ovWin','ovOver','ovFloor','ovDex','ovSaves','ovAch'].forEach(function(o){el(o).classList.toggle('show',o===id);}); document.body.classList.toggle('ui-locked',!!id);}
-/* ============ CHARACTER SELECT — Ivek (default), Garfild Mačak, and Filip, who unlocks
+/* ============ CHARACTER SELECT — Ivek (default), Garfich Mačak, and Filip, who unlocks
    for good the first time you beat him (same localStorage pattern as the dex/best). ============ */
 var CHAR='ivek';
 function filipUnlocked(){ try{return SaveSys.isFilip();}catch(e){ try{return localStorage.getItem('smoringFilip')==='1';}catch(e2){return false;} } }
@@ -1914,7 +1926,7 @@ function applyCharPortrait(){
   if(CHAR==='filip'){ img.src='assets/sprites/v31/portrait_filip.png'; img.alt='Pasulj Filip'; img.style.display=''; cv.style.display='none'; }
   else if(CHAR==='pivek'){ img.src='assets/sprites/v31/portrait_pivek.png'; img.alt='Pivek'; img.style.display=''; cv.style.display='none'; }
   else if(CHAR==='mafija'){ img.src='assets/sprites/v31/portrait_mafija.png'; img.alt='Mafija'; img.style.display=''; cv.style.display='none'; }
-  else if(CHAR==='garfield'){ img.src='assets/sprites/v31/portrait_garfield.png'; img.alt='GARFILD MAČAK'; img.style.display=''; cv.style.display='none'; }
+  else if(CHAR==='garfield'){ img.src='assets/sprites/v31/portrait_garfield.png'; img.alt='GARFICH MAČAK'; img.style.display=''; cv.style.display='none'; }
   else if(CHAR==='bozicni'){ img.src='assets/sprites/v39/portrait_bozicni.png'; img.alt='Božićni Ivek'; img.style.display=''; cv.style.display='none'; }
   else if(customCharDef(CHAR)){ var _c=customCharDef(CHAR); img.src=_c.img; img.alt=_c.name; img.style.display=''; cv.style.display='none'; }
   else { img.src='assets/sprites/v31/portrait_ivek.png'; img.alt='Ivek'; img.style.display=''; cv.style.display='none'; }
@@ -1967,15 +1979,15 @@ function renderItemBar(){
 /* ============ APPEARANCE (v25) — FIXED BASE LOOKS ============
    The costume system is DELETED. Items and foods grant stats, effects
    and synergies exactly as before, but they never change how a playable
-   character looks: Ivek, Garfild Mačak, Pivek, Mafija and Filip always render
+   character looks: Ivek, Garfich Mačak, Pivek, Mafija and Filip always render
    their base sprites — gameplay, HUD portrait, select card, game over. */
 /* ============ SPRITE TRIM + GROUNDING (v17) ============
    DIAGNOSIS (measured, not guessed): in v13 every player frame was re-saved
-   with a 12px transparent safety margin on ALL sides (Filip/Garfild Mačak exactly
+   with a 12px transparent safety margin on ALL sides (Filip/Garfich Mačak exactly
    12px; Ivek 12–15px). The draw code anchored the bottom of the PADDED CANVAS
    to the floor line, so the VISIBLE feet hovered (bottomPad/frameH)*spriteH
    ≈ 6–8 game px above the floor and above the contact shadow — the floating
-   bug. Garfild Mačak additionally subtracted a lift-bob from the sprite while his
+   bug. Garfich Mačak additionally subtracted a lift-bob from the sprite while his
    shadow stayed planted, adding up to 2px more hover.
    FIX: measure each frame's real alpha bbox once, draw so the VISIBLE bottom
    lands exactly on the ground line (the shadow centre), and remove the
@@ -2116,11 +2128,11 @@ function updateHUD(){ hud37(); try{SaveSys.bankCoins();}catch(e){} if(typeof pai
   var hd6=el('hudLuck'); if(hd6)hd6.textContent=String(player.luck||0);
   var hd7=el('hudFormal'); if(hd7)hd7.textContent=Math.round(dc.devil*100)+'%';
   var hd8=el('hudLove'); if(hd8)hd8.textContent=Math.round(dc.angel*100)+'%';
-  var hpn=el('hudPName'); if(hpn)hpn.textContent=CHAR==='garfield'?'GARFILD MAČAK':CHAR==='pivek'?'PIVEK':CHAR==='mafija'?'MAFIJA':CHAR==='filip'?'FILIP':CHAR==='bozicni'?'BOŽIĆNI IVEK':(customCharDef(CHAR)?customCharDef(CHAR).name.toUpperCase():'IVEK');
+  var hpn=el('hudPName'); if(hpn)hpn.textContent=CHAR==='garfield'?'GARFICH MAČAK':CHAR==='pivek'?'PIVEK':CHAR==='mafija'?'MAFIJA':CHAR==='filip'?'FILIP':CHAR==='bozicni'?'BOŽIĆNI IVEK':(customCharDef(CHAR)?customCharDef(CHAR).name.toUpperCase():'IVEK');
   var ap=el('activePanel'); if(ap){ ap.classList.toggle('show',state==='playing'||state==='paused');
     var abf=el('activeBarFill'); if(abf){ var pct=player.activeCd>0?Math.max(4,Math.round((1-player.activeCd/ACTIVE_ROOMS)*100)):100; abf.style.width=pct+'%'; abf.className=player.activeCd>0?'cool':''; } }
   var hs=el('hudSeed'); if(hs)hs.textContent='SEED '+formatSeed(runSeed);
-  var hd=el('hudDeal'); if(hd)hd.textContent='⚖ FORMAL '+Math.round(dc.devil*100)+'% • ♥ LOVE '+Math.round(dc.angel*100)+'%'; var hfEl=el('hudFloor'); if(hfEl)hfEl.textContent=curFloor().name+' — '+curFloor().title; var tbc=el('touchBombCount'); if(tbc)tbc.textContent=player.bombs; el('floorLabel').textContent=curFloor().name+' — '+curFloor().title; var sb=el('statusBar'); if(sb){var fx=[]; if(player.tempDmgT>0)fx.push('🌶 DMG BUFF '+Math.ceil(player.tempDmgT)+'s'); if(player.tempSpdT>0)fx.push('⚡ SPEED '+Math.ceil(player.tempSpdT)+'s'); if(player.tempFireT>0)fx.push('🔥 FIRE RATE '+Math.ceil(player.tempFireT)+'s'); if(player.jointT>0)fx.push('🌿 CHILL '+Math.ceil(player.jointT)+'s'); if(player.shieldT>0)fx.push('🛡 SHIELD '+Math.ceil(player.shieldT)+'s'); if(player.regenT>0)fx.push('🍲 REGEN '+Math.ceil(player.regenT)+'s'); if(player.foodFx&&player.foodFx.homing)fx.push('◎ HOMING'); if(player.foodFx&&player.foodFx.firedot)fx.push('🔥 BURNING TEARS'); if(player.foodFx&&player.foodFx.magnet)fx.push('🧲 COIN MAGNET'); if(canFly())fx.push('🪽 FLIGHT');  if(has('rakija'))fx.push('💩 DIARRHEA '+Math.max(0,Math.ceil(7-(player.diaT||0)))+'s'); if(has('pecenje'))fx.push('🤢 POISON '+Math.max(0,Math.ceil(30-(player.poisonT2||0)))+'s'); if(has('ajvar'))fx.push('🧤 GREASY HANDS'); if(has('cevapi'))fx.push('🍖 HEAVY STOMACH'); if(has('rakija2'))fx.push('🔥 HEARTBURN '+(40-((player.shotCount||0)%40))); if(CHAR==='garfield')fx.push(garfTearsUnlocked()?'🐾 CLAW TEARS!':'🐾 CLAWS '+itemCount()+'/5'); if(CHAR==='pivek')fx.push('🔶 MINI BRIMSTONE'); if(CHAR==='mafija')fx.push('🐱🐱 TWO CATS ON DUTY'); fx=fx.concat(status35()); sb.textContent=fx.length?fx.join(' • '):'';} drawHearts(); drawMinimap(); updateBossBar();}
+  var hd=el('hudDeal'); if(hd)hd.textContent='⚖ FORMAL '+Math.round(dc.devil*100)+'% • ♥ LOVE '+Math.round(dc.angel*100)+'%'; var hfEl=el('hudFloor'); if(hfEl)hfEl.textContent=curFloor().name+' — '+curFloor().title; var tbc=el('touchBombCount'); if(tbc)tbc.textContent=player.bombs; el('floorLabel').textContent=curFloor().name+' — '+curFloor().title; var sb=el('statusBar'); if(sb){var fx=[]; if(player.tempDmgT>0)fx.push('🌶 DMG BUFF '+Math.ceil(player.tempDmgT)+'s'); if(player.tempSpdT>0)fx.push('⚡ SPEED '+Math.ceil(player.tempSpdT)+'s'); if(player.tempFireT>0)fx.push('🔥 FIRE RATE '+Math.ceil(player.tempFireT)+'s'); if(player.jointT>0)fx.push('🌿 CHILL '+Math.ceil(player.jointT)+'s'); if(player.shieldT>0)fx.push('🛡 SHIELD '+Math.ceil(player.shieldT)+'s'); if(player.regenT>0)fx.push('🍲 REGEN '+Math.ceil(player.regenT)+'s'); if(player.foodFx&&player.foodFx.homing)fx.push('◎ HOMING'); if(player.foodFx&&player.foodFx.firedot)fx.push('🔥 BURNING TEARS'); if(player.foodFx&&player.foodFx.magnet)fx.push('🧲 COIN MAGNET'); if(canFly())fx.push('🪽 FLIGHT');  if(has('rakija'))fx.push('💩 DIARRHEA '+Math.max(0,Math.ceil(7-(player.diaT||0)))+'s'); if(has('pecenje'))fx.push('🤢 POISON '+Math.max(0,Math.ceil(30-(player.poisonT2||0)))+'s'); if(has('ajvar'))fx.push('🧤 GREASY HANDS'); if(has('cevapi'))fx.push('🍖 HEAVY STOMACH'); if(has('rakija2'))fx.push('🔥 HEARTBURN '+(40-((player.shotCount||0)%40))); if(CHAR==='garfield')fx.push(garfTearsUnlocked()?'🔥 RAKIJA DAH!':'🐾 CLAWS '+itemCount()+'/5'); if(CHAR==='pivek')fx.push('🔶 MINI BRIMSTONE'); if(CHAR==='mafija')fx.push('🐱🐱 TWO CATS ON DUTY'); fx=fx.concat(status35()); sb.textContent=fx.length?fx.join(' • '):'';} drawHearts(); drawMinimap(); updateBossBar();}
 
 /* ============ EXPANSION SYSTEMS — deals, postgame saves, item registry ============ */
 var dealPortals={}, dealState={devilBonus:0,angelBonus:0,devilTaken:false,angelTaken:false};
@@ -2207,7 +2219,7 @@ function startGame(seedOverride,startFloor){
   /* NEW RUN = NEW SEED = NEW FLOOR LAYOUTS (validated procedural generation).
      A seed entered on the menu (number or word) replays the exact same run. */
   applyGeneratedFloors((seedOverride!==undefined&&seedOverride!==null)?(seedOverride>>>0):((Date.now()^Math.floor(Math.random()*4294967296))>>>0));
-  begin37(); player=newPlayer(); if(CHAR==='garfield')player.bombs+=2; /* Garfild Mačak packs extra bombs */
+  begin37(); player=newPlayer(); if(CHAR==='garfield')player.bombs+=2; /* Garfich Mačak packs extra bombs */
   equipAct34('hitniBurek',true);
   if(CHAR==='mafija')resetFamiliars(); else familiars=[];
   floorIdx=startFloor||0; runMode=(floorIdx>=9)?'postgame':'campaign'; itemPool=gShuffle(mulberry32((runSeed^7331)>>>0),run37.daily?POOL.slice():unlockedPool34()); /* same seed, same items; the daily run ignores locks so it is equal for everyone */ poolIdx=0;
@@ -2307,7 +2319,7 @@ function gameOver(){
   try{SaveSys.onDeath();}catch(e){} /* death clears the saved run only — unlocks & collection stay */
   check34();
   var oi=el('overImg'), oc=el('overCv');
-  el('overBig').innerHTML=CHAR==='garfield'?'<span class="red" style="font-size:.7em">Garfild<wbr>Mačak</span><br/>JE PUN… KRAJ':CHAR==='pivek'?'<span class="red">PIVEK</span><br/>JE PUN… KRAJ':CHAR==='mafija'?'<span class="red">MAFIJA</span><br/>JE PUN… KRAJ':CHAR==='filip'?'<span class="red">FILIP</span><br/>JE PUN… KRAJ':'<span class="red">IVEK</span><br/>JE PUN… KRAJ';
+  el('overBig').innerHTML=CHAR==='garfield'?'<span class="red" style="font-size:.7em">Garfich<wbr>Mačak</span><br/>JE PUN… KRAJ':CHAR==='pivek'?'<span class="red">PIVEK</span><br/>JE PUN… KRAJ':CHAR==='mafija'?'<span class="red">MAFIJA</span><br/>JE PUN… KRAJ':CHAR==='filip'?'<span class="red">FILIP</span><br/>JE PUN… KRAJ':'<span class="red">IVEK</span><br/>JE PUN… KRAJ';
   if(CHAR==='filip'){ oi.src='assets/sprites/v31/dead_filip.png'; oi.style.display=''; oc.style.display='none'; }
   else if(CHAR==='garfield'){ oi.src='assets/sprites/v31/dead_garfield.png'; oi.style.display=''; oc.style.display='none'; }
   else if(CHAR==='pivek'){ oi.src='assets/sprites/v31/dead_pivek.png'; oi.style.display=''; oc.style.display='none'; }
@@ -3345,7 +3357,7 @@ function update(dt){
      either form and in any pickup order. */
   var modsNow=computeTearMods();
   beams=[];
-  /* ============ GARFILD MAČAK (v23) — MELEE CLAW SWIPES at half range. Before 5
+  /* ============ GARFICH MAČAK (v23) — MELEE CLAW SWIPES at half range. Before 5
      items: swipes ONLY. At 5+ items his extended claws also shoot tears
      (through the same pipeline) from the claw tips, still at half range. */
   if(has('noz'))updateKnife34(dt,st,firing,aimAng,pr);
@@ -3356,11 +3368,11 @@ function update(dt){
       player.fireCd=st.fireMs; player.clawT=0.24; player.clawAng=aimAng;
       SFX.claw(); paroNoise('pucanje');
       var mx=player.x+Math.cos(aimAng)*(pr+MELEE_RANGE*0.55), my=player.y+Math.sin(aimAng)*(pr+MELEE_RANGE*0.55);
-      slashFx.push({x:mx,y:my,ang:aimAng,t:0,life:0.22});
+      var _sfx={x:mx,y:my,ang:aimAng,t:0,life:0.30,hit:false}; slashFx.push(_sfx);
       var mdmg=st.dmg*MELEE_MUL, hitAny=false;
       enemies.forEach(function(e){ if(dist(e.x,e.y,player.x,player.y)<MELEE_RANGE+e.r&&Math.abs(angDiff(Math.atan2(e.y-player.y,e.x-player.x),aimAng))<1.05){ damageEnemy(e,mdmg,aimAng,null); hitAny=true; } });
       if(boss&&boss.active&&!boss.dead&&boss.state!=='transform'&&dist(boss.x,boss.y,player.x,player.y)<MELEE_RANGE+boss.r*0.82&&Math.abs(angDiff(Math.atan2(boss.y-player.y,boss.x-player.x),aimAng))<1.05){ damageBoss(mdmg); hitAny=true; }
-      if(hitAny)burst(mx,my,'#fff6dd',6);
+      if(hitAny){_sfx.hit=true;burst(mx,my,'#fff6dd',8);burst(mx,my,'#d4af37',5);}
       roomProps.slice().forEach(function(p){ if(isBreakable(p)&&dist(p.x,p.y,player.x,player.y)<MELEE_RANGE+p.r&&Math.abs(angDiff(Math.atan2(p.y-player.y,p.x-player.x),aimAng))<1.05)shotProp(p); });
       if(garfTearsUnlocked()){
         var cx2=player.x+Math.cos(aimAng)*(pr+14), cy2=player.y+Math.sin(aimAng)*(pr+14);
@@ -3375,8 +3387,22 @@ function update(dt){
           shotOffs34(modsNow.count).forEach(function(o2){ var tb=fireTear(aimAng+o2,st); tb.maxTravel=GARF_RANGE; tb.x=cx2+Math.cos(aimAng+o2)*6; tb.y=cy2+Math.sin(aimAng+o2)*6; });
           SFX.shoot();
         }
+        /* RAKIJA DAH: unlocked at 5 items, fire cone every 2.4s while firing */
+        if((player.rakijaCd||0)<=0){
+          player.rakijaCd=2.4; player.rakijaT=0.45; player.rakijaAng=aimAng;
+          var rdmg=st.dmg*1.6, rhit=false;
+          enemies.forEach(function(e){ var dd=dist(e.x,e.y,player.x,player.y);
+            if(dd<190+e.r&&Math.abs(angDiff(Math.atan2(e.y-player.y,e.x-player.x),aimAng))<0.42){
+              damageEnemy(e,rdmg,aimAng,{fdot:true}); rhit=true; } });
+          if(boss&&boss.active&&!boss.dead&&dist(boss.x,boss.y,player.x,player.y)<190+boss.r*0.8&&Math.abs(angDiff(Math.atan2(boss.y-player.y,boss.x-player.x),aimAng))<0.42){ damageBoss(rdmg); rhit=true; }
+          for(var ri=0;ri<14;ri++){ var ra=aimAng+(ri%5-2)*0.11, rd=40+ri*11;
+            burst(player.x+Math.cos(ra)*rd,player.y+Math.sin(ra)*rd,ri%3?'#ff7a2a':'#ffc93c',3); }
+          if(rhit)burst(player.x+Math.cos(aimAng)*120,player.y+Math.sin(aimAng)*120,'#ff7a2a',10);
+        }
       }
     }
+    player.rakijaCd=Math.max(0,(player.rakijaCd||0)-dt);
+    player.rakijaT=Math.max(0,(player.rakijaT||0)-dt);
   }
   /* ============ PIVEK (v23) — MINI BRIMSTONE: a short orange beam with a
      brief charge wind-up (hold aim ~0.1s), then it burns everything within
@@ -3397,7 +3423,7 @@ function update(dt){
     if(b.wobble){b.vy+=Math.sin(runTime*18+b.seed)*300*dt;}
     b.x+=b.vx*dt; b.y+=b.vy*dt;
     if(b.football){ if(!b.trailHist)b.trailHist=[]; b.trailHist.push({x:b.x,y:b.y}); if(b.trailHist.length>12)b.trailHist.shift(); } /* bounce-arc trail */
-    if(b.maxTravel){ b.traveled=(b.traveled||0)+Math.sqrt(b.vx*b.vx+b.vy*b.vy)*dt; if(b.traveled>b.maxTravel){ burst(b.x,b.y,tearColorOf(b),4); bullets.splice(i,1); continue; } } /* Garfild Mačak's half range: claw tears fizzle mid-flight */
+    if(b.maxTravel){ b.traveled=(b.traveled||0)+Math.sqrt(b.vx*b.vx+b.vy*b.vy)*dt; if(b.traveled>b.maxTravel){ burst(b.x,b.y,tearColorOf(b),4); bullets.splice(i,1); continue; } } /* Garfich Mačak's half range: claw tears fizzle mid-flight */
     b.trailT=(b.trailT||0)-dt; if(b.trailT<=0){ b.trailT=0.05; var _tf=runTearFlair(), _tr=Math.max(1.4,(b.vr||b.r)*0.3)*(1+0.25*Math.sin(b.seed*5));
       var _cdT=customCharDef(CHAR), _tc=null;
       if(_cdT)_tc={macevacki:['#cfd8ff','line',0],boksacki:['#ff5a3c','square',0],
@@ -3664,7 +3690,7 @@ function tearColorOf(b){
 }
 function fireTear(ang,st){paroNoise('pucanje'); var pr=playerR(); var b=mkBullet(player,player.x+Math.cos(ang)*(pr+9),player.y+Math.sin(ang)*(pr+9),ang,st,st.dmg,false); bullets.push(b); return b;}
 /* Truncate composed beam segments to a maximum length (Pivek's mini beam,
-   Garfild Mačak's claw brimstone) — direction and composition are preserved. */
+   Garfich Mačak's claw brimstone) — direction and composition are preserved. */
 function truncateBeams(segs,len){
   segs.forEach(function(sg){ var dx=sg.x2-sg.x1, dy=sg.y2-sg.y1, L=Math.sqrt(dx*dx+dy*dy); if(L>len){ sg.x2=sg.x1+dx/L*len; sg.y2=sg.y1+dy/L*len; } });
   return segs;
@@ -4634,7 +4660,7 @@ function drawBullet(b){
   }
   /* BIG TEARS (v13): drawn at the VISUAL radius vr (~2x the old tear size),
      nearest-neighbour, aspect preserved — never stretched. Same size for Ivek,
-     Garfild Mačak and playable Filip; Filip's shots keep their own look via a warm
+     Garfich Mačak and playable Filip; Filip's shots keep their own look via a warm
      orange soup glow behind the tear art. */
   var vr=b.vr||b.r;
   var col=b.ffire?'#ff7a3c':b.fbrown?'#a85a24':b.brown?'#7a4a21':tearColorOf(b);
@@ -4936,12 +4962,13 @@ function drawLad(e){
   if(e.hp<e.maxHp)hpBar(e.x,e.y-R-16,36,e.hp/e.maxHp);
 }
 
-/* ============ GARFILD MAČAK — real frames extracted from the user's Garfild Mačak sprite
-   sheet (assets/sprites/garfield/): idle / walk in 4 directions / shoot / hurt /
-   death, plus the framed portrait for the HUD. The original code-drawn cat below
-   remains only as a fallback while images load. ============ */
-var GARFIMG={idle:[],down:[],left:[],right:[],up:[],shoot:[],hurt:[],death:[]};
-[['idle',4],['down',4],['left',4],['right',4],['up',4],['shoot',4],['hurt',4],['death',5]].forEach(function(pr){
+/* ============ GARFICH MAČAK — OG animacije koje je Kiki dodao s Claudeom (frameovi iz
+   GitHub snapshota prije 2027-01-01 večernjih izmjena), siva paleta
+   prebojana u narančastu; poze/frameovi nepromijenjeni. Claw ciklus 0.80s /
+   rakija dah nakon 5 itema / hurt / death. Code-drawn
+   mačak ispod je samo fallback dok se slike učitavaju. ============ */
+var GARFIMG={idle:[],blink:[],walk:[],run:[],down:[],left:[],right:[],up:[],shoot:[],attack:[],skill:[],interact:[],hurt:[],death:[],revive:[]};
+[['idle',6],['blink',4],['walk',6],['run',6],['down',4],['left',4],['right',4],['up',4],['shoot',8],['attack',8],['skill',6],['interact',3],['hurt',4],['death',6],['revive',6]].forEach(function(pr){
   for(var i=0;i<pr[1];i++){var im=new Image(); im.src='assets/sprites/garfield/'+pr[0]+'-'+i+'.png'; GARFIMG[pr[0]].push(im);}
 });
 /* ============ PIVEK & MAFIJA — REAL SHEET SPRITES (v24) — every frame cut
@@ -4968,7 +4995,7 @@ GARFIMG.idle[0].onload=function(){ if(state==='charselect')paintGarfieldCard(); 
 function drawGarfieldArt(g,cx,cy,s,o){
   o=o||{};
   var fl=o.flash, face=o.face||1;
-  var orange=fl?'#ffffff':'#f28c28', dark=fl?'#ffffff':'#cf6d12', cream=fl?'#ffffff':'#ffe3b3', ink='#0d091f';
+  var orange=fl?'#ffffff':'#e08024', dark=fl?'#ffffff':'#b05c18', cream=fl?'#ffffff':'#f4d096', ink='#0d091f';
   g.save(); g.translate(cx,cy+(o.bob||0)); g.scale(face,1);
   g.strokeStyle=orange; g.lineWidth=5*s; g.lineCap='round';
   g.beginPath(); g.moveTo(-13*s,8*s); g.quadraticCurveTo(-24*s,4*s,-21*s,-7*s+(o.wag||0)); g.stroke();
@@ -4988,7 +5015,7 @@ function drawGarfieldArt(g,cx,cy,s,o){
   g.strokeStyle=dark; g.lineWidth=1.8*s;
   [-1,1].forEach(function(sd){ g.beginPath(); g.moveTo(sd*9.5*s,-13.5*s); g.lineTo(sd*13*s,-13.5*s); g.moveTo(sd*9.5*s,-9.5*s); g.lineTo(sd*13*s,-9.5*s); g.stroke(); });
   g.fillStyle=cream; g.beginPath(); g.ellipse(0,-6.5*s,7.5*s,5*s,0,0,7); g.fill();
-  g.fillStyle='#e77a8a'; g.beginPath(); g.ellipse(0,-9*s,2.7*s,1.9*s,0,0,7); g.fill();
+  g.fillStyle='#d66e78'; g.beginPath(); g.ellipse(0,-9*s,2.7*s,1.9*s,0,0,7); g.fill();
   if(o.firing){ g.fillStyle='#7a1f1f'; g.beginPath(); g.ellipse(0,-4.4*s,2.6*s,2.1*s,0,0,7); g.fill(); }
   else { g.strokeStyle=ink; g.lineWidth=1.4*s; g.beginPath(); g.moveTo(-2.5*s,-5*s); g.quadraticCurveTo(0,-3.8*s,2.5*s,-5*s); g.stroke(); }
   if(o.sleep){
@@ -5009,13 +5036,13 @@ function drawGarfieldArt(g,cx,cy,s,o){
 function garfPlayerFrame(){
   var moving=(keys['w']||keys['s']||keys['a']||keys['d']||Math.abs(joyVec.x)>0.12||Math.abs(joyVec.y)>0.12);
   if(player.hurtFlash>0)return GARFIMG.hurt[Math.floor(runTime*10)%4];
-  if(player.firing)return GARFIMG.shoot[Math.floor(runTime*9)%4];
+  if(player.firing)return GARFIMG.shoot[Math.floor((runTime%0.8)/0.1)%8] /* longest attack cycle 0.80s, 8 frames */;
   if(moving){
     var ang=player.moveAng, wi=Math.floor(player.walkT*1.1)%4;
     if(Math.abs(Math.sin(ang))>Math.abs(Math.cos(ang)))return Math.sin(ang)>0?GARFIMG.down[wi]:GARFIMG.up[wi];
     return Math.cos(ang)>0?GARFIMG.right[wi]:GARFIMG.left[wi];
   }
-  return GARFIMG.idle[Math.floor(runTime*2.2)%4];
+  return (runTime%4>3.6)?GARFIMG.blink[Math.floor(runTime*10)%4]:GARFIMG.idle[Math.floor(runTime*2.2)%6];
 }
 function drawGarfieldPlayer(){
   var st=stats(), s=st.scale, x=player.x, y=player.y, r=16*s;
@@ -5037,7 +5064,7 @@ function drawGarfieldPlayer(){
     drawGarfieldArt(ctx,x,groundY-20*s,s,{face:player.face, firing:player.firing, flash:player.hurtFlash>0, look:player.face});
   }
   if(!vr)vr={x:x-24*s,y:groundY-visH,w:48*s,h:visH,cx:x,groundY:groundY};
-  /* GARFILD MAČAK'S CLAWS (v23) — part of his base identity, never a costume.
+  /* GARFICH MAČAK'S CLAWS (v23) — part of his base identity, never a costume.
      Drawn on his front paws: short nubs at rest, visibly EXTENDED while a
      swipe is live (clawT), and longer + glowing once claw tears unlock at
      5 items. */
@@ -5159,7 +5186,7 @@ function drawHumanoidArt(g,cx,cy,s,o){
   g.restore();
 }
 /* Sheet-sprite player rendering (v24) — same grounding pipeline as
-   Garfild Mačak and Filip: visible feet on the shadow centre, frame cycles from
+   Garfich Mačak and Filip: visible feet on the shadow centre, frame cycles from
    the extracted sheet frames, flip by facing. Falls back to the code-drawn
    humanoid only while a frame is still loading. */
 function sheetHumanoidFrame(isMafija){
@@ -5263,7 +5290,17 @@ function drawFamiliarsAndFx(){
         Math.min(7,Math.floor(age*8)),f.ang,1-age*0.35);
     });
   }
-  slashFx.forEach(function(sf){ var p=sf.t/sf.life; ctx.save(); ctx.translate(sf.x,sf.y); ctx.rotate(sf.ang); ctx.globalAlpha=1-p; ctx.strokeStyle='#fff6dd'; ctx.lineWidth=3.4; for(var li=-1;li<=1;li++){ ctx.beginPath(); ctx.arc(0,li*6,16+p*10,-0.7,0.7); ctx.stroke(); } ctx.restore(); });
+  slashFx.forEach(function(sf){ var p=sf.t/sf.life; ctx.save(); ctx.translate(sf.x,sf.y); ctx.rotate(sf.ang); ctx.globalAlpha=1-p*0.85; ctx.lineCap='round';
+    for(var li=-1;li<=1;li++){ var rr=15+p*13;
+      ctx.strokeStyle='#7a140e'; ctx.lineWidth=6.5; ctx.beginPath(); ctx.arc(-4,li*7,rr,-0.85,0.85); ctx.stroke();
+      ctx.strokeStyle=li===0?'#d4af37':'#fff6dd'; ctx.lineWidth=3.6; ctx.beginPath(); ctx.arc(-4,li*7,rr,-0.85,0.85); ctx.stroke(); }
+    if(sf.hit&&p<0.55){ ctx.strokeStyle='#ffe97a'; ctx.lineWidth=2.6;
+      for(var si=0;si<6;si++){ var sa=si*Math.PI/3+p*2; ctx.beginPath(); ctx.moveTo(14+Math.cos(sa)*3,Math.sin(sa)*3); ctx.lineTo(14+Math.cos(sa)*11,Math.sin(sa)*11); ctx.stroke(); } }
+    ctx.restore(); });
+  if(CHAR==='garfield'&&player.rakijaT>0){ var rp=1-player.rakijaT/0.45; ctx.save(); ctx.translate(player.x,player.y); ctx.rotate(player.rakijaAng||0);
+    ctx.globalAlpha=0.55*(1-rp*0.5); var grd=ctx.createLinearGradient(18,0,190,0);
+    grd.addColorStop(0,'#fff3b0'); grd.addColorStop(0.35,'#ff9a2a'); grd.addColorStop(1,'rgba(220,50,20,0)');
+    ctx.fillStyle=grd; ctx.beginPath(); ctx.moveTo(18,0); ctx.lineTo(190,-62); ctx.lineTo(205,0); ctx.lineTo(190,62); ctx.closePath(); ctx.fill(); ctx.restore(); }
   ctx.globalAlpha=1;
 }
 /* ============ BOSSES: Bosnian cuisine ============ */
@@ -5657,7 +5694,7 @@ requestAnimationFrame(loop);
 /* ============ SAVE FILES UI + RUN SAVE / RESUME (v20) ============
    Slot cards, Continue, Save & Quit, export/import codes, delete.
    Everything here reads the REAL game state and the REAL per-slot numbers. */
-var SAVE_CHAR_NAMES={ivek:'IVEK JR.',garfield:'GARFILD MAČAK',pivek:'PIVEK',mafija:'MAFIJA',filip:'PASULJ FILIP'};
+var SAVE_CHAR_NAMES={ivek:'IVEK JR.',garfield:'GARFICH MAČAK',pivek:'PIVEK',mafija:'MAFIJA',filip:'PASULJ FILIP'};
 var SAVE_CHAR_PORTRAITS={ivek:'assets/sprites/v31/portrait_ivek.png',garfield:'assets/sprites/v31/portrait_garfield.png',pivek:'assets/sprites/v31/portrait_pivek.png',mafija:'assets/sprites/v31/portrait_mafija.png',filip:'assets/sprites/v31/portrait_filip.png'};
 var SAVE_BOSS_NAMES={burek:'Kralj Burek',jogurt:'Jogurt Titan',cevap:'Giant Ćevap',sarmaBoss:'Sarma King',krofna:'Krofna Queen',pecenje:'Bero Bumbar',plenkovic:'Premijer Andrej Plenković',milanovic:'Predsjednik Zoran Milanović',pasuljFilip:'Pasulj Filip',savaSom:'Sava Som',queueWarden:'Queue Warden',kafanaKing:'Kafana King',mostGuardian:'Most Guardian',pobednik:'Pobednik',velikiGazda:'Veliki Gazda'};
 function saveCount(obj){ var n=0; for(var k in obj)if(obj[k])n++; return n; }

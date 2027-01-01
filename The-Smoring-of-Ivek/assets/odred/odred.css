@@ -1067,7 +1067,7 @@ body.od-open{overflow:hidden}
 
 /* Descent combat faze: prep (windup) -> attack -> contact -> reaction */
 .od .u.prep .spr{animation:none;background-position:40% 0;filter:brightness(1.15)}
-.od .u.prep .ub{transform:translateX(calc(var(--dir)*-7px)) scale(.97)}
+.od .u.prep .ub{transform:translateX(calc(var(--dir)*-7px))} /* prep: lik se ne smanjuje */
 .od .u.contact .ub{box-shadow:0 0 0 3px rgba(255,233,168,.95),0 0 22px rgba(255,190,70,.75);border-radius:12px}
 .od .u.dodge .ub{transform:translateX(calc(var(--dir)*-22px)) rotate(calc(var(--dir)*-6deg));opacity:.85}
 .od #od-clash .cs.d{animation:od-clash-draw .5s ease-out both;filter:brightness(1.05)}

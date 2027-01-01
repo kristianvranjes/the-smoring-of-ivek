@@ -46,7 +46,7 @@ from floor 5, item cap 2 on floor 1 / 3 after, weaker items,
 downside items, Filip unlock at floor 12, win after 15) and
 v25 (no costumes; 16 tear kinds + per-run flair; Jogurt
 brimstone; controls up and centered; rotate 16:9; sheet
-sprites for Pivek/Mafija; Mijo Mačak claws; deals; damage
+sprites for Pivek/Mafija; Garfich Mačak claws; deals; damage
 scaling; saves).
 
 Kako igrati: unzip, open index.html in a browser.

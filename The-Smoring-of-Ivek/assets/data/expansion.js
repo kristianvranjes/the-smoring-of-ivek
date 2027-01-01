@@ -170,7 +170,7 @@ var FUSIONS=[
  {id:'carska_gozba',a:'burek',b:'kuhaca',name:'CARSKA GOZBA',icon:'assets/items/burekKingCrown.png',desc:'Orbitalna gozba koja liječi.'},
  {id:'thunder_strike',a:'lopta',b:'laser',name:'THUNDER STRIKE',icon:'assets/items/perun.png',desc:'Lopta-munja skače i udara.'},
  {id:'babina_oluja',a:'noz',b:'papuca',name:'BABINA OLUJA',icon:'assets/items/papuca.png',desc:'Oluja noževa i papuča.'},
- {id:'somagedon',a:'mreza',b:'cevapi',name:'SOMAGEDON',icon:'assets/foods34/cevapi.png',desc:'Mreža ćevapa vuče hordu.'},
+ {id:'somagedon',a:'mreza',b:'cevapi',name:'SOMAGEDON',icon:'assets/foods/cevapi.png',desc:'Mreža ćevapa vuče hordu.'},
  {id:'apokalipsa',a:'svijeca',b:'zvono',name:'APOKALIPSA',icon:'assets/items/svijeca.png',desc:'Zvono + vječni plamen.'},
  {id:'vatromet_pakla',a:'petarda',b:'rakija',name:'VATROMET PAKLA',icon:'assets/items/bozicnaRakija.png',desc:'Eksplozivni vatromet.'},
  {id:'legenda_kafane',a:'gusle',b:'gemist',name:'LEGENDA KAFANE',icon:'assets/items/gusle.png',desc:'Ep + gemišt: val koji opija.'}
@@ -181,7 +181,7 @@ function injectFusions(){
 }
 
 /* ---------- 8. PET EVOLUTION ---------- */
-var PET_EVO={macka:['Garfild','Veliki Garfild','Kralj Garfild'],tux:['Tux','Cyber Tux','Tux Overlord'],
+var PET_EVO={macka:['Mijo','Veliki Mijo','Kralj Mijo'],tux:['Tux','Cyber Tux','Tux Overlord'],
  pas:['Rex','Alpha Rex','Primal Rex'],sova:['Sova','Noćna Sova','Oracle Sova'],
  svinja:['Pepa','Vatrena Pepa','Phoenix Pepa'],kokos:['Kata','Baka Kata','Witch Kata'],
  zmija:['Zmija','Kraljevska Zmija','Zmaj Zmija'],vuk:['Vuk','Alpha Vuk','Drevni Vuk'],
