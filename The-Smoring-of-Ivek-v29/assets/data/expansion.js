@@ -100,7 +100,7 @@ function questDefs(charId){
     {id:charId+'_q1',name:'Prvi zalogaj',desc:'Skupi 500 killova ukupno',get:function(s){return s.kills;},goal:500,reward:'Food badge'},
     {id:charId+'_q2',name:'Lov na bossove',desc:'Porazi 3 bossa (campaign)',get:function(s){return s.bosses;},goal:3,reward:'Kostim titula'},
     {id:charId+'_q3',name:'Kolekcionar',desc:'Otkrj 10 itema/hrane',get:function(s){return s.items+s.foods;},goal:10,reward:'Starting bonus'},
-    {id:charId+'_qc',name:'Izazov: val 50',desc:'Dosegni wave 50 u Survivingu',get:function(s){return s.wave;},goal:50,reward:'Poseban title'},
+    {id:charId+'_qc',name:'Izazov: val 50',desc:'Dosegni wave 50 (final boss) u Survivingu',get:function(s){return s.wave;},goal:50,reward:'Poseban title'},
     {id:charId+'_qm',name:'Mastery quest',desc:'Dosegni Veteran mastery rang',get:function(){return charXp(charId);},goal:350,reward:'Golden skin titula'}
   ];
 }
@@ -1187,7 +1187,7 @@ function survTick(dt){
   if(S.streak<25)sv.streakMark=0;
   /* treasure waves + mini-boss invasions */
   if(S.wave>sv.lastWave){sv.lastWave=S.wave;
-    if(S.wave%20===0&&S.wave<100){toast('💰 TREASURE WAVE!');
+    if(S.wave%10===0&&S.wave<50){toast('💰 TREASURE WAVE!');
       for(var i=0;i<6;i++){var g=T.spawnEnemy('zohar',false);if(g){g.golden=true;g.hp*=1.4;g.maxhp=g.hp;}}
       S.chests.push({x:S.p.x+120,y:S.p.y,kind:'bosschest',cost:0,warnT:0,canEvolve:S.time>=600});}
     awardXp(S.char,2,'wave:'+S.seedCode+':'+S.floor+':'+S.wave);
