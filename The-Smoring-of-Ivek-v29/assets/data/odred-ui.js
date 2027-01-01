@@ -280,7 +280,7 @@ function startVillage(){
   V.say=function(txt){ say.textContent=txt; say.classList.add('on'); clearTimeout(V.sayT); V.sayT=setTimeout(function(){ say.classList.remove('on'); },3400); };
   V.raf=requestAnimationFrame(frame);
 }
-function vilCam(V){ var z=V.cv.width<560?.5:.68; return {z:z,x:Math.max(0,Math.min(V.W-V.cv.width/z,vilPos.x-V.cv.width/z/2)),y:Math.max(0,Math.min(V.H-V.cv.height/z,vilPos.y-V.cv.height/z/2))}; }
+function vilCam(V){ var z=V.cv.width<560?.72:.9; return {z:z,x:Math.max(0,Math.min(V.W-V.cv.width/z,vilPos.x-V.cv.width/z/2)),y:Math.max(0,Math.min(V.H-V.cv.height/z,vilPos.y-V.cv.height/z/2))}; }
 function vilSolid(V,x,y){
   for(var i=0;i<V.houses.length;i++){ var h=V.houses[i]; if(!h.k)continue; if(x>h.x+8&&x<h.x+h.w-8&&y>h.y+18&&y<h.y+h.h-4)return true; }
   if(Math.hypot(x-485,y-1128)<40)return true; /* spomenik */
@@ -340,10 +340,10 @@ function vilPlotTap(V,plot){
 function vilRR(ctx,x,y,w,h,r){ r=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+r,y);
   ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 function vilLabel(V,cx,py,title,sub,near,small){
-  var ctx=V.ctx; ctx.font='700 '+(small?13:17)+'px "Space Grotesk",sans-serif';
-  var tw=Math.max(ctx.measureText(title).width+(small?26:34),small?64:92),th=sub?44:28;
-  if(sub){ ctx.font='700 12.5px "Space Grotesk",sans-serif';
-    tw=Math.max(tw,ctx.measureText(sub).width+26); }
+  var ctx=V.ctx; ctx.font='700 '+(small?17:22)+'px "Space Grotesk",sans-serif';
+  var tw=Math.max(ctx.measureText(title).width+(small?34:44),small?84:120),th=sub?58:38;
+  if(sub){ ctx.font='700 16px "Space Grotesk",sans-serif';
+    tw=Math.max(tw,ctx.measureText(sub).width+34); }
   if(V.cam&&!near){ var vx0=V.cam.x-30,vx1=V.cam.x+V.cv.width/V.cam.z+30;
     var vy0=V.cam.y-10,vy1=V.cam.y+V.cv.height/V.cam.z+30;
     if(cx<vx0||cx>vx1||py<vy0||py>vy1)return; }
@@ -372,11 +372,11 @@ function vilFlushLabels(V){
     [[x+7,y+7],[x+L.tw-7,y+7],[x+7,y+L.th-7],[x+L.tw-7,y+L.th-7]].forEach(function(c){
       ctx.beginPath(); ctx.moveTo(c[0],c[1]-4); ctx.lineTo(c[0]+4,c[1]); ctx.lineTo(c[0],c[1]+4); ctx.lineTo(c[0]-4,c[1]); ctx.fill(); });
     ctx.textAlign='center';
-    ctx.font='700 '+(L.small?13:17)+'px "Space Grotesk",sans-serif';
+    ctx.font='700 '+(L.small?17:22)+'px "Space Grotesk",sans-serif';
     ctx.fillStyle=L.near?'#1a0b0b':'#f6e7c8';
-    ctx.fillText(L.title,L.cx,L.sub?y+19:y+L.th/2+5);
-    if(L.sub){ ctx.font='700 12.5px "Space Grotesk",sans-serif';
-      ctx.fillStyle=L.near?'#5c2d20':'#ffd977'; ctx.fillText(L.sub,L.cx,y+36); }
+    ctx.fillText(L.title,L.cx,L.sub?y+25:y+L.th/2+7);
+    if(L.sub){ ctx.font='700 16px "Space Grotesk",sans-serif';
+      ctx.fillStyle=L.near?'#5c2d20':'#ffd977'; ctx.fillText(L.sub,L.cx,y+47); }
   });
 }
 function vilPoly(ctx,pts,fill,stroke,lw){ ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
@@ -688,7 +688,7 @@ function vilHouse(V,h){
     ctx.fillStyle='#5c3a20'; ctx.fillRect(cx-52,roofTop-42,104,24);
     ctx.strokeStyle='#d4af37'; ctx.lineWidth=3; ctx.strokeRect(cx-52,roofTop-42,104,24);
     ctx.fillStyle='#7ee08a'; ctx.fillRect(cx-48,roofTop-38,96*prog,16);
-    ctx.fillStyle='#fff1d8'; ctx.font='700 14px "Space Grotesk",sans-serif'; ctx.textAlign='center';
+    ctx.fillStyle='#fff1d8'; ctx.font='700 18px "Space Grotesk",sans-serif'; ctx.textAlign='center';
     ctx.fillText(''+vilFmt(left),cx,roofTop-24); }
   /* label plate: name + Lv. (reference style) */
   var near=V.near===h,label=vilName(h.k);
@@ -718,28 +718,28 @@ function vilTree(V,tr){
 }
 function vilActor(V,id,x,y,dir,t,near,isPlayer,moving){
   var ctx=V.ctx,im=V.img(A+'anim-descent/hero_'+id+'.png');
-  ctx.fillStyle='rgba(40,25,10,.3)'; ctx.beginPath(); ctx.ellipse(x,y+24,22,7,0,0,7); ctx.fill();
-  if(isPlayer){ ctx.strokeStyle='rgba(255,221,70,.9)'; ctx.lineWidth=3; ctx.beginPath(); ctx.ellipse(x,y+24,27,9,0,0,7); ctx.stroke(); }
+  ctx.fillStyle='rgba(40,25,10,.3)'; ctx.beginPath(); ctx.ellipse(x,y+32,29,9,0,0,7); ctx.fill();
+  if(isPlayer){ ctx.strokeStyle='rgba(255,221,70,.9)'; ctx.lineWidth=3; ctx.beginPath(); ctx.ellipse(x,y+32,35,11,0,0,7); ctx.stroke(); }
   var bob=(calm||!moving)?0:Math.abs(Math.sin(t*9))*2,fr=(calm||!moving)?0:(Math.floor(t*6)%2);
   ctx.save(); ctx.translate(x,y-bob); ctx.scale(dir<0?-1:1,1);
-  if(im.complete&&im.naturalWidth){ var fw=im.naturalWidth/6; ctx.drawImage(im,fr*fw,0,fw,im.naturalHeight,-24,-26,48,52); }
-  else { ctx.fillStyle='#f0ddbb'; ctx.fillRect(-14,-26,28,44); }
+  if(im.complete&&im.naturalWidth){ var fw=im.naturalWidth/6; ctx.drawImage(im,fr*fw,0,fw,im.naturalHeight,-32,-34,64,70); }
+  else { ctx.fillStyle='#f0ddbb'; ctx.fillRect(-18,-34,36,58); }
   ctx.restore();
   if(near&&!isPlayer){ ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(x+22,y-40,11,0,7); ctx.fill();
     ctx.fillStyle='#1a0b0b'; ctx.font='700 15px sans-serif'; ctx.textAlign='center'; ctx.fillText('!',x+22,y-35); }
 }
 function vilBubble(V,n){
   if(V.nearNpc!==n)return; var ctx=V.ctx;
-  ctx.font='700 14px "Space Grotesk",sans-serif'; ctx.textAlign='center';
-  var txt=n.name,tw=ctx.measureText(txt).width+20;
-  ctx.fillStyle='rgba(255,241,216,.95)'; vilRR(ctx,n.x-tw/2,n.y-78,tw,26,8); ctx.fill();
+  ctx.font='700 19px "Space Grotesk",sans-serif'; ctx.textAlign='center';
+  var txt=n.name,tw=ctx.measureText(txt).width+28;
+  ctx.fillStyle='rgba(255,241,216,.95)'; vilRR(ctx,n.x-tw/2,n.y-96,tw,34,9); ctx.fill();
   ctx.strokeStyle='#2a1608'; ctx.lineWidth=2; ctx.stroke();
-  ctx.fillStyle='#1a0b0b'; ctx.fillText(txt,n.x,n.y-60);
+  ctx.fillStyle='#1a0b0b'; ctx.fillText(txt,n.x,n.y-72);
 }
 function vilAnimal(V,a){
   var ctx=V.ctx,t=V.t+a.ph,bob=calm?0:Math.abs(Math.sin(t*10))*2;
   ctx.fillStyle='rgba(40,25,10,.25)'; ctx.beginPath(); ctx.ellipse(a.x,a.y+10,16,5,0,0,7); ctx.fill();
-  ctx.save(); ctx.translate(a.x,a.y-bob); ctx.scale(a.dir<0?-1:1,1);
+  ctx.save(); ctx.translate(a.x,a.y-bob); ctx.scale((a.dir<0?-1:1)*1.45,1.45);
   if(a.t==='chicken'){ ctx.fillStyle='#fff'; ctx.beginPath(); ctx.ellipse(0,0,13,10,0,0,7); ctx.fill();
     ctx.beginPath(); ctx.arc(11,-8,7,0,7); ctx.fill(); ctx.fillStyle='#e2483a'; ctx.fillRect(7,-18,8,6);
     ctx.fillStyle='#f0a83a'; ctx.beginPath(); ctx.moveTo(17,-8); ctx.lineTo(24,-5); ctx.lineTo(17,-3); ctx.fill();
@@ -822,9 +822,36 @@ function book(){ var wc=function(a,b){ return Math.round(C.winChance(a,b)*100); 
 function startRun(ci){ lastRecap=null; statBump(function(d){ d.runs++; }); var ch=C.CHAPTERS[ci]; meta.run={boss:meta.done[ch.id]?C.util.pick([ch.boss].concat(ch.alt||[])):ch.boss,hard:Math.min(meta.hard||0,meta.build.stozer),ci:ci,col:0,at:-1,map:C.makeMap(),gifts:[],nazar:true,km:0,st:meta.team.map(function(id){ return {id:id,hp:1,nerv:meta.districts.distKazaliste?12:0}; })}; meta.run.gifts=C.giftChoices([],meta.build.skladiste); save(); tab='put'; map(); }
 function reach(R){ return R.at<0?[0]:R.map[R.col-1][R.at].to; }
 function map(){ var R=meta.run; if(R.room)return ROOM[R.room](); var ch=C.CHAPTERS[R.ci],go=reach(R),n=R.map.length,ln='',nodes='';
-  R.map.forEach(function(c,x){ c.forEach(function(nd,y){ var px=(x+.5)/n*100,py=(y+.5)/c.length*100; (nd.to||[]).forEach(function(j){ var m=R.map[x+1].length,lit=(R.path||[])[x]===y&&((R.path||[])[x+1]===j||(x+1===R.col)); ln+='<line x1="'+px+'" y1="'+py+'" x2="'+(x+1.5)/n*100+'" y2="'+(j+.5)/m*100+'" class="'+(lit?'lit':'')+'"/>'; });
-    var was=(R.path||[])[x]===y,can=x===R.col&&go.indexOf(y)>=0; nodes+='<button type="button" class="node n-'+nd.t+(was?' was':'')+(can?' can':'')+'" style="left:'+px+'%;top:'+py+'%" data-a="node" data-v="'+y+'" data-ins="n:'+nd.t+'"'+(can?'':' disabled')+'>'+ic(nd.t,'',false)+'<span>'+C.NODE[nd.t][0]+'</span></button>'; }); });
-  shell(seenHint('map','<b>Karta:</b> biraj osvijetljenu sobu — natrag se ne može. Elita nosi žeton, kafana liječi, događaj je kocka s oznakom rizika.')+'<div class="mapv"><div class="maph"><div><h2>'+ch.n+'</h2><p id="od-ins">Odaberi osvijetljenu sobu. Natrag se ne može.</p></div>'+btn('quit','','Odustani','ghost')+'</div><div class="mapb" style="background-image:url('+A+'odred/bg_'+ch.id+'.png)"><div class="mapin"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+ln+'</svg>'+nodes+'</div></div><div class="mapf">'+party(R)+gifts(R)+'</div></div>','s-map'); var mb=$('.mapb'); mb.scrollLeft=(R.col+.5)/n*mb.scrollWidth-mb.clientWidth/2; }
+  var pos=function(x,y){ var c=R.map[x],jit=Math.sin((x*7+y*13+ch.id.length)*2.39)*3.4;
+    return [(x+.5)/n*100,Math.max(9,Math.min(91,(y+.5)/c.length*100+(c.length>1?jit:0)))]; };
+  R.map.forEach(function(c,x){ c.forEach(function(nd,y){ var pp=pos(x,y); (nd.to||[]).forEach(function(j){ var qq=pos(x+1,j),lit=(R.path||[])[x]===y&&((R.path||[])[x+1]===j||(x+1===R.col));
+      ln+='<path d="M'+pp[0]+' '+pp[1]+' Q'+((pp[0]+qq[0])/2)+' '+((pp[1]+qq[1])/2+((x+y)%2?2.2:-2.2))+' '+qq[0]+' '+qq[1]+'" class="road'+(lit?' lit':'')+'"/>'; });
+    var was=(R.path||[])[x]===y,can=x===R.col&&go.indexOf(y)>=0;
+    nodes+='<button type="button" class="node n-'+nd.t+(was?' was':'')+(can?' can':'')+(nd.t==='boss'?' bossnode':'')+(nd.t==='elita'?' elitenode':'')+'" style="left:'+pp[0]+'%;top:'+pp[1]+'%" data-a="node" data-v="'+y+'" data-ins="n:'+nd.t+'"'+(can?'':' disabled')+' aria-label="'+C.NODE[nd.t][0]+'"><span class="medal">'+ic(nd.t,'',false)+'</span><span class="nlab">'+C.NODE[nd.t][0]+'</span>'+(was?'<span class="ndone">✓</span>':'')+'</button>'; }); });
+  var coachAt=R.col>0&&R.path&&R.path[R.col-1]!==undefined?pos(R.col-1,R.path[R.col-1]):[6.5,50];
+  var coach='<div class="coach2" style="left:'+coachAt[0]+'%;top:'+coachAt[1]+'%" aria-hidden="true">'
+    +'<svg viewBox="0 0 120 64"><rect x="34" y="14" width="58" height="30" rx="7" fill="#3a2418" stroke="#120a06" stroke-width="3"/>'
+    +'<path d="M34 20 Q63 2 92 20 L92 30 L34 30 Z" fill="#5c1a1c" stroke="#120a06" stroke-width="3"/>'
+    +'<rect x="56" y="26" width="15" height="18" fill="#ffca7a" stroke="#120a06" stroke-width="2"/>'
+    +'<circle cx="46" cy="50" r="11" fill="#241019" stroke="#d4af37" stroke-width="3"/>'
+    +'<circle cx="84" cy="50" r="11" fill="#241019" stroke="#d4af37" stroke-width="3"/>'
+    +'<path d="M34 40 L12 48" stroke="#8a6a2a" stroke-width="4"/>'
+    +'<circle cx="104" cy="18" r="6" fill="#ffca7a" stroke="#120a06" stroke-width="2"/></svg>'
+    +heroSpr('ivek','idle')+'</div>';
+  var scenery='<svg class="mapscen" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">'
+    +'<path d="M0 210 L120 90 L210 190 L330 60 L450 200 L560 110 L680 210 L790 70 L900 190 L1000 120 L1000 420 L0 420 Z" fill="#0d1626"/>'
+    +'<path d="M0 300 L160 210 L320 300 L500 220 L680 310 L840 230 L1000 300 L1000 420 L0 420 Z" fill="#0a1018"/>'
+    +'<g fill="#060a10"><path d="M70 330 l16-58 16 58 Z"/><path d="M105 338 l13-46 13 46 Z"/><path d="M860 330 l16-62 16 62 Z"/><path d="M900 340 l12-44 12 44 Z"/><path d="M470 350 l14-50 14 50 Z"/></g>'
+    +'<g fill="#131c2c"><rect x="238" y="258" width="34" height="52"/><path d="M232 258 L255 232 L278 258 Z"/><rect x="718" y="248" width="30" height="58"/><path d="M712 248 L733 224 L754 248 Z"/></g>'
+    +'<g fill="#ffca7a" opacity=".85"><rect x="250" y="276" width="7" height="10"/><rect x="728" y="268" width="7" height="10"/></g></svg>';
+  shell(seenHint('map','<b>Karta:</b> biraj osvijetljenu sobu — natrag se ne može. Elita nosi žeton, kafana liječi, događaj je kocka s oznakom rizika.')
+    +'<div class="mapv"><div class="maph"><div><h2>'+ch.n+'</h2><p id="od-ins">Odaberi osvijetljenu sobu. Natrag se ne može.</p></div>'
+    +'<span class="mapday">Soba '+(Math.min(R.col+1,8))+' / 8</span>'+btn('quit','','Odustani','ghost')+'</div>'
+    +'<div class="mapb ddmap" style="background-image:url('+A+'odred/bg_'+ch.id+'.png)">'+scenery
+    +'<div class="mapin"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+ln+'</svg>'+nodes+coach+'</div>'
+    +'<div class="regionplate"><small>Regija</small><b>'+ch.n+'</b></div></div>'
+    +'<div class="mapf">'+party(R)+gifts(R)+'</div></div>','s-map');
+  var mb=$('.mapb'); mb.scrollLeft=(R.col+.5)/n*mb.scrollWidth-mb.clientWidth/2; }
 function party(R){ return '<ul class="party">'+R.st.map(function(s){ var m=maxHp(s.id); return '<li class="'+(s.hp?'':'dead')+'">'+face(s.id)+'<div><b>'+C.HEROES[s.id].n+'</b><span class="bar"><i style="width:'+s.hp*100+'%"></i></span><small>'+(s.hp?Math.round(s.hp*m)+' / '+m+' &nbsp; '+ic('nervi')+(s.nerv>0?'+':'')+s.nerv:'Pao. Kafana ga može dići.')+'</small></div></li>'; }).join('')+'</ul>'; }
 function gifts(R){ return '<div class="gifts"><h3>Suveniri</h3>'+(R.gifts.length?'<ul>'+R.gifts.map(function(g){ var x=C.GIFTS[g]; TIPS['g_'+g]=[x[0],x[2]]; return '<li tabindex="0" data-tip="g_'+g+'"><img src="'+A+x[1]+'.png" alt="'+x[0]+'"></li>'; }).join('')+'</ul>':'<p>Još nijedan. Dobiješ ih nakon borbe.</p>')+'</div>'; }
 function enter(y){ var R=meta.run,t=R.map[R.col][y].t; R.cur=y; sfx('door'); if(t==='borba'||t==='elita'||t==='boss')return fight(t); R.room=t; if(t==='blago')R.gt=['Škrinja u kutu','Netko je ovo sakrio. Loše.']; if(t==='dogadaj')R.ev=C.util.irnd(0,C.EVENTS.length-1); save(); map(); }

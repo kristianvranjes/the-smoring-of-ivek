@@ -458,6 +458,67 @@ wrap('render',function(orig){return function(){
 verifyAnim();
 
 /* ---------- probe (zero-error checks, no gameplay effect) ---------- */
+
+/* ---------- GLOBAL EXIT: always-visible top button in every mode ----------
+   Matija: "opet se ne moze izac iz modova" — one labeled button, top-left,
+   shown whenever anything but the main menu is up. Closes whichever mode
+   root is open and lands back on the main menu. */
+function exitVisible(el){return !!el&&el.style.display!=='none'&&el.offsetParent!==null||(!!el&&getComputedStyle(el).position==='fixed'&&el.style.display!=='none'&&el.getClientRects().length);}
+function modeUp(){
+  try{
+    if(exitVisible($('odred')))return true;
+    if(exitVisible($('survRoot')))return true;
+    if(exitVisible($('descentRoot')))return true;
+    if(document.querySelector('.expOv.on'))return true;
+    var ov=$('ovStart');
+    if(ov&&!ov.classList.contains('show'))return true;
+    if(typeof state!=='undefined'&&state!=='menu')return true;
+  }catch(e){}
+  return false;
+}
+function exitToMenu(){
+  try{if(window.SMORING_EXPANSION&&SMORING_EXPANSION.close)SMORING_EXPANSION.close();}catch(e){}
+  try{if(window.ODRED&&ODRED.close)ODRED.close();}catch(e){}
+  try{if(window.SURVIVING&&SURVIVING.close)SURVIVING.close();}catch(e){}
+  try{if(window.DESCENT&&DESCENT.close)DESCENT.close();}catch(e){}
+  try{
+    if(typeof quitToMenu==='function')quitToMenu();
+    else{if(typeof state!=='undefined')state='menu';
+      if(typeof showOverlay==='function')showOverlay('ovStart');}
+  }catch(e){}
+  sfx('back');
+}
+function addExit(){
+  if($('smExitBtn'))return;
+  var st=document.createElement('style');
+  st.textContent='#smExitBtn{position:fixed;z-index:100000;'
+    +'top:calc(env(safe-area-inset-top,0px) + 8px);left:calc(env(safe-area-inset-left,0px) + 8px);'
+    +'display:none;align-items:center;gap:6px;min-height:52px;padding:10px 18px;'
+    +'border:3px solid #d4af37;border-radius:14px;cursor:pointer;touch-action:manipulation;'
+    +'background:linear-gradient(180deg,#8c1d2c,#4a0d16);color:#ffe97a;'
+    +'font:700 18px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:.03em;'
+    +'box-shadow:0 4px 0 rgba(0,0,0,.6),0 0 18px rgba(200,40,50,.4)}'
+    +'#smExitBtn.on{display:inline-flex}'
+    +'#smExitBtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.6)}'
+    /* make room for it inside the mode headers / campaign HUD */
+    +'body.sm-exit-on #odred .top h1{margin-left:142px}'
+    +'body.sm-exit-on #odred .btop .bt{margin-left:142px}'
+    +'body.sm-exit-on .hudTL{margin-top:60px}'
+    +'@media (max-width:820px){body.sm-exit-on #odred .top h1{margin-left:126px}'
+    +'body.sm-exit-on #odred .btop .bt{margin-left:126px}#smExitBtn{font-size:16px;padding:9px 14px;min-height:48px}}';
+  document.head.appendChild(st);
+  var b=document.createElement('button');
+  b.id='smExitBtn';b.type='button';b.textContent='✕ IZLAZ';
+  b.setAttribute('aria-label','Izlaz u glavni izbornik');
+  b.title='Izlaz u glavni izbornik';
+  b.onclick=exitToMenu;
+  document.body.appendChild(b);
+  var tick=function(){var up=modeUp();b.classList.toggle('on',up);
+    document.body.classList.toggle('sm-exit-on',up);};
+  tick();setInterval(tick,250);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addExit);else addExit();
+
 window.SMORING_CORE={__v:1,SAVE_KEYS:SAVE_KEYS,lsGet:lsGet,lsSet:lsSet,
   readJSON:readJSON,writeJSON:writeJSON,toast:toast,once:once,popupQuiet:popupQuiet,popupAllowed:popupAllowed,
   recordStat:recordStat,ach:ach,sfx:sfx,declutter:declutter,

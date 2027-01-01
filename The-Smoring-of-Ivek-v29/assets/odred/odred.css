@@ -800,3 +800,108 @@ body.od-open{overflow:hidden}
 .od .egoTag{display:block;font-size:10px;letter-spacing:.18em;color:var(--gold2,#ffe97a);font-weight:700}
 .od .float.crit{color:#ffd23a;text-shadow:0 0 10px rgba(255,160,40,.9),0 2px 2px #000}
 @media (max-width:560px){.od .distGrid{grid-template-columns:1fr}}
+
+/* ===== BIG + EXIT + DD2 MAP (2027-01-01): sve vece, izlaz uvijek gore ===== */
+/* safe-area: later shorthand padding had overridden the notch inset */
+.od .top{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+.od .btop{padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
+.od .top .x{display:none} /* global labeled IZLAZ button replaces the tiny icon */
+#odred{font-size:17px;line-height:1.5}
+:where(#odred) h1{font-size:25px}:where(#odred) h2{font-size:24px}:where(#odred) h3{font-size:19px}
+:where(#odred) small{font-size:14.5px}
+.od .btn{min-height:54px;padding:11px 22px;font-size:17px}
+.od .tab{min-height:60px}.od .tab b{font-size:17px}.od .tab small{font-size:12.5px}
+.od .top .km{font-size:18px}.od .top .km .ic{width:24px;height:24px}
+.od .fx{font-size:15px}.od .ic{width:21px;height:21px}
+.od .face{width:52px;height:57px}
+.od .sheet{font-size:17.5px;padding:28px 30px}
+.od .ins{font-size:16.5px;min-height:62px}
+.od .card .ct{font-size:15px;min-height:44px}
+.od .alt{font-size:15px!important;min-height:54px}
+.od .who{font-size:16px;min-height:44px}.od .who .face{width:40px;height:44px}
+.od .ubar{width:132px;font-size:15px}
+.od .chip{min-height:38px;font-size:16px}.od .chip .face{width:27px;height:30px}
+.od .party{font-size:16.5px}.od .party small{font-size:14.5px}
+.od .gifts p{font-size:16px}.od .gifts img{width:46px;height:46px}
+.od .page{font-size:18px}
+.od .srow{font-size:16px}
+.od .slot,.od .hcell{font-size:16px}
+.od .chrow{min-height:68px;font-size:17px}
+.od .hint1,.od .megaBar{font-size:16.5px}
+/* Utvrda bottom panels: readable, never tiny/clipped */
+.od .vilhub .next,.od .vilhub .info{font-size:17.5px;line-height:1.55;padding:20px 22px}
+.od .vilhub .next h2,.od .vilhub .info h2{font-size:26px}
+.od .districts{font-size:17px;padding:20px}
+.od .distGrid{grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.od .distCard{padding:17px;font-size:16.5px;line-height:1.5}
+.od .vilbuild{width:min(640px,calc(100% - 16px));max-height:74%;padding:16px;font-size:17px}
+.od .vilbuildHead{font-size:20px}
+.od .vilbuildRow{padding:15px 16px;font-size:17px}
+.od .vilbuildRow small{font-size:15px}
+.od .vilbuildRow em{font-size:17px}
+.od .vilact.ready{min-height:68px;padding:14px 28px;font-size:20px;max-width:78vw}
+.od .vilsay{font-size:19px;line-height:1.45;padding:14px 20px;bottom:104px;max-width:min(600px,calc(100% - 20px))}
+@media (max-width:820px){
+  #odred{font-size:16.5px}
+  .od .tab b{font-size:15.5px}.od .tab small{font-size:11.5px}
+  .od .vilwrap{height:calc(100dvh - 168px);min-height:520px}
+  .od .vilhub .next,.od .vilhub .info{font-size:17px;padding:17px 16px}
+  .od .distGrid{grid-template-columns:1fr}
+  .od .vilsay{bottom:100px;font-size:18px}
+  .od .ins{font-size:15.5px;min-height:76px}
+}
+/* expedition map: dark branching region, medallion nodes, coach (original) */
+.od .mapv{min-height:560px}
+.od .maph h2{font-size:27px}.od .maph p{font-size:16.5px}
+.od .mapday{flex:none;padding:8px 16px;border:2px solid #d4af37;border-radius:999px;background:#241019;color:#ffe97a;font-weight:800;font-size:16px}
+.od .ddmap{background-color:#0a0f18;background-blend-mode:multiply}
+.od .ddmap::before{opacity:.82;background:linear-gradient(180deg,rgba(6,10,20,.55),rgba(4,6,12,.9))}
+.od .mapscen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.od .ddmap .mapin{z-index:2}
+.od .ddmap svg .road{fill:none;stroke:#6e5638;stroke-width:1.15;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.9}
+.od .ddmap svg .road.lit{stroke:#ffdd46;stroke-width:1.5;opacity:1;filter:drop-shadow(0 0 4px rgba(255,221,70,.8))}
+.od .ddmap .node{background:none;border:0;box-shadow:none;min-width:0;padding:0;gap:4px;font-size:15px!important;color:#f0ddbb!important;transform:translate(-50%,-50%)}
+.od .ddmap .node .medal{display:grid;place-items:center;width:72px;height:72px;background:linear-gradient(180deg,#2c1c26,#140a10);border:3px solid #8a6a2a;transform:rotate(45deg);border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.65),inset 0 0 0 2px rgba(212,175,55,.35)}
+.od .ddmap .node .medal .ic{width:40px;height:40px;transform:rotate(-45deg)}
+.od .ddmap .node .nlab{margin-top:16px;padding:3px 12px;border:2px solid rgba(212,175,55,.65);border-radius:8px;background:rgba(16,7,12,.92);font-weight:800;white-space:nowrap;text-shadow:0 1px 3px #000}
+.od .ddmap .node.can .medal{border-color:#ffdd46;background:linear-gradient(180deg,#5c3a10,#2c1a08);animation:od-can 1.3s ease-in-out infinite}
+.od .ddmap .node.can .nlab{background:#ffdd46;color:#1a0b0b;border-color:#120a06}
+.od .ddmap .node.was .medal{border-color:#c9a227;background:linear-gradient(180deg,#4a3410,#241606)}
+.od .ddmap .node:disabled{opacity:.62}
+.od .ddmap .node.bossnode .medal{width:88px;height:88px;border-color:#ff6a58;background:linear-gradient(180deg,#5c1016,#2a060a)}
+.od .ddmap .node.bossnode .medal .ic{width:50px;height:50px}
+.od .ddmap .node.elitenode .medal{border-color:#c193e6}
+.od .ddmap .ndone{position:absolute;top:-14px;right:-8px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#2f7d3a;color:#fff;font-weight:900;border:2px solid #120a06}
+.od .coach2{position:absolute;z-index:3;transform:translate(-50%,-88%);width:118px;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.7))}
+.od .coach2 svg{width:118px;height:auto;display:block}
+.od .coach2 .spr{position:absolute;left:34px;top:-30px;width:44px;height:48px}
+.od .regionplate{position:absolute;right:16px;bottom:14px;z-index:3;display:grid;justify-items:end;padding:8px 16px;border:2px solid rgba(212,175,55,.7);border-radius:12px;background:rgba(10,6,12,.88);pointer-events:none}
+.od .regionplate small{color:#c9a86a;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.od .regionplate b{font-family:'Titan One',sans-serif;font-size:24px;color:#ffe97a;line-height:1.1}
+@media (max-width:820px){
+  .od .mapb{height:460px}
+  .od .mapin{width:860px}
+  .od .ddmap .node .medal{width:64px;height:64px}
+  .od .ddmap .node .medal .ic{width:36px;height:36px}
+  .od .ddmap .node.bossnode .medal{width:78px;height:78px}
+  .od .regionplate b{font-size:20px}
+  .od .maph{flex-wrap:wrap}
+}
+/* bigexit fixes from screenshot: tabs fit, coach/region not clipped */
+.od .top nav{gap:4px}
+.od .tab{min-width:0;overflow:hidden}
+.od .tab span{min-width:0}
+.od .tab b,.od .tab small{white-space:nowrap}
+@media (max-width:820px){
+  .od .tab b{font-size:14px}.od .tab small{font-size:10px}
+  .od .tab{padding:5px 1px;min-height:56px}
+  .od .vilwrap{height:calc(100dvh - 196px);min-height:480px}
+  .od .mapb{height:410px}
+  .od .maph h2{font-size:23px}
+  .od .coach2{width:96px}.od .coach2 svg{width:96px}
+  .od .coach2 .spr{left:26px;top:-26px;width:38px;height:42px}
+  .od .regionplate{max-width:64vw;padding:6px 12px}
+  .od .regionplate b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58vw}
+}
+.od .coach2{transform:translate(-72%,-80%)}
+@media (max-width:820px){.od .regionplate{display:none}}
