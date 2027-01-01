@@ -24,7 +24,7 @@ CHRISTMAS39.forEach(function(id){
   var i=new Image(); i.src='assets/items/'+id+'.png'; ITEMIMG32[id]=i;
 });
 Object.assign(BONUS32,{
-  bozicnoPivo:{dmg:1.0,spd:18}, dedinaKapa:{spd:18}, secernaTrska:{fire:55,shot:0.15}
+  bozicnoPivo:{dmg:1.0,spd:18}, dedinaKapa:{spd:18}, secernaTrska:{fire:55,shot:0.15,range:180}
 });
 BOSSINFO.dedaMraz={name:'DEDA MRAZ',hp:1700,r:70,drop:null,
   intro:'FINAL BOSS — CHRISTMAS UPDATE. The old man himself, furious, in his kafana. FAZA 1 — SOBOVI: waves of reindeer charge the room. FAZA 2 — POKLONI: exploding gifts rain on marked spots. FAZA 3 — SKOK: he leaps onto you again and again, faster and faster. Mind the shockwave gap!'};
@@ -214,7 +214,7 @@ function drawSnow39(dt){
   var _stats=stats;
   stats=function(){
     var st=_stats();
-    if(CHAR==='bozicni')st.dmg+=0.5; /* spec DMG 3.50 mapped onto game scale (Ivek 1.0, Pivek +0.5) */
+    if(CHAR==='bozicni'){ st.dmg+=0.5; st.range+=520-NORMAL_RANGE; } /* spec DMG 3.50 mapped onto game scale (Ivek 1.0, Pivek +0.5); spec range 6.50 */
     return st;
   };
   var _applyItem=applyItem;
@@ -278,16 +278,6 @@ document.addEventListener('DOMContentLoaded',function(){
     var m=_computeTearMods();
     if(has('rudolfovNos'))m.pierce=true;
     return m;
-  };
-  var _mkBullet=mkBullet;
-  mkBullet=function(owner,x,y,ang,st,dmg,child){
-    var b=_mkBullet(owner,x,y,ang,st,dmg,child);
-    if(owner===player&&!child){
-      var range=CHAR==='bozicni'?520:0; /* spec Range 6.50 */
-      if(has('secernaTrska'))range=(range||560)+180;
-      if(range)b.maxTravel=range;
-    }
-    return b;
   };
   var _damageEnemy=damageEnemy;
   damageEnemy=function(e,dmg,ang,b){

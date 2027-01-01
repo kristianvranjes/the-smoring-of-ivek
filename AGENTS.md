@@ -91,6 +91,7 @@ Potrebni su Node 22+ i Microsoft Edge. Ako je Edge drugdje, putanju zadaj varija
 ```
 node testovi/preglednik.mjs testovi/glavna-igra.js     # glavna igra se učita i igra
 node testovi/preglednik.mjs testovi/bozicni.js         # božićni mod i njegova težina
+node testovi/preglednik.mjs testovi/suze-i-dealovi.js  # domet suza, otrov, šanse za deal i predmeti iz dealova
 node testovi/preglednik.mjs testovi/odred-grad.js      # grad, zgrade, likovi, stara spremljena igra
 node testovi/preglednik.mjs testovi/odred-vodic.js     # vodič, miš, tipkovnica, stari Descent
 node testovi/preglednik.mjs testovi/odred-tura.js      # šanse, žetoni, recke, ponuda za KM, mobitel

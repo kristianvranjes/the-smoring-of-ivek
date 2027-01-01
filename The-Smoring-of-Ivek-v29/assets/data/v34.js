@@ -49,7 +49,7 @@ var MUL34={licitar:[1.9,1.15],oko:[1.8,1.7],kupus:[1.35,1],vrganj:[1.35,1],kosa:
 function mult34(){
   var d=1,f=1; for(var id in MUL34)if(has(id)){ d*=MUL34[id][0]; f*=MUL34[id][1]; }
   var x=mult35(); d*=x.dmg; f*=x.fire;
-  return {dmg:Math.min(d,4),fire:Math.min(f,3),min:has('soja')?80:200};
+  return {dmg:Math.min(d,2.5),fire:Math.min(f,3),min:has('soja')?80:200};
 }
 var FORMS34=['petarda','carski','kolut']; /* items that change what a tear IS; first owned one gives the shape, effects add up */
 function mods34(m){
@@ -68,10 +68,13 @@ function mods34(m){
 var TEARCOL34={sumpor:'#c8141e',licitar:'#ff5a62',glavaKuce:'#fff2b8',petarda:'#e0322c',carski:'#8a4b1d',kolut:'#ff4038'};
 /* shot fan for any number of tears */
 function shotOffs34(n){ if(n===3)return [0,-0.17,0.17]; var o=[]; for(var i=0;i<n;i++)o.push((i-(n-1)/2)*0.13); return o.length>1?o:[0]; }
+/* every tear after the first adds half a tear of damage, shared evenly by the whole fan */
+function multiDmg34(n){ return (1+(n-1)*0.5)/n; }
 /* extra behaviour of a fresh tear */
 function dress34(b){
   if(has('carski')){ b.life34=2.6; b.tick34=0.3; b.vx*=0.55; b.vy*=0.55; }
   if(has('kolut')){ b.life34=Math.max(b.life34||0,2.2); b.tick34=0.25; b.r=Math.max(b.r,24); b.vr=b.r; b.vx*=0.6; b.vy*=0.6; }
+  if(b.life34&&CHAR!=='garfield')b.maxTravel=0; /* these live by time instead of range */
   if(has('petarda')){ b.vx*=0.75; b.vy*=0.75; b.vr=Math.max(b.vr,13); }
   if(has('glavaKuce'))b.aura34=44;
   if(tf35('rostilj'))b.fdot=true;
@@ -278,12 +281,12 @@ function onRoom34(d){ if(!player)return; onRoom35(); player.mantle34=has('stolnj
 function onFloor34(){ onFloor35(); player.redF=false; player.redB=false; if(player.eternal){ player.eternal=0; player.maxHp+=2; player.hp=Math.min(player.maxHp,player.hp+2); addText(W/2,H/2-90,'ETERNAL HEART: +1 HEART CONTAINER','#ffffff',15); } }
 
 /* ============ DEVIL AND ANGEL ROOMS, ISAAC RULES ============
-   Chance: 1% +35% (no red damage in the boss fight) +99% (none on the whole floor), cut to 25% / 50% when a
+   Chance: 1% +25% (no red damage in the boss fight) +45% (none on the whole floor), cut to 25% / 50% when a
    door already opened one / two floors ago. The first door is always the devil's. After that it can be the
    angel's, as long as nothing was ever bought from the devil. */
 function dealChances34(){
   if(!player||floorIdx===0)return {devil:0,angel:0};
-  var luck=player.luck||0, p=0.01+(player.redB?0:0.35)+(player.redF?0:0.99)+(dealState.devilBonus||0)+luck*0.02;
+  var luck=player.luck||0, p=0.01+(player.redB?0:0.25)+(player.redF?0:0.45)+(dealState.devilBonus||0)+luck*0.02;
   var gap=dealState.last===undefined?99:floorIdx-dealState.last; p*=gap<2?0.25:gap===2?0.5:1; p=clamp(p,0,1);
   var a=(dealState.last!==undefined&&!dealState.devilTaken)?1-0.5*(1-Math.min(0.9,(dealState.angelBonus||0)+luck*0.03)):0;
   return {devil:p*(1-a),angel:p*a};
