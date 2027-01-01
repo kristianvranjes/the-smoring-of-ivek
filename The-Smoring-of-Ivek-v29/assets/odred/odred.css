@@ -905,3 +905,9 @@ body.od-open{overflow:hidden}
 }
 .od .coach2{transform:translate(-72%,-80%)}
 @media (max-width:820px){.od .regionplate{display:none}}
+.od .coach2.heli2{width:150px;animation:helibob 1.6s ease-in-out infinite}
+.od .coach2.heli2 img{width:150px;height:auto;display:block}
+.od .coach2 .rotor{position:absolute;left:8px;top:6px;width:104px;height:5px;border-radius:3px;background:rgba(220,235,240,.9);transform-origin:50% 50%;animation:rotor .18s linear infinite}
+@keyframes helibob{0%,100%{margin-top:0}50%{margin-top:-7px}}
+@keyframes rotor{0%{transform:scaleX(1)}50%{transform:scaleX(.25)}100%{transform:scaleX(1)}}
+@media (max-width:820px){.od .coach2.heli2{width:118px}.od .coach2.heli2 img{width:118px}.od .coach2 .rotor{width:82px}}
