@@ -1,4 +1,4 @@
-const O=require('../The-Smoring-of-Ivek-v29/assets/data/odred-core.js'); const N=+process.argv[2]||60;
+const O=require('../The-Smoring-of-Ivek/assets/data/odred-core.js'); const N=+process.argv[2]||60;
 function exped(ci,team,lv,smart=true,build={}){ const ch=O.CHAPTERS[ci]; const st=team.map(id=>({id,lv,hp:1,nerv:0})); let gifts=[],km=0,turns=0; let nazar=true,fights=0;
   const map=O.makeMap(); let i=0;
   for(let c=0;c<map.length;c++){ const n=map[c][i]; const t=n.t;

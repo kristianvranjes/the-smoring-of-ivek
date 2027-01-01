@@ -1,5 +1,5 @@
 """Slike za SURVIVING IVEK: petovi, Zmaj i Zadnja kafana.
-python -P alati-za-crtanje/art_surviving.py The-Smoring-of-Ivek-v29 pregled.png
+python -P alati-za-crtanje/art_surviving.py The-Smoring-of-Ivek pregled.png
 Petovi: 12 sličica 56x40 (stoji 2, hod 6, sjedi 2, napad 2). Zmaj: 11 sličica 128x108 u 2 reda (obični, 3. faza)."""
 import sys, os, math, random
 from multiprocessing import Pool

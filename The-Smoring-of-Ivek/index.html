@@ -7,6 +7,7 @@
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#140607" />
+<meta name="description" content="The Smoring of Ivek — a free gothic Balkan roguelike: 15 floors of kafana chaos, Christmas, Descent squad battles and Surviving waves. English / Hrvatski." />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -507,6 +508,26 @@
   #ovStart #playBtn{ background:linear-gradient(180deg,#7a1f3d,#3d0d1e) !important; color:#ffe9a8 !important; border-color:#d4af37 !important; box-shadow:0 6px 0 #000,0 0 28px rgba(212,175,55,.28),inset 0 1px 0 rgba(255,233,168,.35) !important; }
   #ovStart .playbtn:hover{ filter:brightness(1.18); }
   @media (max-width:700px){ #ovStart .menuModes .playbtn{font-size:13px!important;letter-spacing:0} #ovStart .menuTile .lb{font-size:8.5px;letter-spacing:0} #ovStart .big{font-size:38px} }
+</style>
+<style id="smDeepUi">
+  /* DEEP UI PASS (head, pre-paint): overlay/card readability in all modes.
+     Menu layout lives in lessons.js, generic panels/i18n in phases.js. */
+  .overlay{gap:10px;scrollbar-width:thin;scrollbar-color:#c9a227 rgba(20,6,7,.6)}
+  .overlay .big{line-height:1.02;text-wrap:balance}
+  .overlay .ovtext{line-height:1.6;text-wrap:pretty}
+  .charrow{gap:14px}
+  .charcard{gap:7px;padding:16px 14px 14px}
+  .charcard .cdesc{font-size:13px;line-height:1.5;text-wrap:pretty}
+  .charcard .cstat{letter-spacing:.08em}
+  .dexgrid{gap:10px}
+  .dexcell{line-height:1.4;overflow-wrap:anywhere}
+  .slotcard{gap:7px}
+  .slotlines{line-height:1.6}
+  .statgrid{gap:10px}
+  .plegend{line-height:1.65;text-wrap:pretty}
+  .howto{line-height:1.6}
+  @media (max-width:620px){.charcard .cdesc{font-size:12px;line-height:1.45}.dexgrid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}}
+  @media (orientation:landscape) and (max-height:500px){.overlay{gap:7px}.charcard{padding:10px}.charcard .cdesc{min-height:0}}
 </style>
 </head>
 <body class="ui-locked">
@@ -2880,6 +2901,7 @@ function drawBuddies(){
 <script src="assets/data/weapons-stands.js"></script>
 <script src="assets/data/surviving-zvuk.js"></script>
 <script src="assets/data/surviving.js"></script>
+<script src="assets/data/vfx50.js"></script>
 <script src="assets/data/expansion.js"></script>
 <script>
 "use strict";

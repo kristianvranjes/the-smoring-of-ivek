@@ -236,7 +236,34 @@ var css=''
 +'.menuPanel .megaCredits,.menuPanel #installLine{grid-column:1/-1;text-align:center}'
 +'#menuOpts{grid-column:1/-1}'
 +'.menuPanel .smOpts{justify-content:flex-start}'
-+'@media (prefers-reduced-motion:reduce){.smPop,#ovStart .heroimg{animation:none}}';
++'@media (prefers-reduced-motion:reduce){.smPop,#ovStart .heroimg{animation:none}}'
+/* DEEP UI PASS: centred gothic menu, labels never break mid-word,
+   mode accents restored, one spacing rhythm at every resolution. */
++'#ovStart{gap:10px;padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}'
++'#ovStart>*{margin-top:0;margin-bottom:0}'
++'#ovStart #menuSimple{margin-bottom:0;width:min(94vw,560px);gap:9px;padding-bottom:0}'
++'#ovStart .heroimg{width:66px;height:66px;margin-top:0}'
++'#ovStart .big{font-size:clamp(40px,7.2vw,64px);line-height:1.02}'
++'#ovStart .big::after{content:"◆ ◆ ◆";display:block;margin-top:8px;font-size:11px;letter-spacing:14px;text-indent:14px;color:rgba(212,175,55,.75);text-shadow:none;-webkit-text-stroke:0}'
++'#ovStart #menuSimple #playBtn{font-size:36px!important;padding:17px 14px 13px!important;min-height:78px}'
++'#ovStart .menuModes{gap:9px}'
++'#ovStart .menuModes .playbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:72px;font-size:16px!important;letter-spacing:.02em}'
++'#ovStart .menuModes .menuModeIcon{width:30px;height:30px;margin:0}'
++'#ovStart #christmasBtn{color:#ffc9c2!important;box-shadow:0 5px 0 #000,0 0 22px rgba(200,40,60,.38),inset 0 1px 0 rgba(255,220,150,.25)!important}'
++'#ovStart #descentBtn{color:#e8cf8a!important;box-shadow:0 5px 0 #000,0 0 22px rgba(120,90,200,.34),inset 0 1px 0 rgba(255,220,150,.25)!important}'
++'#ovStart #survivingBtn{color:#ffd9e8!important;box-shadow:0 5px 0 #000,0 0 22px rgba(220,60,110,.36),inset 0 1px 0 rgba(255,220,150,.25)!important}'
++'#ovStart #dailyBtn{min-height:52px}'
++'#ovStart .menuTiles{gap:8px}'
++'#ovStart .menuTile{min-height:76px;gap:5px;padding:9px 2px 7px;border-radius:14px;transition:transform .16s cubic-bezier(.34,1.56,.64,1),box-shadow .16s,background .16s}'
++'#ovStart .menuTile .ic img{width:38px;height:38px}'
++'#ovStart .menuTile .lb{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.01em;line-height:1.15;white-space:nowrap;overflow-wrap:normal;word-break:normal}'
++'#ovStart .menuTile.on{box-shadow:0 4px 0 #000,0 0 20px rgba(212,175,55,.4)}'
++'@media (hover:hover) and (pointer:fine){#ovStart .menuTile:hover{transform:translateY(-3px);box-shadow:0 7px 0 #000,0 0 22px rgba(255,170,60,.35)}#ovStart .menuPanel .menubtn:hover,#ovStart .menuPanel .smStatsBtn:hover{filter:brightness(1.22)}}'
++'#ovStart .menuPanel{gap:8px;padding:11px;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,233,168,.14),0 10px 30px rgba(0,0,0,.45)}'
++'#ovStart .menuPanel .menubtn,#ovStart .menuPanel .smStatsBtn,#ovStart .menuPanel .playbtn{min-height:50px;overflow-wrap:normal}'
++'#ovStart .menuPanel .bestline{line-height:1.5}'
++'@media (max-width:700px){#ovStart{gap:8px}#ovStart .heroimg{width:58px;height:58px}#ovStart .big{font-size:40px}#ovStart #menuSimple{gap:8px}#ovStart #menuSimple #playBtn{font-size:31px!important;min-height:70px;padding:14px 12px 11px!important}#ovStart .menuModes .playbtn{min-height:66px;font-size:13.5px!important}#ovStart .menuTile{min-height:70px}#ovStart .menuTile .ic img{width:34px;height:34px}#ovStart .menuTile .lb{font-size:9.3px;letter-spacing:0}#ovStart .menuPanel .menubtn,#ovStart .menuPanel .smStatsBtn{font-size:14.5px!important}}'
++'@media (max-height:500px){#ovStart{gap:6px;padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}#ovStart .heroimg{display:none}#ovStart .big{font-size:31px}#ovStart .big::after{display:none}#ovStart #menuSimple{gap:6px;width:min(94vw,620px)}#ovStart #menuSimple #playBtn{font-size:27px!important;min-height:56px;padding:10px 12px 8px!important}#ovStart .menuModes .playbtn{min-height:54px;flex-direction:row;gap:7px}#ovStart .menuModes .menuModeIcon{width:24px;height:24px}#ovStart #dailyBtn{min-height:44px}#ovStart .menuTile{min-height:56px;padding:6px 2px 5px}#ovStart .menuTile .ic img{width:28px;height:28px}}';
 var st=document.createElement('style');st.id='smLessonsCss';st.textContent=css;document.head.appendChild(st);
 
 var MENU_TILES=[
@@ -289,7 +316,9 @@ var I18N={
  seedBtn:['🌱 Seed','🌱 Seed'],resumeBtn:['▶ NASTAVI','▶ RESUME'],saveQuitBtn:['💾 SPREMI I IZAĐI','💾 SAVE & QUIT'],
  restartBtn1:['↻ PONOVNO','↻ RESTART'],quitMenuBtn:['✕ IZLAZ U MENI','✕ QUIT TO MENU'],
  savesBackBtn:['✕ NATRAG','✕ BACK'],achBackBtn:['✕ NATRAG','✕ BACK'],
- smFsBtn:['⛶ Puni zaslon','⛶ Fullscreen'],smQuitBtn:['✕ Izlaz','✕ Quit']
+ smFsBtn:['⛶ Puni zaslon','⛶ Fullscreen'],smQuitBtn:['✕ Izlaz','✕ Quit'],
+ dexCloseBtn:['✕ ZATVORI','✕ CLOSE'],againBtn:['↻ IGRAJ PONOVNO','↻ PLAY AGAIN'],
+ retryBtn:['↻ POKUŠAJ PONOVNO','↻ TRY AGAIN'],winPostBtn:['▶ NASTAVAK — KATOVI 10–12','▶ POSTGAME — FLOORS 10–12']
 };
 var TILE_I18N={likovi:['Likovi','Characters'],zbirka:['Zbirka','Collection'],postignuca:['Postignuća','Achievements'],statistika:['Statistika','Statistics'],postavke:['Postavke','Settings']};
 function applyLanguage(){
@@ -300,6 +329,9 @@ function applyLanguage(){
  var si=$('seedInput');if(si)si.placeholder=en?'Seed (empty = random)':'Sjeme (prazno = slučajno)';
  var il=$('installLine');if(il)il.textContent=en?'Installed app also works offline 📴':'Instalirana app radi i offline 📴';
  var lb=$('menuLangBtn');if(lb)lb.textContent=en?'🌐 Language: EN':'🌐 Jezik: HR';
+ var xb=$('smExitBtn');if(xb){xb.textContent=en?'✕ EXIT':'✕ IZLAZ';
+  xb.setAttribute('aria-label',en?'Exit to main menu':'Izlaz u glavni izbornik');
+  xb.title=en?'Exit to main menu':'Izlaz u glavni izbornik';}
  var mega=$('megaPanel');if(mega){var sum=mega.querySelector('summary');if(sum)sum.innerHTML=(en?'⚖ Mutators ':'⚖ Mutatori ')+'<span id="megaMutCount"></span>';}
 }
 function toggleLanguage(){
@@ -560,9 +592,11 @@ function addExit(){
     +'body.sm-exit-on #odred .btop .bt{margin-left:126px}#smExitBtn{font-size:16px;padding:9px 14px;min-height:48px}}';
   document.head.appendChild(st);
   var b=document.createElement('button');
-  b.id='smExitBtn';b.type='button';b.textContent='✕ IZLAZ';
-  b.setAttribute('aria-label','Izlaz u glavni izbornik');
-  b.title='Izlaz u glavni izbornik';
+  b.id='smExitBtn';b.type='button';
+  var en0=curLang()==='en';
+  b.textContent=en0?'✕ EXIT':'✕ IZLAZ';
+  b.setAttribute('aria-label',en0?'Exit to main menu':'Izlaz u glavni izbornik');
+  b.title=en0?'Exit to main menu':'Izlaz u glavni izbornik';
   b.onclick=exitToMenu;
   document.body.appendChild(b);
   var tick=function(){var up=modeUp();b.classList.toggle('on',up);

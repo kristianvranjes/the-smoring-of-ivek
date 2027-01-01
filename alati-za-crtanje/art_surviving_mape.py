@@ -1,5 +1,5 @@
 """Podovi i predmeti za ostalih pet mapa moda SURVIVING IVEK (stil i alat iz art_surviving.py).
-python -P alati-za-crtanje/art_surviving_mape.py The-Smoring-of-Ivek-v29 pregled.png
+python -P alati-za-crtanje/art_surviving_mape.py The-Smoring-of-Ivek pregled.png
 tlo_<mapa>.png: redovi plocica 32x32 (po 4 inacice), zadnji red je 10 sitnica. Znacenje redova je u TLO u surviving.js."""
 import sys, os, random
 from multiprocessing import Pool

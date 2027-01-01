@@ -1,6 +1,6 @@
 // Otvara igru u nevidljivom Edgeu i pokrece test. node testovi/preglednik.mjs testovi/<test>.js   (slike idu u testovi/izlaz)
 import {spawn} from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import {pathToFileURL,fileURLToPath} from 'node:url';
-const here=path.dirname(fileURLToPath(import.meta.url)),script=path.resolve(process.argv[2]),page=path.join(here,'..','The-Smoring-of-Ivek-v29','index.html'),out=path.join(here,'izlaz'); fs.mkdirSync(out,{recursive:true}); const port=9300+Math.floor(Math.random()*600);
+const here=path.dirname(fileURLToPath(import.meta.url)),script=path.resolve(process.argv[2]),page=path.join(here,'..','The-Smoring-of-Ivek','index.html'),out=path.join(here,'izlaz'); fs.mkdirSync(out,{recursive:true}); const port=9300+Math.floor(Math.random()*600);
 const prof=fs.mkdtempSync(path.join(os.tmpdir(),'ivek-test-'));
 const p=spawn(process.env.EDGE||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',['--headless=new','--disable-gpu','--mute-audio','--no-first-run','--allow-file-access-from-files','--window-size=1280,900','--remote-debugging-port='+port,'--user-data-dir='+prof,'about:blank'],{stdio:'ignore'});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)); let ws,id=0; const pend={},errors=[];

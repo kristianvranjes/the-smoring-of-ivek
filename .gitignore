@@ -1,7 +1,7 @@
 # only the game and its drawing tools go to GitHub
 /*
 !/.gitignore
-!/The-Smoring-of-Ivek-v29/
+!/The-Smoring-of-Ivek/
 !/alati-za-crtanje/
 __pycache__/
 !/testovi/

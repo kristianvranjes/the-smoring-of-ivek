@@ -1,5 +1,5 @@
 """Animirani finalni bossovi ostalih pet mapa moda SURVIVING IVEK (Zmaj je u art_surviving.py).
-python -P alati-za-crtanje/art_surviving_bossovi.py The-Smoring-of-Ivek-v29 pregled.png
+python -P alati-za-crtanje/art_surviving_bossovi.py The-Smoring-of-Ivek pregled.png
 11 sličica 128x108 u 2 reda (obični, 3. faza): hod 0-3, zamah 4-5, napad 6-7, pad 8-10."""
 import sys, os
 from multiprocessing import Pool

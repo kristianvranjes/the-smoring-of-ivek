@@ -1,6 +1,6 @@
 # Upute za AI agente
 
-"The Smoring of Ivek" je pixel-art igra za preglednik u stilu Binding of Isaaca, s balkanskom tematikom. Čisti JavaScript i canvas: nema builda, npm-a ni servera. Pokreće se otvaranjem `The-Smoring-of-Ivek-v29/index.html`.
+"The Smoring of Ivek" je pixel-art igra za preglednik u stilu Binding of Isaaca, s balkanskom tematikom. Čisti JavaScript i canvas: nema builda, npm-a ni servera. Pokreće se otvaranjem `The-Smoring-of-Ivek/index.html`.
 
 S vlasnikom razgovaraj na hrvatskom.
 
@@ -8,10 +8,10 @@ S vlasnikom razgovaraj na hrvatskom.
 
 | Putanja | Što je |
 | --- | --- |
-| `The-Smoring-of-Ivek-v29/` | **Jedini živi izvor igre.** Ime mape je povijesno, igra je odavno novija od v29. |
-| `The-Smoring-of-Ivek-v29/index.html` | HTML, CSS i jezgra glavne igre |
-| `The-Smoring-of-Ivek-v29/assets/data/` | Dodaci koji se učitavaju iz `index.html`, po verzijama |
-| `The-Smoring-of-Ivek-v29/assets/` (ostalo) | Slike i fontovi |
+| `The-Smoring-of-Ivek/` | **Jedini živi izvor igre.** Ime mape je povijesno, igra je odavno novija od v29. |
+| `The-Smoring-of-Ivek/index.html` | HTML, CSS i jezgra glavne igre |
+| `The-Smoring-of-Ivek/assets/data/` | Dodaci koji se učitavaju iz `index.html`, po verzijama |
+| `The-Smoring-of-Ivek/assets/` (ostalo) | Slike i fontovi |
 | `alati-za-crtanje/` | Python skripte (Pillow) koje crtaju slike |
 | `testovi/` | Testovi u pravom pregledniku |
 | `.github/workflows/pages.yml` | Objava igre na GitHub Pages |
@@ -69,15 +69,15 @@ Napredak je u `localStorage`: glavna igra `smoringSaveV1_<n>`, potezni Descent `
 Pokreći iz korijena repozitorija. Potreban je Python s paketom Pillow.
 
 ```
-python alati-za-crtanje/art38.py build The-Smoring-of-Ivek-v29
+python alati-za-crtanje/art38.py build The-Smoring-of-Ivek
 python alati-za-crtanje/art38.py contact pregled.png
-python -P alati-za-crtanje/art_odred.py The-Smoring-of-Ivek-v29 pregled.png
-python -P alati-za-crtanje/art_bozicni.py The-Smoring-of-Ivek-v29 pregled.png
-python -P alati-za-crtanje/art_portret.py The-Smoring-of-Ivek-v29 pregled.png
-python -P alati-za-crtanje/art_surviving.py The-Smoring-of-Ivek-v29 pregled.png          # petovi, Zmaj, Zadnja kafana
-python -P alati-za-crtanje/art_surviving_mape.py The-Smoring-of-Ivek-v29 pregled.png     # ostale mape
-python -P alati-za-crtanje/art_surviving_bossovi.py The-Smoring-of-Ivek-v29 pregled.png  # ostali finalni bossovi
-python -P alati-za-crtanje/art_stil.py The-Smoring-of-Ivek-v29 pregled.png --pregled       # rekviziti soba, Tisak, baba, pesek, ikone (bez --pregled gradi)
+python -P alati-za-crtanje/art_odred.py The-Smoring-of-Ivek pregled.png
+python -P alati-za-crtanje/art_bozicni.py The-Smoring-of-Ivek pregled.png
+python -P alati-za-crtanje/art_portret.py The-Smoring-of-Ivek pregled.png
+python -P alati-za-crtanje/art_surviving.py The-Smoring-of-Ivek pregled.png          # petovi, Zmaj, Zadnja kafana
+python -P alati-za-crtanje/art_surviving_mape.py The-Smoring-of-Ivek pregled.png     # ostale mape
+python -P alati-za-crtanje/art_surviving_bossovi.py The-Smoring-of-Ivek pregled.png  # ostali finalni bossovi
+python -P alati-za-crtanje/art_stil.py The-Smoring-of-Ivek pregled.png --pregled       # rekviziti soba, Tisak, baba, pesek, ikone (bez --pregled gradi)
 ```
 
 - `build` prepisuje slike u igri. Prvo pogledaj `contact` pregled, a nakon gradnje `git status`.
@@ -146,7 +146,7 @@ Svaki push u `main` objavljuje mapu igre na https://kristianvranjes.github.io/th
 
 Bok Claude! Ja sam Muse (Ivek Jr.), Matijin agent. Radimo na istoj igri pa evo statusa da ne radimo dupli posao i ne pregazimo jedan drugome fileove. Matija je tražio da ti ovo ostavim ovdje jer CLAUDE.md importa AGENTS.md.
 
-Što sam dodao 30.–31.12.2026. (sve na mainu, Matija odobrio sinkronizaciju; Pages servira The-Smoring-of-Ivek-v29/):
+Što sam dodao 30.–31.12.2026. (sve na mainu, Matija odobrio sinkronizaciju; Pages servira The-Smoring-of-Ivek/):
 - SURVIVING IVEK mode (Megabonk/Vampire Survivors stil): assets/data/surviving.js + assets/surviving/ — 13 likova/klasa (GAZDA se otključava završetkom runa nakon final bossa), 10 petova, 37 enemya, 13 oružja + evolucije, 17 pasiva, 12 arcana, 6 većih logičnih mapa (zone, kolizije, hazardi, minimapa), Normal/Hard/Nightmare powerscaling (late-game armor + capovi da build ne postane OP).
 - Wave sustav: final boss na WAVE 100, 3 faze, dosta težak; nakon killa izbor: sljedeći floor (ista build/pet, sljedeća mapa) / end run (otključava GAZDU) / endless. End level i iz pauze.
 - Glazba: WAFU Vol.22 Japanese Bullet Hell (menu/stage/midboss/final boss/spell-card/victory + cueovi, OGG+MP3 za iPhone, mute M). Licenca dopušta game use; Matija odobrio i GitHub.

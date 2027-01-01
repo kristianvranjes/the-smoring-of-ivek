@@ -1,6 +1,6 @@
 """Rekviziti soba, kiosk Tisak, likovi u sobama, bijeli pesek i ikone izbornika u istom stilu.
 Sobe su crtane u mreži od 2 px, pa se i rekviziti crtaju u pola veličine i povećaju dvaput.
-Pokretanje: python -P alati-za-crtanje/art_stil.py The-Smoring-of-Ivek-v29 pregled.png"""
+Pokretanje: python -P alati-za-crtanje/art_stil.py The-Smoring-of-Ivek pregled.png"""
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw
