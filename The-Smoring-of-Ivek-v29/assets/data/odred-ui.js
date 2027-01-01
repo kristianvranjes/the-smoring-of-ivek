@@ -261,7 +261,7 @@ function startVillage(){
   var imgs={};
   function img(src){ if(!imgs[src]){ var im=new Image(); im.src=src; imgs[src]=im; } return imgs[src]; }
   houses.forEach(function(h){ if(h.k)img(A+'odred/b_'+h.k+'_'+Math.max(1,meta.build[h.k]||1)+'.png'); });
-  img(A+'anim-descent/hero_ivek.png'); img(A+'surviving/rk_stablo0.png'); img(A+'surviving/rk_stablo1.png'); npcs.forEach(function(n){ img(A+'anim-descent/hero_'+n.id+'.png'); }); animals.forEach(function(a){ img(A+'surviving/pet_'+a.t+'_list.png'); }); npcs.forEach(function(n){ n.hx=n.x; n.hy=n.y; });
+  img(A+'anim-descent/hero_ivek.png'); ['surviving/tlo_sava.png','surviving/rk_stablo0.png','surviving/rk_stablo1.png','surviving/rk_bacva.png','surviving/rk_gajba.png','surviving/rk_stol0.png','surviving/rk_stijena0.png','mega/prop_fence.png','design/rooms/prop_torch.png'].forEach(function(f){ img(A+f); }); npcs.forEach(function(n){ img(A+'anim-descent/hero_'+n.id+'.png'); }); animals.forEach(function(a){ img(A+'surviving/pet_'+a.t+'_list.png'); }); npcs.forEach(function(n){ n.hx=n.x; n.hy=n.y; });
   var V={cv:cv,ctx:ctx,keys:{},joy:{x:0,y:0,on:false},target:null,near:null,nearNpc:null,t:0,last:performance.now(),raf:0,houses:houses,npcs:npcs,animals:animals,trees:trees,lamps:lamps,img:img,W:W,H:H};
   VIL=V; vilTiles(V);
   if(vilSolid(V,vilPos.x,vilPos.y)){ vilPos.x=630; vilPos.y=673; }
@@ -515,6 +515,9 @@ function vilTileAt(V,layer,x,y){ if(!V.tiles)return 0;
   var cx=Math.floor((x-VIL_OX)/VIL_TILE),cy=Math.floor((y-VIL_OY)/VIL_TILE);
   if(cx<0||cy<0||cx>=VIL_COLS||cy>=VIL_ROWS)return 0;
   return V.tiles[layer][cy*VIL_COLS+cx]; }
+function vilOldTile(V,row,cx,cy,x,y){ var im=V.img(A+'surviving/tlo_sava.png'); if(!im.complete||!im.naturalWidth)return false;
+  var sx=0; /* isti stari tile, bez sahovnice */ V.ctx.imageSmoothingEnabled=false;
+  V.ctx.drawImage(im,sx,row*32,32,32,x,y,VIL_TILE,VIL_TILE); return true; }
 function vilDrawTiles(V,layer){
   var ctx=V.ctx,L=V.tiles; if(!L)return;
   function at(cx,cy){ if(cx<0||cy<0||cx>=VIL_COLS||cy>=VIL_ROWS)return 0; return L[layer][cy*VIL_COLS+cx]; }
@@ -522,11 +525,9 @@ function vilDrawTiles(V,layer){
     var v=at(cx,cy); if(!v&&layer!=='ground')continue;
     var x=VIL_OX+cx*VIL_TILE,y=VIL_OY+cy*VIL_TILE,hash=(cx*37+cy*61)%7;
     if(layer==='ground'){
-      ctx.fillStyle=v===3?'#2e4a2c':v===4?'#4a4238':v===2?'#3f442c':(hash<3?'#3d3d2a':'#41412d');
-      ctx.fillRect(x,y,VIL_TILE,VIL_TILE);
-      if(v===3&&hash<4){ ctx.fillStyle=['#c94a6e','#e8a13a','#b06ec9','#e8e2d4'][hash];
-        ctx.beginPath(); ctx.arc(x+8+hash*4,y+9+hash*3,4,0,7); ctx.fill(); }
-      else if(hash===0){ ctx.fillStyle='rgba(20,34,18,.35)'; ctx.fillRect(x+6,y+20,16,4); }
+      /* stari Surviving pod: trava / suma / selo iz tlo_sava, bez novih boja */
+      if(!vilOldTile(V,v===3?4:v===4?5:v===2?4:0,cx,cy,x,y)){
+        ctx.fillStyle='#36512e'; ctx.fillRect(x,y,VIL_TILE,VIL_TILE); }
       /* prijelaz trava->put: tamni rub + buseni uz susjeda-put */
       ctx.fillStyle='rgba(24,36,20,.55)';
       if(L.path[cy*VIL_COLS+cx]===0){ var nb=[[0,-1],[0,1],[-1,0],[1,0]];
@@ -535,9 +536,9 @@ function vilDrawTiles(V,layer){
             if(d===0)ctx.fillRect(x,y,VIL_TILE,5); if(d===1)ctx.fillRect(x,y+VIL_TILE-5,VIL_TILE,5);
             if(d===2)ctx.fillRect(x,y,5,VIL_TILE); if(d===3)ctx.fillRect(x+VIL_TILE-5,y,5,VIL_TILE); } } }
     } else if(layer==='path'){
-      ctx.fillStyle=v===2?'#6e5a40':(hash<3?'#5d4c36':'#63533f'); ctx.fillRect(x,y,VIL_TILE,VIL_TILE);
-      ctx.fillStyle='rgba(255,235,200,.14)';
-      ctx.beginPath(); ctx.ellipse(x+9+hash*3,y+10+hash*2,7,4,hash*.4,0,7); ctx.fill();
+      /* stari zemljani put / obala iz tlo_sava */
+      if(!vilOldTile(V,v===2?2:5,cx,cy,x,y)){
+        ctx.fillStyle='#6e5a40'; ctx.fillRect(x,y,VIL_TILE,VIL_TILE); }
       /* autotile rubovi: strana bez susjeda-puta dobiva kameni rub */
       ctx.fillStyle='#463826';
       if(!at(cx,cy-1))ctx.fillRect(x,y,VIL_TILE,4);
@@ -550,19 +551,7 @@ function vilDrawTiles(V,layer){
       if(!at(cx,cy+1)&&!at(cx-1,cy))ctx.fillRect(x,y+VIL_TILE-7,7,7);
       if(!at(cx,cy+1)&&!at(cx+1,cy))ctx.fillRect(x+VIL_TILE-7,y+VIL_TILE-7,7,7);
     } else if(layer==='fence'){
-      /* autotile ograda: letve prema susjedima + stup na kutu/kraju */
-      var px=x+VIL_TILE/2,py=y+VIL_TILE/2;
-      ctx.strokeStyle='#6e4c2c'; ctx.lineWidth=5; ctx.lineCap='round';
-      ctx.beginPath();
-      if(at(cx-1,cy)||at(cx+1,cy)){ ctx.moveTo(x,py-4); ctx.lineTo(x+VIL_TILE,py-4);
-        ctx.moveTo(x,py+6); ctx.lineTo(x+VIL_TILE,py+6); }
-      if(at(cx,cy-1)||at(cx,cy+1)){ ctx.moveTo(px-4,y); ctx.lineTo(px-4,y+VIL_TILE);
-        ctx.moveTo(px+6,y); ctx.lineTo(px+6,y+VIL_TILE); }
-      ctx.stroke();
-      var ends=(at(cx-1,cy)?1:0)+(at(cx+1,cy)?1:0)+(at(cx,cy-1)?1:0)+(at(cx,cy+1)?1:0);
-      if(ends!==2||(at(cx-1,cy)&&at(cx,cy-1))||hash===0){
-        ctx.fillStyle='#7a5636'; ctx.fillRect(px-4,py-13,8,26);
-        ctx.strokeStyle='#120a06'; ctx.lineWidth=2; ctx.strokeRect(px-4,py-13,8,26); }
+      /* bez novog fence spritea: parcela je vec oznacena, pod ostaje stari */
     }
   }
 }
@@ -590,8 +579,6 @@ function vilDraw(V){
   /* slojevi: ground -> path (autotile) -> fence; building/roof/props idu
      u y-sortiranim drawables ispod, occupancy cuva hodanje i wander */
   vilDrawTiles(V,'ground');
-  VIL_DISTRICTS.forEach(function(dz){ ctx.fillStyle=dz[4]; vilRR(ctx,dz[0]+6,dz[1]+6,dz[2]-12,dz[3]-12,22); ctx.fill();
-    ctx.strokeStyle='rgba(212,175,55,.20)'; ctx.lineWidth=2; ctx.stroke(); });
   vilDrawTiles(V,'path');
   vilDrawTiles(V,'fence');
   VIL_DISTRICTS.forEach(function(dz){ if(!dz[6]||V.cv.width<700)return;
@@ -614,36 +601,21 @@ function vilDraw(V){
   ctx.fillStyle='#2c2038'; ctx.fillRect(583,188,14,44); ctx.fillRect(663,188,14,44);
   ctx.strokeStyle='#120a06'; ctx.lineWidth=3; ctx.strokeRect(583,188,14,44); ctx.strokeRect(663,188,14,44);
 
-  function drawStall(st){
-    ctx.fillStyle='rgba(0,0,0,.4)'; ctx.fillRect(st[0]+6,st[1]+40,88,12);
-    ctx.fillStyle='#6e4526'; ctx.fillRect(st[0],st[1]+22,88,30);
-    ctx.strokeStyle='#120a06'; ctx.lineWidth=3; ctx.strokeRect(st[0],st[1]+22,88,30);
-    for(var s2=0;s2<6;s2++){ ctx.fillStyle=s2%2?'#b8a888':st[2];
-      ctx.fillRect(st[0]-4+s2*16,st[1],16,22); }
-    ctx.strokeStyle='#120a06'; ctx.strokeRect(st[0]-4,st[1],96,22);
-    ctx.fillStyle='#8c3a30'; for(var a=0;a<5;a++){ ctx.beginPath(); ctx.arc(st[0]+14+a*16,st[1]+36,7,0,7); ctx.fill(); }
-  }
+  function drawStall(st){ var im=V.img(A+'surviving/rk_stol0.png'),cr=V.img(A+'surviving/rk_gajba.png');
+    ctx.fillStyle='rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(st[0]+44,st[1]+54,46,10,0,0,7); ctx.fill();
+    if(im.complete&&im.naturalWidth)ctx.drawImage(im,st[0]+8,st[1]-8,72,68);
+    if(cr.complete&&cr.naturalWidth)ctx.drawImage(cr,st[0]+72,st[1]+18,44,46); }
   var drawables=[];
   V.houses.forEach(function(h){ drawables.push({y:h.doorY,fn:function(){ vilHouse(V,h); }}); });
   V.trees.forEach(function(tr){ drawables.push({y:tr.y+70,fn:function(){ vilTree(V,tr); }}); });
   [[300,1168,'#6e2f28'],[850,1168,'#274b63']].forEach(function(st){
     drawables.push({y:st[1]+54,fn:function(){ drawStall(st); }}); });
   /* zivi rekviziti u prazninama: bacve, sanduci, ograde, bunar, sijeno */
-  [[265,760,'fence'],[1010,760,'fence'],[452,985,'hay'],[838,985,'barrel']].forEach(function(pr){
+  [[265,760,'rock'],[1010,760,'crate'],[452,985,'crate'],[838,985,'barrel']].forEach(function(pr){
     drawables.push({y:pr[1]+24,fn:function(){ var px=pr[0],py=pr[1];
-      ctx.fillStyle='rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(px,py+22,30,8,0,0,7); ctx.fill();
-      if(pr[2]==='barrel'){ ctx.fillStyle='#6e4526'; vilRR(ctx,px-17,py-16,34,40,9); ctx.fill();
-        ctx.strokeStyle='#120a06'; ctx.lineWidth=3; ctx.stroke();
-        ctx.strokeStyle='#3d2412'; ctx.beginPath(); ctx.moveTo(px-17,py-4); ctx.lineTo(px+17,py-4); ctx.moveTo(px-17,py+12); ctx.lineTo(px+17,py+12); ctx.stroke(); }
-      else if(pr[2]==='crate'){ ctx.fillStyle='#7a5a34'; ctx.fillRect(px-22,py-14,44,38);
-        ctx.strokeStyle='#120a06'; ctx.lineWidth=3; ctx.strokeRect(px-22,py-14,44,38);
-        ctx.beginPath(); ctx.moveTo(px-22,py-14); ctx.lineTo(px+22,py+24); ctx.moveTo(px+22,py-14); ctx.lineTo(px-22,py+24); ctx.stroke(); }
-      else if(pr[2]==='hay'){ ctx.fillStyle='#c9a44a'; ctx.beginPath(); ctx.ellipse(px,py+6,34,20,0,0,7); ctx.fill();
-        ctx.strokeStyle='#8a6a2a'; ctx.lineWidth=3; ctx.stroke();
-        ctx.strokeStyle='rgba(138,106,42,.7)'; for(var hl=0;hl<5;hl++){ ctx.beginPath(); ctx.moveTo(px-26+hl*12,py+16); ctx.lineTo(px-18+hl*12,py-8); ctx.stroke(); } }
-      else { ctx.strokeStyle='#6e4c2c'; ctx.lineWidth=5;
-        ctx.beginPath(); ctx.moveTo(px-42,py+8); ctx.quadraticCurveTo(px,py-4,px+42,py+10); ctx.stroke();
-        ctx.fillStyle='#7a5636'; [-36,-12,12,36].forEach(function(fx){ ctx.fillRect(px+fx-3,py-14,6,34); }); }
+      var src=pr[2]==='barrel'?'surviving/rk_bacva.png':pr[2]==='crate'?'surviving/rk_gajba.png':'surviving/rk_stijena0.png';
+      var im=V.img(A+src); ctx.fillStyle='rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(px,py+22,28,8,0,0,7); ctx.fill();
+      if(im.complete&&im.naturalWidth){ ctx.imageSmoothingEnabled=false; ctx.drawImage(im,px-24,py-28,48,52); }
     }}); });
   V.lamps.forEach(function(l,i){ drawables.push({y:l[1]+4,fn:function(){ vilLamp(V,l,i); }}); });
   V.npcs.forEach(function(n){ drawables.push({y:n.y+24,fn:function(){ vilActor(V,n.id,n.x,n.y,n.dir,t+n.ph,n===V.nearNpc,false,n.moving); vilBubble(V,n); }}); });
@@ -686,14 +658,11 @@ function vilDraw(V){
   vg.addColorStop(0,'rgba(40,20,50,0)'); vg.addColorStop(1,'rgba(8,4,18,.5)');
   ctx.fillStyle=vg; ctx.fillRect(0,0,V.cv.width,V.cv.height);
 }
-function vilLamp(V,l,i){ var ctx=V.ctx,t=V.t;
+function vilLamp(V,l,i){ var ctx=V.ctx,t=V.t,im=V.img(A+'design/rooms/prop_torch.png');
   ctx.fillStyle='rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(l[0],l[1]+4,16,5,0,0,7); ctx.fill();
-  ctx.fillStyle='#2c1c10'; ctx.fillRect(l[0]-3,l[1]-40,6,44);
-  ctx.strokeStyle='#d4af37'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(l[0],l[1]-46,9,0,7); ctx.stroke();
   var fl=calm?.9:.9+Math.sin(t*3.4+i*2.3)*.1;
-  ctx.fillStyle='rgba(255,140,50,'+(.22*fl)+')'; ctx.beginPath(); ctx.arc(l[0],l[1]-56,38,0,7); ctx.fill();
-  ctx.fillStyle='#ff8a3a'; ctx.beginPath(); ctx.ellipse(l[0],l[1]-56,8,13*fl+4,0,0,7); ctx.fill();
-  ctx.fillStyle='#ffd968'; ctx.beginPath(); ctx.ellipse(l[0],l[1]-52,4.5,8*fl+3,0,0,7); ctx.fill();
+  ctx.fillStyle='rgba(255,140,50,'+(.16*fl)+')'; ctx.beginPath(); ctx.arc(l[0],l[1]-42,34,0,7); ctx.fill();
+  if(im.complete&&im.naturalWidth){ ctx.imageSmoothingEnabled=false; ctx.drawImage(im,l[0]-15,l[1]-62,30,60); }
 }
 function vilHouse(V,h){
   var ctx=V.ctx,t=V.t,cx=h.doorX,baseY=h.y+h.h;
