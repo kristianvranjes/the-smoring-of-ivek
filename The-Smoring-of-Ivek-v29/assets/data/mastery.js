@@ -43,11 +43,7 @@ var st=document.createElement('style');st.textContent=css;document.head.appendCh
 applyOpts();
 /* Stand-out identity on main menu (Main Quest: oversimplify the message, hero first) */
 document.addEventListener('DOMContentLoaded',function(){
-  var ov=document.getElementById('ovStart');if(!ov||document.getElementById('smTagline'))return;
-  var tag=document.createElement('div');tag.id='smTagline';
-  tag.style.cssText='flex:none;font:800 15px system-ui;letter-spacing:.14em;color:#ffe97a;text-shadow:0 2px 12px rgba(212,175,55,.45);margin:2px 0';
-  tag.textContent='🍺 BALKANSKI KAFANA ROGUELIKE 🥟';
-  var h=ov.querySelector('h2.big');if(h&&h.nextSibling)ov.insertBefore(tag,h.nextSibling);else ov.appendChild(tag);
+  var ov=document.getElementById('ovStart');if(!ov)return;
   var ml=document.createElement('div');ml.className='bestline';ml.style.cssText='flex:none;font-size:13px;line-height:1.3';ml.id='smMasteryLine';ml.innerHTML=line();
   var bl=document.getElementById('bestLine');['bestLine','dailyLine','activeSlotLine','installLine'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.flex='none';});if(bl&&bl.parentNode)bl.parentNode.insertBefore(ml,bl.nextSibling);else ov.appendChild(ml);
 });
