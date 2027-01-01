@@ -54,7 +54,7 @@ var CHARS = {
   pivek:   {name:'PIVEK', role:'Ranged', spr:'assets/sprites/v31/portrait_pivek.png', hp:85, dmg:15, spd:170, rate:2.0, trait:'Fanta splash', cost:60},
   mafija:  {name:'MAFIJA', role:'Specialist', spr:'assets/sprites/v31/portrait_mafija.png', hp:95, dmg:11, spd:180, rate:2.4, trait:'Lopta se odbija', cost:80},
   filip:   {name:'PASULJ FILIP', role:'Tank', spr:'assets/sprites/v31/portrait_filip.png', hp:150, dmg:10, spd:150, rate:2.0, trait:'Grah stit', cost:120},
-  garfield:{name:'GARFIELD', role:'Damage', spr:'assets/sprites/v31/portrait_garfield.png', hp:90, dmg:16, spd:185, rate:2.2, trait:'Kandze crit', cost:100},
+  garfield:{name:'MIJO MAČAK', role:'Damage', spr:'assets/sprites/v31/portrait_garfield.png', hp:90, dmg:16, spd:185, rate:2.2, trait:'Kandze crit', cost:100},
   bozicni: {name:'BOŽIĆNI IVEK', role:'Specialist', spr:'assets/christmas/bozicni/idle0.png', hp:95, dmg:13, spd:175, rate:2.5, trait:'Dim iz cigarete', cost:90},
   baba:    {name:'BABA MARA', role:'Support', spr:'assets/descent/baba.png', hp:80, dmg:8, spd:160, rate:2.0, trait:'Lijeci ekipu', cost:70},
   konobar: {name:'KONOBAR ŽELJKO', role:'Tank', spr:'assets/descent/konobar.png', hp:140, dmg:10, spd:155, rate:2.1, trait:'Baca krigle, slow', cost:70}

@@ -162,7 +162,7 @@ function collectionPct(){
   var d=e.filter(function(x){return x.state!=='unknown';}).length;
   return Math.round(100*d/e.length);
 }
-var CAMPAIGN_BOSSES=['Burek','Jogurt','Ćevap','Sarma','Krofna','Pečenje','Plenković','Milanović','Pasulj Filip','Sava Som','Queue Warden','Kafana King','Guardian','Pobednik','Veliki Gazda','Deda Mraz','Zmaj iz Kafane','Gazda Tame'];
+var CAMPAIGN_BOSSES=['Burek','Jogurt','Ćevap','Sarma','Krofna','Pečenje','Premijer Papirković','Predsjednik Vinski','Pasulj Filip','Sava Som','Queue Warden','Kafana King','Guardian','Pobednik','Veliki Gazda','Deda Mraz','Zmaj iz Kafane','Gazda Tame'];
 
 /* ---------- 7. WEAPON FUSION (8 recepata) ---------- */
 var FUSIONS=[
@@ -212,7 +212,7 @@ var RARE_EVENTS=[
  {id:'recipe',name:'📖 Tajni recept',desc:'Otključava food synergy.'},
  {id:'machine',name:'🎰 Kockarska mašina',desc:'Nasumični rezultat.'},
  {id:'door',name:'🚪 Mistična vrata',desc:'Bonus loot iza vrata.'},
- {id:'partyguy',name:'😴 Paro spava',desc:'Paro spava u secret roomu svakog kata. Jednom probuđen nestaje do kraja runa. Tiho uzmi sitniš, ali uzimanje Parinog jointa (crvene oči, chill) ga budi — i buka ga budi, a budan je jači od bossa, ali joint dropa i tad.',img:'assets/photos/party_guy.png'}
+ {id:'partyguy',name:'😴 Pajo spava',desc:'Pajo spava u secret roomu svakog kata. Jednom probuđen nestaje do kraja runa. Tiho uzmi sitniš, ali uzimanje Pajinog jointa (crvene oči, chill) ga budi — i buka ga budi, a budan je jači od bossa, ali joint dropa i tad.',img:'assets/photos/party_guy.png'}
 ];
 /* ---------- lore ---------- */
 var LORE=[
@@ -1216,7 +1216,7 @@ function survTick(dt){
     if(sv.env.id==='bloodmoon'&&Math.random()<dt*0.15){var be=T.spawnEnemy('drekavac',true);}
     if(sv.envT<=0){sv.env=null;fog.style.display='none';}
   }
-  /* photo event: Paro spava (originalni pixel sprite) */
+  /* photo event: Pajo spava (originalni pixel sprite) */
   sv.photoNext-=dt;
   if(sv.photoNext<=0){sv.photoNext=rnd(240,360);
     save.collection['rare:partyguy']=1;persist();
@@ -1224,7 +1224,7 @@ function survTick(dt){
     img.src='assets/photos/party_guy.png';
     img.style.cssText='position:fixed;left:50%;top:18%;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;z-index:60;max-width:220px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.7))';
     document.body.appendChild(img);setTimeout(function(){img.remove();},2600);
-    {S.p.hp=Math.min(S.p.maxhp,S.p.hp+25);S.coins+=12;toast('😴 Paro spava: +25 HP, +12 🪙');}
+    {S.p.hp=Math.min(S.p.maxhp,S.p.hp+25);S.coins+=12;toast('😴 Pajo spava: +25 HP, +12 🪙');}
   }
   /* endless modifiers */
   if(S.endless&&S.floorTime>sv.endlessMark+120){sv.endlessMark=S.floorTime;
@@ -1319,7 +1319,7 @@ function showRareEvent(ev){return; /* bez risk popupa u base modu */
       else if(ev.id==='traveller'){player.keys+=1;toast('🚶 Putnik: +1 ključ, quest zapisan');awardXp(window.CHAR||'ivek',15,'npc:'+Date.now(),'Secret NPC');}
       else if(ev.id==='festival'){player.regenT=60;toast('🍲 Festival: regen buff');}
       else if(ev.id==='mirror'){if(window.makeEnemy&&window.enemies){var m=makeEnemy('domovoj',player.x+140,player.y);m.hp*=2.5;m.maxhp=m.hp;enemies.push(m);}toast('🪞 Kopija te napada!');}
-      else if(ev.id==='partyguy'){if(r<0.6){player.hp=Math.min(player.maxHp,player.hp+2);player.coins+=12;toast('😴 Paro spava: „još pet minuta...“ +2 HP, +12 KM');}else{player.tempDmg=(player.tempDmg||0)+0.2;player.tempDmgT=60;toast('🍾 Boca je prazna, ali inat je pun: +damage buff');}}
+      else if(ev.id==='partyguy'){if(r<0.6){player.hp=Math.min(player.maxHp,player.hp+2);player.coins+=12;toast('😴 Pajo spava: „još pet minuta...“ +2 HP, +12 KM');}else{player.tempDmg=(player.tempDmg||0)+0.2;player.tempDmgT=60;toast('🍾 Boca je prazna, ali inat je pun: +damage buff');}}
       else if(ev.id==='recipe'){player.tempFireT=60;toast('📖 Tajni recept: +fire rate');}
       else{player.coins+=20;player.bombs+=1;toast('✨ Nagrada: +20 KM, +1 bomba');}
       if(window.updateHUD)updateHUD();

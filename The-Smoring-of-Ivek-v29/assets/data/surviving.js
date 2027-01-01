@@ -9,7 +9,7 @@
    Mega pass: 3 oruzja + evolucije, 5 mehanika-pasiva, 4 neprijatelja s telegrafima,
    eventi (kisa gemova/gozba/pomrcina), spatial grid + entity caps, build summary/DPS,
    statistika u localStorage 'smoring-stats', postignuca dijele SMORING_MASTERY.
-   Hrana na podu: Karsiori (CC0). Medalje: BDragon1727. */
+   Hrana na podu: Karsiori (CC0). Medalje: vlastite. */
 var SURVIVING = (function(){
 var BEST_KEY = 'smoring-surviving-best';
 var META_KEY = 'smoring-surviving-meta';
@@ -287,7 +287,7 @@ function volHtml(){ return '<div style="display:flex;flex-wrap:wrap;gap:8px 22px
 var CHARACTERS = {
   ivek:    {name:'IVEK JR.', cls:'Kafanski heroj', spr:'assets/surviving/h_ivek.png', port:'assets/surviving/p_ivek.png', weapon:'dim', hp:0, spd:1, dmg:1, trait:'Balansiran. Dim iz cigarete.', unlock:null},
   bozicni: {name:'BOŽIĆNI IVEK', cls:'Deda pomocnik', spr:'assets/surviving/h_bozicni.png', port:'assets/surviving/p_bozicni.png', weapon:'petarda', hp:10, spd:1, dmg:1.05, trait:'+10 HP, petarde, sreca.', unlock:{coins:150}},
-  garfield:{name:'GARFIELD', cls:'Macak', spr:'assets/surviving/h_garfield.png', port:'assets/surviving/p_garfield.png', weapon:'kuhaca', hp:-10, spd:1.12, dmg:1.1, trait:'Brz i jak, manje HP.', unlock:{kills:500}},
+  garfield:{name:'MIJO MAČAK', cls:'Macak', spr:'assets/surviving/h_garfield.png', port:'assets/surviving/p_garfield.png', weapon:'kuhaca', hp:-10, spd:1.12, dmg:1.1, trait:'Brz i jak, manje HP.', unlock:{kills:500}},
   pivek:   {name:'PIVEK', cls:'Fanta ratnik', spr:'assets/surviving/h_pivek.png', port:'assets/surviving/p_pivek.png', weapon:'rakija', hp:0, spd:1.05, dmg:1, trait:'Rakija molotov od starta.', unlock:{coins:200}},
   mafija:  {name:'MAFIJA', cls:'Gazda ulice', spr:'assets/surviving/h_mafija.png', port:'assets/surviving/p_mafija.png', weapon:'lopta', hp:15, spd:0.97, dmg:1.12, trait:'Tanky, lopta, +damage.', unlock:{time:600}},
   baba:    {name:'BABA MARA', cls:'Podrska', spr:'assets/surviving/h_baba.png', port:'assets/surviving/p_baba.png', weapon:'papuca', hp:5, spd:0.95, dmg:0.95, trait:'Papuca + regen trait.', unlock:{coins:120}},
@@ -317,7 +317,7 @@ var DIFFS = {
 var PETS = {
   macka: {name:'MAČAK MIJO', spr:'assets/surviving/pet_macka.png', role:'Lovacka macka',
     desc:'Grebe najblizeg (jak crit). Pasiv: +5% crit.', unlock:null, cd:1.5, dmg:15, range:200,
-    synergy:['garfield','baba'], synText:'Garfield/Baba Mara: +25% pet damage, +regen'},
+    synergy:['garfield','baba'], synText:'Mijo Mačak/Baba Mara: +25% pet damage, +regen'},
   tux:   {name:'TUX MAČKA', spr:'assets/surviving/pet_tux.png', role:'Gazdarica',
     desc:'Magnet puls skuplja gemove. Pasiv: +25% magnet, +10% novci.', unlock:{coins:120}, cd:6, dmg:8, range:260,
     synergy:['mafija','gazda'], synText:'Mafija/Gazda: +25% pet damage, +novci'},
@@ -1054,7 +1054,7 @@ function showIntro(){ audioMenu=true; updateMusic();
     +'<div>'+medalImg(masteryMedal(),30)+' Postignuca: <b>'+Object.keys(meta.ach).length+'/'+ACHIEVEMENTS.length+'</b> · 🎯 Sljedeci cilj: '+nextGoal()+'</div>'
     +'<div style="font-size:13px;opacity:.9">'+statsLine()+'</div>'
     +'<div style="font-size:14px;color:#e8cf8a">🔎 Tajne: '+Object.keys(meta.secrets).length+'/6 pronađeno — svaka mapa skriva jednu. '+(SECRETS[meta.sel.map]?SECRETS[meta.sel.map].hint:'')+'</div>'
-    +'<div style="font-size:12px;opacity:.75">✨ VFX/UI: Vivid Motion, AteliZawa, The Cooked Works, AshenThrone · 🍽 Hrana: Karsiori (CC0) · 🏅 Medalje: BDragon1727 · 🔊/M = mute</div>'
+    +'<div style="font-size:12px;opacity:.75">✨ VFX/UI: vlastito · 🍽 Hrana: Karsiori (CC0) · 🏅 Medalje: vlastite · 🔊/M = mute</div>'
     +'<button class="survBtn gold" id="survStart" type="button" style="font-size:20px;padding:12px 34px">▶ KRENI</button>'
     +'<button class="survBtn" id="survPowerBtn" type="button">⬆ POWERUPS (trajni upgradeovi)</button>'
     +'<button class="survBtn" id="survDexBtn" type="button">📖 ZBIRKA (otkriveno)</button>'
@@ -1083,7 +1083,7 @@ function showDex(){
     +'<b style="color:#e8cf8a">Postignuca '+Object.keys(meta.ach).length+'/'+ACHIEVEMENTS.length+':</b><br>'
     +ACHIEVEMENTS.map(function(a){ var un=!!meta.ach[a.id];
       return '<span style="'+(un?'':'opacity:.45;filter:grayscale(1)')+'">'+medalImg(a.medal||1,24)+' '+a.name+' ('+a.prog()+')</span>'; }).join('<br>')
-    +'<br><span style="font-size:12px;opacity:.8">🍽 Hrana: Karsiori (CC0) · 🏅 Medalje: BDragon1727</span></div>'
+    +'<br><span style="font-size:12px;opacity:.8">🍽 Hrana: Karsiori (CC0) · 🏅 Medalje: vlastite</span></div>'
     +'<button class="survBtn gold" id="survDexBack" type="button">✕ Natrag</button>');
   $('survDexBack').onclick=function(){ showIntro(); };
 }
@@ -1419,7 +1419,7 @@ function poof(x,y,big){ /* death poof: dimni oblacici */
 }
 function trailDot(x,y,color,r){ if(S.parts.length<CAPS.parts-20)
   S.parts.push({x:x+rnd(-5,5),y:y+rnd(-5,5),vx:rnd(-14,14),vy:rnd(-30,-6),t:0.32,color:color,r:r||3,grav:0}); }
-/* VFX packovi: Vivid Motion, AteliZawa, The Cooked Works (game-ready stripovi 128px) */
+/* VFX: vlastiti generirani stripovi 128px */
 var VFX={
   void_scythe:[12,30],void_singularity:[10,20],sonic_slash:[9,30],thunder:[10,30],thunder_static:[8,30],
   fire_cast:[12,30],fire_impact:[10,20],arcane_cast:[16,30],acid:[11,20],ice:[7,30],lightning:[4,30],

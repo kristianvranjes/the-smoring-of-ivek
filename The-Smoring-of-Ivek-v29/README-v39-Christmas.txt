@@ -40,4 +40,4 @@ shared isaac_style.py helpers (same pipeline as art31/art34/art37/art38):
   python art_christmas.py contact <out.png>
 No external images, no pasted reference sheets.
 
-How to play: unzip, open index.html in a browser.
+Kako igrati: unzip, open index.html in a browser.

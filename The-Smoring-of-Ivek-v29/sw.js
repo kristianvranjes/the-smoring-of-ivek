@@ -1,7 +1,8 @@
 /* The Smoring of Ivek — service worker (PWA / offline)
    Precache samo jezgru; slike i glazba se keširaju runtime kako se učitavaju,
    pa nakon prvog igranja radi offline bez da prvi load skine svih ~35 MB. */
-var CACHE = 'smoring-v59-20270101-stil-i-ravnoteza';
+
+var CACHE = 'smoring-v60-20270101-nobanner';
 var CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
@@ -10,7 +11,7 @@ var CORE = [
   'assets/data/v39.js', 'assets/data/christmas.js', 'assets/data/mega.js',
   'assets/data/descent.js', 'assets/data/odred-core.js',
   'assets/data/odred-tura.js', 'assets/data/odred-ui.js',
-  'assets/data/weapons-stands.js','assets/data/surviving-zvuk.js', 'assets/data/mastery.js','assets/data/stats.js','assets/data/surviving.js','assets/data/expansion.js','assets/photos/party_guy.png','assets/photos/paro_awake.png','assets/photos/joint.png'
+  'assets/data/weapons-stands.js','assets/data/surviving-zvuk.js', 'assets/data/mastery.js','assets/data/stats.js','assets/data/surviving.js','assets/data/expansion.js','assets/data/desktop.js','assets/photos/party_guy.png','assets/photos/paro_awake.png','assets/photos/joint.png'
 ];
 self.addEventListener('install', function (e) {
   e.waitUntil(

@@ -5,7 +5,7 @@ var still38=0, hatchT38=0; /* seconds left: nobody moves; the ways out of a boss
 function isTreas38(pd){ return pd.tk===':item'||pd.tk===':item2'; }
 /* nobody waits right at the door you came through */
 function space38(){ enemies.forEach(function(e){ if(dist(e.x,e.y,player.x,player.y)<130+e.r){ var s=freeAway34(170,300); e.x=s.x; e.y=s.y; } }); }
-/* like in Isaac: shut when you walk in, then they open, but never under your feet */
+/* like u žanru: shut when you walk in, then they open, but never under your feet */
 function hatch38(dt){
   if(hatchT38<=0)return;
   var on=exits34().some(function(e){return dist(player.x,player.y,e.x,H/2)<50;})||(dealPortals[floorIdx]&&dist(player.x,player.y,W/2,WALL+58)<50);
@@ -14,7 +14,7 @@ function hatch38(dt){
 }
 function drawLid38(e){ var k=clamp(hatchT38/0.3,0,1), im=IMG38['shut_'+e.img]; if(k>0&&v31Ok(im))ctx.drawImage(im,0,0,44,8+Math.round(30*k),e.x-40,H/2-40,80,(8+Math.round(30*k))*80/44); }
 function drawGate38(){ ctx.save(); ctx.imageSmoothingEnabled=false; var y=WALL+58; if(hatchT38>0)ctx.globalAlpha=0.45; if(v31Ok(IMG38.gate))ctx.drawImage(IMG38.gate,W/2-52,y-52,104,88); ctx.globalAlpha=1;
-  if(hatchT38<=0)warmGlow(W/2,y,60,0.12+Math.sin(runTime*4)*0.05); ctx.restore(); drawPlate(W/2,y+46,"MATIJA'S FORMAL"); }
+  if(hatchT38<=0)warmGlow(W/2,y,60,0.12+Math.sin(runTime*4)*0.05); ctx.restore(); drawPlate(W/2,y+46,"FORMALNI GOSPODIN"); }
 function drawFormal38(){
   ctx.fillStyle='#140808'; ctx.fillRect(-20,-20,W+40,H+40); ctx.save(); ctx.imageSmoothingEnabled=false;
   if(v31Ok(IMG38.room))ctx.drawImage(IMG38.room,0,0,W,H);

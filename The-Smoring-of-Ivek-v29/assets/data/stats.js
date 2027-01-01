@@ -192,7 +192,7 @@ function collect() {
 }
 
 /* ---------- postignuca (izvedena iz statistike + masteryja) ---------- */
-/* tier 1..6 = medal_1..6 (BDragon) */
+/* tier 1..6 = medal_1..6 (vlastite) */
 var ACH_DEF = [
   ['prvi_run',    1, 'Prvi zalogaj',        'Započni prvi run u glavnoj igri',        function (m) { return m.mainRuns; }, 1],
   ['prvi_boss',   1, 'Boss je pao',         'Pobijedi prvog bossa',                   function (m) { return m.bosses; }, 1],
@@ -488,13 +488,13 @@ function helpHtml() {
     '<b>E</b> bomba · <b>Q</b> aktivni predmet · <b>F</b> karta/pilula · <b>P/Esc</b> pauza · <b>M</b> zvuk. ' +
     'Na mobitelu: lijevi stick kreće, desni cilja i puca, 💣 bomba, ✦ aktivni.</p>' +
     '<p class="smStP">Očisti sobu da se vrata otključaju. <b>★ Treasure</b> = besplatan predmet na postolju, ' +
-    '<b>T Tisak</b> = trgovina (KM), <b>☠ Boss</b> ostavlja nagradu, <b>🍷 Celler</b> je prolaz dolje. ' +
+    '<b>T Kiosk</b> = trgovina (KM), <b>☠ Boss</b> ostavlja nagradu, <b>🍷 Celler</b> je prolaz dolje. ' +
     'Tajna soba nema vrata ni oznaku na karti — otvara je samo bomba uz pravi zid. Sve što pokupiš se slaže (stacka) i vidi na liku; ' +
     'predmeti s <b>⚠ DOWNSIDE</b> imaju cijenu — pročitaj opis prije zalogaja. Nakon bossa ponekad se otvori deal portal. ' +
     'Cilj: kroz 15 katova do Velikog Gazde.</p>') +
     block('chocolate_croissant', '🎄 Christmas Update', '<p class="smStP">Kratka blagdanska igra na Katu 16: Božićni Ivek ' +
     'puše dim iz cigarete, sobe ponekad ispuste poklon, a na kraju čeka Deda Mraz u tri faze. Isti kontrole kao glavna igra.</p>') +
-    block('mushroom_stew', '♟ THE DESCENT: potezni odred', '<p class="smStP">Potezni mod: gradi grad, okupljaj odred i ' +
+    block('mushroom_stew', '♟ SILAZAK: potezni odred', '<p class="smStP">Potezni mod: gradi grad, okupljaj odred i ' +
     'biraj put ekspedicije. U borbi biraš vještine svojih likova i ciljaš neprijatelje — planiraj potez, ne žuri. ' +
     'Novim likovima i zgradama otključavaš jače ekspedicije; KM i recke trošiš u gradu, a Tura donosi nove likove.</p>') +
     block('egg_toast', '🏃 Surviving Ivek', '<p class="smStP">Ti se samo krećeš (<b>WASD / strelice / joystick</b>), oružje puca samo. ' +
@@ -519,12 +519,9 @@ function creditsHtml() {
     '<div class="smStSub">Balkanski kafana roguelike — napravljen s ljubavlju i burekom 🥟</div></div>' +
     '<img class="smStHeroFood" src="' + FOOD('chocolate_doughnut') + '" alt="" loading="lazy" onerror="this.remove()"></div>' +
     '<h3 class="smStH3">✨ Zasluge</h3>' +
-    row('BDragon1727', 'medalje postignuća i VFX/UI elementi') +
-    row('AshenThrone', 'VFX/UI elementi') +
     row('Karsiori', 'pixel-art hrana (CC0)') +
-    row('Vivid Motion', 'VFX/UI elementi') +
-    row('AteliZawa', 'VFX/UI elementi') +
-    row('The Cooked Works', 'VFX/UI elementi') +
+    row('Titan One / Space Grotesk / Luckiest Guy', 'fontovi (SIL OFL 1.1)') +
+    row('AI sadržaj', 'dio grafike i teksta nastao uz pomoć AI alata — vidi STEAM-AI-DISCLOSURE.md') +
     '<p class="smStP smStCenter">Glazba i zvukovi nastaju u kodu, bez audio datoteka. ' +
     'Svi likovi i jela su originalna umjetnost. Hvala što igraš — vidimo se u kafani! 🍺</p>';
 }

@@ -44,7 +44,7 @@ Object.keys(ITEMDEF34).forEach(function(id){
 Object.keys(ITEMS).forEach(function(id){ if(!FOODIMG[id]&&!ITEMIMG32[id]){ var i=new Image(); i.src='assets/items/'+id+'.png'; ITEMIMG32[id]=i; } });
 Object.assign(BONUS32,{sumpor:{dmg:0.6},licitar:{dmg:0.5,shot:-0.15},glavaKuce:{dmg:0.5,shot:-0.1},carski:{dmg:0.3},noz:{dmg:0.3},petarda:{dmg:0.6},kolut:{dmg:0.2},
   oko:{dmg:0.4},kupus:{dmg:0.3},vrganj:{dmg:0.3,spd:12,fire:15},necak:{dmg:0.1},crniSomun:{dmg:0.6},kosa:{dmg:0.5},burek3:{dmg:1.2},soja:{dmg:0}});
-/* multipliers go on top of the soft cap, like Isaac's; the total is limited so bosses stay fights */
+/* multipliers go on top of the soft cap, like žanrovski; the total is limited so bosses stay fights */
 var MUL34={licitar:[1.9,1.15],oko:[1.8,1.7],kupus:[1.35,1],vrganj:[1.35,1],kosa:[1.2,1],soja:[0.28,0.3],petarda:[1.3,2],mreza:[0.8,1.5],burek3:[1.15,1.7],carski:[1,1.4],kolut:[0.8,1.5]};
 function mult34(){
   var d=1,f=1; for(var id in MUL34)if(has(id)){ d*=MUL34[id][0]; f*=MUL34[id][1]; }
@@ -185,7 +185,7 @@ var DICE34=['D6','D20','D1','D8','D4'];
 function equipAct34(id,quiet,cd){
   var old=player.act||'hitniBurek';
   player.act=id; ACTIVE_ROOMS=ACT34[id]; if(!quiet){
-    pickups.push({type:'act',id:old,cd:player.activeCd,x:clamp(player.x,WALL+30,W-WALL-30),y:clamp(player.y+34,WALL+30,H-WALL-30),t:0,wait:true}); /* the old one stays on the floor, as in Isaac */
+    pickups.push({type:'act',id:old,cd:player.activeCd,x:clamp(player.x,WALL+30,W-WALL-30),y:clamp(player.y+34,WALL+30,H-WALL-30),t:0,wait:true}); /* the old one stays on the floor, as u žanru */
     player.activeCd=cd||0; SFX.item(); showItemToast(ITEMS[id],id); try{SaveSys.recordItem(id);}catch(e){} }
   var ic=el('activeIcon'); if(ic){ ic.src='assets/items/'+id+'.png'; ic.alt=ITEMS[id].name+' — active item'; }
   var nm=document.querySelector('#activePanel .aname'); if(nm)nm.innerHTML='<span class="akey">Q</span>'+ITEMS[id].name+(id==='kockaInf'?' — '+(player.die||'D6'):'');
@@ -348,7 +348,7 @@ var PATHS34={
     names:'WAITING ROOM,THE GRILL,ASH PIT,BONE STORE,BOILER,LAVA LEAK,FORK ROOM,CHAINS,SMOKE HALL,THE LONG QUEUE,COAL CHUTE,SCREAM CLOSET,RED CORRIDOR,LOST SOULS,LAST SUPPER',tier:{easy:['vrazic','drekavac'],mid:['kost','vukodlak'],hard:['plamenko','krampus','kotlic']}}
 };
 /* floor texts that used to promise one particular boss */
-var TEXT34={0:'Blood-red basement. The lads from the photos are down here, and they are NOT happy. Something big breathes at the far end.',1:'Everything is gold. Something furious sloshes in the dark.',2:'Neon, petrol fumes and INA uniforms. Somebody large is idling by the pumps.',3:'Flour in the air, trays of burek everywhere. Something rolls in the oven hall.',
+var TEXT34={0:'Blood-red basement. The lads from the photos are down here, and they are NOT happy. Something big breathes at the far end.',1:'Everything is gold. Something furious sloshes in the dark.',2:'Neon, petrol fumes and uniforme s pumpe. Somebody large is idling by the pumps.',3:'Flour in the air, trays of burek everywhere. Something rolls in the oven hall.',
   4:'Village square, laundry lines, and something sweet and sticky that is not friendly.',6:'Mist, old oaks and every creature from the stories. In the clearing, somebody is waiting for you.',7:'Red carpet, a big armchair, wine and smoke. The owner is not pleased to see you.',9:'The Sava has swallowed the ruins. Shallow water slows your steps, currents push you sideways, and something circles below.',
   12:'You beat the King and the road keeps going. Mist over the Neretva, the old bridge of Mostar under a green moon.',13:'Belgrade. The fortress above two rivers, cannons in the fog. Whoever holds it does not lose. Usually.'};
 var BASEF34=FLOORS.map(function(F,i){ return Object.assign({},F,TEXT34[i]?{text:TEXT34[i]}:null); });

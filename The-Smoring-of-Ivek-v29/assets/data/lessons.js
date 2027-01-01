@@ -183,7 +183,14 @@ var css=''
 +'.smFlash.win{background:radial-gradient(circle at 50% 42%,rgba(255,220,120,.5),rgba(255,170,40,0) 65%)}'
 +'.smFlash.over{background:radial-gradient(circle at 50% 42%,rgba(200,30,30,.45),rgba(60,0,0,0) 70%)}'
 +'.smFlash.on{opacity:1}'
-+'#ovStart{gap:8px;flex-direction:column!important;flex-wrap:nowrap!important;align-items:center;overflow-y:auto;touch-action:pan-y}'
++'#ovStart{gap:8px;flex-direction:column!important;flex-wrap:nowrap!important;align-items:center;justify-content:safe center!important;overflow-y:auto;touch-action:pan-y;padding:18px 12px}'
++'#ovStart>*{margin-left:auto;margin-right:auto;text-align:center}'
++'#menuSimple{margin-left:auto;margin-right:auto;margin-bottom:auto}'
++'#ovStart .heroimg{margin-top:auto}'
++'.menuModes{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important}'
++'.menuModes .playbtn{min-width:0;overflow-wrap:anywhere}'
++'.menuTiles{grid-template-columns:repeat(5,minmax(0,1fr))!important}'
++'.menuTile{min-width:0}'
 +'#ovStart .heroimg{width:56px;height:56px;flex:none;animation:smIdle 2.6s ease-in-out infinite}'
 +'@keyframes smIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}'
 +'#ovStart .tag{font-size:11px;padding:3px 10px;max-width:94vw;flex:none}'
@@ -204,8 +211,9 @@ var css=''
 +'.menuTile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:68px;'
 +'padding:8px 2px 6px;border:2px solid rgba(212,175,55,.55);border-radius:13px;cursor:pointer;touch-action:pan-y;'
 +'background:linear-gradient(180deg,#3d1220,#200a12);color:#f3dcc0;box-shadow:0 4px 0 #000;'
-+'font-family:"Titan One","Luckiest Guy",sans-serif;font-weight:400}'
-+'.menuTile .ic{font-size:26px;line-height:1}'
++'font-family:"Cinzel Decorative","Titan One",serif;font-weight:400}'
++'.menuTile .ic{font-size:28px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}'
++'.menuIcon{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:1.2em;line-height:1;vertical-align:-.08em;margin-right:.18em}'
 +'.menuTile .lb{font-size:11.5px;line-height:1.1;letter-spacing:.01em}'
 +'.menuTile.on{background:linear-gradient(180deg,#7a1f3d,#4a1224);border-color:#ffe97a;color:#ffe9a8}'
 +'.menuPanel{display:none;grid-template-columns:1fr 1fr;gap:7px;border:2px solid rgba(212,175,55,.45);'
@@ -215,7 +223,7 @@ var css=''
 +'.menuPanel .menubtn,.menuPanel .smStatsBtn,.menuPanel .playbtn{min-height:48px;font-size:15px!important;'
 +'padding:9px 8px 7px!important;line-height:1.15;background:linear-gradient(180deg,#3d1220,#200a12);color:#f3dcc0;'
 +'border:2px solid rgba(212,175,55,.55);border-radius:11px;box-shadow:0 4px 0 #000;'
-+'font-family:"Titan One","Luckiest Guy",sans-serif;font-weight:400}'
++'font-family:"Cinzel Decorative","Titan One",serif;font-weight:400}'
 +'.menuPanel .bestline{grid-column:1/-1;font-size:12.5px;min-height:0;text-align:center}'
 +'.menuPanel .bestline:empty{display:none}'
 +'#menuSeedRow{grid-column:1/-1;display:flex;gap:6px}'
@@ -238,16 +246,18 @@ var MENU_TILES=[
  ['zbirka','📖','Zbirka'],
  ['postignuca','★','Postignuća'],
  ['statistika','📊','Statistika'],
- ['postavke','⚙','Postavke']];
+ ['postavke','⚙️','Postavke']];
 function menuPanel(id){
   var p=$('menuPanel-'+id);if(p)return p;
   var wrap=$('menuSimple');if(!wrap)return null;
   p=document.createElement('div');p.className='menuPanel';p.id='menuPanel-'+id;
   wrap.appendChild(p);return p;
 }
+function iconLabel(label){var m=/^(\S+)\s+(.*)$/.exec(label);if(!m||/[A-Za-z0-9ČĆĐŠŽčćđšž▶★]/.test(m[1]))return label;return '<span class="menuIcon">'+m[1]+'</span>'+m[2];}
 function shortLabel(btn,label){
   if(!btn||!label||btn.dataset.menu3===label)return btn;
-  btn.dataset.menu3=label;btn.innerHTML=saIkonom(label);return btn;
+
+  btn.dataset.menu3=label;btn.innerHTML=iconLabel(label);return btn;
 }
 function putPanel(id,node,label,wide){
   var p=menuPanel(id);if(!p||!node)return;
@@ -261,6 +271,44 @@ function menuBtn(id,label,fn){
   return shortLabel(b,label);
 }
 function expOpen(tab){return function(){try{SMORING_EXPANSION.open(tab);}catch(e){}};}
+
+/* HR/EN language toggle (persisted) */
+var LANG_KEY='smoring-lang';
+function curLang(){try{var v=localStorage.getItem(LANG_KEY);return v==='hr'?'hr':'en';}catch(e){return 'en';}} /* base/default English; saved HR respected */
+var I18N={
+ playBtn:['▶ IGRAJ','▶ PLAY'],continueBtn:['▶ NASTAVI','▶ CONTINUE'],postBtn:['▶ NASTAVAK','▶ POSTGAME'],
+ christmasBtn:['🎄 Božić','🎄 Christmas'],descentBtn:['⚔️ Silazak','⚔️ Descent'],survivingBtn:['🏃 Preživljavanje','🏃 Surviving'],
+ dailyBtn:['☀️ Dnevna','☀️ Daily'],menuCharBtn:['👥 Odaberi lika','👥 Choose character'],
+ menuMakerBtn:['🎨 Stvaralac likova','🎨 Character Maker'],menuMasteryBtn:['🏆 Majstorstvo','🏆 Mastery'],
+ menuQuestsBtn:['📜 Zadaci','📜 Quests'],menuRelBtn:['💛 Odnosi','💛 Relationships'],
+ expBtn:['📖 Zbirka svega','📖 Collection'],menuLoreBtn:['📚 Priča','📚 Lore'],
+ menuReplayBtn:['▶ Runovi','▶ Runs'],menuWeeklyBtn:['🗓 Tjedni','🗓 Weekly'],
+ 'smStatsBtn-ach':['★ Postignuća','★ Achievements'],achBtn:['★ Polica','★ Shelf'],
+ 'smStatsBtn-stats':['📊 Statistika','📊 Statistics'],savesBtn:['🗄 Save','🗄 Saves'],
+ 'smStatsBtn-help':['❓ Kako igrati','❓ How to play'],menuSoundBtn:['🔊 Zvuk','🔊 Sound'],
+ 'smStatsBtn-credits':['✨ Zasluge','✨ Credits'],installBtn:['📱 App','📱 App'],pcDownloadBtn:['💻 PC ZIP','💻 PC ZIP'],
+ seedBtn:['🌱 Seed','🌱 Seed'],resumeBtn:['▶ NASTAVI','▶ RESUME'],saveQuitBtn:['💾 SPREMI I IZAĐI','💾 SAVE & QUIT'],
+ restartBtn1:['↻ PONOVNO','↻ RESTART'],quitMenuBtn:['✕ IZLAZ U MENI','✕ QUIT TO MENU'],
+ savesBackBtn:['✕ NATRAG','✕ BACK'],achBackBtn:['✕ NATRAG','✕ BACK'],
+ smFsBtn:['⛶ Puni zaslon','⛶ Fullscreen'],smQuitBtn:['✕ Izlaz','✕ Quit']
+};
+var TILE_I18N={likovi:['Likovi','Characters'],zbirka:['Zbirka','Collection'],postignuca:['Postignuća','Achievements'],statistika:['Statistika','Statistics'],postavke:['Postavke','Settings']};
+function applyLanguage(){
+ var en=curLang()==='en',i=en?1:0;
+ document.documentElement.lang=en?'en':'hr';
+ Object.keys(I18N).forEach(function(id){var b=$(id);if(b){b.innerHTML=iconLabel(I18N[id][i]);b.dataset.menu3=I18N[id][i];}});
+ Object.keys(TILE_I18N).forEach(function(id){var b=$('menuTile-'+id);if(b){var lb=b.querySelector('.lb');if(lb)lb.textContent=TILE_I18N[id][i];b.setAttribute('aria-label',TILE_I18N[id][i]);}});
+ var si=$('seedInput');if(si)si.placeholder=en?'Seed (empty = random)':'Sjeme (prazno = slučajno)';
+ var il=$('installLine');if(il)il.textContent=en?'Installed app also works offline 📴':'Instalirana app radi i offline 📴';
+ var lb=$('menuLangBtn');if(lb)lb.textContent=en?'🌐 Language: EN':'🌐 Jezik: HR';
+ var mega=$('megaPanel');if(mega){var sum=mega.querySelector('summary');if(sum)sum.innerHTML=(en?'⚖ Mutators ':'⚖ Mutatori ')+'<span id="megaMutCount"></span>';}
+}
+function toggleLanguage(){
+ try{localStorage.setItem(LANG_KEY,curLang()==='en'?'hr':'en');}catch(e){}
+ applyLanguage();
+}
+window.SMORING_LANG={get:curLang,set:function(l){try{localStorage.setItem(LANG_KEY,l==='en'?'en':'hr');}catch(e){}applyLanguage();},apply:applyLanguage};
+
 function declutter(){
   var ov=$('ovStart');if(!ov)return false;
   ['moreMenu','menuIntro','menuGroups'].forEach(function(id){var n=$(id);if(n)n.remove();});
@@ -288,19 +336,19 @@ function declutter(){
   }
   var wrap=$('menuSimple'),modes=$('menuModes'),tiles=$('menuTiles');
   /* redoslijed: PLAY, continue/postgame, 3 moda, Daily, ikone, paneli */
-  [['playBtn','▶ PLAY'],['continueBtn','▶ CONTINUE'],['postBtn','▶ POSTGAME']].forEach(function(x){
+  [['playBtn','▶ IGRAJ'],['continueBtn','▶ NASTAVI'],['postBtn','▶ NASTAVAK']].forEach(function(x){
     var b=shortLabel($(x[0]),x[1]);if(b)wrap.insertBefore(b,modes);});
-  [['christmasBtn','🎄 Božić'],['descentBtn','⚔ Descent'],['survivingBtn','🏃 Surviving']]
+  [['christmasBtn','🎄 Božić'],['descentBtn','⚔️ Silazak'],['survivingBtn','🏃 Preživljavanje']]
     .forEach(function(x){var b=shortLabel($(x[0]),x[1]);if(b)modes.appendChild(b);});
-  var daily=shortLabel($('dailyBtn'),'☀ Daily');
+  var daily=shortLabel($('dailyBtn'),'☀️ Dnevna');
   if(daily)wrap.insertBefore(daily,tiles);
   var dl=$('dailyLine');if(dl)wrap.insertBefore(dl,tiles);
   /* LIKOVI */
   putPanel('likovi',menuBtn('menuCharBtn','👥 Odaberi lika',
     function(){var b=$('playBtn');if(b)b.click();}),null,true);
-  putPanel('likovi',menuBtn('menuMakerBtn','🎨 Maker',expOpen('maker')));
-  putPanel('likovi',menuBtn('menuMasteryBtn','🏆 Mastery',expOpen('mastery')));
-  putPanel('likovi',menuBtn('menuQuestsBtn','📜 Questovi',expOpen('quests')));
+  putPanel('likovi',menuBtn('menuMakerBtn','🎨 Stvaralac likova',expOpen('maker')));
+  putPanel('likovi',menuBtn('menuMasteryBtn','🏆 Majstorstvo',expOpen('mastery')));
+  putPanel('likovi',menuBtn('menuQuestsBtn','📜 Zadaci',expOpen('quests')));
   putPanel('likovi',menuBtn('menuRelBtn','💛 Odnosi',expOpen('rel')));
   /* ZBIRKA */
   putPanel('zbirka',$('expBtn'),'📖 Zbirka svega',true);
@@ -315,6 +363,7 @@ function declutter(){
   ['bestLine','smMasteryLine','activeSlotLine','megaStatsLine']
     .forEach(function(id){putPanel('statistika',$(id),null,true);});
   /* POSTAVKE */
+  putPanel('postavke',menuBtn('menuLangBtn',curLang()==='en'?'🌐 Language: EN':'🌐 Jezik: HR',toggleLanguage),null,true);
   putPanel('postavke',$('savesBtn'),'🗄 Save');
   putPanel('postavke',$('smStatsBtn-help'),'❓ Kako igrati');
   putPanel('postavke',menuBtn('menuSoundBtn','🔊 Zvuk',
@@ -345,6 +394,7 @@ function declutter(){
   /* smStatsRow se NE brise: stats.js ga inace ponovno ubaci. Samo sakrij. */
   var sr=$('smStatsRow');if(sr&&!sr.children.length)sr.style.display='none';
   Array.prototype.forEach.call(ov.querySelectorAll(':scope > .btnrow'),function(r){if(!r.children.length)r.remove();});
+  applyLanguage();
   return true;
 }
 /* stats/expansion/mastery ubacuju gumbe na DOMContentLoaded; pokreni

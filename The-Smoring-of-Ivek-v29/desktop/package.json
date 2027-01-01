@@ -1,0 +1,23 @@
+{
+  "name": "the-smoring-of-ivek",
+  "version": "1.0.0",
+  "description": "The Smoring of Ivek — balkanski kafana roguelike",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --mac --linux"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "hr.smoring.ivek",
+    "productName": "The Smoring of Ivek",
+    "files": ["main.js", "preload.js", "../index.html", "../assets/**", "../icon-512.png", "../manifest.webmanifest"],
+    "win": { "target": "nsis" },
+    "mac": { "target": "dmg", "category": "public.app-category.games" },
+    "linux": { "target": "AppImage", "category": "Game" }
+  }
+}

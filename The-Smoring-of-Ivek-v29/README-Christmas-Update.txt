@@ -41,4 +41,4 @@ individual transparent PNGs under assets/christmas/.
   python art_christmas.py build <game folder>
   python art_christmas.py contact <out.png>
 
-How to play: unzip, open index.html in a browser.
+Kako igrati: unzip, open index.html in a browser.

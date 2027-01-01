@@ -48,7 +48,7 @@ O.HEROES={
   pas:{fast:2},pasn:'Prvi na semaforu',past:'+2 snage kad je brži od mete.',
   sk:[S('Lopta u glavu','inat','udarac',4,4,2),S('Skakavac','dim','rez',4,6,2,{fx:{krv:3}}),S('Ponuda','inat','ubod',5,5,3,{fx:{krv:4}})],
   sp:S('Obiteljski posao','inat','rez',7,5,4,{fx:{krv:7},cost:{inat:4,dim:2}})},
- garfield:{n:'Garfield',role:'Napadač',use:'Puno brzih rezova. Dokrajči ranjene i postane jači.',price:120,hp:90,spd:[4,7],
+ garfield:{n:'Mijo Mačak',role:'Napadač',use:'Puno brzih rezova. Dokrajči ranjene i postane jači.',price:120,hp:90,spd:[4,7],
   pas:{kill:{snaga:3,hp:8}},pasn:'Dobar tek',past:'Kad nekoga pobijedi: +3 snage i +8 života.',
   sk:[S('Kandža','inat','rez',3,3,3,{fx:{krv:1}}),S('Skok s ormara','merak','rez',5,5,2,{fx:{krv:2}}),S('Lazanje!','inat','rez',4,3,5,{fx:{krv:3},vs:['krv',2]})],
   sp:S('Ponedjeljak','inat','rez',5,4,6,{fx:{krv:6},cost:{inat:3,merak:3}})},
