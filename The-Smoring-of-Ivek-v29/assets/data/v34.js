@@ -49,7 +49,7 @@ var MUL34={licitar:[1.9,1.15],oko:[1.8,1.7],kupus:[1.35,1],vrganj:[1.35,1],kosa:
 function mult34(){
   var d=1,f=1; for(var id in MUL34)if(has(id)){ d*=MUL34[id][0]; f*=MUL34[id][1]; }
   var x=mult35(); d*=x.dmg; f*=x.fire;
-  return {dmg:Math.min(d,2),fire:Math.min(f,3),min:has('soja')?80:200};
+  return {dmg:Math.min(d,4),fire:Math.min(f,3),min:has('soja')?80:200};
 }
 var FORMS34=['petarda','carski','kolut']; /* items that change what a tear IS; first owned one gives the shape, effects add up */
 function mods34(m){
@@ -68,13 +68,10 @@ function mods34(m){
 var TEARCOL34={sumpor:'#c8141e',licitar:'#ff5a62',glavaKuce:'#fff2b8',petarda:'#e0322c',carski:'#8a4b1d',kolut:'#ff4038'};
 /* shot fan for any number of tears */
 function shotOffs34(n){ if(n===3)return [0,-0.17,0.17]; var o=[]; for(var i=0;i<n;i++)o.push((i-(n-1)/2)*0.13); return o.length>1?o:[0]; }
-/* every tear after the first adds half a tear of damage, shared evenly by the whole fan */
-function multiDmg34(n){ return (1+(n-1)*0.5)/n; }
 /* extra behaviour of a fresh tear */
 function dress34(b){
   if(has('carski')){ b.life34=2.6; b.tick34=0.3; b.vx*=0.55; b.vy*=0.55; }
   if(has('kolut')){ b.life34=Math.max(b.life34||0,2.2); b.tick34=0.25; b.r=Math.max(b.r,24); b.vr=b.r; b.vx*=0.6; b.vy*=0.6; }
-  if(b.life34&&CHAR!=='garfield')b.maxTravel=0; /* these live by time instead of range */
   if(has('petarda')){ b.vx*=0.75; b.vy*=0.75; b.vr=Math.max(b.vr,13); }
   if(has('glavaKuce'))b.aura34=44;
   if(tf35('rostilj'))b.fdot=true;
@@ -136,25 +133,20 @@ function drawOver34(){
   if(has('necak'))drawFam34('necak',fam34.x,fam34.y+Math.sin(runTime*4)*3);
 }
 
-/* ============ ITEMS ARE VISIBLE ============
-   As in Isaac, each item owns a transparent costume layer. The newest few per body part (MAX34)
-   are drawn on the character together. Layers have a slot (hat, eyes, neck, hand...); items that share a slot are
+/* ============ EVERY ITEM IS VISIBLE ============
+   As u žanru, each item owns a transparent costume layer and all owned layers are drawn on the
+   character together. Layers have a slot (hat, eyes, neck, hand...); items that share a slot are
    shifted or stacked so that none of them is hidden. */
 var COSTIMG34=new Image(); COSTIMG34.src='assets/sprites/v34/costumes34.png';
 var CHEST34=[[0,0],[-7,1],[7,1],[-3,6],[4,6],[-11,3],[11,3],[0,-5],[-7,-5],[7,-5],[0,10],[-9,8],[9,8]];
 var HANDS34=[[9,2],[-9,2],[15,-3],[-15,-3],[20,-11],[-20,-11],[13,-16],[-13,-16]];
 var LAYER34={back:['tfb','back','backT'],body:['foot','shoulder','body','waist','neck','badge'],
   head:['tfh','tears2','tears','cheek','face','eyeC','nose','mouth','mouthL','eyeL','eyeR','glasses','mouthR','brow','browL','browR','leaf','horn2','ear','earL','earR','horn','hair','cat','hat','halo'],hand:['hand']};
-/* how many costumes show at once per part of the body; the rest still work, they are just not drawn */
-var AREA34={neck:'chest',badge:'chest',body:'chest',waist:'chest',shoulder:'back',backT:'back',leaf:'ear',horn2:'horn',earL:'ear',earR:'ear',brow:'eye',browL:'eye',browR:'eye',glasses:'eye',eyeL:'eye',eyeR:'eye',eyeC:'eye',tears:'face',tears2:'face',cheek:'face',nose:'face',mouth:'face',mouthL:'face',mouthR:'face'};
-var MAX34={hat:2,chest:2,hand:2};
 var SHIFT34={back:[0,-9],backT:[0,0],shoulder:[0,3],waist:[0,-4],foot:[0,0],mouth:[0,3],mouthL:[2,2],tears2:[4,4],earL:[-2,-9],earR:[3,9],hair:[0,0],halo:[0,-8]};
 function costumes34(){
-  var chest=0,hand=0,hat=0,n={},used={},out=[];
-  Object.keys(player.owned).concat(Object.keys(player.tf||{}).map(function(k){return 'tf_'+k;})).reverse().filter(function(id){ /* only the newest few, or Ivek disappears under them */
-    var c=COST34[id]; if(!c||c[1]==='orbit')return false; var s=AREA34[c[1]]||c[1]; used[s]=(used[s]||0)+1; return used[s]<=(MAX34[s]||1);
-  }).reverse().forEach(function(id){
-    var c=COST34[id];
+  var chest=0,hand=0,hat=0,n={},out=[];
+  Object.keys(player.owned).concat(Object.keys(player.tf||{}).map(function(k){return 'tf_'+k;})).forEach(function(id){
+    var c=COST34[id]; if(!c||c[1]==='orbit')return;
     var s=c[1], x=0, y=0, i=n[s]=(n[s]===undefined?0:n[s]+1);
     if(s==='neck'||s==='badge'){ var q=CHEST34[chest++%CHEST34.length]; x=q[0]; y=q[1]; }
     else if(s==='hand'){ var h=HANDS34[hand++%HANDS34.length]; x=h[0]; y=h[1]; }
@@ -174,9 +166,9 @@ function drawCostumes34(list,layer,dir,k,bob){ /* dir: 0 down, 1 right, 2 up, 3 
   }); });
 }
 function drawFam34(id,x,y){ if(!v31Ok(COSTIMG34))return; ctx.save(); ctx.imageSmoothingEnabled=false; ctx.fillStyle='rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(x,y+20,9,3,0,0,7); ctx.fill(); ctx.drawImage(COSTIMG34,12,COST34[id][0]*64+16,40,40,x-45,y-45,90,90); ctx.restore(); }
-/* eaten food hangs on a garland across the belly, one bead per food, the last eight */
+/* eaten food hangs on a garland across the belly, one bead per food */
 function drawBeads34(k){
-  Object.keys(player.foodsEaten||{}).slice(-8).forEach(function(id,i){ var x=(-7+(i%8)*2)*k, y=(-13+Math.floor(i/8)*2.4+Math.sin((i%8)/7*Math.PI)*2)*k;
+  Object.keys(player.foodsEaten||{}).forEach(function(id,i){ var x=(-7+(i%8)*2)*k, y=(-13+Math.floor(i/8)*2.4+Math.sin((i%8)/7*Math.PI)*2)*k;
     ctx.fillStyle='#160a0a'; ctx.fillRect(x-0.4*k,y-0.4*k,2.3*k,2.3*k); ctx.fillStyle=FOODCOL34[id]||'#c97a2e'; ctx.fillRect(x,y,1.5*k,1.5*k); });
 }
 
@@ -286,12 +278,12 @@ function onRoom34(d){ if(!player)return; onRoom35(); player.mantle34=has('stolnj
 function onFloor34(){ onFloor35(); player.redF=false; player.redB=false; if(player.eternal){ player.eternal=0; player.maxHp+=2; player.hp=Math.min(player.maxHp,player.hp+2); addText(W/2,H/2-90,'ETERNAL HEART: +1 HEART CONTAINER','#ffffff',15); } }
 
 /* ============ DEVIL AND ANGEL ROOMS, ISAAC RULES ============
-   Chance: 1% +25% (no red damage in the boss fight) +45% (none on the whole floor), cut to 25% / 50% when a
+   Chance: 1% +35% (no red damage in the boss fight) +99% (none on the whole floor), cut to 25% / 50% when a
    door already opened one / two floors ago. The first door is always the devil's. After that it can be the
    angel's, as long as nothing was ever bought from the devil. */
 function dealChances34(){
   if(!player||floorIdx===0)return {devil:0,angel:0};
-  var luck=player.luck||0, p=0.01+(player.redB?0:0.25)+(player.redF?0:0.45)+(dealState.devilBonus||0)+luck*0.02;
+  var luck=player.luck||0, p=0.01+(player.redB?0:0.35)+(player.redF?0:0.99)+(dealState.devilBonus||0)+luck*0.02;
   var gap=dealState.last===undefined?99:floorIdx-dealState.last; p*=gap<2?0.25:gap===2?0.5:1; p=clamp(p,0,1);
   var a=(dealState.last!==undefined&&!dealState.devilTaken)?1-0.5*(1-Math.min(0.9,(dealState.angelBonus||0)+luck*0.03)):0;
   return {devil:p*(1-a),angel:p*a};
@@ -348,7 +340,7 @@ var PATHS34={
     names:'WAITING ROOM,THE GRILL,ASH PIT,BONE STORE,BOILER,LAVA LEAK,FORK ROOM,CHAINS,SMOKE HALL,THE LONG QUEUE,COAL CHUTE,SCREAM CLOSET,RED CORRIDOR,LOST SOULS,LAST SUPPER',tier:{easy:['vrazic','drekavac'],mid:['kost','vukodlak'],hard:['plamenko','krampus','kotlic']}}
 };
 /* floor texts that used to promise one particular boss */
-var TEXT34={0:'Blood-red basement. The lads from the photos are down here, and they are NOT happy. Something big breathes at the far end.',1:'Everything is gold. Something furious sloshes in the dark.',2:'Neon, petrol fumes and uniforme s pumpe. Somebody large is idling by the pumps.',3:'Flour in the air, trays of burek everywhere. Something rolls in the oven hall.',
+var TEXT34={0:'Blood-red basement. The lads from the photos are down here, and they are NOT happy. Something big breathes at the far end.',1:'Everything is gold. Something furious sloshes in the dark.',2:'Neon, petrol fumes and JNA uniforme. Somebody large is idling by the pumps.',3:'Flour in the air, trays of burek everywhere. Something rolls in the oven hall.',
   4:'Village square, laundry lines, and something sweet and sticky that is not friendly.',6:'Mist, old oaks and every creature from the stories. In the clearing, somebody is waiting for you.',7:'Red carpet, a big armchair, wine and smoke. The owner is not pleased to see you.',9:'The Sava has swallowed the ruins. Shallow water slows your steps, currents push you sideways, and something circles below.',
   12:'You beat the King and the road keeps going. Mist over the Neretva, the old bridge of Mostar under a green moon.',13:'Belgrade. The fortress above two rivers, cannons in the fog. Whoever holds it does not lose. Usually.'};
 var BASEF34=FLOORS.map(function(F,i){ return Object.assign({},F,TEXT34[i]?{text:TEXT34[i]}:null); });
@@ -401,10 +393,7 @@ function updateEnemy34(e,dt,ang,d,slow){
   else if(e.beh==='statue'){ /* only moves while you are not aiming at it */
     var look=Math.abs(angDiff(player.aimAng||0,ang+Math.PI))<0.7; e.still=look; if(!look){ e.x+=Math.cos(ang)*sp*0.62*dt; e.y+=Math.sin(ang)*sp*0.62*dt; } }
 }
-function freeAway34(min,max){ for(var t=0;t<30;t++){ var a=Math.random()*6.283, r=min+Math.random()*(max-min), x=player.x+Math.cos(a)*r, y=player.y+Math.sin(a)*r; if(x>WALL+30&&x<W-WALL-30&&y>WALL+30&&y<H-WALL-30&&!propAt(x,y,22))return {x:x,y:y}; } return wallSpot34(); }
-/* a free spot along the walls, away from the player; in a tight room the farthest one found */
-function wallSpot34(){ var m=WALL+36, best=null, bd=-1; for(var t=0;t<40;t++){ var s=Math.floor(Math.random()*4), x=s===0?m:s===1?W-m:m+Math.random()*(W-2*m), y=s===2?m:s===3?H-m:s<2?m+Math.random()*(H-2*m):m;
-    if(propAt(x,y,22))continue; var d=dist(x,y,player.x,player.y); if(d>=220)return {x:x,y:y}; if(d>bd){ bd=d; best={x:x,y:y}; } } return best||{x:m,y:m}; }
+function freeAway34(min,max){ for(var t=0;t<30;t++){ var a=Math.random()*6.283, r=min+Math.random()*(max-min), x=player.x+Math.cos(a)*r, y=player.y+Math.sin(a)*r; if(x>WALL+30&&x<W-WALL-30&&y>WALL+30&&y<H-WALL-30&&!propAt(x,y,22))return {x:x,y:y}; } return {x:W/2,y:H/2}; }
 
 /* ============ BOSSES: every boss has its own list of moves ============
    [move, options]; the third and later moves unlock in phase 2. */

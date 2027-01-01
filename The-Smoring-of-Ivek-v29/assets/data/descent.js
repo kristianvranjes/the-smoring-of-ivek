@@ -54,7 +54,7 @@ var CHARS = {
   pivek:   {name:'PIVEK', role:'Ranged', spr:'assets/sprites/v31/portrait_pivek.png', hp:85, dmg:15, spd:170, rate:2.0, trait:'Fanta splash', cost:60},
   mafija:  {name:'MAFIJA', role:'Specialist', spr:'assets/sprites/v31/portrait_mafija.png', hp:95, dmg:11, spd:180, rate:2.4, trait:'Lopta se odbija', cost:80},
   filip:   {name:'PASULJ FILIP', role:'Tank', spr:'assets/sprites/v31/portrait_filip.png', hp:150, dmg:10, spd:150, rate:2.0, trait:'Grah stit', cost:120},
-  garfield:{name:'MIJO MAČAK', role:'Damage', spr:'assets/sprites/v31/portrait_garfield.png', hp:90, dmg:16, spd:185, rate:2.2, trait:'Kandze crit', cost:100},
+  garfield:{name:'GARFILD MAČAK', role:'Damage', spr:'assets/sprites/v31/portrait_garfield.png', hp:90, dmg:16, spd:185, rate:2.2, trait:'Kandze crit', cost:100},
   bozicni: {name:'BOŽIĆNI IVEK', role:'Specialist', spr:'assets/christmas/bozicni/idle0.png', hp:95, dmg:13, spd:175, rate:2.5, trait:'Dim iz cigarete', cost:90},
   baba:    {name:'BABA MARA', role:'Support', spr:'assets/descent/baba.png', hp:80, dmg:8, spd:160, rate:2.0, trait:'Lijeci ekipu', cost:70},
   konobar: {name:'KONOBAR ŽELJKO', role:'Tank', spr:'assets/descent/konobar.png', hp:140, dmg:10, spd:155, rate:2.1, trait:'Baca krigle, slow', cost:70}
@@ -336,7 +336,7 @@ function showTown(){
     +'<div class="small">Loop: GRAD → RECRUIT → PRIPREMA → EKSPEDICIJA (one-way!) → BOSS → NAGRADE → GRAD. '
     +'U ekspediciji nema povratka ni savea usred puta.</div></div>'));
   var c=document.createElement('canvas'); c.width=720; c.height=300; w.appendChild(c);
-  cv=c; ctx=stepCircles(c.getContext('2d'));
+  cv=c; ctx=c.getContext('2d');
   if(!critters.length){ var kinds=['assets/sprites/v31/cat_ginger.png','assets/sprites/v31/cat_tux.png','assets/sprites/v31/sarko.png','assets/sprites/v31/koka.png'];
     for(var i=0;i<5;i++) critters.push({x:rnd(60,660),y:rnd(215,280),vx:rnd(-24,24),spr:img(kinds[i%kinds.length]),t:rnd(0,3)}); }
   var plots=Object.keys(BUILDINGS);
@@ -1008,7 +1008,7 @@ function startCombat(kind){
     +'<div class="small">WASD/strelice ili povuci prst: kretanje. STOJIS = auto-pucas na najblizeg. '
     +'SPACE dash, Q rakija bomba, E cigareta, F rakija buff.</div>';
   var c=document.createElement('canvas'); c.width=720; c.height=540; w.appendChild(c);
-  cv=c; ctx=stepCircles(c.getContext('2d'));
+  cv=c; ctx=c.getContext('2d');
   var ab=el('<div></div>'); w.appendChild(ab);
   [['💨 Dash (Space)',abilityDash],['🍶 Bomba (Q)',abilityBomb],['🚬 Cigareta (E)',useCig],['🥃 Rakija (F)',useAlk],
    ['✨ Ability (R)',function(){ useAbility(0); }],['🎒 Potrosno (T)',useConsumable]]

@@ -247,7 +247,7 @@ function hub(){ var ci=nextCh(),ch=C.CHAPTERS[ci],boss=C.ENEMIES[ch.boss];
   bindMega(hub); startVillage(); }
 function startVillage(){
   var cv=$('#vilcv'); if(!cv)return;
-  var ctx=stepCircles(cv.getContext('2d')),W=1260,H=1320;
+  var ctx=cv.getContext('2d'),W=1260,H=1320;
   var vst=vilState(); var houses=VIL_HOUSES.map(function(h,i){ var k=vst.assign[i]||'',sp=VIL_SPEC[k]||[150,118,'#444','#333','plot'],sw2=Math.round(sp[0]*.84),sh2=Math.round(sp[1]*.84); return {k:k,plot:i,x:h[1]+75-sw2/2,y:h[2]+118-sh2,roof:sp[2],wall:sp[3],shape:sp[4],w:sw2,h:sh2,doorX:h[1]+75,doorY:h[2]+118}; });
   var npcs=VIL_NPCS.map(function(n,i){ return {id:n[0],name:n[1],say:n[2],x:n[3],y:n[4],tx:n[3],ty:n[4],wait:i*40,dir:1,ph:i*1.7}; });
   var animals=[]; /* postojeci Surviving pet modeli */
@@ -275,7 +275,7 @@ function startVillage(){
   if(joy)joy.addEventListener('pointermove',function(e){ if(V.joy.on)setJoy(e); });
   function joyEnd(){ V.joy.on=false; V.joy.x=V.joy.y=0; knob.style.transform=''; }
   if(joy){ joy.addEventListener('pointerup',joyEnd); joy.addEventListener('pointercancel',joyEnd); }
-  cv.addEventListener('click',function(e){ /* not pointerdown: a swipe over the map scrolls the page */ var r=cv.getBoundingClientRect(),cam=vilCam(V);
+  cv.addEventListener('pointerdown',function(e){ var r=cv.getBoundingClientRect(),cam=vilCam(V);
     var wx=cam.x+(e.clientX-r.left)/r.width*cv.width/cam.z,wy=cam.y+(e.clientY-r.top)/r.height*cv.height/cam.z;
     var plot=null; V.houses.forEach(function(h){ if(wx>h.x-14&&wx<h.x+h.w+14&&wy>h.y-46&&wy<h.y+h.h+18)plot=h; });
     if(plot&&!plot.k){ vilPlotTap(V,plot); return; }
@@ -1014,5 +1014,5 @@ function openMode(){ if(!root)build(); load(); rev=film=null; shown=true; root.s
 function close(){ stopVillage(); shown=false; B=null; if(root)root.style.display='none'; document.body.classList.remove('od-open'); }
 function init(){ var b=document.getElementById('descentBtn'); if(b)b.onclick=openMode; }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
-window.ODRED={open:openMode,close:close,_t:{vil:function(){ return {x:vilPos.x,y:vilPos.y,cilj:!!(VIL&&VIL.target)}; },meta:function(){ return meta; },battle:function(){ return B; },busy:function(){ return busy; },tiles:function(){ return VIL?VIL.tileReport:null; },act:ACT,show:show,atkStyleFor:atkStyleFor,atkFxAt:atkFxAt,speed:function(n){ speed=n; },end:end,enter:enter,finish:finish,film:function(){ return film; },C:C}};
+window.ODRED={open:openMode,close:close,_t:{meta:function(){ return meta; },battle:function(){ return B; },busy:function(){ return busy; },tiles:function(){ return VIL?VIL.tileReport:null; },act:ACT,show:show,atkStyleFor:atkStyleFor,atkFxAt:atkFxAt,speed:function(n){ speed=n; },end:end,enter:enter,finish:finish,film:function(){ return film; },C:C}};
 })();

@@ -14,7 +14,7 @@ function hatch38(dt){
 }
 function drawLid38(e){ var k=clamp(hatchT38/0.3,0,1), im=IMG38['shut_'+e.img]; if(k>0&&v31Ok(im))ctx.drawImage(im,0,0,44,8+Math.round(30*k),e.x-40,H/2-40,80,(8+Math.round(30*k))*80/44); }
 function drawGate38(){ ctx.save(); ctx.imageSmoothingEnabled=false; var y=WALL+58; if(hatchT38>0)ctx.globalAlpha=0.45; if(v31Ok(IMG38.gate))ctx.drawImage(IMG38.gate,W/2-52,y-52,104,88); ctx.globalAlpha=1;
-  if(hatchT38<=0)warmGlow(W/2,y,60,0.12+Math.sin(runTime*4)*0.05); ctx.restore(); drawPlate(W/2,y+46,"FORMALNI GOSPODIN"); }
+  if(hatchT38<=0)warmGlow(W/2,y,60,0.12+Math.sin(runTime*4)*0.05); ctx.restore(); drawPlate(W/2,y+46,"MATIJA DEAL"); }
 function drawFormal38(){
   ctx.fillStyle='#140808'; ctx.fillRect(-20,-20,W+40,H+40); ctx.save(); ctx.imageSmoothingEnabled=false;
   if(v31Ok(IMG38.room))ctx.drawImage(IMG38.room,0,0,W,H);

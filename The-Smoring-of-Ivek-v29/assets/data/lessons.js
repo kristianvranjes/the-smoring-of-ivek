@@ -27,7 +27,8 @@ var SAVE_KEYS={
   megaOpts:'smoring-mega-opts', megaActive:'smoring-mega-active', megaHints:'smoring-mega-hints',
   odred:'smoringOdredV1', oldDescent:'smoringDescentMetaV1',
   survivingMeta:'smoring-surviving-meta', survivingBest:'smoring-surviving-best',
-  expansion:'smoring-expansion', daily:'smoringDaily', survivingSound:'smoring-surviving-zvuk'
+  expansion:'smoring-expansion', daily:'smoringDaily', survivingSound:'smoring-surviving-zvuk',
+  schema:'smoring-schema-version', backup:'smoring-backup-v1'
 };
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
@@ -238,9 +239,6 @@ var css=''
 +'@media (prefers-reduced-motion:reduce){.smPop,#ovStart .heroimg{animation:none}}';
 var st=document.createElement('style');st.id='smLessonsCss';st.textContent=css;document.head.appendChild(st);
 
-/* drawn icons: emoji look different on every device */
-var IKONE={'🎄':'jelka','⚔':'borba','🏃':'trk','☀':'sunce','👥':'likovi','📖':'knjiga','★':'zvijezda','📊':'graf','⚙':'zupcanik','🎨':'kist','🏆':'pehar','📜':'svitak','💛':'srce','📚':'knjige','🗓':'kalendar','🗄':'disketa','❓':'upitnik','🔊':'zvuk','✨':'iskre','📱':'mobitel','💻':'racunalo','🌱':'klica','⚖':'vaga'};
-function saIkonom(s){ var k=s.split(' ')[0]; return IKONE[k]?'<img class="px" src="assets/ui/'+IKONE[k]+'.png" alt=""> '+s.slice(k.length+1):s; }
 var MENU_TILES=[
  ['likovi','people','Likovi'],
  ['zbirka','book','Zbirka'],
@@ -258,7 +256,6 @@ function menuPanel(id){
 function iconLabel(label){var m=/^(\S+)\s+(.*)$/.exec(label);if(!m||/[A-Za-z0-9ČĆĐŠŽčćđšž▶★]/.test(m[1]))return label;return '<span class="menuIcon">'+m[1]+'</span>'+m[2];}
 function shortLabel(btn,label){
   if(!btn||!label||btn.dataset.menu3===label)return btn;
-
   btn.dataset.menu3=label;btn.innerHTML=iconLabel(label);return btn;
 }
 function putPanel(id,node,label,wide){
@@ -323,7 +320,6 @@ function declutter(){
     MENU_TILES.forEach(function(t){
       var b=document.createElement('button');b.type='button';b.className='menuTile';
       b.id='menuTile-'+t[0];b.setAttribute('aria-label',t[2]);
-
       b.innerHTML='<span class="ic"><img src="assets/menu-icons/icon_'+t[1]+'.png" alt=""></span><span class="lb">'+t[2]+'</span>';
       b.onclick=function(){
         var open=$('menuPanel-'+t[0])&&$('menuPanel-'+t[0]).classList.contains('open');
@@ -382,7 +378,7 @@ function declutter(){
   var mega=$('megaPanel');
   if(mega){var sum=mega.querySelector('summary');
     if(sum&&sum.dataset.menu3!=='1'){sum.dataset.menu3='1';
-      sum.innerHTML=saIkonom('⚖ Mutatori')+' <span id="megaMutCount"></span>';}
+      sum.innerHTML='⚖ Mutatori <span id="megaMutCount"></span>';}
     putPanel('postavke',mega,null,true);}
   if(!$('menuOpts')&&window.SMORING_MASTERY&&SMORING_MASTERY.optsHtml){
     var opts=document.createElement('div');opts.id='menuOpts';opts.className='wide';

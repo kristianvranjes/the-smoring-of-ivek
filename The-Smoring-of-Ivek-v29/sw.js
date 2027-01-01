@@ -1,8 +1,7 @@
 /* The Smoring of Ivek — service worker (PWA / offline)
    Precache samo jezgru; slike i glazba se keširaju runtime kako se učitavaju,
    pa nakon prvog igranja radi offline bez da prvi load skine svih ~35 MB. */
-
-var CACHE = 'smoring-v61-20270101-pixelicons';
+var CACHE = 'smoring-v69-20270101-allphases';
 var CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
@@ -11,7 +10,7 @@ var CORE = [
   'assets/data/v39.js', 'assets/data/christmas.js', 'assets/data/mega.js',
   'assets/data/descent.js', 'assets/data/odred-core.js',
   'assets/data/odred-tura.js', 'assets/data/odred-ui.js',
-  'assets/data/weapons-stands.js','assets/data/surviving-zvuk.js', 'assets/data/mastery.js','assets/data/stats.js','assets/data/surviving.js','assets/data/expansion.js','assets/data/desktop.js','assets/menu-icons/icon_people.png','assets/menu-icons/icon_book.png','assets/menu-icons/icon_star.png','assets/menu-icons/icon_chart.png','assets/menu-icons/icon_gear.png','assets/menu-icons/icon_tree.png','assets/menu-icons/icon_swords.png','assets/menu-icons/icon_runner.png','assets/menu-icons/icon_sun.png','assets/photos/party_guy.png','assets/photos/paro_awake.png','assets/photos/joint.png'
+  'assets/data/weapons-stands.js','assets/data/surviving-zvuk.js', 'assets/data/mastery.js','assets/data/stats.js','assets/data/surviving.js','assets/data/expansion.js','assets/data/desktop.js','assets/data/lessons.js','assets/data/save-guard.js','assets/data/phases.js','assets/fonts/luckiest-guy.ttf','assets/fonts/space-grotesk-400.ttf','assets/fonts/space-grotesk-500.ttf','assets/fonts/space-grotesk-600.ttf','assets/fonts/space-grotesk-700.ttf','assets/fonts/cinzel-decorative-700.ttf','assets/fonts/cinzel-decorative-900.ttf','assets/fonts/titan.woff2','assets/fonts/titan-ext.woff2','assets/menu-icons/icon_people.png','assets/menu-icons/icon_book.png','assets/menu-icons/icon_star.png','assets/menu-icons/icon_chart.png','assets/menu-icons/icon_gear.png','assets/menu-icons/icon_tree.png','assets/menu-icons/icon_swords.png','assets/menu-icons/icon_runner.png','assets/menu-icons/icon_sun.png','assets/photos/party_guy.png','assets/photos/paro_awake.png','assets/photos/joint.png'
 ];
 self.addEventListener('install', function (e) {
   e.waitUntil(

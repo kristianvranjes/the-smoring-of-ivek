@@ -520,7 +520,8 @@ function creditsHtml() {
     '<img class="smStHeroFood" src="' + FOOD('chocolate_doughnut') + '" alt="" loading="lazy" onerror="this.remove()"></div>' +
     '<h3 class="smStH3">✨ Zasluge</h3>' +
     row('Karsiori', 'pixel-art hrana (CC0)') +
-    row('Titan One / Space Grotesk / Luckiest Guy', 'fontovi (SIL OFL 1.1)') +
+    row('Titan One / Space Grotesk / Cinzel Decorative', 'fontovi (SIL OFL 1.1)') +
+    row('Luckiest Guy', 'font (Apache License 2.0)') +
     row('AI sadržaj', 'dio grafike i teksta nastao uz pomoć AI alata — vidi STEAM-AI-DISCLOSURE.md') +
     '<p class="smStP smStCenter">Glazba i zvukovi nastaju u kodu, bez audio datoteka. ' +
     'Svi likovi i jela su originalna umjetnost. Hvala što igraš — vidimo se u kafani! 🍺</p>';

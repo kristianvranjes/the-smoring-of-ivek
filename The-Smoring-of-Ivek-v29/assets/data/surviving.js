@@ -42,8 +42,8 @@ function flashFx(color,a){ if(S&&!REDUCED){ S.flashColor=color; S.flashA=Math.ma
 /* ---------- oruzja i pasivi (max lv 5) ---------- */
 var WEAPONS = {
   dim:    {name:'DIM IZ CIGARETE', icon:'assets/descent/i_smoke.png', desc:'Auto-puffovi dima na najblizeg neprijatelja.'},
-  burek:  {name:'ORBITALNI BURECI', icon:'assets/foods34/burek.png', desc:'Bureci kruze oko Iveka i mlate sve sto dotaknu.'},
-  ajvar:  {name:'AJVAR AURA', icon:'assets/foods34/ajvar.png', desc:'Ljuta aura oko Iveka: damage + slow neprijateljima unutra.'},
+  burek:  {name:'ORBITALNI BURECI', icon:'assets/foods/burek.png', desc:'Bureci kruze oko Iveka i mlate sve sto dotaknu.'},
+  ajvar:  {name:'AJVAR AURA', icon:'assets/foods/ajvar.png', desc:'Ljuta aura oko Iveka: damage + slow neprijateljima unutra.'},
   rakija: {name:'RAKIJA MOLOTOV', icon:'assets/descent/i_rakija.png', desc:'Baca boce rakije koje gore na podu (AoE).'},
   lopta:  {name:'NOGOMETNA LOPTA', icon:'assets/descent/i_ricochet.png', desc:'Lopta se odbija od neprijatelja do neprijatelja.'},
   zvono:  {name:'ZVONČIĆ MUNJA', icon:'assets/items/zvoncic.png', desc:'Munja udara neprijatelje, skace na susjede.'},
@@ -55,7 +55,7 @@ var WEAPONS = {
   mreza:  {name:'MREŽA', icon:'assets/items/mreza.png', desc:'Baca mreze koje usporavaju i ranjavaju grupu.'},
   petarda:{name:'PETARDE', icon:'assets/items/petarda.png', desc:'Eksplozivne petarde u svim smjerovima.'},
   svijeca:{name:'SVIJEĆA', icon:'assets/items/svijeca.png', desc:'Plamenovi sami traze neprijatelje (homing) i probijaju.'},
-  cevapi: {name:'ĆEVAPI NA RAŽNJU', icon:'assets/foods34/cevapi.png', desc:'Raznjevi cevapa u smjeru kretanja, probijaju hordu.'},
+  cevapi: {name:'ĆEVAPI NA RAŽNJU', icon:'assets/foods/cevapi.png', desc:'Raznjevi cevapa u smjeru kretanja, probijaju hordu.'},
   gemist: {name:'GEMIŠT', icon:'assets/items/gemist.png', desc:'Baca gemist: lokva usporava i pali grupu (kontrola horde).'}
 };
 var PASSIVES = {
@@ -83,10 +83,10 @@ var PASSIVES = {
   aura2:  {name:'🩸 KRVAVA AURA', icon:'assets/surviving/i_krv.png', desc:'MEHANIKA: ispod 50% HP aura ozljeđuje i liječi Iveka.'},
   gembum: {name:'💎 GEM EKSPLOZIJA', icon:'assets/items/energy.png', desc:'MEHANIKA: skupljeni XP gemovi ponekad eksplodiraju.'},
   petheal:{name:'🐾 PET LIJEČI', icon:'assets/descent/i_heart.png', desc:'MEHANIKA: killovi blizu peta liječe Iveka.'},
-  critburek:{name:'🥟 KRIT BUREK', icon:'assets/foods34/burek.png', desc:'MEHANIKA: critovi ponekad izbace mini burek (heal).'},
+  critburek:{name:'🥟 KRIT BUREK', icon:'assets/foods/burek.png', desc:'MEHANIKA: critovi ponekad izbace mini burek (heal).'},
   posljednja:{name:'🍺 POSLJEDNJA RUNDA', icon:'assets/items/pivo.png', desc:'MEHANIKA: ispod 30% HP +8% damage i +4% brzina po levelu.'},
   kolo:   {name:'💃 KOLO', icon:'assets/surviving/i_sevdah.png', desc:'MEHANIKA: svakih ~11s kolo val oko Iveka gura i ranjjava hordu.'},
-  kotlic: {name:'🍲 KOTLIĆ', icon:'assets/foods34/corba.png', desc:'MEHANIKA: killovi ponekad izbace hranu (heal), elite uvijek.'},
+  kotlic: {name:'🍲 KOTLIĆ', icon:'assets/foods/corba.png', desc:'MEHANIKA: killovi ponekad izbace hranu (heal), elite uvijek.'},
   baksa:  {name:'🪙 BAKŠIŠ', icon:'assets/surviving/i_zeton.png', desc:'MEHANIKA: skupljeni novcici pune +damage buff (do 5 stackova).'},
   nocna:  {name:'🌙 NOĆNA SMJENA', icon:'assets/surviving/i_osamucen.png', desc:'MEHANIKA: dash kroz neprijatelje ih ranjjava i usporava.'}
 };
@@ -106,7 +106,7 @@ var EVOLUTIONS = {
   mreza:  {passive:'magnet', name:'RIBARSKA MREŽA',      icon:'assets/items/mreza.png'},
   petarda:{passive:'sreca',  name:'NOVA GODINA',         icon:'assets/items/petarda.png'},
   svijeca:{passive:'mir',    name:'VJEČNO SVJETLO',      icon:'assets/items/svijeca.png'},
-  cevapi: {passive:'pohlepa',name:'ĆEVAPDŽINICA',        icon:'assets/foods34/cevapi.png'},
+  cevapi: {passive:'pohlepa',name:'ĆEVAPDŽINICA',        icon:'assets/foods/cevapi.png'},
   gemist: {passive:'vampir', name:'GAZDIN GEMIŠT',       icon:'assets/items/gemist.png'}
 };
 var ARCANAS = {
@@ -188,7 +188,7 @@ function mut(){ return MUTATORS[(S&&S.mutator)||meta.sel.mutator]||MUTATORS.none
 var SECRETS={
   kafana:{name:'🎵 KAFANSKI JUKEBOX',icon:'assets/items/gusle.png',hint:'Negdje u kafani svira jukebox...'},
   bozic:{name:'🎁 SKRIVENI POKLON',icon:'assets/items/eksplozivniPoklon.png',hint:'Deda je sakrio jedan poklon...'},
-  kuhinja:{name:'🧊 FILIPOV HLADNJAK',icon:'assets/foods34/burek.png',hint:'U kuhinji zuji stari hladnjak...'},
+  kuhinja:{name:'🧊 FILIPOV HLADNJAK',icon:'assets/foods/burek.png',hint:'U kuhinji zuji stari hladnjak...'},
   sava:{name:'🍾 PORUKA U BOCI',icon:'assets/descent/i_rakija.png',hint:'Sava nosi bocu s porukom...'},
   pakao:{name:'🕯 PAKLENI OLTAR',icon:'assets/items/jesusCross.png',hint:'U paklu gori oltar...'},
   svemir:{name:'🔮 SVEMIRSKI KRISTAL',icon:'assets/items/energy.png',hint:'Kristal pjeva u svemiru...'}
@@ -287,7 +287,7 @@ function volHtml(){ return '<div style="display:flex;flex-wrap:wrap;gap:8px 22px
 var CHARACTERS = {
   ivek:    {name:'IVEK JR.', cls:'Kafanski heroj', spr:'assets/surviving/h_ivek.png', port:'assets/surviving/p_ivek.png', weapon:'dim', hp:0, spd:1, dmg:1, trait:'Balansiran. Dim iz cigarete.', unlock:null},
   bozicni: {name:'BOŽIĆNI IVEK', cls:'Deda pomocnik', spr:'assets/surviving/h_bozicni.png', port:'assets/surviving/p_bozicni.png', weapon:'petarda', hp:10, spd:1, dmg:1.05, trait:'+10 HP, petarde, sreca.', unlock:{coins:150}},
-  garfield:{name:'MIJO MAČAK', cls:'Macak', spr:'assets/surviving/h_garfield.png', port:'assets/surviving/p_garfield.png', weapon:'kuhaca', hp:-10, spd:1.12, dmg:1.1, trait:'Brz i jak, manje HP.', unlock:{kills:500}},
+  garfield:{name:'GARFILD MAČAK', cls:'Macak', spr:'assets/surviving/h_garfield.png', port:'assets/surviving/p_garfield.png', weapon:'kuhaca', hp:-10, spd:1.12, dmg:1.1, trait:'Brz i jak, manje HP.', unlock:{kills:500}},
   pivek:   {name:'PIVEK', cls:'Fanta ratnik', spr:'assets/surviving/h_pivek.png', port:'assets/surviving/p_pivek.png', weapon:'rakija', hp:0, spd:1.05, dmg:1, trait:'Rakija molotov od starta.', unlock:{coins:200}},
   mafija:  {name:'MAFIJA', cls:'Gazda ulice', spr:'assets/surviving/h_mafija.png', port:'assets/surviving/p_mafija.png', weapon:'lopta', hp:15, spd:0.97, dmg:1.12, trait:'Tanky, lopta, +damage.', unlock:{time:600}},
   baba:    {name:'BABA MARA', cls:'Podrska', spr:'assets/surviving/h_baba.png', port:'assets/surviving/p_baba.png', weapon:'papuca', hp:5, spd:0.95, dmg:0.95, trait:'Papuca + regen trait.', unlock:{coins:120}},
@@ -315,9 +315,9 @@ var DIFFS = {
 
 /* ===== petovi (ljubimci): 1 prati Iveka, vlastita sposobnost + pasiv ===== */
 var PETS = {
-  macka: {name:'MAČAK MIJO', spr:'assets/surviving/pet_macka.png', role:'Lovacka macka',
+  macka: {name:'MAČAK GARFILD', spr:'assets/surviving/pet_macka.png', role:'Lovacka macka',
     desc:'Grebe najblizeg (jak crit). Pasiv: +5% crit.', unlock:null, cd:1.5, dmg:15, range:200,
-    synergy:['garfield','baba'], synText:'Mijo Mačak/Baba Mara: +25% pet damage, +regen'},
+    synergy:['garfield','baba'], synText:'Garfild Mačak/Baba Mara: +25% pet damage, +regen'},
   tux:   {name:'TUX MAČKA', spr:'assets/surviving/pet_tux.png', role:'Gazdarica',
     desc:'Magnet puls skuplja gemove. Pasiv: +25% magnet, +10% novci.', unlock:{coins:120}, cd:6, dmg:8, range:260,
     synergy:['mafija','gazda'], synText:'Mafija/Gazda: +25% pet damage, +novci'},
@@ -987,7 +987,7 @@ function ensureRoot(){
     +'<button class="survBtn gold" id="survDash" type="button">DASH</button>'
     +'<div id="survPanel"></div>';
   document.body.appendChild(root);
-  cv=$('survCv'); ctx=stepCircles(cv.getContext('2d'));
+  cv=$('survCv'); ctx=cv.getContext('2d');
   root.addEventListener('pointerdown',function(e){
     if(e.target.closest&&e.target.closest('.survBtn,.survCard'))sfx('ui'); });
   root.addEventListener('mouseover',function(e){
@@ -1392,7 +1392,15 @@ function addNum(x,y,txt,color,big){
   if(S.nums.length>=CAPS.nums){ if(!big)return; S.nums.shift(); } /* mali brojevi se gase kad je guzva */
   S.nums.push({x:x+rnd(-8,8),y:y-24,txt:txt,color:color||'#fff',t:0.75,age:0,big:!!big});
 }
-function partCap(){ if(S.parts.length>CAPS.parts)S.parts.splice(0,S.parts.length-CAPS.parts); }
+function partCap(){
+  var cap=REDUCED?150:CAPS.parts;
+  while(S.parts.length>cap){
+    var idx=-1;
+    for(var i=0;i<S.parts.length;i++){ var pt=S.parts[i];
+      if(!pt.bolt&&!pt.beam&&!pt.arc&&!pt.impact){ idx=i; break; } }
+    S.parts.splice(idx<0?0:idx,1);
+  }
+}
 function burst(x,y,color,n){
   n=REDUCED?Math.ceil(n/3):n;
   for(var i=0;i<n;i++){ var a=rnd(0,Math.PI*2),s=rnd(40,190);
@@ -1417,7 +1425,7 @@ function poof(x,y,big){ /* death poof: dimni oblacici */
       color:'rgba(205,195,220,0.75)',r:rnd(7,big?20:13),grow:26,grav:-60}); }
   partCap();
 }
-function trailDot(x,y,color,r){ if(S.parts.length<CAPS.parts-20)
+function trailDot(x,y,color,r){ if(REDUCED)return; if(S.parts.length<CAPS.parts-20)
   S.parts.push({x:x+rnd(-5,5),y:y+rnd(-5,5),vx:rnd(-14,14),vy:rnd(-30,-6),t:0.32,color:color,r:r||3,grav:0}); }
 /* VFX: vlastiti generirani stripovi 128px */
 var VFX={
@@ -1599,15 +1607,107 @@ var WEAPON_VFX={dim:'mega_poison_oblak',noz:'mega_slash_srebrni',kuhaca:'mega_st
 if(window.SMORING_WS&&SMORING_WS.VFX3)Object.keys(SMORING_WS.VFX3).forEach(function(k){
   if(!VFX[k])VFX[k]=SMORING_WS.VFX3[k]; });
 Object.keys(WS_WEAPONS).forEach(function(k){ if(WS_WEAPONS[k].vfx&&!WEAPON_VFX[k])WEAPON_VFX[k]=WS_WEAPONS[k].vfx; });
-var lastAtkVfx=-9;
-function spawnVfx(name,x,y,size,rot){
-  if(!S||!VFX[name])return;
-  /* reduced motion: stilovi napada rijetko, ne u rafalu */
-  if(REDUCED&&name.indexOf('atk_')===0){
-    if(VT-lastAtkVfx<1.2)return; lastAtkVfx=VT; }
+/* ===== VFX P0 renderer: slojevi / blend / prioriteti (art se ne mijenja) =====
+   layer: 0 ground (pod, okolina, prstenovi), 1 character (udari/status/aure),
+          2 foreground (boss najave, ultimate, UI/screen efekti).
+   blend: 'lighter' samo za svjetlo/vatru/munje/magiju; dim, otrov, kletva,
+          tamni i zemljani efekti idu 'source-over' da zadrze boju i citljivost.
+   priority: 100 kriticno (boss telegraph/faza, nikad se ne odbacuje),
+             80 veliko, 55 borba, 45 pod/telegraph, 35 ostalo, 10 ambijent. */
+var VFX_LAYER={GROUND:0,CHARACTER:1,FOREGROUND:2};
+function vfxMeta(name,opts){
+  opts=opts||{};
+  var priority,layer,blend;
+  if(/^(boss_phase|mega_boss_)/.test(name))priority=100;
+  else if(/^(mega_ultimate_|fusion_|evo_burst|victoryfx|levelup|mega_ui_levelup|mega_explosion|explosion$|thunder|lightning|crit$|mega_screen_|mega_transition_)/.test(name))priority=80;
+  else if(/^(atk_|mega_slash_|mega_strike_|mega_hit_|mega_impact_|slash|sonic_slash|hurtfx|dashfx|mega_status_|mega_aura_|heal$|mega_character_heal|mega_holy_|mega_magic_|mega_fire_|mega_ice_|mega_poison_|mega_dark_|fire_|arcane_cast|acid$|ice$|frost$|poison$|curse)/.test(name))priority=55;
+  else if(/^(mega_ground_|mega_spawn_|mega_summon_krug|mega_magic_pentagram|gothic_ring)/.test(name))priority=45;
+  else if(/^(mega_env_|mega_weather_|mega_ambient_|mega_decor_|mega_trail_|mega_particle_|mega_smoke_|smoke$|mega_water_)/.test(name))priority=10;
+  else priority=35;
+  if(/^(mega_ground_|mega_env_|mega_weather_|mega_ambient_|mega_decor_|mega_spawn_|mega_summon_krug|mega_magic_pentagram|gothic_ring|mega_boss_krug|mega_holy_prsten|mega_aura_|mega_poison_oblak|mega_smoke_|smoke$|mega_water_)/.test(name))layer=VFX_LAYER.GROUND;
+  else if(/^(mega_screen_|mega_transition_|mega_ui_|mega_interakcija_|mega_boss_najava|mega_boss_oci|mega_boss_macevi|mega_boss_kristali|boss_phase|mega_ultimate_|fusion_|evo_burst|victoryfx|levelup|mega_loot_|mega_special_|void_singularity|mega_explosion|explosion$|thunder|lightning|crit$)/.test(name))layer=VFX_LAYER.FOREGROUND;
+  else layer=VFX_LAYER.CHARACTER;
+  if(/^(atk_|mega_slash_|mega_strike_|mega_impact_prasina|mega_death_|mega_smoke_|smoke$|mega_poison_|poison$|curse|mega_dark_|void_|gothic_|mega_env_|mega_weather_|mega_ambient_|mega_decor_|mega_ground_|mega_water_|mega_debris_|mega_status_otrov|mega_status_kletva|mega_status_debuff|mega_status_san|mega_status_led|ice$|frost$|acid$)/.test(name))blend='source-over';
+  else if(/(fire|holy|light|magic|ultimate|fusion_|evo_burst|levelup|victory|boss|screen|transition|glitter|iskre|heal|thunder|lightning|explosion|crit|hit_bljesak|aura|portal|summon_duh|summon_krila|status_buff|status_stit|status_munja|status_vatra|projectile|trail|arcane|sonic|gothic_sun|pickup|loot|special|interakcija|ui_)/.test(name))blend='lighter';
+  else blend='source-over';
+  /* VFX3 imena bez mega_ prefiksa */
+  if(/^(kisa|snijeg|lisce|vjetar|magla|krijesnice|svijece|fenjer|mjehurici|slap|logorska_vatra)$/.test(name)){ layer=VFX_LAYER.GROUND; priority=10; blend='source-over'; }
+  else if(/^(aura_|magijski_krug_)/.test(name)){ layer=VFX_LAYER.GROUND; priority=45; blend='lighter'; }
+  else if(/^(eksplozija|munja|level_up|zaustavljeno_vrijeme)$/.test(name)){ layer=VFX_LAYER.FOREGROUND; priority=80; blend='lighter'; }
+  else if(/^(dim|otrov|debuff|sjene_ruke|led|rez|gravitacija)$/.test(name)){ layer=VFX_LAYER.CHARACTER; priority=55; blend='source-over'; }
+  else if(/^(lijecenje|buff|stit_mjehur|portal|prizivanje|sveti_snop|vatreni_stup|zrake|duga|ui_iskra|novcici|plijen|xp_dragulji)$/.test(name)){ layer=VFX_LAYER.CHARACTER; priority=55; blend='lighter'; }
+  if(opts.layer!=null)layer=opts.layer;
+  if(opts.blend)blend=opts.blend;
+  if(opts.priority!=null)priority=opts.priority;
+  return {layer:layer,blend:blend,priority:priority,
+          critical:!!opts.critical||priority>=100};
+}
+var lastAtkVfx=-9, vfxSeq=0;
+function spawnVfx(name,x,y,size,rot,opts){
+  if(!S||!VFX[name])return null;
+  var meta=vfxMeta(name,opts);
+  if(REDUCED&&!meta.critical){
+    /* reduced motion pokriva SVE stripove: ambijent/tragovi/cestice se gase,
+       borba se prorjeduje po imenu, veliko ostaje ali manje i krace. */
+    if(meta.priority<35)return null;
+    if(name.indexOf('atk_')===0){
+      if(VT-lastAtkVfx<1.2)return null; lastAtkVfx=VT;
+    } else if(meta.priority<80){
+      if(!S._vfxCd)S._vfxCd={};
+      if(VT-(S._vfxCd[name]||-9)<0.30)return null;
+      S._vfxCd[name]=VT;
+    }
+    size=(size||190)*(meta.priority>=80?0.92:0.82);
+  }
   if(!S.vfx)S.vfx=[];
-  if(S.vfx.length>=CAPS.vfx)S.vfx.shift();
-  S.vfx.push({name:name,x:x,y:y,size:size||190,rot:rot||0,t:0,dur:VFX[name][0]/VFX[name][1]});
+  var cap=REDUCED?16:CAPS.vfx;
+  if(S.vfx.length>=cap){
+    var lowIdx=-1,lowPri=Infinity;
+    for(var i=0;i<S.vfx.length;i++){ var old=S.vfx[i];
+      var op=(old.priority!=null?old.priority:vfxMeta(old.name).priority);
+      if(old.critical||op>=100)continue;
+      if(op<lowPri){ lowPri=op; lowIdx=i; } }
+    if(lowIdx<0){
+      if(!meta.critical)return null; /* sve je kriticno: boss najava ipak ulazi */
+    } else if(meta.priority<lowPri&&!meta.critical){
+      return null; /* ne izbacuj vazniji efekt zbog slabijeg */
+    } else S.vfx.splice(lowIdx,1);
+  }
+  var v={name:name,x:x,y:y,size:size||190,rot:rot||0,t:0,
+    dur:(VFX[name][0]/VFX[name][1])*(REDUCED&&!meta.critical?0.85:1),
+    layer:meta.layer,blend:meta.blend,priority:meta.priority,
+    critical:meta.critical,seq:++vfxSeq};
+  S.vfx.push(v);
+  return v;
+}
+function drawVfxLayer(layer,inView){
+  if(!S.vfx||!S.vfx.length)return;
+  var list=S.vfx.filter(function(v){
+    var vl=(v.layer!=null?v.layer:vfxMeta(v.name).layer);
+    return vl===layer;
+  }).sort(function(a,b){
+    return ((a.priority||0)-(b.priority||0))||((a.seq||0)-(b.seq||0));
+  });
+  if(!list.length)return;
+  ctx.save();
+  ctx.imageSmoothingEnabled=false; /* pixel-art stripovi: bez zagladivanja */
+  list.forEach(function(v){ var def=VFX[v.name];
+    if(!def||!inView(v.x,v.y,v.size/2))return;
+    var im=img(def[2]||('assets/surviving/vfx_'+v.name+'.png'));
+    if(!im.complete||!im.naturalWidth)return;
+    var frame;
+    if(REDUCED&&!v.critical){
+      /* mirniji korak: svaki drugi okvir, ali animacija i dalje zavrsi */
+      frame=Math.min(def[0]-1,Math.floor(clamp(v.t/v.dur,0,0.999)*def[0]/2)*2);
+    } else frame=Math.min(def[0]-1,Math.floor(v.t*def[1]));
+    ctx.save(); ctx.translate(v.x,v.y); if(v.rot)ctx.rotate(v.rot);
+    ctx.globalCompositeOperation=v.blend||vfxMeta(v.name).blend;
+    ctx.globalAlpha=clamp(1.15-v.t/v.dur,0,1)*(REDUCED&&!v.critical?0.85:1);
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(im,frame*128,0,128,128,-v.size/2,-v.size/2,v.size,v.size);
+    ctx.restore();
+  });
+  ctx.restore(); ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
 }
 function damageEnemy(e,amount,ang,kb){
   if(e.hp<=0)return;
@@ -2295,7 +2395,7 @@ function update(dt){
       if(S.hazardT<=0){ S.hazardT=0.5; p.invuln=0; hurtPlayer(hz.dps*0.5,hz.type==='lava'?'lave':'vruceg stednjaka');
         toast(hz.type==='lava'?'🔥 LAVA! Makni se!':'♨ Vruće!'); }
     } });
-  if(p.dashT>0){ p.dashT-=dt; S.parts.push({x:p.x,y:p.y,vx:0,vy:0,t:0.25,color:'#e8cf8a',r:14,ghost:true,face:p.face});
+  if(p.dashT>0){ p.dashT-=dt; if(!REDUCED)S.parts.push({x:p.x,y:p.y,vx:0,vy:0,t:0.25,color:'#e8cf8a',r:14,ghost:true,face:p.face});
     if(stat('trag')){ S.tragT=(S.tragT||0)-dt;
       if(S.tragT<=0){ S.tragT=0.09; if(S.pools.length<CAPS.pools)S.pools.push({x:p.x,y:p.y,r:44+10*stat('trag'),t:1.25,dmg:9+6*stat('trag'),tick:0}); } } }
   if(stat('aura2')&&p.hp<p.maxhp*0.5){ S.aura2T-=dt;
@@ -2672,7 +2772,7 @@ function update(dt){
   });
   S.braziers=S.braziers.filter(function(br){ return !br.dead; });
   /* cestice i brojevi */
-  if(S.parts.length>CAPS.parts)S.parts.splice(0,S.parts.length-CAPS.parts); /* izravni pushovi mimo partCap */
+  partCap(); /* izravni pushovi mimo partCap: budzet cestica, vazne ostaju */
   S.parts.forEach(function(pt){ pt.t-=dt; pt.x+=pt.vx*dt; pt.y+=pt.vy*dt;
     if(pt.grav)pt.vy+=pt.grav*dt; if(pt.grow)pt.r+=pt.grow*dt; if(pt.rot!=null)pt.rot+=dt*9;
     pt.vx*=Math.pow(0.12,dt); });
@@ -2828,9 +2928,9 @@ function showLevelUp(){ sfx('levelup'); if(S&&S.p){ spawnVfx('levelup',S.p.x,S.p
     }
   } else S.sinceSynergy=0;
   if(choices.length<nCards)
-    choices.push({kind:'heal',id:'heal',name:'BUREK!',icon:'assets/foods34/burek.png',desc:'Heal 40 HP i +20 🪙.',lv:0});
+    choices.push({kind:'heal',id:'heal',name:'BUREK!',icon:'assets/foods/burek.png',desc:'Heal 40 HP i +20 🪙.',lv:0});
   if(choices.length<nCards)
-    choices.push({kind:'coins',id:'coins',name:'VREĆA NOVACA',icon:'assets/sprites/v34/coin5.png',desc:'+35 🪙.',lv:0});
+    choices.push({kind:'coins',id:'coins',name:'VREĆA NOVACA',icon:'assets/master/pickup_coins.png',desc:'+35 🪙.',lv:0});
   var html='<h2>⬆ LEVEL '+S.level+'!</h2><div>Izaberi upgrade:</div><div class="survCards">';
   choices.forEach(function(o,i){
     html+='<button class="survCard" type="button" data-i="'+i+'"><img src="'+o.icon+'" alt="">'
@@ -3265,7 +3365,7 @@ function drawMapGround(camX,camY,vw,vh){
       ctx.fillStyle='#5a3d26'; ctx.beginPath(); ctx.arc(sol.x,sol.y-14,46,0,6.29); ctx.fill();
       ctx.fillStyle='#77522f'; ctx.beginPath(); ctx.arc(sol.x,sol.y-20,42,0,6.29); ctx.fill();
       ctx.strokeStyle='rgba(212,175,55,0.55)'; ctx.lineWidth=3; ctx.stroke();
-      drawSprite('assets/foods34/burek.png',sol.x,sol.y+2,46,36,0,1,false);
+      drawSprite('assets/foods/burek.png',sol.x,sol.y+2,46,36,0,1,false);
       drawSprite('assets/descent/i_rakija.png',sol.x+24,sol.y-8,30,30,0,1,false);
     } else if(sol.kind==='pine'||sol.kind==='tree'){
       ctx.fillStyle='#4a3220'; ctx.fillRect(sol.x-7,sol.y-16,14,34);
@@ -3288,7 +3388,7 @@ function drawMapGround(camX,camY,vw,vh){
         ctx.beginPath(); ctx.arc(sol.x+off,sol.y-38,27,0,6.29); ctx.fill();
         ctx.strokeStyle='rgba(255,120,50,'+(0.6+0.4*Math.sin(VT*8+sol.x))+')';
         ctx.lineWidth=4; ctx.beginPath(); ctx.arc(sol.x+off,sol.y-38,19,0,6.29); ctx.stroke(); });
-      drawSprite('assets/foods34/pasulj.png',sol.x-38,sol.y-6,52,42,0,1,false);
+      drawSprite('assets/foods/pasulj.png',sol.x-38,sol.y-6,52,42,0,1,false);
     } else if(sol.kind==='prep-table'||sol.kind==='counter'||sol.kind==='altar'){
       ctx.fillStyle=sol.kind==='altar'?'#3a2438':'#5a4028';
       roundRectPath(sol.x-sol.w/2,sol.y-sol.h/2,sol.w,sol.h,12); ctx.fill();
@@ -3374,8 +3474,8 @@ function drawMinimap(W,H){
 function crtajNajavu(e,vrsta){
   var zamah=e.state==='pije', pun=zamah?clamp(1-e.stateT/1.05,0.1,1):1;
   if(vrsta==='vatra'){ var vr=vatraDomet(e);
-    ctx.fillStyle='rgba(255,90,30,'+(zamah?0.20:0.26)+')'; ctx.beginPath(); ctx.moveTo(e.x,e.y); ctx.arc(e.x,e.y,vr*pun,e.fa-VATRA_KUT,e.fa+VATRA_KUT); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle='rgba(255,200,90,0.85)'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(e.x,e.y); ctx.arc(e.x,e.y,vr,e.fa-VATRA_KUT,e.fa+VATRA_KUT); ctx.closePath(); ctx.stroke(); }
+    ctx.fillStyle='rgba(255,70,20,'+(zamah?0.30:0.38)+')'; ctx.beginPath(); ctx.moveTo(e.x,e.y); ctx.arc(e.x,e.y,vr*pun,e.fa-VATRA_KUT,e.fa+VATRA_KUT); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,0.95)'; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(e.x,e.y); ctx.arc(e.x,e.y,vr,e.fa-VATRA_KUT,e.fa+VATRA_KUT); ctx.closePath(); ctx.stroke(); }
   else if(vrsta==='rupa'){ drawCell('assets/surviving/fx_rupa.png',Math.floor(VT*12)%4,0,80,80,e.rx,e.ry+(zamah?90*pun:90),zamah?2.25*pun:2.25,false);
     ctx.strokeStyle='rgba(200,140,255,0.85)'; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(e.rx,e.ry,72,0,6.29); ctx.stroke();
     ctx.strokeStyle='rgba(180,110,255,0.35)'; ctx.beginPath(); ctx.arc(e.rx,e.ry,430-((VT*260)%340),0,6.29); ctx.stroke(); }
@@ -3421,10 +3521,11 @@ function draw(){
     ctx.beginPath(); ctx.ellipse(p.x,p.y-8,ar,ar*0.8,0,0,6.29); ctx.fill();
     ctx.strokeStyle='rgba(255,120,80,0.55)'; ctx.lineWidth=3; ctx.stroke();
   }
+  drawVfxLayer(VFX_LAYER.GROUND,inView);
   /* stage itemi na pedestalu */
   S.stageItems.forEach(function(si){ if(!inView(si.x,si.y))return;
     var bob2=Math.sin(VT*3.4+si.x)*4;
-    drawSprite('assets/sprites/v34/pedestal.png',si.x,si.y+16,80,56,0,1,false);
+    drawSprite('assets/master/pedestal.png',si.x,si.y+16,64,54,0,1,false);
     /* no decorative food PNG beside pedestal items (Matija) */
     drawSprite(PASSIVES[si.id].icon,si.x,si.y-6+bob2,52,52,0,1,false);
     ctx.fillStyle='#ffe97a'; ctx.font='900 15px sans-serif'; ctx.textAlign='center';
@@ -3435,7 +3536,7 @@ function draw(){
     var sec=S.secret, sbob=Math.sin(VT*3.2)*5;
     ctx.fillStyle='rgba(255,233,122,'+(0.14+0.08*Math.sin(VT*4))+')';
     ctx.beginPath(); ctx.arc(sec.x,sec.y-26+sbob,52,0,6.29); ctx.fill();
-    drawSprite('assets/sprites/v34/pedestal.png',sec.x,sec.y+18,80,56,0,1,false);
+    drawSprite('assets/master/pedestal.png',sec.x,sec.y+18,66,56,0,1,false);
     drawSprite(sec.def.icon,sec.x,sec.y-8+sbob,56,56,0,1,false);
     ctx.fillStyle='#ffe97a'; ctx.font='900 22px sans-serif'; ctx.textAlign='center';
     ctx.fillText('🔎 ?',sec.x,sec.y+44);
@@ -3455,7 +3556,7 @@ function draw(){
     if(c.kind==='chest'||c.kind==='bosschest'||c.kind==='purple'){
       if(c.kind==='purple'){ ctx.fillStyle='rgba(180,94,255,0.4)';
         ctx.beginPath(); ctx.arc(c.x,c.y-22+bob,42,0,6.29); ctx.fill(); }
-      drawSprite(c.kind==='chest'?'assets/sprites/v34/chest_brown.png':'assets/sprites/v34/chest_gold.png',c.x,c.y+bob,70,56,0,1,false);
+      drawSprite(c.kind==='chest'?'assets/master/chest_brown.png':'assets/master/chest_gold.png',c.x,c.y+bob,58,58,0,1,false);
       ctx.fillStyle=c.kind==='purple'?'#e0b0ff':'#ffd23e'; ctx.font='900 19px sans-serif'; ctx.textAlign='center';
       ctx.fillText(c.kind==='chest'?c.cost+' 🪙':(c.kind==='purple'?'🟣 ARKANA':'👑 BOSS ŠKRINJA'),c.x,c.y+30);
     } else {
@@ -3477,12 +3578,12 @@ function draw(){
   });
   S.drops.forEach(function(dr){ if(!inView(dr.x,dr.y))return;
     var bob3=Math.sin(VT*5+dr.x)*3;
-    if(dr.kind==='coin')drawSprite('assets/sprites/v34/coin.png',dr.x,dr.y+8,30,30,0,1,false);
-    else if(dr.kind==='coinbag')drawSprite('assets/sprites/v34/coin5.png',dr.x,dr.y+10+bob3,44,44,0,1,false);
+    if(dr.kind==='coin')drawSprite('assets/master/pickup_coin.png',dr.x,dr.y+8,30,30,0,1,false);
+    else if(dr.kind==='coinbag')drawSprite('assets/master/pickup_coins.png',dr.x,dr.y+10+bob3,44,44,0,1,false);
     else if(dr.kind==='vacuum')drawSprite('assets/items/magnet.png',dr.x,dr.y+10+bob3,44,44,0,1,false);
     else if(dr.kind==='rosary')drawSprite('assets/items/jesusCross.png',dr.x,dr.y+12+bob3,46,46,0,1,false);
     else if(dr.kind==='freeze')drawSprite('assets/descent/i_ice.png',dr.x,dr.y+10+bob3,44,44,0,1,false);
-    else drawSprite(dr.spr||'assets/foods34/burek.png',dr.x,dr.y+10,46,40,0,1,false); /* Karsiori CC0 hrana */
+    else drawSprite(dr.spr||'assets/foods/burek.png',dr.x,dr.y+10,46,40,0,1,false); /* Karsiori CC0 hrana */
   });
   S.tijela.forEach(function(b){ var l=b.l; ctx.globalAlpha=clamp((2.8-b.t)*1.6,0,1);
     drawCell(l.src,b.t<0.3?8:(b.t<0.65?9:10),b.red,l.w,l.h,b.x,b.y+l.tlo*l.s*b.k,l.s*b.k,b.flip); ctx.globalAlpha=1; });
@@ -3495,6 +3596,7 @@ function draw(){
       if(cs)drawCell(cs.src,cs.hero?14:9,0,56,56,c.x,c.y+8,(c.r*3.2)/56,c.flip); }
     ctx.globalAlpha=1; });
   /* sjene + neprijatelji (sortirano po y) */
+  var bossTelegraphs=[];
   var drawList=S.enemies.filter(function(e){ return inView(e.x,e.y,e.r*2+70); }).sort(function(a,b){ return a.y-b.y; });
   drawList.forEach(function(e){
     ctx.fillStyle='rgba(0,0,0,0.4)';
@@ -3544,7 +3646,7 @@ function draw(){
     if(e.encounter==='zlatni'){ ctx.font='900 26px sans-serif'; ctx.textAlign='center';
       ctx.fillText('🦌✨',e.x,e.y-e.r*3.2); }
     var bl=e.boss&&BOSS_LIST[e.spr];
-    if(bl&&(e.state==='pije'||e.state==='bljuje'))crtajNajavu(e,bl.napad);
+    if(bl&&(e.state==='pije'||e.state==='bljuje'))bossTelegraphs.push([e,bl.napad]); /* crta se iznad svih likova */
     var w=e.boss?e.r*2.9:e.r*2.5, h=bl?bl.h*bl.s*e.r/64*0.94:(e.boss?e.r*2.9:e.r*2.7);
     if(e.squash>0){ var sq=Math.sin(e.squash*Math.PI)*0.08; w*=1+sq; h*=1-sq; } /* squash on hit */
     else if(!e.boss){ var wb=Math.sin(VT*7+e.seed)*0.012; w*=1+wb; h*=1-wb; } /* walk wobble */
@@ -3599,7 +3701,7 @@ function draw(){
     var count=1+S.weapons.burek+3*evo('burek'), orad=(82+8*S.weapons.burek+20*evo('burek'))*(S.arcanas.aura?1.5:1);
     for(var o=0;o<count;o++){
       var oa=S.orbitA+o*(Math.PI*2/count);
-      drawSprite('assets/foods34/burek.png',p.x+Math.cos(oa)*orad,p.y-14+Math.sin(oa)*orad,52,40,0,1,false);
+      drawSprite('assets/foods/burek.png',p.x+Math.cos(oa)*orad,p.y-14+Math.sin(oa)*orad,52,40,0,1,false);
     }
   }
   /* pet */
@@ -3690,6 +3792,8 @@ function draw(){
     drawIvek(p.x,p.y+26,p.face,p.fy<-0.55,p.moving,p.walkT);
     ctx.restore();
   }
+  drawVfxLayer(VFX_LAYER.CHARACTER,inView);
+  bossTelegraphs.forEach(function(bt){ crtajNajavu(bt[0],bt[1]); });
   /* projektili */
   S.projs.forEach(function(pr){ if(!inView(pr.x,pr.y))return;
     if(pr.kind==='svijeca'){
@@ -3698,7 +3802,7 @@ function draw(){
       drawSprite('assets/items/svijeca.png',pr.x,pr.y+14,36,44,0,1,false);
     } else if(pr.kind==='cevap'){
       ctx.save(); ctx.translate(pr.x,pr.y); ctx.rotate(pr.ang);
-      var cim=img('assets/foods34/cevapi.png');
+      var cim=img('assets/foods/cevapi.png');
       if(cim.complete&&cim.naturalWidth){ ctx.imageSmoothingEnabled=false; ctx.drawImage(cim,-26,-16,52,32); }
       ctx.restore();
     } else if(pr.kind==='gemist'){
@@ -3831,19 +3935,7 @@ function draw(){
       ctx.beginPath(); ctx.arc(pt.x,pt.y,pt.r,0,6.29); ctx.fill(); ctx.globalAlpha=1;
     }
   });
-  /* VFX stripovi (additive) */
-  if(S.vfx&&S.vfx.length){ ctx.save();
-    S.vfx.forEach(function(v){ var def=VFX[v.name]; if(!def||!inView(v.x,v.y,v.size/2))return;
-      ctx.globalCompositeOperation=v.name.indexOf('atk_')===0?'source-over':'lighter';
-      var im=img(def[2]||('assets/surviving/vfx_'+v.name+'.png'));
-      if(!im.complete||!im.naturalWidth)return;
-      var frame=Math.min(def[0]-1,Math.floor(v.t*def[1]));
-      ctx.save(); ctx.translate(v.x,v.y); if(v.rot)ctx.rotate(v.rot);
-      ctx.globalAlpha=clamp(1.15-v.t/v.dur,0,1);
-      ctx.imageSmoothingEnabled=true;
-      ctx.drawImage(im,frame*128,0,128,128,-v.size/2,-v.size/2,v.size,v.size);
-      ctx.restore(); });
-    ctx.restore(); ctx.globalAlpha=1; }
+  drawVfxLayer(VFX_LAYER.FOREGROUND,inView);
   /* boss arena dim */
   if(S.boss&&S.boss.final){ ctx.fillStyle='rgba(24,4,20,'+(0.14+0.05*Math.sin(VT*3))+')';
     ctx.fillRect(camX-40,camY-40,W/scale+80,H/scale+80); }
@@ -3866,7 +3958,7 @@ function draw(){
   /* strelice na rubu ekrana za stage iteme i posebne škrinje */
   var targets=S.stageItems.map(function(si){ return {x:si.x,y:si.y,icon:PASSIVES[si.id].icon}; })
     .concat(S.chests.filter(function(c){ return c.kind==='purple'||c.kind==='bosschest'; })
-      .map(function(c){ return {x:c.x,y:c.y,icon:'assets/sprites/v34/chest_gold.png'}; }));
+      .map(function(c){ return {x:c.x,y:c.y,icon:'assets/master/chest_gold.png'}; }));
   targets.forEach(function(tg){
     var sx=(tg.x-camX)*scale, sy=(tg.y-camY)*scale;
     if(sx>40&&sx<W-40&&sy>40&&sy<H-40)return;
@@ -3976,7 +4068,7 @@ return {open:open,close:close,_test:{
   setTime:function(t){ VT=t; S.floorTime=t; }, nextFloor:nextFloor,
   showVictory:showVictory, endRun:endRun, effTime:effTime, floorMults:floorMults,
   bossHp:bossHp, playerPowerScale:playerPowerScale, enemyArmor:enemyArmor, start:function(){ panel(''); S.paused=false; startLoop(); },
-  dropGem:dropGem, openChestPanel:openChestPanel, spawnVfx:spawnVfx, VFX:VFX, showArcanaChoice:showArcanaChoice,
+  dropGem:dropGem, openChestPanel:openChestPanel, spawnVfx:spawnVfx, VFX:VFX, vfxMeta:vfxMeta, VFX_LAYER:VFX_LAYER, drawVfxLayer:drawVfxLayer, partCap:partCap, showArcanaChoice:showArcanaChoice,
   showPowerUps:showPowerUps, showIntro:showIntro, vacuumGems:vacuumGems,
   eligibleEvolution:eligibleEvolution, xpForLevel:xpForLevel, growthMult:growthMult,
   EVOLUTIONS:EVOLUTIONS, ARCANAS:ARCANAS, POWERUPS:POWERUPS,

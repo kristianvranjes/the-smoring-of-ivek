@@ -13,9 +13,14 @@
 <meta name="apple-mobile-web-app-title" content="Smoring" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <title>The Smoring of Ivek — v39 Christmas Update</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="assets/data/save-guard.js"></script>
+<style>
+  @font-face{font-family:'Luckiest Guy';src:url(assets/fonts/luckiest-guy.ttf) format('truetype');font-weight:400;font-display:swap}
+  @font-face{font-family:'Space Grotesk';src:url(assets/fonts/space-grotesk-400.ttf) format('truetype');font-weight:400;font-display:swap}
+  @font-face{font-family:'Space Grotesk';src:url(assets/fonts/space-grotesk-500.ttf) format('truetype');font-weight:500;font-display:swap}
+  @font-face{font-family:'Space Grotesk';src:url(assets/fonts/space-grotesk-600.ttf) format('truetype');font-weight:600;font-display:swap}
+  @font-face{font-family:'Space Grotesk';src:url(assets/fonts/space-grotesk-700.ttf) format('truetype');font-weight:700;font-display:swap}
+</style>
 <style>
   :root{
     /* v14 DESIGN PACK palette (design_tokens.json): burgundy dungeon, warm
@@ -53,9 +58,6 @@
   .topbtns{ display:flex; gap:6px; pointer-events:auto; }
   .sbtn{ background:rgba(12,7,20,.55); color:#e8cf8a; border:2px solid rgba(200,160,60,.45); border-radius:6px; font-weight:700; font-size:12px; line-height:1; padding:0; width:30px; height:30px; min-height:30px; backdrop-filter:blur(2px); }
   .sbtn:active{ transform:translateY(1px); }
-  .px{ width:16px; height:16px; image-rendering:pixelated; vertical-align:-3px; }
-  button>.px:not(:only-child){ margin-right:6px; }
-  .menuTile .px{ width:32px; height:32px; vertical-align:top; }
   .sbtn.on{ background:var(--gold); color:var(--ink); border-color:var(--gold); }
   /* ===== In-game overlay HUD (u duhu žanra, lives INSIDE the frame, never takes layout space) ===== */
   .hudTL{ position:absolute; top:max(env(safe-area-inset-top,0px),8px); left:max(env(safe-area-inset-left,0px),10px); z-index:2; pointer-events:none; }
@@ -297,7 +299,7 @@
   .dexgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:8px; max-width:640px; width:100%; }
   .dexcell{ background:linear-gradient(180deg,#F0DDBB,#D9B887); border:2px solid #C9A227; border-radius:12px; padding:8px 5px; text-align:center; color:#2A1A08; box-shadow:inset 0 0 0 1px rgba(122,74,16,.3); }
   .dexcell img{ width:46px; height:46px; object-fit:contain; }
-  .dexcell img.sil{ filter:brightness(0) invert(.6); opacity:.6; }
+  .dexcell img.sil{ filter:brightness(0); opacity:.5; }
   .pitems{ display:flex; gap:5px; flex-wrap:wrap; justify-content:center; max-width:560px; }
   .itemchip{ display:inline-flex; align-items:center; gap:5px; background:var(--panel2); border:2px solid var(--line); border-radius:999px; padding:2px 9px 2px 3px; font-size:12px; font-weight:700; }
   .itemchip .dot{ width:18px; height:18px; border-radius:50%; border:2px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:10px; color:#17102e; font-weight:800; }
@@ -513,9 +515,9 @@
     <div class="flabel" id="floorLabel">Floor 1 — The Pantry Basement</div>
     <div class="topbtns">
       <button class="sbtn" id="pauseBtn" type="button" aria-label="Pause">❚❚</button>
-      <button class="sbtn" id="dexBtn" type="button" aria-label="Food encyclopedia"><img class="px" src="assets/ui/knjiga.png" alt=""></button>
+      <button class="sbtn" id="dexBtn" type="button" aria-label="Food encyclopedia">📖</button>
       <button class="sbtn" id="muteBtn" type="button" aria-label="Toggle sound">♪</button>
-      <button class="sbtn" id="rotBtn" type="button" aria-label="Rotate — toggle 16:9 wide layout"><img class="px" src="assets/ui/okreni.png" alt=""></button>
+      <button class="sbtn" id="rotBtn" type="button" aria-label="Rotate — toggle 16:9 wide layout">🔄</button>
     </div>
   </div>
 
@@ -537,14 +539,14 @@
         <div><img class="ricimg" src="assets/sprites/v34/key.png" alt="Keys" /><span id="stKeys">01</span></div>
       </div>
       <div class="statcol" aria-label="Stats">
-        <div class="srow"><span class="sic"><img class="px" src="assets/ui/mac.png" alt=""></span><span class="slab">DMG</span><span class="sval" id="hudDmg">1.0</span></div>
-        <div class="srow"><span class="sic"><img class="px" src="assets/ui/cizma.png" alt=""></span><span class="slab">SPD</span><span class="sval" id="hudSpd">174</span></div>
-        <div class="srow"><span class="sic"><img class="px" src="assets/ui/strijela.png" alt=""></span><span class="slab">SHOT</span><span class="sval" id="hudShot">1.00</span></div>
-        <div class="srow"><span class="sic"><img class="px" src="assets/ui/suza.png" alt=""></span><span class="slab">TEARS</span><span class="sval" id="hudTears">3.8</span></div>
-        <div class="srow"><span class="sic"><img class="px" src="assets/ui/domet.png" alt=""></span><span class="slab">RANGE</span><span class="sval" id="hudRange">4.50</span></div>
-        <div class="srow"><span class="sic"><img class="px" src="assets/ui/djetelina.png" alt=""></span><span class="slab">LUCK</span><span class="sval" id="hudLuck">0</span></div>
-        <div class="srow chance"><span class="sic"><img class="px" src="assets/ui/vrag.png" alt=""></span><span class="slab">MATIJA CHANCE</span><span class="sval" id="hudFormal">35%</span></div>
-        <div class="srow chance gold"><span class="sic"><img class="px" src="assets/ui/kriz.png" alt=""></span><span class="slab">JESUS CHANCE</span><span class="sval" id="hudLove">22%</span></div>
+        <div class="srow"><span class="sic">🗡</span><span class="slab">DMG</span><span class="sval" id="hudDmg">1.0</span></div>
+        <div class="srow"><span class="sic">👢</span><span class="slab">SPD</span><span class="sval" id="hudSpd">174</span></div>
+        <div class="srow"><span class="sic">➤</span><span class="slab">SHOT</span><span class="sval" id="hudShot">1.00</span></div>
+        <div class="srow"><span class="sic">💧</span><span class="slab">TEARS</span><span class="sval" id="hudTears">3.8</span></div>
+        <div class="srow"><span class="sic">↔</span><span class="slab">RANGE</span><span class="sval" id="hudRange">∞</span></div>
+        <div class="srow"><span class="sic">🍀</span><span class="slab">LUCK</span><span class="sval" id="hudLuck">0</span></div>
+        <div class="srow chance"><span class="sic">😈</span><span class="slab">MATIJA CHANCE</span><span class="sval" id="hudFormal">35%</span></div>
+        <div class="srow chance gold"><span class="sic">✝</span><span class="slab">JESUS CHANCE</span><span class="sval" id="hudLove">22%</span></div>
       </div>
     </div>
     <div class="activePanel" id="activePanel">
@@ -572,7 +574,6 @@
 
     <div class="overlay show" id="ovStart">
       <img class="heroimg" src="assets/sprites/v31/portrait_ivek.png" alt="Ivek Jr. pixel-art portrait — brown messy hair, mustard shirt, chibi proportions" style="border-radius:14px;object-fit:contain;background:transparent" />
-      <span class="tag gold"><img class="px" src="assets/ui/jelka.png" alt=""> CHRISTMAS UPDATE • 16 FLOORS • 34 BOSSES • 6 SIDE PATHS • 32 FOODS • STACK EVERYTHING</span>
       <h2 class="big">THE <span class="org">SMORING</span><br/>OF IVEK</h2>
       <p class="ovtext">Jedan neprekidni prolaz kroz 15 katova, svaki put s drugim bossevima. Nakon nekih bosseva otvara se drugi put dolje: plati cijenu i idi kroz kanalizaciju, kutiju, bakinu kuću, svemir, katedralu ili pakao. Sve što pokupiš slaže se i vidi na tvom liku. Pobijedi <b>Pasulj Filipa</b> na 9. katu i nastavi kroz poplavljenu Savu, Formalno podzemlje i Zadnju kafanu — očisti <b>12. kat</b> da otključaš Pasulj Filipa — zatim prijeđi Stari most, osvoji Kalemegdan i suoči se s <b>Velikim Gazdom</b> za Nebeskim stolom na 15. katu. Karte, pilule i sitnice pune ti džepove, a neki jaki predmeti imaju pravu lošu stranu — čitaj prije zalogaja!</p>
       <button class="playbtn" id="playBtn" type="button">▶ IGRAJ</button>
@@ -614,9 +615,9 @@
           <div class="cstat">SPD ●●○ · DMG ●●○</div>
 
         </button>
-        <button class="charcard" id="charMijo Mačak" type="button">
+        <button class="charcard" id="charGarfild" type="button">
           <canvas id="garfCardCv" width="76" height="76"></canvas>
-          <div class="cname" style="font-size:17px">Mijo<br>Mačak</div>
+          <div class="cname" style="font-size:17px">Garfild<br>Mačak</div>
           <div class="cdesc">The CLAW cat. Melee swipes only — half range, heavy claw damage, claws that extend on every swipe. Pick up 5 items and his claws start SHOOTING TEARS from their tips. Two extra bombs too.</div>
           <div class="cstat">SPD ●○○ · DMG ●●●</div>
 
@@ -674,13 +675,13 @@
         <div class="statbox"><div class="v" id="stSpd">172</div><div class="k">SPEED</div></div>
         <div class="statbox"><div class="v" id="stShot">1.00</div><div class="k">SHOT SPEED</div></div>
         <div class="statbox"><div class="v" id="stTears">3.8</div><div class="k">TEARS / SEC</div></div>
-        <div class="statbox"><div class="v" id="stRange">4.50</div><div class="k">RANGE</div></div>
+        <div class="statbox"><div class="v" id="stRange">∞</div><div class="k">RANGE</div></div>
         <div class="statbox"><div class="v" id="stLuck">0</div><div class="k">LUCK</div></div>
         <div class="statbox"><div class="v" id="stFat">×1.00</div><div class="k">FATNESS</div></div>
         <div class="statbox"><div class="v" id="stStage">NORMAL</div><div class="k">SIZE</div></div>
         <div class="statbox"><div class="v" id="stActive">READY</div><div class="k">ACTIVE ITEM</div></div>
-        <div class="statbox"><div class="v" id="stFormal" style="color:#ff9d8a">35%</div><div class="k">⚖ FORMALNI GOSPODIN CHANCE</div></div>
-        <div class="statbox"><div class="v" id="stLove" style="color:#ffe9a8">22%</div><div class="k">♥ LJUBAV ODOZGO CHANCE</div></div>
+        <div class="statbox"><div class="v" id="stFormal" style="color:#ff9d8a">35%</div><div class="k">⚖ MATIJA CHANCE</div></div>
+        <div class="statbox"><div class="v" id="stLove" style="color:#ffe9a8">22%</div><div class="k">♥ JESUS CHANCE</div></div>
         <div class="statbox"><div class="v" id="stSeed">—</div><div class="k">RUN SEED</div></div>
         <div class="statbox"><div class="v" id="stFloorN">1</div><div class="k">FLOOR</div></div>
       </div>
@@ -690,7 +691,7 @@
         <button class="playbtn" id="setRotBtn" type="button" style="font-size:14px;padding:7px 14px 4px;margin-top:0">OKRENI 16:9: ISKLJUČENO</button>
       </div>
       <div class="pitems" id="pauseItems"></div>
-      <p class="plegend"><b>Kako igrati:</b> Clear rooms to unlock doors. <b>★ Treasure</b> = free item on a pedestal • <b>T Kiosk kod Željka</b> = pedestals with KM prices, talk to the shopkeeper • <b>🍷 Celler</b> = step on the floor hatch • <b>☠ Boss</b> drops itself on a pedestal • <b>? Secret</b> = completely hidden — no door, no minimap blip; it touches exactly 3 rooms and only a <b>bomb placed against its wall</b> opens it (wrong walls do nothing). <b>Transformations</b>: any 3 items of one set in the same run change you for good (sets are in the Collection) • After a boss dies, a <b>deal portal</b> may appear. ⚖ <b>Formalni Gospodin</b>: strong items paid in heart containers, buy as many as you dare. Lose no red hearts on a floor and it almost always opens. ♥ <b>Ljubav Odozgo</b>: one free gift, but only if you have seen Matija's door and never bought from him. Some boss rooms have a <b>second way down</b> to another path, for a price. <b>Hearts:</b> soul and black hearts guard your red ones (black explodes), an eternal half becomes a full container on the next floor, gold pays out KM when it breaks, bone is an extra container that crumbles. <b>Item cap:</b> at most <b>2 items on Floor 1</b> and <b>3 items on every later floor</b> (treasure + shop + boss reward; deal items and foods don't count) — past the cap, item pedestals simply don't appear. Some strong items carry a <b>⚠ DOWNSIDE</b> (diarrhea, food poisoning, greasy hands…) — it is always written in the item's description. Gold chests need a key, spikes hurt unless you're flying. <b>E</b> bomb • <b>Q</b> active item (recharges by clearing rooms) • Boss phases change at 66% &amp; 33% HP.<br/>Minimap: <b>T</b> shop • <b>★</b> treasure • <b>☠</b> boss • <b>🍷</b> celler — bright = explored, dim = unexplored. A secret room never appears on the minimap until you have bombed your way inside it.</p>
+      <p class="plegend"><b>Kako igrati:</b> Clear rooms to unlock doors. <b>★ Treasure</b> = free item on a pedestal • <b>T Tisak kod Željka</b> = pedestals with KM prices, talk to the shopkeeper • <b>🍷 Celler</b> = step on the floor hatch • <b>☠ Boss</b> drops itself on a pedestal • <b>? Secret</b> = completely hidden — no door, no minimap blip; it touches exactly 3 rooms and only a <b>bomb placed against its wall</b> opens it (wrong walls do nothing). <b>Transformations</b>: any 3 items of one set in the same run change you for good (sets are in the Collection) • After a boss dies, a <b>deal portal</b> may appear. ⚖ <b>Matija Deal</b>: strong items paid in heart containers, buy as many as you dare. Lose no red hearts on a floor and it almost always opens. ♥ <b>Jesus Deal</b>: one free gift, but only if you have seen the Matija Deal door and never bought there. Some boss rooms have a <b>second way down</b> to another path, for a price. <b>Hearts:</b> soul and black hearts guard your red ones (black explodes), an eternal half becomes a full container on the next floor, gold pays out KM when it breaks, bone is an extra container that crumbles. <b>Item cap:</b> at most <b>2 items on Floor 1</b> and <b>3 items on every later floor</b> (treasure + shop + boss reward; deal items and foods don't count) — past the cap, item pedestals simply don't appear. Some strong items carry a <b>⚠ DOWNSIDE</b> (diarrhea, food poisoning, greasy hands…) — it is always written in the item's description. Gold chests need a key, spikes hurt unless you're flying. <b>E</b> bomb • <b>Q</b> active item (recharges by clearing rooms) • Boss phases change at 66% &amp; 33% HP.<br/>Minimap: <b>T</b> shop • <b>★</b> treasure • <b>☠</b> boss • <b>🍷</b> celler — bright = explored, dim = unexplored. A secret room never appears on the minimap until you have bombed your way inside it.</p>
       <button class="playbtn" id="resumeBtn" type="button">▶ RESUME</button>
       <button class="playbtn gold" id="saveQuitBtn" type="button">💾 SAVE &amp; QUIT</button>
       <button class="playbtn red" id="restartBtn1" type="button">↻ RESTART</button>
@@ -721,7 +722,7 @@
     <div class="overlay" id="ovWin">
       <span class="tag lime">ALL 15 FLOORS CLEARED!</span>
       <h2 class="big">IVEK IS <span class="grn">FULL!</span></h2>
-      <p class="ovtext">Burek flight, Jogurt brimstone, the Pečenje Crown, Premijera Papirkovića piercing paper tears, Predsjednika Vinskoga splashing wine tears, Pasulj Filip's own Ladle, the Kafana Crown's rainbow beat — and finally Veliki Gazda's own Ring, served at the Heavenly Table. Ivek ate the whole empire, all fifteen floors of it, and waddles out a legend, several sizes larger. <b>Pasulj Filip was unlocked back at the Floor 12 clear — he's yours to play!</b></p>
+      <p class="ovtext">Burek flight, Jogurt brimstone, the Pečenje Crown, Premijera Andreja Plenkovića piercing paper tears, Predsjednika Zorana Milanovića splashing wine tears, Pasulj Filip's own Ladle, the Kafana Crown's rainbow beat — and finally Veliki Gazda's own Ring, served at the Heavenly Table. Ivek ate the whole empire, all fifteen floors of it, and waddles out a legend, several sizes larger. <b>Pasulj Filip was unlocked back at the Floor 12 clear — he's yours to play!</b></p>
       <div class="statgrid">
         <div class="statbox"><div class="v" id="winTime">0:00</div><div class="k">CLEAR TIME</div></div>
         <div class="statbox"><div class="v" id="winItems">0</div><div class="k">ITEMS STACKED</div></div>
@@ -1006,7 +1007,7 @@ function setMusicMuted(m){ if(musicGain&&AC){ musicGain.gain.linearRampToValueAt
 var ITEMS={
   burek:{name:'BUREK',col:'#e8a90c',sym:'B',desc:'Boss drop! TEARS: BROWN tears + FLIGHT — fly over spikes!',boss:true},
   jogurt:{name:'JOGURT',col:'#f4f1e8',sym:'J',desc:'Boss drop! BRIMSTONE: hold attack to CHARGE, release to fire a thick creamy-brown beam.',boss:true},
-  pecenje:{name:'PEČENJE CROWN',col:'#c97a2e',sym:'P',desc:'Boss drop! +1.6 DMG, +1 heart, greasy mighty tears! ⚠ DOWNSIDE — FOOD POISONING: every 30 seconds it stings you for half a heart, 5 times, then your stomach settles.',boss:true,down:'FOOD POISONING'},
+  pecenje:{name:'PEČENJE CROWN',col:'#c97a2e',sym:'P',desc:'Boss drop! +1.6 DMG, +1 heart, greasy mighty tears! ⚠ DOWNSIDE — FOOD POISONING: every 30 seconds it stings you for half a heart.',boss:true,down:'FOOD POISONING'},
   cevapi:{name:'ĆEVAPI',col:'#8a4b1d',sym:'Ć',desc:'TEARS: tears become little ćevapi sausages. +0.8 DMG. ⚠ DOWNSIDE — HEAVY STOMACH: all that meat slows you down (−speed).',down:'HEAVY STOMACH'},
   sarma:{name:'SARMA',col:'#5da544',sym:'S',desc:'TEARS: cabbage tears SPLIT in two on hit. +1 heart.'},
   baklava:{name:'BAKLAVA',col:'#ffc400',sym:'◆',desc:'TEARS: GOLDEN honey tears. +fire rate, +speed.'},
@@ -1024,12 +1025,12 @@ var ITEMS={
   krofnaGlaze:{name:'KROFNA GLAZE',col:'#ff9ec6',sym:'KG',desc:'Boss drop! TEARS: sticky CANDY tears slow + leave sweet puddles. +speed.',boss:true},
   ajvarJar:{name:'AJVAR JAR',col:'#c1270a',sym:'AJ',desc:'Boss drop! TEARS: molten LAVA tears + fire pools on hit. +0.8 DMG.',boss:true},
   pljeskavica:{name:'PLJESKAVICA',col:'#9c5a2e',sym:'PL',desc:'TEARS: flat wide tears, huge knockback.'},
-  inaCap:{name:'INA CAP',col:'#13294b',sym:'INA',desc:'+speed, +range, petrol tears drip fire.'},
-  burekKingCrown:{name:'BUREKKING CROWN',col:'#ffd94d',sym:'BK',desc:'Bakery tears: flaky multi-hit.'},
+  inaCap:{name:'JNA KAPA',col:'#13294b',sym:'★',symCol:'#e02323',desc:'+speed, +range feel, petrol tears drip fire.'},
+  burekKingCrown:{name:'BUREK KING CROWN',col:'#ffd94d',sym:'BK',desc:'Bakery tears: flaky multi-hit.'},
   energy:{name:'ENERGY DRINK',col:'#00e5ff',sym:'⚡',desc:'+fire rate, +speed, LIGHTNING spark tears.'},
   pita:{name:'PITA',col:'#f2d492',sym:'PI',desc:'+1 heart, soft healing tears.'},
-  plenkovicSuit:{name:'EU SUIT — PREMIJER PAPIRKOVIĆ',col:'#2b4a8a',sym:'EU',desc:'Boss drop! TEARS: official paper tears that pierce + spawn KM. +1.2 DMG.',boss:true},
-  milanovicCoat:{name:'WINE COAT — PREDSJEDNIK VINSKI',col:'#7a1f2b',sym:'M',desc:'Boss drop! TEARS: red-wine splash tears leave sticky pools. +1.2 DMG, +speed.',boss:true},
+  plenkovicSuit:{name:'EU SUIT — PREMIJER ANDREJ PLENKOVIĆ',col:'#2b4a8a',sym:'EU',desc:'Boss drop! TEARS: official paper tears that pierce + spawn KM. +1.2 DMG.',boss:true},
+  milanovicCoat:{name:'WINE COAT — PREDSJEDNIK ZORAN MILANOVIĆ',col:'#7a1f2b',sym:'M',desc:'Boss drop! TEARS: red-wine splash tears leave sticky pools. +1.2 DMG, +speed.',boss:true},
   pasuljLadle:{name:"FILIP'S LADLE",col:'#8a6a3a',sym:'🥄',desc:'BOSS DROP! TEARS: bean tears + periodic soup-splash burst around you. +1.6 DMG, +1 heart.',boss:true},
   poopFriend:{name:'POOP FRIEND',col:'#8a9bb5',sym:'💩',desc:'FAMILIAR: Blue-grey Poop buddy follows you, X-eyes, blocks shots & drops occasional coins.'},
   somBrk:{name:'SOM BRK',col:'#7fa08a',sym:'SB',desc:'Boss drop! TEARS: muddy SLIME tears leave slowing puddles. +1.0 DMG.',boss:true},
@@ -1039,16 +1040,16 @@ var ITEMS={
   pobednikMedal:{name:'POBEDNIK MEDAL',col:'#c9973f',sym:'🏆',desc:'Boss drop! TEARS: victorious tears BOUNCE off one extra wall. +1.6 DMG, +speed.',boss:true},
   gazdaRing:{name:"THE GREAT HOST'S RING",col:'#ffd94d',sym:'💍',desc:'FINAL BOSS DROP! TEARS: blessed GOLDEN feast tears + a feast shockwave bursts around you every few seconds. +2 DMG, +1 heart.',boss:true},
   rakija2:{name:'SLJIVOVICA',col:'#e8b4ff',sym:'Š',desc:'TEARS: dark SHADOW plum tears. Even wobblier, stronger drunk tears. ⚠ DOWNSIDE — HEARTBURN: every 40th shot burns YOU for half a heart.',down:'HEARTBURN'},
-  /* ===== DEAL ITEMS (v22) — Formalni Gospodin & Ljubav Odozgo. Genuinely OP,
+  /* ===== DEAL ITEMS (v22) — Matija Deal & Jesus Deal. Genuinely OP,
      but their damage is subject to the pre-Floor-10 soft cap (see stats()). ===== */
-  matijaFootball:{name:"MATIJA'S FOOTBALL",col:'#8a4b1d',sym:'⚽',desc:"DEAL ITEM — FORMALNI GOSPODIN. TEARS: bounce off walls up to 3 times like a struck football, with DOUBLE knockback. +0.7 DMG."},
-  matijaEye:{name:"MATIJA'S EYE",col:'#e8e2d2',sym:'👁',desc:"DEAL ITEM — FORMALNI GOSPODIN. TEARS: PIERCE through every enemy in a line. +2 LUCK, and the Eye reveals the secret room on your minimap."},
-  matijaCard:{name:"MATIJA'S CARD",col:'#c1270a',sym:'♠',desc:"DEAL ITEM — FORMALNI GOSPODIN. +1.2 DMG, +3 LUCK, faster tears, and BOTH deal chances rise for the rest of the run."},
-  matijaChain:{name:"MATIJA'S GOLD CHAIN",col:'#ffd94d',sym:'⛓',desc:"DEAL ITEM — FORMALNI GOSPODIN. +0.8 DMG and a coin magnet so strong the KM practically pays for itself."},
-  jesusCross:{name:'THE CROSS',col:'#ffd94d',sym:'✝',desc:"DEAL ITEM — LJUBAV ODOZGO. TEARS: turn HOLY, +1.0 DMG, +35% damage against bosses, and a pillar of light smites your nearest enemy every few seconds."},
-  jesusBible:{name:'THE BIBLE',col:'#7a4a1f',sym:'✦',desc:"DEAL ITEM — LJUBAV ODOZGO. +1 MAX HEART. The Bible orbits you, blocking enemy shots and smiting anything it touches."},
-  jesusMantle:{name:'THE MANTLE',col:'#7a5aa0',sym:'M',desc:"DEAL ITEM — LJUBAV ODOZGO. FLIGHT, double-length invulnerability after a hit, and a burning aura that hurts enemies who come close."},
-  jesusHalo:{name:'THE HALO',col:'#ffe98a',sym:'○',desc:"DEAL ITEM — LJUBAV ODOZGO. +0.6 DMG, +1 LUCK, and grace restores your shield every 18 seconds."}
+  matijaFootball:{name:"MATIJA'S FOOTBALL",col:'#8a4b1d',sym:'⚽',desc:"DEAL ITEM — MATIJA DEAL. TEARS: bounce off walls up to 3 times like a struck football, with DOUBLE knockback. +0.7 DMG."},
+  matijaEye:{name:"MATIJA'S EYE",col:'#e8e2d2',sym:'👁',desc:"DEAL ITEM — MATIJA DEAL. TEARS: PIERCE through every enemy in a line. +2 LUCK, and the Eye reveals the secret room on your minimap."},
+  matijaCard:{name:"MATIJA'S CARD",col:'#c1270a',sym:'♠',desc:"DEAL ITEM — MATIJA DEAL. +1.2 DMG, +3 LUCK, faster tears, and BOTH deal chances rise for the rest of the run."},
+  matijaChain:{name:"MATIJA'S GOLD CHAIN",col:'#ffd94d',sym:'⛓',desc:"DEAL ITEM — MATIJA DEAL. +0.8 DMG and a coin magnet so strong the KM practically pays for itself."},
+  jesusCross:{name:'THE CROSS',col:'#ffd94d',sym:'✝',desc:"DEAL ITEM — JESUS DEAL. TEARS: turn HOLY, +1.0 DMG, +35% damage against bosses, and a pillar of light smites your nearest enemy every few seconds."},
+  jesusBible:{name:'THE BIBLE',col:'#7a4a1f',sym:'✦',desc:"DEAL ITEM — JESUS DEAL. +1 MAX HEART. The Bible orbits you, blocking enemy shots and smiting anything it touches."},
+  jesusMantle:{name:'THE MANTLE',col:'#7a5aa0',sym:'M',desc:"DEAL ITEM — JESUS DEAL. FLIGHT, double-length invulnerability after a hit, and a burning aura that hurts enemies who come close."},
+  jesusHalo:{name:'THE HALO',col:'#ffe98a',sym:'○',desc:"DEAL ITEM — JESUS DEAL. +0.6 DMG, +1 LUCK, and grace restores your shield every 18 seconds."}
 };
 var POOL=['cevapi','sarma','baklava','kajmak','ajvar','rakija','grah','krompirusa','sirnica','zeljanica','tufahija','luk','pljeskavica','inaCap','burekKingCrown','energy','pita','poopFriend'];
 var SYNERGIES=[['burek','jogurt','BROWN BRIMSTONE! Flight + beam = devastating.'],['kajmak','ajvar','HOMING EXPLOSIONS! Cream seeks, pepper pops.'],['sarma','grah','SPLIT + BOUNCE CHAOS!'],['cevapi','sirnica','TRIPLE SAUSAGE CHEESE BARRAGE!'],['baklava','energy','HONEY LIGHTNING — super fire rate!'],['zeljanica','luk','CRYING MELTDOWN — poison + slow stacks!']];
@@ -1080,24 +1081,24 @@ var FLOORS=[
   '1,2':{t:'combat',name:'DEEP FRYER',e:[['kfc',.3,.4],['kfc',.7,.4],['mcd',.5,.65]]},
   '2,2':{t:'combat',name:'NEEDLE HALL',e:[['wendys',.35,.35],['bk',.65,.6]],spikes:[[.5,.45],[.3,.65],[.7,.65],[.5,.7]]},
   '3,2':{t:'boss',name:'THE JOGURT FLOOD'}}},
- {name:'FLOOR 3',title:'BENZINSKA KOD BUREKA',wall:'#1f3350',wall2:'#2a4a73',fa:'#1a2438',fb:'#121a2a',boss:'cevap',start:[0,1],text:'Neon, petrol fumes and uniforme s pumpe. The Giant Ćevap idles by the pumps…',rooms:{
+ {name:'FLOOR 3',title:'JNA',wall:'#1f3350',wall2:'#2a4a73',fa:'#1a2438',fb:'#121a2a',boss:'cevap',start:[0,1],text:'Neon, petrol fumes and JNA uniforme. The Giant Ćevap idles by the pumps…',rooms:{
   '0,1':{t:'start',name:'FORECOURT',npc:'ina'},
   '1,1':{t:'combat',name:'PUMP 1 & 2',e:[['ina',.3,.4],['ina',.7,.4],['mcd',.5,.65]]},
   '2,1':{t:'combat',name:'CAR WASH',e:[['wendys',.3,.35],['delivery',.7,.35],['ina',.5,.6]],spikes:[[.5,.5]]},
   '3,1':{t:'combat',name:'SHOP CHECKOUT',e:[['manager',.5,.4],['ina',.3,.6],['ina',.7,.6]],chest:'gold'},
   '1,0':{t:'treasure',name:'★ PETROL TREASURE'},
-  '2,0':{t:'shop',name:'$ BENZINSKA — GORIVO I GRICKALICE'},
+  '2,0':{t:'shop',name:'$ JNA — GORIVO I GRICKALICE'},
   '3,0':{t:'boss',name:'PUMP 9 — GIANT ĆEVAP'},
   '0,0':{t:'secret',name:'? STAFF ONLY',chest:'rare'},
   '1,2':{t:'combat',name:'TYRE YARD',e:[['bk',.3,.4],['kfc',.7,.4]]},
   '2,2':{t:'combat',name:'DIESEL PIT',e:[['ina',.35,.35],['ina',.65,.6],['poop',.5,.45]],spikes:[[.4,.5],[.6,.5]]},
   '3,2':{t:'combat',name:'NIGHT SHIFT',e:[['delivery',.3,.4],['delivery',.7,.4],['manager',.5,.6]]}}},
- {name:'FLOOR 4',title:'KRALJ BUREKA BAKERY',wall:'#7a4a1f',wall2:'#9c6128',fa:'#4a3318',fb:'#382610',boss:'sarmaBoss',start:[0,0],text:'Flour in the air, trays of burek everywhere. Sarma rolls in the oven hall… Kralj Bureka sign glows.',rooms:{
+ {name:'FLOOR 4',title:'BUREK KING BAKERY',wall:'#7a4a1f',wall2:'#9c6128',fa:'#4a3318',fb:'#382610',boss:'sarmaBoss',start:[0,0],text:'Flour in the air, trays of burek everywhere. Sarma rolls in the oven hall… Burek King sign glows.',rooms:{
   '0,0':{t:'start',name:'BAKERY DOOR',npc:'baker'},
   '1,0':{t:'combat',name:'FLOUR ROOM',e:[['baker',.3,.4],['baker',.7,.4],['mcd',.5,.65]]},
   '2,0':{t:'treasure',name:'★ BAKERY TREASURE'},
   '3,0':{t:'combat',name:'OVEN CHECKOUT',e:[['baker',.35,.35],['manager',.65,.5]],chest:'wood'},
-  '0,1':{t:'shop',name:'$ KRALJ BUREKA SHOP'},
+  '0,1':{t:'shop',name:'$ BUREK KING SHOP'},
   '1,1':{t:'combat',name:'TRAY HALL',e:[['wendys',.3,.35],['baker',.7,.35],['kfc',.5,.65]]},
   '2,1':{t:'combat',name:'YEAST VAULT',e:[['poop',.4,.4],['baker',.6,.6]],spikes:[[.5,.5]]},
   '3,1':{t:'combat',name:'HOT TRAYS',e:[['baker',.3,.4],['baker',.7,.4],['delivery',.5,.65]],chest:'gold'},
@@ -1131,10 +1132,10 @@ var FLOORS=[
   '1,0':{t:'combat',name:'ASHES',e:[['bk',.3,.35],['bk',.5,.6],['bk',.7,.35]]},
   '2,0':{t:'combat',name:'SPIKE CROWN',e:[['wendys',.35,.4],['mcd',.65,.4]],spikes:[[.5,.4],[.4,.65],[.6,.65]]},
   '3,0':{t:'boss',name:'THE ROASTING THRONE'}}},
- {name:'FLOOR 7',title:'FOLKLORE FOREST',wall:'#2e4028',wall2:'#3d5a34',fa:'#1e2b1a',fb:'#141f10',boss:'plenkovic',start:[0,1],text:'Mist, old oaks and every creature from the stories. At the clearing, a desk, EU flags and stacks of money — Premijer Papirković waits.',rooms:{
-  '0,1':{t:'start',name:'FOREST EDGE',npc:'baba'},'1,1':{t:'combat',name:'BABA ROGA HUT',e:[['baba_roga',.4,.4],['drekavac',.6,.6]]},'2,1':{t:'treasure',name:'★ FOREST TREASURE'},'3,1':{t:'boss',name:'THE CLEARING — PREMIJER PAPIRKOVIĆ ARENA'},'1,0':{t:'combat',name:'WOLF DEN',e:[['vukodlak',.5,.4],['mora',.3,.6]]},'2,0':{t:'shop',name:'$ FOREST SHOP'},'0,0':{t:'secret',name:'? HOLLOW OAK',chest:'rare'}}},
- {name:'FLOOR 8',title:'GOVERNMENT PALACE',wall:'#4a2430',wall2:'#653040',fa:'#2e1820',fb:'#201018',boss:'milanovic',start:[0,1],text:'Red carpet, a big armchair, wine and smoke. Predsjednik Vinski, Predsjednik, is not pleased to see you.',rooms:{
-  '0,1':{t:'start',name:'PALACE HALL',npc:'baba'},'1,1':{t:'combat',name:'GUARD ROOM',e:[['hajduk',.4,.4],['aga',.6,.6]]},'2,1':{t:'treasure',name:'★ PALACE TREASURE'},'3,1':{t:'boss',name:'PANTOVČAK THRONE — PREDSJEDNIK VINSKI ARENA'},'1,0':{t:'combat',name:'HAUNTED WING',e:[['rusalka',.4,.4],['kuga',.6,.6]]},'2,0':{t:'shop',name:'$ PALACE SHOP'},'0,0':{t:'secret',name:'? CELLAR VAULT',chest:'rare'}}},
+ {name:'FLOOR 7',title:'FOLKLORE FOREST',wall:'#2e4028',wall2:'#3d5a34',fa:'#1e2b1a',fb:'#141f10',boss:'plenkovic',start:[0,1],text:'Mist, old oaks and every creature from the stories. At the clearing, a desk, EU flags and stacks of money — Premijer Andrej Plenković waits.',rooms:{
+  '0,1':{t:'start',name:'FOREST EDGE',npc:'baba'},'1,1':{t:'combat',name:'BABA ROGA HUT',e:[['baba_roga',.4,.4],['drekavac',.6,.6]]},'2,1':{t:'treasure',name:'★ FOREST TREASURE'},'3,1':{t:'boss',name:'THE CLEARING — PREMIJER ANDREJ PLENKOVIĆ ARENA'},'1,0':{t:'combat',name:'WOLF DEN',e:[['vukodlak',.5,.4],['mora',.3,.6]]},'2,0':{t:'shop',name:'$ FOREST SHOP'},'0,0':{t:'secret',name:'? HOLLOW OAK',chest:'rare'}}},
+ {name:'FLOOR 8',title:'GOVERNMENT PALACE',wall:'#4a2430',wall2:'#653040',fa:'#2e1820',fb:'#201018',boss:'milanovic',start:[0,1],text:'Red carpet, a big armchair, wine and smoke. Predsjednik Zoran Milanović is not pleased to see you.',rooms:{
+  '0,1':{t:'start',name:'PALACE HALL',npc:'baba'},'1,1':{t:'combat',name:'GUARD ROOM',e:[['hajduk',.4,.4],['aga',.6,.6]]},'2,1':{t:'treasure',name:'★ PALACE TREASURE'},'3,1':{t:'boss',name:'PANTOVČAK THRONE — PREDSJEDNIK ZORAN MILANOVIĆ ARENA'},'1,0':{t:'combat',name:'HAUNTED WING',e:[['rusalka',.4,.4],['kuga',.6,.6]]},'2,0':{t:'shop',name:'$ PALACE SHOP'},'0,0':{t:'secret',name:'? CELLAR VAULT',chest:'rare'}}},
  {name:'FLOOR 9',title:"FILIP'S PASULJ KITCHEN",wall:'#5a3a1a',wall2:'#7a5224',fa:'#38240e',fb:'#261708',boss:'pasuljFilip',start:[0,1],text:'Steam, a giant bean pot and a ladle the size of a sword. PASULJ FILIP — the final boss — is stirring.',rooms:{
   '0,1':{t:'start',name:'KITCHEN DOOR',npc:'baba'},'1,1':{t:'combat',name:'BEAN STORE',e:[['zmaj',.4,.4],['kamenjak',.6,.6]]},'2,1':{t:'treasure',name:'★ KITCHEN TREASURE'},'3,1':{t:'boss',name:'THE GREAT POT — PASULJ FILIP ARENA'},'1,0':{t:'combat',name:'STEAM ROOM',e:[['lesnik',.4,.4],['alovic',.6,.6]]},'2,0':{t:'shop',name:'$ KITCHEN SHOP'},'0,0':{t:'secret',name:'? PANTRY SECRET',chest:'rare'}}},
  /* ===== POSTGAME (Floors 10–12) — unlocked after a Floor 9 clear; larger grids, floor hazards ===== */
@@ -1154,8 +1155,8 @@ var BOSSINFO={
   sarmaBoss:{name:'SARMA KING',hp:380,r:56,drop:'sarmaking',intro:'A cabbage boulder that never stops rolling, shedding leaves and sour bursts. Beat it — become the Sarma King.'},
   krofna:{name:'KROFNA QUEEN',hp:700,r:54,drop:'krofnaGlaze',intro:'A pink-glazed krofna that bounces wall to wall leaving sticky puddles. Beat her — take the Glaze Halo. (v26: she is MUCH tougher now — 700 HP and faster, stickier attacks.)'},
   ajvar:{name:'AJVAR GOLEM',hp:380,r:54,drop:'ajvarJar',intro:'A jar golem of living ajvar. Pools of red fire everywhere.'},
-  plenkovic:{name:'PREMIJER PAPIRKOVIĆ — PREMIJER',hp:1000,r:70,drop:'plenkovicSuit',intro:'LARGER BOSS. Grey hair, glasses, dark EU suit, hands clasped over stacks of money between EU & Croatian flags. PHASE 1: paper toss. PHASE 2 (66%): EU-star circle + summons guards. PHASE 3 (33%): paperwork storm. Reward: EU SUIT. (v26: 1000 HP, denser star circles, more guards.)'},
-  milanovic:{name:'PREDSJEDNIK VINSKI — PREDSJEDNIK',hp:1100,r:72,drop:'milanovicCoat',intro:'LARGER BOSS. Seated in a big armchair, cigarette smoke, glass of red wine, Croatian shield cushion. PHASE 1: wine splash. PHASE 2 (66%): smoke rings + wine spiral. PHASE 3 (33%): enraged throne slam & wine flood. Reward: WINE COAT. (v26: 1100 HP, bigger slam bursts, faster phase 3.)'},
+  plenkovic:{name:'PREMIJER ANDREJ PLENKOVIĆ — PREMIJER',hp:1000,r:70,drop:'plenkovicSuit',intro:'LARGER BOSS. Grey hair, glasses, dark EU suit, hands clasped over stacks of money between EU & Croatian flags. PHASE 1: paper toss. PHASE 2 (66%): EU-star circle + summons guards. PHASE 3 (33%): paperwork storm. Reward: EU SUIT. (v26: 1000 HP, denser star circles, more guards.)'},
+  milanovic:{name:'PREDSJEDNIK ZORAN MILANOVIĆ — PREDSJEDNIK',hp:1100,r:72,drop:'milanovicCoat',intro:'LARGER BOSS. Seated in a big armchair, cigarette smoke, glass of red wine, Croatian shield cushion. PHASE 1: wine splash. PHASE 2 (66%): smoke rings + wine spiral. PHASE 3 (33%): enraged throne slam & wine flood. Reward: WINE COAT. (v26: 1100 HP, bigger slam bursts, faster phase 3.)'},
   pasuljFilip:{name:'PASULJ FILIP — FLOOR 9 BOSS',hp:1450,r:64,drop:'pasuljLadle',intro:'TWO-PHASE BOSS (1450 HP total). PHASE 1 — THIN FILIP (600 HP): lean, human-sized, purple FEST shirt and grey trousers, telegraphed ladle swings and soup-glob throws. Beat him and he TRANSFORMS — PHASE 2 — PASULJ FILIP (850 HP): enormous, rising from a giant boiling bean pot in a stained apron, with ladle sweeps, falling-soup hazards and boiling splash puddles. Reward: FILIP\u2019S LADLE.'},
   savaSom:{name:'SAVA SOM — FLOOR 10 BOSS',hp:1250,r:62,drop:'somBrk',intro:'FLOOR 10 BOSS. The great catfish of the flooded Sava. It rolls muddy waves across the room, blows bubble volleys and summons currents that shove you into its mouth. Reward: SOM BRK. (v26: 1250 HP, thicker bubble volleys.)'},
   queueWarden:{name:'THE QUEUE WARDEN — FLOOR 11 BOSS',hp:1500,r:66,drop:'pecat',intro:'FLOOR 11 BOSS. Keeper of the eternal queue. He telegraphs a giant STAMP on your position, sweeps paper barriers across the hall and calls a paperwork storm with narrow safe gaps. Reward: PEČAT. (v26: 1500 HP, faster stamp, denser storm.)'},
@@ -1201,21 +1202,21 @@ var GEN_NAMES=[
 ];
 var MINI37={inkasator:'INKASATOR',susjed:'SUSJED S BUŠILICOM',teta:'TETA SA ŠALTERA'};
 var GEN_SPECIAL=[
-  {start:'THE LANDING',treasure:'★ TREASURE ROOM',shop:'$ KIOSK KOD ŽELJKA',boss:'THE BUREK THRONE',secret:'? SECRET PANTRY',cellar:'🍷 CELLER — PODRUM'},
-  {start:'GOLDEN LANDING',treasure:'★ GOLDEN TREASURE ROOM',shop:'$ KIOSK KOD ŽELJKA',boss:'THE JOGURT FLOOD',secret:'? HIDDEN VAULT',cellar:'🍷 CELLER — PODRUM'},
-  {start:'FORECOURT',treasure:'★ PETROL TREASURE',shop:'$ KIOSK KOD ŽELJKA',boss:'PUMP 9 — GIANT ĆEVAP',secret:'? STAFF ONLY',cellar:'🍷 CELLER — PODRUM'},
-  {start:'BAKERY DOOR',treasure:'★ BAKERY TREASURE',shop:'$ KIOSK KOD ŽELJKA',boss:'THE OVEN — SARMA KING',secret:'? FLOUR SECRET',cellar:'🍷 CELLER — PODRUM'},
-  {start:'VILLAGE GATE',treasure:'★ VILLAGE TREASURE',shop:'$ KIOSK KOD ŽELJKA',boss:'SLASTIČARNA — KROFNA',secret:'? BUNAR SECRET',cellar:'🍷 CELLER — PODRUM'},
-  {start:'THE LAST LANDING',treasure:'★ TREASURE OF THE DEPTHS',shop:'$ KIOSK KOD ŽELJKA',boss:'THE ROASTING THRONE',secret:'? ASHES SECRET',cellar:'🍷 CELLER — PODRUM'},
-  {start:'FOREST EDGE',treasure:'★ FOREST TREASURE',shop:'$ KIOSK KOD ŽELJKA',boss:'THE CLEARING — PREMIJER PAPIRKOVIĆ ARENA',secret:'? HOLLOW OAK',cellar:'🍷 CELLER — PODRUM'},
-  {start:'PALACE HALL',treasure:'★ PALACE TREASURE',shop:'$ KIOSK KOD ŽELJKA',boss:'PANTOVČAK THRONE — PREDSJEDNIK VINSKI ARENA',secret:'? CELLAR VAULT',cellar:'🍷 CELLER — VINARIJA'},
-  {start:'KITCHEN DOOR',treasure:'★ KITCHEN TREASURE',shop:'$ KIOSK KOD ŽELJKA',boss:'THE GREAT POT — PASULJ FILIP ARENA',secret:'? PANTRY SECRET',cellar:'🍷 CELLER — PODRUM'},
-  {start:'SUNKEN LANDING',treasure:'★ FLOODED VAULT',shop:'$ KIOSK KOD ŽELJKA',boss:'THE DEEP POOL — SAVA SOM',secret:'? DROWNED SECRET',cellar:'🍷 CELLER — PODRUM'},
-  {start:'QUEUE HALL 1',treasure:'★ ARCHIVE TREASURE',shop:'$ KIOSK KOD ŽELJKA',boss:'THE STAMP OFFICE — QUEUE WARDEN',secret:'? FILED SECRET',cellar:'🍷 CELLER — PODRUM'},
-  {start:'KAFANA DOOR',treasure:'★ AMBER TREASURE',shop:'$ KIOSK KOD ŽELJKA',boss:'THE STAGE — KAFANA KING',secret:'? LAST SECRET',cellar:'🍷 CELLER — PODRUM'},
-  {start:'BRIDGE LANDING',treasure:'★ BRIDGE TREASURE',shop:'$ KIOSK KOD ŽELJKA',boss:'THE TOLL GATE — STARI MOST GUARDIAN',secret:'? RIVER SECRET',cellar:'🍷 CELLER — PODRUM'},
-  {start:'FORTRESS GATE',treasure:'★ FORTRESS TREASURE',shop:'$ KIOSK KOD ŽELJKA',boss:'THE COLUMN — POBEDNIK',secret:'? BASTION SECRET',cellar:'🍷 CELLER — PODRUM'},
-  {start:'FEAST DOOR',treasure:'★ FEAST TREASURE',shop:'$ KIOSK KOD ŽELJKA',boss:'THE HEAD OF THE TABLE — VELIKI GAZDA',secret:'? FINAL SECRET',cellar:'🍷 CELLER — PODRUM'}
+  {start:'THE LANDING',treasure:'★ TREASURE ROOM',shop:'$ TISAK KOD ŽELJKA',boss:'THE BUREK THRONE',secret:'? SECRET PANTRY',cellar:'🍷 CELLER — PODRUM'},
+  {start:'GOLDEN LANDING',treasure:'★ GOLDEN TREASURE ROOM',shop:'$ TISAK KOD ŽELJKA',boss:'THE JOGURT FLOOD',secret:'? HIDDEN VAULT',cellar:'🍷 CELLER — PODRUM'},
+  {start:'FORECOURT',treasure:'★ PETROL TREASURE',shop:'$ TISAK KOD ŽELJKA',boss:'PUMP 9 — GIANT ĆEVAP',secret:'? STAFF ONLY',cellar:'🍷 CELLER — PODRUM'},
+  {start:'BAKERY DOOR',treasure:'★ BAKERY TREASURE',shop:'$ TISAK KOD ŽELJKA',boss:'THE OVEN — SARMA KING',secret:'? FLOUR SECRET',cellar:'🍷 CELLER — PODRUM'},
+  {start:'VILLAGE GATE',treasure:'★ VILLAGE TREASURE',shop:'$ TISAK KOD ŽELJKA',boss:'SLASTIČARNA — KROFNA',secret:'? BUNAR SECRET',cellar:'🍷 CELLER — PODRUM'},
+  {start:'THE LAST LANDING',treasure:'★ TREASURE OF THE DEPTHS',shop:'$ TISAK KOD ŽELJKA',boss:'THE ROASTING THRONE',secret:'? ASHES SECRET',cellar:'🍷 CELLER — PODRUM'},
+  {start:'FOREST EDGE',treasure:'★ FOREST TREASURE',shop:'$ TISAK KOD ŽELJKA',boss:'THE CLEARING — PREMIJER ANDREJ PLENKOVIĆ ARENA',secret:'? HOLLOW OAK',cellar:'🍷 CELLER — PODRUM'},
+  {start:'PALACE HALL',treasure:'★ PALACE TREASURE',shop:'$ TISAK KOD ŽELJKA',boss:'PANTOVČAK THRONE — PREDSJEDNIK ZORAN MILANOVIĆ ARENA',secret:'? CELLAR VAULT',cellar:'🍷 CELLER — VINARIJA'},
+  {start:'KITCHEN DOOR',treasure:'★ KITCHEN TREASURE',shop:'$ TISAK KOD ŽELJKA',boss:'THE GREAT POT — PASULJ FILIP ARENA',secret:'? PANTRY SECRET',cellar:'🍷 CELLER — PODRUM'},
+  {start:'SUNKEN LANDING',treasure:'★ FLOODED VAULT',shop:'$ TISAK KOD ŽELJKA',boss:'THE DEEP POOL — SAVA SOM',secret:'? DROWNED SECRET',cellar:'🍷 CELLER — PODRUM'},
+  {start:'QUEUE HALL 1',treasure:'★ ARCHIVE TREASURE',shop:'$ TISAK KOD ŽELJKA',boss:'THE STAMP OFFICE — QUEUE WARDEN',secret:'? FILED SECRET',cellar:'🍷 CELLER — PODRUM'},
+  {start:'KAFANA DOOR',treasure:'★ AMBER TREASURE',shop:'$ TISAK KOD ŽELJKA',boss:'THE STAGE — KAFANA KING',secret:'? LAST SECRET',cellar:'🍷 CELLER — PODRUM'},
+  {start:'BRIDGE LANDING',treasure:'★ BRIDGE TREASURE',shop:'$ TISAK KOD ŽELJKA',boss:'THE TOLL GATE — STARI MOST GUARDIAN',secret:'? RIVER SECRET',cellar:'🍷 CELLER — PODRUM'},
+  {start:'FORTRESS GATE',treasure:'★ FORTRESS TREASURE',shop:'$ TISAK KOD ŽELJKA',boss:'THE COLUMN — POBEDNIK',secret:'? BASTION SECRET',cellar:'🍷 CELLER — PODRUM'},
+  {start:'FEAST DOOR',treasure:'★ FEAST TREASURE',shop:'$ TISAK KOD ŽELJKA',boss:'THE HEAD OF THE TABLE — VELIKI GAZDA',secret:'? FINAL SECRET',cellar:'🍷 CELLER — PODRUM'}
 ];
 /* v30 ROOM LAYOUTS — [kind, fx, fy]. A/B rock or block, P pot, T powder keg,
    F fire, S spikes. Door lanes (middle of every wall) always stay open; each
@@ -1292,7 +1293,7 @@ function validateLayout(rooms,start){
   ['boss','treasure','shop','start'].forEach(function(t){if(counts[t]!==1)errors.push('need exactly 1 '+t+', got '+(counts[t]||0));});
   if(counts.secret)errors.push('secret room must not be a normal room');
   if((counts.cellar||0)>1)errors.push('need at most 1 cellar, got '+counts.cellar);
-  /* KIOSK KOD ŽELJKA RULE: a vertical edge whose LOWER room is the shop has no door
+  /* TISAK KOD ŽELJKA RULE: a vertical edge whose LOWER room is the shop has no door
      (the shop is never entered from above). Reachability and exits are judged
      on the edges that actually have doors. */
   var edgeOK=function(c1,r1,c2,r2){ if(c1===c2){var lo=rooms[gKey(c1,Math.max(r1,r2))]; if(lo&&lo.t==='shop')return false;} return true; };
@@ -1547,17 +1548,17 @@ function collectFood(id){
 function renderDex(){
   var g=el('dexGrid'); if(!g)return; var found=0,total=0,h='';
   Object.keys(FOODS).forEach(function(id){var f=FOODS[id]; total++; var hasF=!!dexSet[id]; if(hasF)found++;
-    h+='<div class="dexcell"><img src="assets/foods34/'+id+'.png" alt="'+(hasF?f.name:'Undiscovered food')+'" class="'+(hasF?'':'sil')+'"/><div style="font-weight:800;font-size:12px;color:'+(hasF?RARITY_COL[f.rar]:'#b09c80')+'">'+(hasF?f.name:'???')+'</div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:'+RARITY_COL[f.rar]+'">'+RARITY_NAME[f.rar]+'</div><div style="font-size:11px;color:#e2d2b2;line-height:1.3">'+(hasF?f.desc:'Not yet tasted…')+'</div></div>';});
+    h+='<div class="dexcell"><img src="assets/foods34/'+id+'.png" alt="'+(hasF?f.name:'Neotkrivena hrana')+'" class="'+(hasF?'':'sil')+'"/><div style="font-weight:800;font-size:12px;color:'+(hasF?RARITY_COL[f.rar]:'#6a5a4a')+'">'+(hasF?f.name:'???')+'</div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:'+RARITY_COL[f.rar]+'">'+RARITY_NAME[f.rar]+'</div><div style="font-size:11px;color:#4a2a12;line-height:1.3">'+(hasF?f.desc:'Još nije kušano…')+'</div></div>';});
   /* DEAL ITEMS (v22) — collection entries for the Matija / Jesus items.
      Discovered = seen in the active save slot's item collection (or held
      right now). */
   var disc={}; try{ disc=SaveSys.slot().itemsDiscovered||{}; }catch(e){}
   if(typeof ITEMS!=='undefined'){
-    DEVIL_POOL.concat(ANGEL_POOL).forEach(function(id){
+    ['matijaFootball','matijaEye','matijaCard','matijaChain','jesusCross','jesusBible','jesusMantle','jesusHalo'].forEach(function(id){
       var it=ITEMS[id]; if(!it)return;
       var hasI=!!disc[id]||!!(typeof player!=='undefined'&&player&&player.owned&&player.owned[id]);
-      var side=DEVIL_POOL.indexOf(id)>=0?"MATIJA'S FORMAL":"JESUS'S LOVE";
-      h+='<div class="dexcell"><img src="'+(FOODIMG[id]||ITEMIMG32[id]).src+'" alt="" style="image-rendering:pixelated"/><div style="font-weight:800;font-size:12px;color:'+(hasI?'#f3d27a':'#b09c80')+'">'+(hasI?it.name:'???')+'</div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:#e8b64c">'+side+' • DEAL ITEM</div><div style="font-size:11px;color:#e2d2b2;line-height:1.3">'+(hasI?it.desc:'Offered in a deal room.')+'</div></div>';
+      var side=id.indexOf('matija')===0?"MATIJA DEAL":(id.indexOf('jesus')===0?"JESUS DEAL":'DEAL');
+      h+='<div class="dexcell"><img src="'+(FOODIMG[id]||ITEMIMG32[id]).src+'" alt="" style="image-rendering:pixelated"/><div style="font-weight:800;font-size:12px;color:'+(hasI?'#7a2a10':'#6a5a4a')+'">'+(hasI?it.name:'???')+'</div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:#7a4a10">'+side+' • DEAL ITEM</div><div style="font-size:11px;color:#4a2a12;line-height:1.3">'+(hasI?it.desc:'Offered in a deal room.')+'</div></div>';
     });
   }
   /* RISKY ITEMS (v26) — the items with real DOWNSIDES. Their entries show
@@ -1567,7 +1568,7 @@ function renderDex(){
     ['rakija','cevapi','ajvar','pecenje','rakija2','cigare','trava','pivo','hotdog','kartica'].forEach(function(id){
       var it=ITEMS[id]; if(!it||!it.down)return;
       var hasI=!!disc[id]||!!(typeof player!=='undefined'&&player&&player.owned&&player.owned[id]);
-      h+='<div class="dexcell"><img src="'+(FOODIMG[id]||ITEMIMG32[id]).src+'" alt="" style="image-rendering:pixelated"/><div style="font-weight:800;font-size:12px;color:'+(hasI?'#ff8a78':'#b09c80')+'">'+(hasI?it.name:'???')+'</div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:#ff8a78">⚠ RISKY — '+it.down+'</div><div style="font-size:11px;color:#e2d2b2;line-height:1.3">'+(hasI?it.desc:'A strong item with a real downside…')+'</div></div>';
+      h+='<div class="dexcell"><img src="'+(FOODIMG[id]||ITEMIMG32[id]).src+'" alt="" style="image-rendering:pixelated"/><div style="font-weight:800;font-size:12px;color:'+(hasI?'#a82a1a':'#6a5a4a')+'">'+(hasI?it.name:'???')+'</div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:#a82a1a">⚠ RISKY — '+it.down+'</div><div style="font-size:11px;color:#4a2a12;line-height:1.3">'+(hasI?it.desc:'A strong item with a real downside…')+'</div></div>';
     });
   }
   h+=setsHtml35(disc);
@@ -1618,7 +1619,7 @@ function roomDef(c,r){
   return null;
 }
 function roomAt(c,r){return roomDef(c,r);}
-/* KIOSK KOD ŽELJKA DOOR RULE: the shop can NEVER be entered from above. The vertical
+/* TISAK KOD ŽELJKA DOOR RULE: the shop can NEVER be entered from above. The vertical
    connection whose LOWER room is the shop (the shop's north wall / the room
    above's south wall) has no door — ever, on any floor. The shop's own south,
    east and west walls keep their doors, and its interior (sign, counter,
@@ -1643,15 +1644,15 @@ function canFly(){return has('burek')||has('jesusMantle')||has('vila')||tf35('zd
 function itemCount(){return Object.keys(player.owned).length;}
 var FOOD_ITEMS=['burek','jogurt','pecenje','cevapi','sarma','baklava','kajmak','ajvar','grah','krompirusa','sirnica','zeljanica','tufahija','luk','gigacevap','sarmaking','krofnaGlaze','ajvarJar','pljeskavica','pita','nudli','hotdog','krastavci','bijeliUmak','pivo'];
 function fatItemCount(){return Object.keys(player.owned).filter(function(id){return FOOD_ITEMS.indexOf(id)>=0;}).length;}
-function fatScale(){return 1+Math.min(fatItemCount()*0.006,0.06)+Math.min((player&&player.growth?player.growth:0)*0.002,0.04);} /* Isaac's size hardly changes with items; a bigger hitbox made late bosses unfair */
+function fatScale(){return 1+Math.min(fatItemCount()*0.012,0.12)+Math.min((player&&player.growth?player.growth:0)*0.004,0.08);} /* žanrovski size hardly changes with items; a bigger hitbox made late bosses unfair */
 /* ============ DAMAGE SCALING (v22) — NOT OP UNTIL AFTER FLOOR 9 ============
    Raw damage is computed exactly as before (v21 base: 1 + 0.13 per item,
    plus per-item bonuses — the new OP deal items included), then passed
    through a floor-based soft cap:
    • Damage up to the soft cap (2.2) is NEVER scaled — the early game feels
      exactly as good as it did, and floors 1–3 play identically.
-   • Floors 1–5: damage ABOVE the cap counts at 25%.
-   • Floors 6–9: damage above the cap counts at 40%.
+   • Floors 1–5: damage ABOVE the cap counts at 45%.
+   • Floors 6–9: damage above the cap counts at 55%.
    • Floors 10–12: NO scaling — the full raw damage lands. This is where a
      stacked build (deal items included) finally goes fully OP, against
      bosses whose HP was written for it (1020 / 1180).
@@ -1662,18 +1663,18 @@ function fatScale(){return 1+Math.min(fatItemCount()*0.006,0.06)+Math.min((playe
    in full for the postgame floors. */
 function dmgSoftCap(){ return 2.2; }
 function dmgExcessFactor(fl){
-  if(fl>=9)return 0.6;          /* floors 10–15 */
-  if(fl>=5)return 0.4;          /* floors 6–9 */
-  return 0.25;                  /* floors 1–5 */
+  if(fl>=9)return 0.7;          /* floors 10–15 */
+  if(fl>=5)return 0.5;          /* floors 6–9 */
+  return 0.35;                  /* floors 1–5 */
 }
 function scaleDamage(raw,fl){
   var cap=dmgSoftCap();
   if(raw<=cap)return raw;
   return cap+(raw-cap)*dmgExcessFactor(fl);
 }
-/* ============ CHARACTER KITS (v23) — Mijo Mačak claws, Pivek mini-brimstone, Mafija football + cats ============
+/* ============ CHARACTER KITS (v23) — Garfild Mačak claws, Pivek mini-brimstone, Mafija football + cats ============
    NORMAL_RANGE is the nominal full tear range the other characters' reach is
-   measured against. Mijo Mačak's range is exactly HALF of it — his claw tears
+   measured against. Garfild Mačak's range is exactly HALF of it — his claw tears
    fizzle after GARF_RANGE px, and his melee swipe reaches MELEE_RANGE px.
    His melee damage is his (already heavy) tear damage × MELEE_MUL, the price
    and payoff of having to stand next to things. Pivek's mini-brimstone is
@@ -1681,7 +1682,6 @@ function scaleDamage(raw,fl){
    ticks at MINI_BEAM_MUL of his damage. Mafija's football bounces
    FOOTBALL_BOUNCE times with FOOTBALL_MUL damage; his two familiars each
    scratch for FAM_DMG every FAM_CD seconds. */
-var POISON_STINGS=5;
 var NORMAL_RANGE=360, GARF_RANGE=NORMAL_RANGE/2, MELEE_RANGE=86, MELEE_MUL=1.6, CLAW_TEAR_ITEMS=5;
 var MINI_BEAM_LEN=150, MINI_BEAM_MUL=0.85;
 /* MELT (v24, from Pivek's sprite sheet): an enemy KILLED by Pivek's beam
@@ -1699,7 +1699,7 @@ function stats(){
   /* v26 ITEM NERF: per-item damage 0.13 → 0.10 and the big individual
      bonuses trimmed ~20% (see the lines below) — the v22 soft-cap curve
      still applies on top, so builds grow noticeably slower. */
-  var dmg=1+itemCount()*0.04, fire=366, spd=174; /* 2.7 tears a second to start with */
+  var dmg=1+itemCount()*0.07, fire=366, spd=174; /* 2.7 tears a second to start with */
   if(CHAR==='garfield'){dmg+=0.9; spd-=26;} /* lazy paws, heavy hits — melee claw dmg is dmg×1.6 at half range (see CHAR KITS) */
   if(CHAR==='filip'){spd+=20; fire-=15;} /* ladle arms never rest */
   if(CHAR==='pivek'){dmg+=0.5; spd-=10;} /* v23: slightly slower, harder-hitting close beam */
@@ -1718,14 +1718,14 @@ function stats(){
   var shotMul=1; if(has('energy'))shotMul+=0.15; if(has('pecat'))shotMul+=0.1;
   var b32=itemBonus32(); dmg+=b32.dmg; spd+=b32.spd; fire-=b32.fire; shotMul+=b32.shot;
   spd-=itemCount()*1.5;
-  if(player.foodStats){dmg+=player.foodStats.dmg*0.4; spd+=player.foodStats.spd; fire-=player.foodStats.fire*0.6;}
+  if(player.foodStats){dmg+=player.foodStats.dmg*0.6; spd+=player.foodStats.spd; fire-=player.foodStats.fire*0.6;}
   if(player.tempDmgT>0)dmg+=player.tempDmg; if(player.tempSpdT>0)spd+=player.tempSpd; if(player.tempFireT>0)fire-=player.tempFire;
   if(player.foodsEaten&&player.foodsEaten['burek']&&player.foodsEaten['jogurt'])dmg+=0.8;
   if(player.foodsEaten&&player.foodsEaten['cevapi']&&player.foodsEaten['somun'])dmg+=0.5;
   var rawDmg=dmg;
   dmg=scaleDamage(rawDmg,(typeof floorIdx!=='undefined')?floorIdx:0);
   var m34=mult34(); dmg*=m34.dmg*1.25*(trk37('cep')?1.12:1); fire=Math.max(m34.min,Math.max(200,fire)*m34.fire*(trk37('zvaka')?0.9:1)); /* slower than before v36, so each hit counts more */
-  return{scale:fatScale(),dmg:dmg,rawDmg:rawDmg,speed:Math.max(120,spd)*1.32*(trk37('karta')?1.08:1),fireMs:fire,shotMul:shotMul,range:(CHAR==='garfield'?GARF_RANGE:NORMAL_RANGE)+b32.range,luck:(player?player.luck||0:0),tears:1000/fire};
+  return{scale:fatScale(),dmg:dmg,rawDmg:rawDmg,speed:Math.max(120,spd)*1.32*(trk37('karta')?1.08:1),fireMs:fire,shotMul:shotMul,range:(CHAR==='garfield'?GARF_RANGE:Infinity),luck:(player?player.luck||0:0),tears:1000/fire};
 }
 window.__smoringBalance={stats:stats,scaleDamage:scaleDamage,dmgSoftCap:dmgSoftCap,dmgExcessFactor:dmgExcessFactor};
 function playerR(){return 15*fatScale();}
@@ -1811,7 +1811,7 @@ if(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches)document.bo
 /* ============ UI ============ */
 /* Boss preview for the intro card, presented like the user's sheets: deep maroon
    backdrop, the boss's real sprite art, and a parchment name plate underneath. */
-var BOSS_SHORT={burek:'KRALJ BUREK',jogurt:'JOGURT TITAN',cevap:'GIANT ĆEVAP',sarmaBoss:'SARMA KING',krofna:'KROFNA QUEEN',ajvar:'AJVAR GOLEM',pecenje:'BERO BUMBAR',plenkovic:'PREMIJER PAPIRKOVIĆ',milanovic:'PREDSJEDNIK VINSKI',pasuljFilip:'PASULJ FILIP',savaSom:'SAVA SOM',queueWarden:'QUEUE WARDEN',kafanaKing:'KAFANA KING',mostGuardian:'MOST GUARDIAN',pobednik:'POBEDNIK',velikiGazda:'VELIKI GAZDA'};
+var BOSS_SHORT={burek:'KRALJ BUREK',jogurt:'JOGURT TITAN',cevap:'GIANT ĆEVAP',sarmaBoss:'SARMA KING',krofna:'KROFNA QUEEN',ajvar:'AJVAR GOLEM',pecenje:'BERO BUMBAR',plenkovic:'PREMIJER ANDREJ PLENKOVIĆ',milanovic:'PREDSJEDNIK ZORAN MILANOVIĆ',pasuljFilip:'PASULJ FILIP',savaSom:'SAVA SOM',queueWarden:'QUEUE WARDEN',kafanaKing:'KAFANA KING',mostGuardian:'MOST GUARDIAN',pobednik:'POBEDNIK',velikiGazda:'VELIKI GAZDA'};
 function drawBossIntroArt(kind){
   var cv=el('bossIntroCanvas'); if(!cv)return; var g=cv.getContext('2d'); g.imageSmoothingEnabled=false;
   g.fillStyle='#2b0f0a'; g.fillRect(0,0,96,54); g.fillStyle='#1c0906'; g.fillRect(0,44,96,10);
@@ -1855,7 +1855,7 @@ function drawBossIntroArt(kind){
 }
 function showRoomTag(name){var t=el('roomTag'); t.textContent=name; t.classList.add('show'); clearTimeout(showRoomTag._h); showRoomTag._h=setTimeout(function(){t.classList.remove('show');},1600);}
 function showOverlay(id){['ovStart','ovChar','ovPause','ovBoss','ovWin','ovOver','ovFloor','ovDex','ovSaves','ovAch'].forEach(function(o){el(o).classList.toggle('show',o===id);}); document.body.classList.toggle('ui-locked',!!id);}
-/* ============ CHARACTER SELECT — Ivek (default), Mijo Mačak, and Filip, who unlocks
+/* ============ CHARACTER SELECT — Ivek (default), Garfild Mačak, and Filip, who unlocks
    for good the first time you beat him (same localStorage pattern as the dex/best). ============ */
 var CHAR='ivek';
 function filipUnlocked(){ try{return SaveSys.isFilip();}catch(e){ try{return localStorage.getItem('smoringFilip')==='1';}catch(e2){return false;} } }
@@ -1893,7 +1893,7 @@ function applyCharPortrait(){
   if(CHAR==='filip'){ img.src='assets/sprites/v31/portrait_filip.png'; img.alt='Pasulj Filip'; img.style.display=''; cv.style.display='none'; }
   else if(CHAR==='pivek'){ img.src='assets/sprites/v31/portrait_pivek.png'; img.alt='Pivek'; img.style.display=''; cv.style.display='none'; }
   else if(CHAR==='mafija'){ img.src='assets/sprites/v31/portrait_mafija.png'; img.alt='Mafija'; img.style.display=''; cv.style.display='none'; }
-  else if(CHAR==='garfield'){ img.src='assets/sprites/v31/portrait_garfield.png'; img.alt='PoznataNarancastaMacka'; img.style.display=''; cv.style.display='none'; }
+  else if(CHAR==='garfield'){ img.src='assets/sprites/v31/portrait_garfield.png'; img.alt='GARFILD MAČAK'; img.style.display=''; cv.style.display='none'; }
   else if(CHAR==='bozicni'){ img.src='assets/sprites/v39/portrait_bozicni.png'; img.alt='Božićni Ivek'; img.style.display=''; cv.style.display='none'; }
   else if(customCharDef(CHAR)){ var _c=customCharDef(CHAR); img.src=_c.img; img.alt=_c.name; img.style.display=''; cv.style.display='none'; }
   else { img.src='assets/sprites/v31/portrait_ivek.png'; img.alt='Ivek'; img.style.display=''; cv.style.display='none'; }
@@ -1905,7 +1905,7 @@ function pickChar(c){
 function addTextShakeChar(){ var card=el('charFilip'); card.style.transform='translateX(4px)'; setTimeout(function(){card.style.transform='';},90); setTimeout(function(){card.style.transform='translateX(-4px)';},180); setTimeout(function(){card.style.transform='';},280); }
 setTimeout(function(){
   el('charIvek').addEventListener('click',function(){pickChar('ivek');});
-  el('charMijo Mačak').addEventListener('click',function(){pickChar('garfield');});
+  el('charGarfild').addEventListener('click',function(){pickChar('garfield');});
   el('charPivek').addEventListener('click',function(){pickChar('pivek');});
   el('charMafija').addEventListener('click',function(){pickChar('mafija');});
   el('charFilip').addEventListener('click',function(){pickChar('filip');});
@@ -1938,23 +1938,23 @@ function renderItemBar(){
   ids.forEach(function(id){var it=ITEMS[id]; var fi=(typeof FOODIMG!=='undefined')?FOODIMG[id]:null;
     if(fi&&fi.complete&&fi.naturalWidth>0)h+='<img class="itemimg" src="assets/foods34/'+id+'.png" title="'+it.name+'" alt="'+it.name+'"/>';
     else if(ITEMIMG32[id])h+='<img class="itemimg" src="assets/items/'+id+'.png" title="'+it.name+'" alt="'+it.name+'"/>';
-    else h+='<span class="itemdot" title="'+it.name+'" style="background:'+it.col+'">'+it.sym+'</span>';});
+    else h+='<span class="itemdot" title="'+it.name+'" style="background:'+it.col+(it.symCol?';color:'+it.symCol:'')+'">'+it.sym+'</span>';});
   bar.innerHTML=h;
   var pb=el('pauseItems');
-  if(pb){ if(!ids.length){pb.innerHTML='<span style="font-size:12px;color:#8f86c9">Još nema predmeta — nađi ★ sobu s blagom</span>';} else { var ph=''; ids.forEach(function(id){var it=ITEMS[id]; ph+='<span class="itemchip"><span class="dot" style="background:'+it.col+'">'+it.sym+'</span>'+it.name+'</span>';}); pb.innerHTML=ph; } }
+  if(pb){ if(!ids.length){pb.innerHTML='<span style="font-size:12px;color:#8f86c9">Još nema predmeta — nađi ★ sobu s blagom</span>';} else { var ph=''; ids.forEach(function(id){var it=ITEMS[id]; ph+='<span class="itemchip"><span class="dot" style="background:'+it.col+(it.symCol?';color:'+it.symCol:'')+'">'+it.sym+'</span>'+it.name+'</span>';}); pb.innerHTML=ph; } }
 }
 /* ============ APPEARANCE (v25) — FIXED BASE LOOKS ============
    The costume system is DELETED. Items and foods grant stats, effects
    and synergies exactly as before, but they never change how a playable
-   character looks: Ivek, Mijo Mačak, Pivek, Mafija and Filip always render
+   character looks: Ivek, Garfild Mačak, Pivek, Mafija and Filip always render
    their base sprites — gameplay, HUD portrait, select card, game over. */
 /* ============ SPRITE TRIM + GROUNDING (v17) ============
    DIAGNOSIS (measured, not guessed): in v13 every player frame was re-saved
-   with a 12px transparent safety margin on ALL sides (Filip/Mijo Mačak exactly
+   with a 12px transparent safety margin on ALL sides (Filip/Garfild Mačak exactly
    12px; Ivek 12–15px). The draw code anchored the bottom of the PADDED CANVAS
    to the floor line, so the VISIBLE feet hovered (bottomPad/frameH)*spriteH
    ≈ 6–8 game px above the floor and above the contact shadow — the floating
-   bug. Mijo Mačak additionally subtracted a lift-bob from the sprite while his
+   bug. Garfild Mačak additionally subtracted a lift-bob from the sprite while his
    shadow stayed planted, adding up to 2px more hover.
    FIX: measure each frame's real alpha bbox once, draw so the VISIBLE bottom
    lands exactly on the ground line (the shadow centre), and remove the
@@ -2080,7 +2080,7 @@ function updateHUD(){ hud37(); try{SaveSys.bankCoins();}catch(e){} if(typeof pai
   var dc=dealChances34();
   var e1=el('stShot'); if(e1)e1.textContent=st.shotMul.toFixed(2);
   var e2=el('stTears'); if(e2)e2.textContent=st.tears.toFixed(1);
-  var e3=el('stRange'); if(e3)e3.textContent=(st.range/80).toFixed(2); /* 80 px = 1.00, the scale of Bozicni's spec range */
+  var e3=el('stRange'); if(e3)e3.textContent=st.range===Infinity?'∞':String(st.range);
   var e4=el('stLuck'); if(e4)e4.textContent=String(player.luck||0);
   var e5=el('stFormal'); if(e5)e5.textContent=Math.round(dc.devil*100)+'%';
   var e6=el('stLove'); if(e6)e6.textContent=Math.round(dc.angel*100)+'%';
@@ -2091,11 +2091,11 @@ function updateHUD(){ hud37(); try{SaveSys.bankCoins();}catch(e){} if(typeof pai
   var hd2=el('hudSpd'); if(hd2)hd2.textContent=(st.speed/145).toFixed(2);
   var hd3=el('hudShot'); if(hd3)hd3.textContent=st.shotMul.toFixed(2);
   var hd4=el('hudTears'); if(hd4)hd4.textContent=st.tears.toFixed(2);
-  var hd5=el('hudRange'); if(hd5)hd5.textContent=(st.range/80).toFixed(2);
+  var hd5=el('hudRange'); if(hd5)hd5.textContent=st.range===Infinity?'∞':'½';
   var hd6=el('hudLuck'); if(hd6)hd6.textContent=String(player.luck||0);
   var hd7=el('hudFormal'); if(hd7)hd7.textContent=Math.round(dc.devil*100)+'%';
   var hd8=el('hudLove'); if(hd8)hd8.textContent=Math.round(dc.angel*100)+'%';
-  var hpn=el('hudPName'); if(hpn)hpn.textContent=CHAR==='garfield'?'PoznataNarancastaMacka':CHAR==='pivek'?'PIVEK':CHAR==='mafija'?'MAFIJA':CHAR==='filip'?'FILIP':CHAR==='bozicni'?'BOŽIĆNI IVEK':(customCharDef(CHAR)?customCharDef(CHAR).name.toUpperCase():'IVEK');
+  var hpn=el('hudPName'); if(hpn)hpn.textContent=CHAR==='garfield'?'GARFILD MAČAK':CHAR==='pivek'?'PIVEK':CHAR==='mafija'?'MAFIJA':CHAR==='filip'?'FILIP':CHAR==='bozicni'?'BOŽIĆNI IVEK':(customCharDef(CHAR)?customCharDef(CHAR).name.toUpperCase():'IVEK');
   var ap=el('activePanel'); if(ap){ ap.classList.toggle('show',state==='playing'||state==='paused');
     var abf=el('activeBarFill'); if(abf){ var pct=player.activeCd>0?Math.max(4,Math.round((1-player.activeCd/ACTIVE_ROOMS)*100)):100; abf.style.width=pct+'%'; abf.className=player.activeCd>0?'cool':''; } }
   var hs=el('hudSeed'); if(hs)hs.textContent='SEED '+formatSeed(runSeed);
@@ -2121,8 +2121,8 @@ function validateEconomy(balance){
 }
 window.__smoringEconomy={RUN_BALANCE:RUN_BALANCE,validateEconomy:validateEconomy};
 var DEAL_DEFS={
-  devil:{id:'matijas_formal',name:"FORMALNI GOSPODIN"},
-  angel:{id:'jesus_love',name:"LJUBAV ODOZGO"}
+  devil:{id:'matijas_formal',name:"MATIJA DEAL"},
+  angel:{id:'jesus_love',name:"JESUS DEAL"}
 };
 /* ---- ITEM REGISTRY + PEDESTAL CONTRACT ----
    A collectible may sit on a pedestal ONLY if its sprite is valid and loaded:
@@ -2186,7 +2186,7 @@ function startGame(seedOverride,startFloor){
   /* NEW RUN = NEW SEED = NEW FLOOR LAYOUTS (validated procedural generation).
      A seed entered on the menu (number or word) replays the exact same run. */
   applyGeneratedFloors((seedOverride!==undefined&&seedOverride!==null)?(seedOverride>>>0):((Date.now()^Math.floor(Math.random()*4294967296))>>>0));
-  begin37(); player=newPlayer(); if(CHAR==='garfield')player.bombs+=2; /* Mijo Mačak packs extra bombs */
+  begin37(); player=newPlayer(); if(CHAR==='garfield')player.bombs+=2; /* Garfild Mačak packs extra bombs */
   equipAct34('hitniBurek',true);
   if(CHAR==='mafija')resetFamiliars(); else familiars=[];
   floorIdx=startFloor||0; runMode=(floorIdx>=9)?'postgame':'campaign'; itemPool=gShuffle(mulberry32((runSeed^7331)>>>0),run37.daily?POOL.slice():unlockedPool34()); /* same seed, same items; the daily run ignores locks so it is equal for everyone */ poolIdx=0;
@@ -2286,7 +2286,7 @@ function gameOver(){
   try{SaveSys.onDeath();}catch(e){} /* death clears the saved run only — unlocks & collection stay */
   check34();
   var oi=el('overImg'), oc=el('overCv');
-  el('overBig').innerHTML=CHAR==='garfield'?'<span class="red" style="font-size:.7em">Mijo<wbr>Mačak</span><br/>JE PUN… KRAJ':CHAR==='pivek'?'<span class="red">PIVEK</span><br/>JE PUN… KRAJ':CHAR==='mafija'?'<span class="red">MAFIJA</span><br/>JE PUN… KRAJ':CHAR==='filip'?'<span class="red">FILIP</span><br/>JE PUN… KRAJ':'<span class="red">IVEK</span><br/>JE PUN… KRAJ';
+  el('overBig').innerHTML=CHAR==='garfield'?'<span class="red" style="font-size:.7em">Garfild<wbr>Mačak</span><br/>JE PUN… KRAJ':CHAR==='pivek'?'<span class="red">PIVEK</span><br/>JE PUN… KRAJ':CHAR==='mafija'?'<span class="red">MAFIJA</span><br/>JE PUN… KRAJ':CHAR==='filip'?'<span class="red">FILIP</span><br/>JE PUN… KRAJ':'<span class="red">IVEK</span><br/>JE PUN… KRAJ';
   if(CHAR==='filip'){ oi.src='assets/sprites/v31/dead_filip.png'; oi.style.display=''; oc.style.display='none'; }
   else if(CHAR==='garfield'){ oi.src='assets/sprites/v31/dead_garfield.png'; oi.style.display=''; oc.style.display='none'; }
   else if(CHAR==='pivek'){ oi.src='assets/sprites/v31/dead_pivek.png'; oi.style.display=''; oc.style.display='none'; }
@@ -2358,11 +2358,11 @@ var ITEMDEF32={
   papuca:['MAMINA PAPUČA','#d6608c','MP','TEARS: flying slippers with HUGE knockback. +DMG.'],
   listic:['LISTIĆ IZ KLADIONICE','#288c50','LK','+luck. Sometimes a cleared room pays out the ticket in KM.'],
   deka:['BAKINA DEKA','#b03c3e','DK','A cosy shield eats one hit. It comes back every 3 cleared rooms.'],
-  laser:['LASER S KIOSKA','#ff3232','LS','While you attack, a red LASER zaps through everything every 1.3 seconds.'],
+  laser:['LASER S TISKA','#ff3232','LS','While you attack, a red LASER zaps through everything every 1.3 seconds.'],
   kisobran:['KIŠOBRAN','#3c6eb4','KŠ','30% of enemy shots just bounce off.'],
   magnet:['MAGNET S FRIŽIDERA','#cc3030','MG','KM and pickups fly to you from much farther away.'],
-  svijeca:['SVIJEĆA ZA SREĆU','#faaa28','SV',"LJUBAV ODOZGO rooms appear much more often."],
-  kravata:['SVEČANA KRAVATA','#343042','SK',"FORMALNI GOSPODIN rooms appear much more often. A little +DMG."],
+  svijeca:['SVIJEĆA ZA SREĆU','#faaa28','SV',"JESUS DEAL rooms appear much more often."],
+  kravata:['SVEČANA KRAVATA','#343042','SK',"MATIJA DEAL rooms appear much more often. A little +DMG."],
   detektor:['DETEKTOR METALA','#e8aa28','DM','Every floor the SECRET room is already open.']
 };
 var ITEMIMG32={};
@@ -2370,11 +2370,11 @@ Object.keys(ITEMDEF32).forEach(function(id){
   var d=ITEMDEF32[id]; ITEMS[id]={name:d[0],col:d[1],sym:d[2],desc:d[3]}; if(d[4])ITEMS[id].down=d[4];
   POOL.push(id); var i=new Image(); i.src='assets/items/'+id+'.png'; ITEMIMG32[id]=i;
 });
-var BONUS32={inaCap:{range:60},nudli:{dmg:0.15,spd:6},cigare:{dmg:0.6},trava:{dmg:0.3,shot:-0.3},gemist:{dmg:0.2,fire:35},pivo:{dmg:0.3,spd:-8},
+var BONUS32={nudli:{dmg:0.15,spd:6},cigare:{dmg:0.6},trava:{dmg:0.3,shot:-0.3},gemist:{dmg:0.2,fire:35},pivo:{dmg:0.3,spd:-8},
   travarica:{dmg:0.2},hotdog:{dmg:1.0},taxi:{spd:22},krastavci:{fire:25},bijeliUmak:{dmg:0.3},vegeta:{dmg:0.25,spd:8,fire:15},
   papuca:{dmg:0.6},kravata:{dmg:0.2},wolt:{spd:6}};
 function itemBonus32(){
-  var out={dmg:0,spd:0,fire:0,shot:0,range:0};
+  var out={dmg:0,spd:0,fire:0,shot:0};
   Object.keys(BONUS32).forEach(function(id){ if(has(id))for(var k in BONUS32[id])out[k]+=BONUS32[id][k]; });
   return out;
 }
@@ -2646,7 +2646,7 @@ function drawV31Enemy(e){
   var k=Math.max(1.2,e.r/11.5), lift=e.air>0?Math.sin((e.air/0.55)*Math.PI)*46:0;
   var ground=e.y+e.r*1.1;
   ctx.save();
-  groundShadow(e.x,ground,e.r*0.95);
+  ctx.fillStyle='rgba(0,0,0,.34)'; ctx.beginPath(); ctx.ellipse(e.x,ground,e.r*0.95,5,0,0,7); ctx.fill();
   var aim=animImg('e_'+e.type);
   if(aim||v31Ok(im)){
     var float=e.beh==='ghost'?(ANIM_REDUCED?-3:Math.sin(e.t*4)*3-3):0;
@@ -2725,7 +2725,7 @@ function drawPlayer(){
     }
   } else if(v31Ok(img)){
     var fat=ch==='ivek'?fatItemCount()+(player.growth||0)/2:0; /* Ivek gets wider with food */
-    var fatB=1+Math.min(0.08,fat*0.006), fatH=1+Math.min(0.03,fat*0.002), bob=(moving&&frame%4===2)?-k*0.4:0, worn=costumes34();
+    var fatB=1+Math.min(0.18,fat*0.018), fatH=1+Math.min(0.06,fat*0.006), bob=(moving&&frame%4===2)?-k*0.4:0, worn=costumes34();
     var wear=function(part,d,wide,by){ ctx.save(); ctx.scale(wide,1); drawCostumes34(worn,part,d,k,by); ctx.restore(); };
     if(aimg&&aRow>=0){
       if(walkDir!==2)wear('back',walkDir,fatB,0);
@@ -2900,14 +2900,14 @@ function wakePajo(why){
   e.paroState='chase'; e.paroT=0; e.atkCd=1.6; e.chargeAng=0;
   enemies.push(e);
   shake=Math.max(shake,14); SFX.roar(); burst(e.x,e.y,'#E93323',34);
-  addText(W/2,H/2-110,'😡 PAJO SE PROBUDIO! ('+why+')','#E93323',24);
+  addText(W/2,H/2-110,'😡 PARO SE PROBUDIO! ('+why+')','#E93323',24);
   addText(W/2,H/2-82,'Jači je od bossa ovog kata. Sretno.','#fff6dd',14);
 }
 function paroNoise(why){ wakePajo(why); }
 function dropPajoJoint(x,y){ var key=paroKey(); if(usedNpc[key+':joint'])return;
   if(pedestals.some(function(pd){return pd.item==='__joint';}))return;
   pedestals.push({item:'__joint',x:x,y:y,price:0,t:0,paroJoint:true});
-  addText(x,y-64,'🌿 Pajo je ispustio joint!','#75F94C',16); }
+  addText(x,y-64,'🌿 Paro je ispustio joint!','#75F94C',16); }
 function fx(f){return WALL+40+f*(W-2*WALL-80);}
 function fy(f){return WALL+40+f*(H-2*WALL-80);}
 function spawnRoom(c,r){
@@ -2918,7 +2918,7 @@ function spawnRoom(c,r){
   size37(d); mates=[];
   var isDeal=(d.t==='deal_devil'||d.t==='deal_angel'), firstVisit=!roomPickups[key];
   pickups=isDeal?[]:(roomPickups[key]||(roomPickups[key]=[])); /* leftovers stay, collected ones stay gone */
-  /* ---- DEAL ROOMS (Formalni Gospodin / Ljubav Odozgo): scenery + offer pedestals only ---- */
+  /* ---- DEAL ROOMS (Matija Deal / Jesus Deal): scenery + offer pedestals only ---- */
   if(player)onRoom34(d);
   if(d.t==='deal_devil'||d.t==='deal_angel'){
     boss=null; /* never carry a stale boss reference into a deal room */
@@ -2955,16 +2955,16 @@ function spawnRoom(c,r){
      for drawLighting. */
   if(d.t==='treasure'){ roomProps.push({kind:'decor',spr:'candles',x:fx(.10),y:fy(.16),r:13},{kind:'decor',spr:'candles',x:fx(.90),y:fy(.16),r:13},{kind:'decor',spr:'jug',x:fx(.90),y:fy(.86),r:12},{kind:'decor',spr:'sack',x:fx(.08),y:fy(.84),r:15}); }
   if(d.t==='secret'){ roomProps.push({kind:'decor',spr:'lantern',x:fx(.12),y:fy(.2),r:12});
-    /* PAJO: placed, colliding, interactable — not floor clutter.
-       Quiet loot is safe; noise (shoot/bomb) or taking his joint wakes Pajo. */
+    /* PARO: placed, colliding, interactable — not floor clutter.
+       Quiet loot is safe; noise (shoot/bomb) or taking his joint wakes Paro. */
     var _ps=usedNpc[key+':paro'], _gone=!!usedNpc['paro:gone'];
-    /* Pajo sleeps in every floor's secret room until awakened once; after
+    /* Paro sleeps in every floor's secret room until awakened once; after
        that he is gone for the rest of the run (only the room where he woke
        keeps the fight, and a joint dropped there by defeating him). */
     if(!_gone||_ps==='awake')roomProps.push({kind:'parosign',x:W/2,y:WALL+34,r:0});
     if(!_gone&&_ps!=='dead'&&_ps!=='awake')roomProps.push({kind:'paro',x:515,y:345,r:46,looted:_ps==='looted'});
     if(((_ps==='looted'&&!_gone)||_ps==='dead')&&!usedNpc[key+':joint'])pedestals.push({item:'__joint',x:360,y:345,price:0,t:0,paroJoint:true});
-    else if(_ps==='awake'){ /* re-entry mid-fight: Pajo is still awake */ setTimeout(function(){ if(roomDef(room.c,room.r).t==='secret'&&!enemies.some(function(e){return e.type==='paro';})){ usedNpc[key+':paro']='looted'; roomProps.push({kind:'paro',x:515,y:345,r:46,looted:true}); wakePajo('još je budan'); } },50); }
+    else if(_ps==='awake'){ /* re-entry mid-fight: Paro is still awake */ setTimeout(function(){ if(roomDef(room.c,room.r).t==='secret'&&!enemies.some(function(e){return e.type==='paro';})){ usedNpc[key+':paro']='looted'; roomProps.push({kind:'paro',x:515,y:345,r:46,looted:true}); wakePajo('još je budan'); } },50); }
   }
   if(d.t==='start'){ roomProps.push({kind:'decor',spr:'lantern',x:fx(.08),y:fy(.14),r:12},{kind:'decor',spr:'sack',x:fx(.93),y:fy(.85),r:15}); }
   if(d.t==='shop'){ roomProps.push({kind:'decor',spr:'jug',x:fx(.06),y:fy(.85),r:12},{kind:'decor',spr:'sack',x:fx(.95),y:fy(.82),r:15}); }
@@ -2976,7 +2976,7 @@ function spawnRoom(c,r){
   /* THE one home for the sent food items: a pedestal in the cellar, every floor. The treasure room has only its 1-2 items. */
   if(d.t==='cellar'&&!roomFoodTaken[key]) pedestals.push({item:'__food',food:assignedShopFood(key+':treasure'),rk:key,x:fx(.78),y:fy(.35),price:0,t:0});
   if(d.t==='shop'){
-    var slots=[['item',W/2-200,H/2-30,22],['heart',W/2-68,H/2-30,5],['key',W/2+68,H/2-30,5],['bomb',W/2+200,H/2-30,6]]; /* balance pass: item 15→18 KM (a floor's coin income affords ~1 item OR the small goods, not both), bomb 7→6. No sent food items in the shop — treasure room only */
+    var slots=[['item',W/2-200,H/2-30,18],['heart',W/2-68,H/2-30,5],['key',W/2+68,H/2-30,5],['bomb',W/2+200,H/2-30,6]]; /* balance pass: item 15→18 KM (a floor's coin income affords ~1 item OR the small goods, not both), bomb 7→6. No sent food items in the shop — treasure room only */
     slots.forEach(function(s,i){ var bk=key+':'+i; if(boughtShop[bk])return;
       if(s[0]==='item'){ var it=assignedItem(key+':shop'); if(it)pedestals.push({item:it,x:s[1],y:s[2],price:price32(s[3]),shop:i,t:0,ak:key+':shop'}); }
       else pedestals.push({item:s[0]==='heart'?'__heart':s[0]==='bomb'?'__bomb':'__key',x:s[1],y:s[2],price:price32(s[3]),shop:i,t:0});
@@ -3160,7 +3160,7 @@ function update(dt){
      move direction (or facing), leaving a slippery puddle that lingers 6 s —
      standing in your own mess makes you drift and wobble. Unmissable in
      play: dash + puddle + text + splash sound.
-     FOOD POISONING (Pečenje Crown): every 30 s a half-heart sting, POISON_STINGS times in a run. */
+     FOOD POISONING (Pečenje Crown): every 30 s a half-heart sting. */
   for(var spi=slipPuddles.length-1;spi>=0;spi--){ slipPuddles[spi].t+=dt; if(slipPuddles[spi].t>slipPuddles[spi].life)slipPuddles.splice(spi,1); }
   var onSlip=false; for(var soi=0;soi<slipPuddles.length;soi++){ if(dist(player.x,player.y,slipPuddles[soi].x,slipPuddles[soi].y)<30){onSlip=true;break;} }
   if(onSlip&&!feet35()){ if(ml<=0.1){ player.x+=Math.cos(player.moveAng)*80*dt; player.y+=Math.sin(player.moveAng)*80*dt; } else { player.x+=Math.cos(player.moveAng+Math.PI/2)*Math.sin(runTime*9)*36*dt; player.y+=Math.sin(player.moveAng+Math.PI/2)*Math.sin(runTime*9)*36*dt; } }
@@ -3169,8 +3169,8 @@ function update(dt){
       slipPuddles.push({x:player.x,y:player.y+12,t:0,life:6}); addText(player.x,player.y-58,'💩 DIARRHEA!','#d9a05c',16); SFX.splash(); burst(player.x,player.y+8,'#8a5a24',8); } }
   if((player.dashT||0)>0){ player.dashT-=dt; player.x+=Math.cos(player.dashAng)*330*dt; player.y+=Math.sin(player.dashAng)*330*dt;
     if(Math.random()<dt*9)slipPuddles.push({x:player.x,y:player.y+12,t:0,life:6}); }
-  if(has('pecenje')&&(player.poisonN||0)<POISON_STINGS){ player.poisonT2=(player.poisonT2||0)+dt;
-    if(player.poisonT2>=30){ player.poisonT2=0; player.poisonN=(player.poisonN||0)+1; hurtPlayer(1,true); addText(player.x,player.y-58,player.poisonN<POISON_STINGS?'🤢 FOOD POISONING!':'🤢 LAST STING, STOMACH SETTLED!','#9fe870',15); burst(player.x,player.y,'#5da544',10); } }
+  if(has('pecenje')){ player.poisonT2=(player.poisonT2||0)+dt;
+    if(player.poisonT2>=30){ player.poisonT2=0; hurtPlayer(1,true); addText(player.x,player.y-58,'🤢 FOOD POISONING!','#9fe870',15); burst(player.x,player.y,'#5da544',10); } }
   if(ml>0.1){player.moveAng=Math.atan2(my,mx); player.walkT+=dt*10; if(mx!==0)player.face=mx>0?1:-1;}
   player.invuln=Math.max(0,player.invuln-dt); player.hurtFlash=Math.max(0,player.hurtFlash-dt); player.fireCd-=dt*1000;
   player.jointT=Math.max(0,(player.jointT||0)-dt);
@@ -3222,15 +3222,15 @@ function update(dt){
     } }}
   npcs.forEach(function(n){n.t+=dt;
     if(n.kind==='tisak'){ /* KIOSK shopkeeper — interactable repeatedly, behind his counter */
-      if(dist(n.x,n.y,player.x,player.y)<76&&runTime-(n.lastTalk||-9)>3.2){ n.lastTalk=runTime; var msgs=['KIOSK: Novine, sok, grickalice? Items below — walk in to buy!','KIOSK: Prices are in KM. Workers drop KM, sine.','KIOSK: Treasure room is FREE. My shop is not. Fair is fair.','KIOSK: Try the Jogurt. Everyone screams about the Jogurt.']; addText(n.x,n.y-46,msgs[n.msgIdx++%msgs.length],'#FFDD46',13); SFX.pickup(); } return; }
+      if(dist(n.x,n.y,player.x,player.y)<76&&runTime-(n.lastTalk||-9)>3.2){ n.lastTalk=runTime; var msgs=['TISAK: Novine, sok, grickalice? Items below — walk in to buy!','TISAK: Prices are in KM. Workers drop KM, sine.','TISAK: Treasure room is FREE. My shop is not. Fair is fair.','TISAK: Try the Jogurt. Everyone screams about the Jogurt.']; addText(n.x,n.y-46,msgs[n.msgIdx++%msgs.length],'#FFDD46',13); SFX.pickup(); } return; }
     if(!n.talked&&dist(n.x,n.y,player.x,player.y)<52){n.talked=true; usedNpc[floorIdx+':'+room.c+','+room.r]=true; if(n.kind==='baba'){player.hp=Math.min(player.maxHp,player.hp+2); addText(n.x,n.y-54,'BABA: Eat, sine! +HEART','#75F94C',14);} else if(n.kind==='ina'){player.coins+=5; addText(n.x,n.y-54,'RADNIK S PUMPE: +5 KM, sretan put!','#FFC400',14);} else {player.bombs++; addText(n.x,n.y-54,'BAKER: Fresh burek! +BOMB','#FFC400',14);} SFX.heart();}});
-  /* SECRET ROOM: Pajo (quiet loot) */
+  /* SECRET ROOM: Paro (quiet loot) */
   (function(){ var d2=roomDef(room.c,room.r); if(!d2||d2.t!=='secret')return; var key2=paroKey();
     roomProps.slice().forEach(function(p){
       if(p.kind==='paro'&&!p.looted&&dist(p.x,p.y,player.x,player.y)<112){
         p.looted=true; usedNpc[key2+':paro']='looted';
         player.hp=Math.min(player.maxHp,player.hp+2); player.coins+=12;
-        addText(p.x,p.y-70,'🤫 Tiho... Pajo spava. +2 HP, +12 KM','#75F94C',15); dropPajoJoint(360,345);
+        addText(p.x,p.y-70,'🤫 Tiho... Paro spava. +2 HP, +12 KM','#75F94C',15); dropPajoJoint(360,345);
         SFX.pickup(); if(window.updateHUD)updateHUD();
       }
     });
@@ -3314,7 +3314,7 @@ function update(dt){
      either form and in any pickup order. */
   var modsNow=computeTearMods();
   beams=[];
-  /* ============ MIJO MAČAK (v23) — MELEE CLAW SWIPES at half range. Before 5
+  /* ============ GARFILD MAČAK (v23) — MELEE CLAW SWIPES at half range. Before 5
      items: swipes ONLY. At 5+ items his extended claws also shoot tears
      (through the same pipeline) from the claw tips, still at half range. */
   if(has('noz'))updateKnife34(dt,st,firing,aimAng,pr);
@@ -3334,14 +3334,14 @@ function update(dt){
       if(garfTearsUnlocked()){
         var cx2=player.x+Math.cos(aimAng)*(pr+14), cy2=player.y+Math.sin(aimAng)*(pr+14);
         if(modsNow.beam){
-          beams=truncateBeams(buildBeams(aimAng,modsNow,cx2,cy2),st.range);
+          beams=truncateBeams(buildBeams(aimAng,modsNow,cx2,cy2),GARF_RANGE);
           beams.forEach(function(sg){ sg.w=(30+itemCount()*2)*(sg.main?1:0.45); sg.t=runTime; });
           var bdmg2=st.dmg*0.55, bb2={poison:modsNow.poison,fdot:!!(player.foodFx&&player.foodFx.firedot),slow:modsNow.slow,crush:false};
           beams.forEach(function(sg){ var sw3=(sg.main?30+itemCount()*2:(30+itemCount()*2)*0.45)/2, d3=bdmg2*sg.mul;
             enemies.forEach(function(e){ if(segDist(e.x,e.y,sg.x1,sg.y1,sg.x2,sg.y2)<sw3+e.r)damageEnemy(e,d3,aimAng,bb2); });
             if(boss&&boss.active&&!boss.dead&&segDist(boss.x,boss.y,sg.x1,sg.y1,sg.x2,sg.y2)<sw3+boss.r*0.8){ damageBoss(d3); if(modsNow.poison)boss.poisonT=2; } });
         } else {
-          shotOffs34(modsNow.count).forEach(function(o2){ var tb=fireTear(aimAng+o2,st); tb.dmg*=multiDmg34(modsNow.count); tb.x=cx2+Math.cos(aimAng+o2)*6; tb.y=cy2+Math.sin(aimAng+o2)*6; });
+          shotOffs34(modsNow.count).forEach(function(o2){ var tb=fireTear(aimAng+o2,st); tb.maxTravel=GARF_RANGE; tb.x=cx2+Math.cos(aimAng+o2)*6; tb.y=cy2+Math.sin(aimAng+o2)*6; });
           SFX.shoot();
         }
       }
@@ -3355,7 +3355,7 @@ function update(dt){
     brim33(dt,st,modsNow,firing,aimAng,pr,CHAR==='pivek');
   } else if(firing&&player.fireCd<=0){
     player.fireCd=st.fireMs;
-    shotOffs34(modsNow.count).forEach(function(o2){ var tb2=fireTear(aimAng+o2,st); tb2.dmg*=multiDmg34(modsNow.count);
+    shotOffs34(modsNow.count).forEach(function(o2){ var tb2=fireTear(aimAng+o2,st);
       if(CHAR==='mafija'){ tb2.football=true; tb2.bounce=Math.max(tb2.bounce,FOOTBALL_BOUNCE); tb2.dmg*=FOOTBALL_MUL; tb2.r*=1.5; tb2.vr*=1.6; } });
     if(CHAR==='mafija')SFX.kick(); else SFX.shoot();
   }
@@ -3366,7 +3366,7 @@ function update(dt){
     if(b.wobble){b.vy+=Math.sin(runTime*18+b.seed)*300*dt;}
     b.x+=b.vx*dt; b.y+=b.vy*dt;
     if(b.football){ if(!b.trailHist)b.trailHist=[]; b.trailHist.push({x:b.x,y:b.y}); if(b.trailHist.length>12)b.trailHist.shift(); } /* bounce-arc trail */
-    if(b.maxTravel){ b.traveled=(b.traveled||0)+Math.sqrt(b.vx*b.vx+b.vy*b.vy)*dt; if(b.traveled>b.maxTravel){ burst(b.x,b.y,tearColorOf(b),4); if(b.explode)explode(b.x,b.y,b.dmg); bullets.splice(i,1); continue; } } /* end of its range */
+    if(b.maxTravel){ b.traveled=(b.traveled||0)+Math.sqrt(b.vx*b.vx+b.vy*b.vy)*dt; if(b.traveled>b.maxTravel){ burst(b.x,b.y,tearColorOf(b),4); bullets.splice(i,1); continue; } } /* Garfild Mačak's half range: claw tears fizzle mid-flight */
     b.trailT=(b.trailT||0)-dt; if(b.trailT<=0){ b.trailT=0.05; var _tf=runTearFlair(), _tr=Math.max(1.4,(b.vr||b.r)*0.3)*(1+0.25*Math.sin(b.seed*5));
       var _cdT=customCharDef(CHAR), _tc=null;
       if(_cdT)_tc={macevacki:['#cfd8ff','line',0],boksacki:['#ff5a3c','square',0],
@@ -3378,7 +3378,7 @@ function update(dt){
         color:_tc[0],r:Math.max(2,_tr),shape:_tc[1],rot:Math.atan2(b.vy,b.vx)});
       else parts.push({x:b.x,y:b.y,vx:_tf.style===1?(Math.random()-0.5)*36:0,vy:_tf.style===1?-34:0,life:(_tf.style===2?0.34:0.2)*(b.kind==='tear'?1.6:1),t:0,color:tearColorOf(b),r:(_tf.style===2?_tr*1.5:_tr)*(b.kind==='tear'?1.3:1)}); } /* tear trail: custom stil = vlastiti oblik/boja; inace kind colour + run flair */
     var hitWall=b.x<WALL-4||b.x>W-WALL+4||b.y<WALL-4||b.y>H-WALL+4;
-    if(hitWall){ if(b.bounce>0){b.bounce--; b.traveled=0; /* a bounce renews the range */ if(b.x<WALL-4||b.x>W-WALL+4)b.vx*=-1; if(b.y<WALL-4||b.y>H-WALL+4)b.vy*=-1; b.x=clamp(b.x,WALL,W-WALL); b.y=clamp(b.y,WALL,H-WALL); if(b.football){ starFx.push({x:b.x,y:b.y,t:0}); SFX.slam(); } } else { burst(b.x,b.y,tearColorOf(b),5); parts.push({x:b.x,y:b.y,vx:0,vy:0,life:0.18,t:0,color:tearColorOf(b),r:8,img:'splash'}); if(Math.random()<0.4)pushTearDecal(clamp(b.x,WALL+8,W-WALL-8),clamp(b.y,WALL+8,H-WALL-8),tearColorOf(b),6+Math.random()*5); if(b.explode)explode(b.x,b.y,b.dmg); bullets.splice(i,1); continue; } }
+    if(hitWall){ if(b.bounce>0){b.bounce--; if(b.x<WALL-4||b.x>W-WALL+4)b.vx*=-1; if(b.y<WALL-4||b.y>H-WALL+4)b.vy*=-1; b.x=clamp(b.x,WALL,W-WALL); b.y=clamp(b.y,WALL,H-WALL); if(b.football){ starFx.push({x:b.x,y:b.y,t:0}); SFX.slam(); } } else { burst(b.x,b.y,tearColorOf(b),5); parts.push({x:b.x,y:b.y,vx:0,vy:0,life:0.18,t:0,color:tearColorOf(b),r:8,img:'splash'}); if(Math.random()<0.4)pushTearDecal(clamp(b.x,WALL+8,W-WALL-8),clamp(b.y,WALL+8,H-WALL-8),tearColorOf(b),6+Math.random()*5); if(b.explode)explode(b.x,b.y,b.dmg); bullets.splice(i,1); continue; } }
     var op=propAt(b.x,b.y,b.r*0.35);
     if(op){ shotProp(op); burst(b.x,b.y,tearColorOf(b),4); if(b.explode)explode(b.x,b.y,b.dmg); bullets.splice(i,1); continue; }
     var hit=false;
@@ -3405,7 +3405,7 @@ function update(dt){
       if(!e3.noDrop&&Math.random()<RUN_BALANCE.enemyCoinDropChance*0.5)pickups.push({type:'coin',val:5,x:e3.x,y:e3.y,t:0,drop:true});
       if(e3.type==='paro'){ usedNpc[paroKey()+':paro']='dead'; player.coins+=101; player.coinsEarned=(player.coinsEarned||0)+101;
         player.hp=Math.min(player.maxHp,player.hp+2); player.bombs+=1; player.keys+=1;
-        addText(W/2,H/2-90,'😴 PAJO OPET SPAVA. +101 KM, +2 HP, +BOMBA, +KLJUČ','#FFDD46',18); dropPajoJoint(e3.x,e3.y+30); shake=Math.max(shake,12); if(window.updateHUD)updateHUD(); }
+        addText(W/2,H/2-90,'😴 PARO OPET SPAVA. +101 KM, +2 HP, +BOMBA, +KLJUČ','#FFDD46',18); dropPajoJoint(e3.x,e3.y+30); shake=Math.max(shake,12); if(window.updateHUD)updateHUD(); }
       enemies.splice(i,1); onKill35(e3); onKill37(e3);
       if(e3.type==='lubenica')splitMelon(e3);
       if(enemies.length===0&&!wave37&&roomDef(room.c,room.r).t!=='boss')onRoomCleared();
@@ -3427,7 +3427,7 @@ function update(dt){
     var drop34=bossDrop34(floorIdx+':'+room.c+','+room.r,boss.kind);
     if(drop34) pedestals.push({item:drop34,x:W/2,y:H/2+165,price:0,t:0,bossDrop:true}); /* away from the trapdoors */
     else { trapdoor=true; hatchT38=1; addText(boss.x,boss.y-98,'NO ITEMS LEFT, TRAPDOOR OPEN!','#ff9d8a',15); }
-    /* DEAL ROLL — once per boss: a portal to Formalni Gospodin or Ljubav Odozgo may open */
+    /* DEAL ROLL — once per boss: a portal to Matija Deal or Jesus Deal may open */
     var dealRoll=rollDeal34();
     if(dealRoll){ hatchT38=1; dealPortals[floorIdx]=dealRoll; SFX.portal(); addText(boss.x,boss.y-120,dealRoll==='devil'?"⚖ A FORMAL PORTAL OPENS…":"♥ A LOVING PORTAL OPENS…",dealRoll==='devil'?'#ff9d8a':'#ffe9a8',16); }
     if(boss.kind==='pasuljFilip'){ setPGFlag('f9'); addText(boss.x,boss.y-98,'★ FLOOR 9 CLEAR — 6 FLOORS TO GO! ★','#75F94C',17); } /* beating Filip is a milestone — playable Filip unlocks at the Floor 12 clear (see the kafanaKing line below). Legacy unlocks earned under older rules are kept (SaveSys migration). */
@@ -3620,7 +3620,6 @@ function mkBullet(owner,x,y,ang,st,dmg,child){
   return dress34({x:x,y:y,vx:Math.cos(ang)*shotSpd,vy:Math.sin(ang)*shotSpd,r:tearBase*1.5,vr:tearBase*2.1,dmg:dmg,kind:mods.kind,trailT:0,crush:has('pecat')&&Math.random()<0.18,
     homing:mods.homing,explode:mods.explode,bounce:mods.bounce,split:mods.split,pierce:mods.pierce,hitSet:null,child:!!child,
     fdot:!!(player.foodFx&&player.foodFx.firedot),ffire:!!(player.foodsEaten&&player.foodsEaten['ajvar']&&player.foodsEaten['pljeskavica']),fbrown:!!(player.foodsEaten&&player.foodsEaten['burek']&&player.foodsEaten['jogurt']),
-    maxTravel:((st&&st.range)||NORMAL_RANGE)*(mods.spiral?2:1), /* a circling tear covers little ground, so it flies twice as far */
     spiral:mods.spiral,wobble:mods.wobble,poison:mods.poison,slow:mods.slow,seed:Math.random()*10,
     sausage:has('cevapi'),brown:has('burek'),cheese:has('sirnica')});
 }
@@ -3634,7 +3633,7 @@ function tearColorOf(b){
 }
 function fireTear(ang,st){paroNoise('pucanje'); var pr=playerR(); var b=mkBullet(player,player.x+Math.cos(ang)*(pr+9),player.y+Math.sin(ang)*(pr+9),ang,st,st.dmg,false); bullets.push(b); return b;}
 /* Truncate composed beam segments to a maximum length (Pivek's mini beam,
-   Mijo Mačak's claw brimstone) — direction and composition are preserved. */
+   Garfild Mačak's claw brimstone) — direction and composition are preserved. */
 function truncateBeams(segs,len){
   segs.forEach(function(sg){ var dx=sg.x2-sg.x1, dy=sg.y2-sg.y1, L=Math.sqrt(dx*dx+dy*dy); if(L>len){ sg.x2=sg.x1+dx/L*len; sg.y2=sg.y1+dy/L*len; } });
   return segs;
@@ -3674,7 +3673,7 @@ function collectPedestal(pd){
     addText(pd.x,pd.y-52,'🌿 PARIN JOINT! Crvene oči, chill 45s','#75F94C',17);
     addText(pd.x,pd.y-32,'Neprijatelji sporiji • +2 HP • regen','#fff6dd',13);
     burst(pd.x,pd.y-16,'#75F94C',22); if(window.updateHUD)updateHUD();
-    wakePajo('uzeo si mu joint'); /* taking the joint wakes sleeping Pajo; no-op if already awake/dead */
+    wakePajo('uzeo si mu joint'); /* taking the joint wakes sleeping Paro; no-op if already awake/dead */
     return; }
   if(pd.item==='__food'){ if(pd.rk)roomFoodTaken[pd.rk]=true; collectFood(pd.food); return; }
   if(pd.item==='__heart'){ addHeart34('red'); SFX.heart(); addText(pd.x,pd.y-40,'+HEART','#75F94C',16); return; }
@@ -3689,7 +3688,7 @@ function collectPedestal(pd){
 function openChest(ch){
   burst(ch.x,ch.y,ch.type==='rare'?'#b07fe8':'#FFC400',20);
   /* SPAWN RULE (v21): chests NEVER spawn collectible items. Item/food
-     pedestals exist ONLY in the treasure room, the Kiosk kod Željka and boss
+     pedestals exist ONLY in the treasure room, the Tisak kod Željka and boss
      rooms (the two deal rooms keep their bought offers). Chests — including
      the secret room's rare chest — give RESOURCES only: coins, hearts,
      keys, bombs. Rare/gold chests simply give more. */
@@ -3709,7 +3708,7 @@ function updateEnemies(dt){
   enemies.forEach(function(e){
     e.t+=dt; var slow=(e.slowT>0?0.45:1)*(has('tromiSat')?0.7:1)*((player&&player.jointT>0)?0.55:1); /* Pajin joint: chill */ if(e.slowT>0)e.slowT-=dt;
     if(e.stunT>0){ e.stunT-=dt; return; }
-    if(e.type==='paro'){ /* PAJO BUDAN — stronger than the floor boss, telegraphed */
+    if(e.type==='paro'){ /* PARO BUDAN — stronger than the floor boss, telegraphed */
       var pang=Math.atan2(player.y-e.y,player.x-e.x), pd=dist(e.x,e.y,player.x,player.y);
       e.face=player.x>=e.x?1:-1; e.flash=Math.max(0,(e.flash||0)-dt);
       var enr=e.hp<e.maxHp*0.35, psp=(enr?116:88)*slow;
@@ -3718,9 +3717,9 @@ function updateEnemies(dt){
         e.x+=Math.cos(pang)*psp*dt; e.y+=Math.sin(pang)*psp*dt;
         e.atkCd-=dt*(enr?1.35:1);
         if(e.atkCd<=0){
-          if(pd>175){e.paroState='chargeWind'; e.paroT=0.75; e.chargeAng=pang; addText(e.x,e.y-64,'PAJO: KO JE TO?!','#E93323',16); SFX.roar();}
-          else if(pd<155){e.paroState='slamWind'; e.paroT=0.8; addText(e.x,e.y-64,'PAJO DIŽE BOCU…','#E93323',15);}
-          else {e.paroState='volleyWind'; e.paroT=0.6; addText(e.x,e.y-64,'PAJO BACA BOCE!','#E93323',15);}
+          if(pd>175){e.paroState='chargeWind'; e.paroT=0.75; e.chargeAng=pang; addText(e.x,e.y-64,'PARO: KO JE TO?!','#E93323',16); SFX.roar();}
+          else if(pd<155){e.paroState='slamWind'; e.paroT=0.8; addText(e.x,e.y-64,'PARO DIŽE BOCU…','#E93323',15);}
+          else {e.paroState='volleyWind'; e.paroT=0.6; addText(e.x,e.y-64,'PARO BACA BOCE!','#E93323',15);}
         }
       }
       else if(e.paroState==='chargeWind'){ e.chargeAng=pang; if(e.paroT<=0){e.paroState='charge'; e.paroT=0.55; SFX.swing();} }
@@ -3783,8 +3782,8 @@ function updateBoss(dt){
        the gaps because the burst is a single ring. */
     if(['krofna','pecenje','plenkovic','milanovic','savaSom','queueWarden','kafanaKing','mostGuardian','pobednik','velikiGazda'].indexOf(b.kind)>=0){ for(var pb2=0;pb2<10;pb2++)bossAttackBullet(b,pb2/10*Math.PI*2+0.31,205,7,'grease'); }
     addText(b.x,b.y-b.r-28,'PHASE '+newPhase+'!','#FFC400',20);
-    if(b.kind==='plenkovic')addText(b.x,b.y-b.r-6,'PREMIJER PAPIRKOVIĆ: The EU will fund this fight!','#53B5F9',13);
-    if(b.kind==='milanovic')addText(b.x,b.y-b.r-6,'PREDSJEDNIK VINSKI: You dare?!','#ff9d8a',13);
+    if(b.kind==='plenkovic')addText(b.x,b.y-b.r-6,'PREMIJER ANDREJ PLENKOVIĆ: The EU will fund this fight!','#53B5F9',13);
+    if(b.kind==='milanovic')addText(b.x,b.y-b.r-6,'PREDSJEDNIK ZORAN MILANOVIĆ: You dare?!','#ff9d8a',13);
     updateBossBar();
   }
   if(BM34[b.kind]){ updateBoss34(b,dt,ang,d); return; }
@@ -3846,7 +3845,7 @@ function updateBoss(dt){
     if(d<b.r*0.7+playerR()*0.85&&b.state!=='ladleSwing')hurtPlayer(1);
     return;
   }
-  /* PREMIJER PAPIRKOVIĆ — paper toss / EU stars / paperwork storm */
+  /* PREMIJER ANDREJ PLENKOVIĆ — paper toss / EU stars / paperwork storm */
   if(b.kind==='plenkovic'){
     if(b.state==='idle'){ b.x+=Math.cos(ang)*38*dt; b.y+=Math.sin(ang)*38*dt;
       if(b.atkCd<=0){ var rr=Math.random(); if(b.phase===1){b.state='spit'; b.t=0.3; b.spitN=6; b.spitCd=0;} else if(b.phase===2&&rr<0.45){b.state='euStars'; b.t=0.6; b.spitN=16; b.spitCd=0;} else if(b.phase===3&&rr<0.5){b.state='spit'; b.t=0.3; b.spitN=14; b.spitCd=0;} else {b.state='chargeWind'; b.t=0.55;} } }
@@ -3859,7 +3858,7 @@ function updateBoss(dt){
     if(d<b.r*0.75+playerR()*0.85)hurtPlayer(1);
     return;
   }
-  /* PREDSJEDNIK VINSKI — wine splash / smoke rings / throne slam */
+  /* PREDSJEDNIK ZORAN MILANOVIĆ — wine splash / smoke rings / throne slam */
   if(b.kind==='milanovic'){
     if(b.state==='idle'){ b.x+=Math.cos(ang)*30*dt; b.y+=Math.sin(ang)*30*dt;
       if(b.atkCd<=0){ var rm=Math.random(); if(b.phase>=2&&rm<0.35){b.state='slamWind'; b.t=0.5;} else if(b.phase>=2&&rm<0.6){b.state='smokeRings'; b.t=0.7;} else {b.state='spit'; b.t=0.3; b.spitN=b.phase===3?10:6; b.spitCd=0; mark34(player.x,player.y); pools.push({x:player.x,y:player.y,r:38,t:5,wait:0.95}); addText(b.x,b.y-b.r-14,'WINE SPLASH!','#ff9d8a',14);} } }
@@ -4089,42 +4088,9 @@ function drawBossTelegraph(){
   }
 }
 /* ============ RENDER ============ */
-/* Shapes drawn by code land on the same 2px grid as the painted rooms; images and text
-   go straight to the screen, in order, so they stay sharp. */
-var PIX=(function(){
-  var P=CanvasRenderingContext2D.prototype, g=document.createElement('canvas').getContext('2d'), main=null, rx, ry, dirty=false;
-  function flush(){ if(!dirty)return; dirty=false; var c=g.canvas;
-    main.save(); main.setTransform(1,0,0,1,0,0); main.globalAlpha=1; main.filter='none'; main.globalCompositeOperation='source-over'; main.imageSmoothingEnabled=false;
-    main.drawImage(c,rx,ry,c.width*2,c.height*2); main.restore();
-    g.save(); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,c.width,c.height); g.restore(); }
-  ['fill','stroke','fillRect','strokeRect'].forEach(function(n){ g[n]=function(){ dirty=true; var w=g.lineWidth; if(w<2)g.lineWidth=2; P[n].apply(g,arguments); g.lineWidth=w; }; });
-  ['drawImage','fillText','strokeText'].forEach(function(n){ g[n]=function(){ flush(); main.save(); main.setTransform(new DOMMatrix([2,0,0,2,rx,ry]).multiply(g.getTransform()));
-    ['globalAlpha','filter','globalCompositeOperation','imageSmoothingEnabled'].concat(n==='drawImage'?[]:['font','textAlign','textBaseline','fillStyle','strokeStyle','lineWidth','lineJoin']).forEach(function(k){ main[k]=g[k]; });
-    P[n].apply(main,arguments); main.restore(); }; });
-  return function(draw){ /* camera and shake must already be set on ctx */
-    var c=g.canvas, w=Math.ceil(VW37/2)+1, h=Math.ceil(VH37/2)+1, m; main=ctx; m=main.getTransform();
-    if(c.width!==w||c.height!==h){ c.width=w; c.height=h; }
-    var ox=Math.floor(m.e/2), oy=Math.floor(m.f/2); rx=m.e-ox*2; ry=m.f-oy*2;
-    g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,w,h); g.save(); g.setTransform(0.5,0,0,0.5,ox,oy); dirty=false; ctx=g;
-    try{ draw(); flush(); }finally{ g.restore(); ctx=main; } };
-})();
-/* other modes zoom their world, so they can't share the PIX layer: there circles become staircases on a 2px grid */
-function stepCircles(c){ var P=CanvasRenderingContext2D.prototype;
-  c.ellipse=function(x,y,rx,ry,rot,a,b,ccw){ if(rot||ccw)return P.ellipse.apply(this,arguments);
-    rx=Math.max(rx,1)/2; ry=Math.max(ry,1)/2; var n=Math.max(8,Math.ceil(Math.abs(b-a)*Math.max(rx,ry))), px, py, d=0; /* only corners go into the path: d 1 = along x, 2 = along y */
-    for(var i=0;i<=n;i++){ var t=a+(b-a)*i/n, X=x+Math.round(Math.cos(t)*rx)*2, Y=y+Math.round(Math.sin(t)*ry)*2;
-      if(!i){ px=X; py=Y; this.lineTo(X,Y); continue; }
-      if(X!==px){ if(d!==1){ this.lineTo(px,py); d=1; } px=X; }
-      if(Y!==py){ if(d!==2){ this.lineTo(px,py); d=2; } py=Y; } }
-    this.lineTo(px,py); };
-  c.arc=function(x,y,r,a,b,ccw){ if(ccw)return P.arc.apply(this,arguments); this.ellipse(x,y,r,r,0,a,b); };
-  return c; }
-/* ground shadow as a small ready-made picture: an ellipse here would cost a full PIX copy per enemy */
-var SHADOWS={};
-function groundShadow(x,y,r){ r=Math.round(r/2); if(!(r>0))return; /* wall decor has no radius */ var c=SHADOWS[r]; if(!c){ c=SHADOWS[r]=document.createElement('canvas'); c.width=r*2; c.height=5; var g=c.getContext('2d'); g.fillStyle='rgba(0,0,0,.34)';
-    for(var i=0;i<5;i++){ var w=Math.round(r*Math.sqrt(1-Math.pow((i-2)/2.5,2))); g.fillRect(r-w,i,w*2,1); } }
-  ctx.imageSmoothingEnabled=false; ctx.drawImage(c,x-r*2,y-5,r*4,10); }
-function drawWorld(){
+function render(){
+  camera37(); ctx.save(); ctx.clearRect(0,0,VW37,VH37); ctx.translate(-cam37.x,-cam37.y);
+  if(shake>0)ctx.translate((Math.random()-0.5)*shake,(Math.random()-0.5)*shake);
   drawRoom();
   drawDealPortal();
   drawProps();
@@ -4151,12 +4117,12 @@ function drawWorld(){
   chests.forEach(drawChest);
   bombsPlaced.forEach(function(bo){ if(typeof mstOk==='function'&&mstOk('pickup_bomb')){ var bmi=MST.pickup_bomb, bms=bo.t<0.4?42:34, bmh=bms*(bmi.naturalHeight/bmi.naturalWidth); ctx.drawImage(bmi,bo.x-bms/2,bo.y-bmh/2,bms,bmh); ctx.fillStyle='#fff'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center'; ctx.fillText(Math.ceil(bo.t*10)/10,bo.x,bo.y+24); } else { ctx.fillStyle=bo.t<0.4?'#E93323':'#17102e'; ctx.beginPath(); ctx.arc(bo.x,bo.y,16,0,7); ctx.fill(); ctx.strokeStyle='#FFC400'; ctx.lineWidth=2; ctx.stroke(); ctx.fillStyle='#fff'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center'; ctx.fillText(Math.ceil(bo.t*10)/10,bo.x,bo.y+4); } });
   npcs.forEach(function(n){ctx.save(); ctx.translate(n.x,n.y); var isT=n.kind==='tisak';
-  var na=animImg('npc_'+(V31NPC[n.kind]?n.kind:'baba')), ni=na||V31NPC[n.kind]||V31NPC.baba, nf=na?animFrame(3,4,n.x)*44:0;
-  if(v31Ok(ni)){ var nb2=na?0:Math.sin(performance.now()/420+n.x)*1.5; ctx.imageSmoothingEnabled=false;
-    if(isT){ ctx.drawImage(ni,nf,0,44,36,31,-42+nb2,70,57); }
-    else { ctx.fillStyle='rgba(0,0,0,.32)'; ctx.beginPath(); ctx.ellipse(0,22,14,5,0,0,7); ctx.fill(); ctx.drawImage(ni,nf,0,44,48,-33,-46+nb2,66,72); }
-    ctx.fillStyle='#fff'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center'; ctx.fillText(n.kind==='tisak'?'TISAK':n.kind==='ina'?'INA':n.kind==='baker'?'PEKAR':'BABA',0,34); ctx.restore(); return; }
-  if(isT&&typeof SHOPKEEPIMG!=='undefined'&&SHOPKEEPIMG.complete&&SHOPKEEPIMG.naturalWidth>0){var skh=68,skw=skh*(SHOPKEEPIMG.naturalWidth/SHOPKEEPIMG.naturalHeight); /* WS2 layering: shopkeeper stands BEHIND the counter — only his upper body is drawn (source-cropped), so the counter front (drawn with the room) occludes his lower body; no floor shadow in front of the counter. */ var skBob=Math.sin(performance.now()/420+n.x)*1.5; ctx.drawImage(SHOPKEEPIMG,0,0,SHOPKEEPIMG.naturalWidth,SHOPKEEPIMG.naturalHeight*0.60,-skw/2,-skh+30+skBob,skw,skh*0.60); ctx.fillStyle='#fff'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center'; ctx.fillText('TISAK',0,34); ctx.restore(); return;} ctx.fillStyle=n.kind==='ina'?'#13294b':n.kind==='baker'?'#f4f1e8':isT?'#d22630':'#7a4a8a'; roundRect(-14,-6,28,26,8); ctx.fill(); ctx.strokeStyle='#0d091f'; ctx.lineWidth=2; ctx.stroke(); ctx.fillStyle='#f0b48c'; ctx.beginPath(); ctx.arc(0,-14,13,0,7); ctx.fill(); ctx.stroke(); if(n.kind==='ina'){ctx.fillStyle='#13294b'; ctx.fillRect(-13,-27,26,8); ctx.fillStyle='#fff'; ctx.font='800 6.5px sans-serif'; ctx.textAlign='center'; ctx.fillText('INA',0,-20.5);} if(n.kind==='baker'){ctx.fillStyle='#fff'; ctx.beginPath(); ctx.ellipse(0,-25,10,5,0,0,7); ctx.fill(); ctx.fillStyle='#c1270a'; ctx.fillRect(-3,-29,6,4);} if(isT){ctx.fillStyle='#17102e'; ctx.fillRect(-8,-11,16,4); /* moustache */ ctx.fillRect(-7,-16,3,3); ctx.fillRect(4,-16,3,3); ctx.strokeStyle='#17102e'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-8,-20); ctx.lineTo(-3,-18); ctx.moveTo(8,-20); ctx.lineTo(3,-18); ctx.stroke();} ctx.fillStyle='#17102e'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center'; ctx.fillText(n.kind==='ina'?'INA':n.kind==='baker'?'PEKAR':isT?'TISAK':'BABA',0,14); ctx.fillStyle='#75F94C'; if(!isT)ctx.fillText('♥ NPC',0,-34); ctx.restore();});
+  var ni=V31NPC[n.kind]||V31NPC.baba;
+  if(v31Ok(ni)){ var nb2=Math.sin(performance.now()/420+n.x)*1.5; ctx.imageSmoothingEnabled=false;
+    if(isT){ ctx.drawImage(ni,0,0,44,36,31,-42+nb2,70,57); }
+    else { ctx.fillStyle='rgba(0,0,0,.32)'; ctx.beginPath(); ctx.ellipse(0,22,14,5,0,0,7); ctx.fill(); ctx.drawImage(ni,-33,-46+nb2,66,72); }
+    ctx.fillStyle='#fff'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center'; ctx.fillText(n.kind==='tisak'?'TISAK':n.kind==='ina'?'JNA':n.kind==='baker'?'PEKAR':'BABA',0,34); ctx.restore(); return; }
+  if(isT&&typeof SHOPKEEPIMG!=='undefined'&&SHOPKEEPIMG.complete&&SHOPKEEPIMG.naturalWidth>0){var skh=68,skw=skh*(SHOPKEEPIMG.naturalWidth/SHOPKEEPIMG.naturalHeight); /* WS2 layering: shopkeeper stands BEHIND the counter — only his upper body is drawn (source-cropped), so the counter front (drawn with the room) occludes his lower body; no floor shadow in front of the counter. */ var skBob=Math.sin(performance.now()/420+n.x)*1.5; ctx.drawImage(SHOPKEEPIMG,0,0,SHOPKEEPIMG.naturalWidth,SHOPKEEPIMG.naturalHeight*0.60,-skw/2,-skh+30+skBob,skw,skh*0.60); ctx.fillStyle='#fff'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center'; ctx.fillText('TISAK',0,34); ctx.restore(); return;} ctx.fillStyle=n.kind==='ina'?'#13294b':n.kind==='baker'?'#f4f1e8':isT?'#d22630':'#7a4a8a'; roundRect(-14,-6,28,26,8); ctx.fill(); ctx.strokeStyle='#0d091f'; ctx.lineWidth=2; ctx.stroke(); ctx.fillStyle='#f0b48c'; ctx.beginPath(); ctx.arc(0,-14,13,0,7); ctx.fill(); ctx.stroke(); if(n.kind==='ina'){ctx.fillStyle='#13294b'; ctx.fillRect(-13,-27,26,8); ctx.fillStyle='#fff'; ctx.font='800 6.5px sans-serif'; ctx.textAlign='center'; ctx.fillStyle='#e93323'; ctx.beginPath(); for(var st7=0;st7<10;st7++){var sa3=-Math.PI/2+st7*Math.PI/5,sr3=(st7%2?1.4:3.2); var sx4=-8+Math.cos(sa3)*sr3, sy4=-23+Math.sin(sa3)*sr3; if(st7===0)ctx.moveTo(sx4,sy4); else ctx.lineTo(sx4,sy4);} ctx.closePath(); ctx.fill(); ctx.fillStyle='#fff'; ctx.fillText('JNA',3,-20.5);} if(n.kind==='baker'){ctx.fillStyle='#fff'; ctx.beginPath(); ctx.ellipse(0,-25,10,5,0,0,7); ctx.fill(); ctx.fillStyle='#c1270a'; ctx.fillRect(-3,-29,6,4);} if(isT){ctx.fillStyle='#17102e'; ctx.fillRect(-8,-11,16,4); /* moustache */ ctx.fillRect(-7,-16,3,3); ctx.fillRect(4,-16,3,3); ctx.strokeStyle='#17102e'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-8,-20); ctx.lineTo(-3,-18); ctx.moveTo(8,-20); ctx.lineTo(3,-18); ctx.stroke();} ctx.fillStyle='#17102e'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center'; ctx.fillText(n.kind==='ina'?'JNA':n.kind==='baker'?'PEKAR':isT?'TISAK':'BABA',0,14); ctx.fillStyle='#75F94C'; if(!isT)ctx.fillText('♥ NPC',0,-34); ctx.restore();});
   if(state!=='menu'){ drawItems32Under(); drawUnder37(); }
   pedestals.forEach(drawPedestal);
   drawMates();
@@ -4193,11 +4159,6 @@ function drawWorld(){
     else if(p.shape==='star'){ ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.t*9); ctx.strokeStyle=p.color; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-p.r*1.8,0); ctx.lineTo(p.r*1.8,0); ctx.moveTo(0,-p.r*1.8); ctx.lineTo(0,p.r*1.8); ctx.stroke(); ctx.restore(); }
     else { ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill(); } });
   ctx.globalAlpha=1;
-}
-function render(){
-  camera37(); ctx.save(); ctx.clearRect(0,0,VW37,VH37); ctx.translate(-cam37.x,-cam37.y);
-  if(shake>0)ctx.translate((Math.random()-0.5)*shake,(Math.random()-0.5)*shake);
-  PIX(drawWorld);
   texts.forEach(function(t){ctx.globalAlpha=1-t.t/t.life; ctx.font=t.size+'px "Luckiest Guy",sans-serif'; ctx.textAlign='center'; ctx.lineWidth=4; ctx.strokeStyle='#0d091f'; ctx.strokeText(t.str,t.x,t.y); ctx.fillStyle=t.color; ctx.fillText(t.str,t.x,t.y);});
   ctx.globalAlpha=1;
   drawLighting();
@@ -4215,14 +4176,14 @@ function drawProps(){
     if(p.kind==='block37'){ drawBlock37(p); return; }
     if(p.kind==='counter')return; /* drawn as part of the Kiosk kiosk in drawRoom */
     ctx.save(); ctx.translate(p.x,p.y);
-    groundShadow(0,p.r*0.8,p.r);
+    ctx.fillStyle='rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(0,p.r*0.8,p.r,5,0,0,7); ctx.fill();
     if(p.kind==='parosign'){ ctx.fillStyle='#2a1608'; roundRect(-190,-20,380,40,8); ctx.fill(); ctx.strokeStyle='#D4AF37'; ctx.lineWidth=2.5; roundRect(-190,-20,380,40,8); ctx.stroke();
       ctx.fillStyle='#ffe97a'; ctx.font='700 15px "Space Grotesk",sans-serif'; ctx.textAlign='center';
-      ctx.fillText('TIHO! Pajo spava — buka/joint ga budi!',0,5); }
+      ctx.fillText('TIHO! Paro spava — buka/joint ga budi!',0,5); }
     else if(p.kind==='paro'){ var pi2=PHOTOIMG.party_guy; ctx.imageSmoothingEnabled=false;
       if(pi2&&pi2.complete&&pi2.naturalWidth>0)ctx.drawImage(pi2,-96,-54,192,108);
       ctx.fillStyle='#fff6dd'; ctx.font='700 13px "Space Grotesk",sans-serif'; ctx.textAlign='center';
-      ctx.fillText(p.looted?'😴 Pajo spava — joint ga budi!':'😴 Pajo spava — tiho za loot',0,68); }
+      ctx.fillText(p.looted?'😴 Paro spava — joint ga budi!':'😴 Paro spava — tiho za loot',0,68); }
     else if(p.kind==='decor'){ var dk='v27_'+p.spr;
       if(p.spr==='torch'&&rOk('prop_torch')){ var tf=1+Math.sin(performance.now()/90+p.x)*0.07; ctx.drawImage(ROOMIMG.prop_torch,-11*tf,-34,22*tf,44); }
       else if(p.spr==='candles'){ if(!animEnv(1,0,17,40,7,p.x))ctx.drawImage(ROOMIMG.prop_candles,-17,-19,34,34); }
@@ -4244,18 +4205,18 @@ function drawProps(){
     else if(p.kind==='barrel'){ ctx.fillStyle='#8a5a24'; ctx.beginPath(); ctx.ellipse(0,0,p.r,p.r*1.05,0,0,7); ctx.fill(); ctx.strokeStyle='#0d091f'; ctx.lineWidth=2.4; ctx.stroke(); ctx.strokeStyle='#5a3a12'; ctx.lineWidth=3; ctx.beginPath(); ctx.ellipse(0,-p.r*0.4,p.r*0.92,p.r*0.3,0,0,7); ctx.stroke(); ctx.beginPath(); ctx.ellipse(0,p.r*0.45,p.r*0.92,p.r*0.3,0,Math.PI,Math.PI*2); ctx.stroke(); }
     else if(p.kind==='crate'&&rOk('prop_crate')){ ctx.drawImage(ROOMIMG.prop_crate,-p.r,-p.r,p.r*2,p.r*2); }
     else if(p.kind==='crate'){ ctx.fillStyle='#a9743f'; ctx.fillRect(-p.r,-p.r,p.r*2,p.r*2); ctx.strokeStyle='#0d091f'; ctx.lineWidth=2.4; ctx.strokeRect(-p.r,-p.r,p.r*2,p.r*2); ctx.beginPath(); ctx.moveTo(-p.r,-p.r); ctx.lineTo(p.r,p.r); ctx.moveTo(p.r,-p.r); ctx.lineTo(-p.r,p.r); ctx.stroke(); }
-    else if(p.kind==='island'&&rOk('prop_island')){ ctx.drawImage(ROOMIMG.prop_island,-p.r*1.1,-p.r*0.5,p.r*2.2,p.r*1.1); }
-    else if(p.kind==='table'&&rOk('prop_table')){ ctx.drawImage(ROOMIMG.prop_table,-p.r*1.1,-p.r,p.r*2.2,p.r*2); }
+    else if(p.kind==='island'){ ctx.fillStyle='#5d6a58'; ctx.beginPath(); ctx.ellipse(0,2,p.r,p.r*0.42,0,0,7); ctx.fill(); ctx.strokeStyle='#31402f'; ctx.lineWidth=2; ctx.stroke(); ctx.fillStyle='#78907b'; ctx.fillRect(-p.r*0.5,0,p.r,2); }
+    else if(p.kind==='table'){ ctx.fillStyle='#7a1f2b'; ctx.beginPath(); ctx.ellipse(0,0,p.r,p.r*0.8,0,0,7); ctx.fill(); ctx.strokeStyle='#0d091f'; ctx.lineWidth=2.4; ctx.stroke(); ctx.fillStyle='#f4f1e8'; ctx.beginPath(); ctx.ellipse(0,-3,p.r*0.8,p.r*0.58,0,0,7); ctx.fill(); ctx.fillStyle='#ffb84d'; ctx.beginPath(); ctx.arc(-8,-4,4,0,7); ctx.fill(); ctx.fillStyle='#a81f2e'; ctx.beginPath(); ctx.arc(9,-2,4,0,7); ctx.fill(); }
     else if(p.kind==='brazier'){ /* firelight pool on the floor + rising embers */
       var bg2=ctx.createRadialGradient(0,6,2,0,6,44); bg2.addColorStop(0,'rgba(255,150,50,.20)'); bg2.addColorStop(1,'rgba(255,150,50,0)'); ctx.fillStyle=bg2; ctx.beginPath(); ctx.arc(0,6,44,0,7); ctx.fill();
       if(Math.random()<0.10)parts.push({x:p.x+(Math.random()-0.5)*10,y:p.y-8,vx:(Math.random()-0.5)*8,vy:-26-Math.random()*18,life:0.9,t:0,color:Math.random()<0.5?'#ff7a3c':'#FFC400',r:1.6});
-      if(rOk('prop_brazier'))ctx.drawImage(ROOMIMG.prop_brazier,-p.r-4,-p.r*0.5-4,p.r*2+8,p.r*1.5+12); var flf='flame_'+(Math.floor(performance.now()/140+p.x)%3); if(rOk(flf)){ ctx.drawImage(ROOMIMG[flf],-14,-38,28,36); } else { var fh=12+Math.sin(performance.now()/90+p.x)*4; ctx.fillStyle='#ff7a3c'; ctx.beginPath(); ctx.moveTo(-8,-4); ctx.quadraticCurveTo(0,-4-fh,8,-4); ctx.quadraticCurveTo(4,2,-8,-4); ctx.fill(); ctx.fillStyle='#FFC400'; ctx.beginPath(); ctx.moveTo(-4,-4); ctx.quadraticCurveTo(0,-4-fh*0.6,4,-4); ctx.quadraticCurveTo(2,0,-4,-4); ctx.fill(); } }
+      ctx.fillStyle='#3a3f52'; ctx.beginPath(); ctx.moveTo(-p.r,p.r+8); ctx.lineTo(-5,-2); ctx.lineTo(5,-2); ctx.lineTo(p.r,p.r+8); ctx.closePath(); ctx.fill(); ctx.fillStyle='#555b70'; ctx.beginPath(); ctx.ellipse(0,-4,p.r,p.r*0.45,0,0,7); ctx.fill(); var flf='flame_'+(Math.floor(performance.now()/140+p.x)%3); if(rOk(flf)){ ctx.drawImage(ROOMIMG[flf],-14,-38,28,36); } else { var fh=12+Math.sin(performance.now()/90+p.x)*4; ctx.fillStyle='#ff7a3c'; ctx.beginPath(); ctx.moveTo(-8,-4); ctx.quadraticCurveTo(0,-4-fh,8,-4); ctx.quadraticCurveTo(4,2,-8,-4); ctx.fill(); ctx.fillStyle='#FFC400'; ctx.beginPath(); ctx.moveTo(-4,-4); ctx.quadraticCurveTo(0,-4-fh*0.6,4,-4); ctx.quadraticCurveTo(2,0,-4,-4); ctx.fill(); } }
     ctx.restore();
   });
 }
 function drawCorpse(c){
   /* Death animation from the real sprites: Filip plays his death frames (falling, then lying);
-     Premijer Papirković / Predsjednik Vinski tip over sideways. Falls back to code art while images load. */
+     Premijer Andrej Plenković / Predsjednik Zoran Milanović tip over sideways. Falls back to code art while images load. */
   var cimg=null, c34=boss34(c.kind,c.fphase);
   var cbimg=animImg('boss_'+(c.kind==='pasuljFilip'&&c.fphase===2?'pasuljFilip2':c.kind));
   if(cbimg){ ctx.save(); ctx.translate(c.x,c.y-18); ctx.globalAlpha=clamp(1.4-c.t/2.6,0,1);
@@ -4293,13 +4254,15 @@ function drawDealRoom(t){
   ctx.fillStyle=g; ctx.fillRect(-20,-20,W+40,H+40);
   ctx.fillStyle='#8a7a42'; ctx.fillRect(0,0,W,WALL); ctx.fillRect(0,H-WALL,W,WALL); ctx.fillRect(0,0,WALL,H); ctx.fillRect(W-WALL,0,WALL,H);
   ctx.strokeStyle='#0d091f'; ctx.lineWidth=3; ctx.strokeRect(WALL-3,WALL-3,W-2*WALL+6,H-2*WALL+6);
-  /* LJUBAV ODOZGO — framed Stari Gazda i Svjetlo portraits (wall decoration only) + altar */
+  /* JESUS DEAL — framed Maršal Tito i Isus portraits (wall decoration only) + altar */
   ctx.fillStyle='rgba(255,244,190,.14)';
   for(var li2=0;li2<3;li2++){ctx.beginPath(); var lx2=180+li2*180; ctx.moveTo(lx2-20,WALL); ctx.lineTo(lx2+20,WALL); ctx.lineTo(lx2+66,H-WALL); ctx.lineTo(lx2-66,H-WALL); ctx.closePath(); ctx.fill();}
   if(dealImgOk('tito_portrait'))ctx.drawImage(DEALIMG.tito_portrait,W/2-238,WALL+8,96,96);
   if(dealImgOk('jesus_portrait'))ctx.drawImage(DEALIMG.jesus_portrait,W/2+142,WALL+8,96,96);
+  ctx.fillStyle='#fff3c4'; ctx.font='700 11px "Space Grotesk",sans-serif'; ctx.textAlign='center';
+  ctx.fillText('MARŠAL TITO',W/2-190,WALL+118); ctx.fillText('ISUS',W/2+190,WALL+118);
   if(dealImgOk('jesus_love_altar')){var aw2=210,ah2=aw2*(DEALIMG.jesus_love_altar.naturalHeight/DEALIMG.jesus_love_altar.naturalWidth); ctx.drawImage(DEALIMG.jesus_love_altar,W/2-aw2/2,WALL+96,aw2,ah2);}
-  ctx.fillStyle='#fff3c4'; ctx.font='15px "Luckiest Guy",sans-serif'; ctx.textAlign='center'; ctx.fillText("LJUBAV ODOZGO — TAKE ONE GIFT. STAND ON AN OFFER TO CONFIRM.",W/2,H-WALL-12);
+  ctx.fillStyle='#fff3c4'; ctx.font='15px "Luckiest Guy",sans-serif'; ctx.textAlign='center'; ctx.fillText("JESUS DEAL — TAKE ONE GIFT. STAND ON AN OFFER TO CONFIRM.",W/2,H-WALL-12);
   /* return portal */
   var pu=0.6+Math.sin(performance.now()/300)*0.25;
   ctx.save(); ctx.globalAlpha=pu; ctx.fillStyle='#ffe98a'; ctx.beginPath(); ctx.ellipse(W/2,H-54,34,13,0,0,7); ctx.fill(); ctx.restore();
@@ -4316,7 +4279,7 @@ function drawDealPortal(){
   ctx.fillStyle='#fffbe8'; ctx.beginPath(); ctx.ellipse(W/2,WALL+58,22,9,0,0,7); ctx.fill();
   ctx.restore();
   ctx.fillStyle='#fff'; ctx.font='700 11px "Space Grotesk",sans-serif'; ctx.textAlign='center';
-  ctx.fillText("♥ LJUBAV ODOZGO ♥",W/2,WALL+30);
+  ctx.fillText("♥ JESUS DEAL ♥",W/2,WALL+30);
 }
 var V31BG={}, V31DOOR={};
 ['f0','f1','f2','f3','f4','f5','f6','f7','f8','f9','f10','f11','f12','f13','f14','treasure','shop','cellar','boss','secret'].forEach(function(n){var i=new Image(); i.src='assets/rooms/bg31_'+n+'.png'; V31BG[n]=i;});
@@ -4340,7 +4303,7 @@ function drawRoom(){
     for(var dm=0;dm<10;dm++){ var dx2=WALL+((dm*97+aseed*31+animT()*(7+dm))%(W-2*WALL)), dy2=WALL+((dm*61+aseed*17+Math.sin(animT()*0.7+dm)*14)%(H-2*WALL));
       ctx.fillRect(dx2,dy2,2,2); }
   }
-  if(d&&(d.t==='treasure'||d.t==='shop')&&rOk('prop_rug')){ ctx.save(); ctx.globalAlpha=.5; ctx.drawImage(ROOMIMG.prop_rug,W/2-150,H/2-96,300,192); ctx.restore(); }
+  if(d&&(d.t==='treasure'||d.t==='shop')&&rOk('prop_rug')){ ctx.save(); ctx.globalAlpha=.75; ctx.drawImage(ROOMIMG.prop_rug,W/2-150,H/2-96,300,192); ctx.restore(); }
   var seed=room.c*31+room.r*57+floorIdx*101;
   if(d&&d.t==='secret'){ /* SECRET ROOM — mysterious violet gloom, a strange glowing object, light from nowhere */
     ctx.fillStyle='rgba(24,8,44,.45)'; ctx.fillRect(WALL,WALL,W-2*WALL,H-2*WALL);
@@ -4407,33 +4370,56 @@ function drawRoom(){
   }
   var nb=neighbors(room.c,room.r), locked=player?roomLocked():false;
   drawDoor('n',nb.n,locked); drawDoor('s',nb.s,locked); drawDoor('w',nb.w,locked); drawDoor('e',nb.e,locked);
-  if(d&&d.t==='shop'){ /* ===== TISAK SHOP — red kiosk, shelves, magazine rack, fridge, counter (collision prop) ===== */
-    if(rOk('tisak_kiosk'))ctx.drawImage(ROOMIMG.tisak_kiosk,W/2-190,WALL+1,380,82);
+  if(d&&d.t==='shop'){ /* ===== TISAK KOD ŽELJKA — red kiosk, shelves, magazine rack, fridge, counter (collision prop) ===== */
+    ctx.fillStyle='#8a1f1f'; roundRect(W/2-190,WALL+2,380,30,6); ctx.fill(); ctx.strokeStyle='#0d091f'; ctx.lineWidth=2.5; roundRect(W/2-190,WALL+2,380,30,6); ctx.stroke();
+    ctx.fillStyle='#ffffff'; ctx.font='22px "Luckiest Guy",sans-serif'; ctx.textAlign='center'; ctx.fillText('TISAK',W/2,WALL+25);
+    if(rOk('prop_tisak_sign'))ctx.drawImage(ROOMIMG.prop_tisak_sign,W/2-190,WALL+1,380,33); /* sprite sign over the banner */
+    ctx.fillStyle='#e93323'; ctx.fillRect(W/2-190,WALL+32,380,5);
+    /* shelves of snacks / drinks behind the counter */
+    ctx.fillStyle='#5a4632'; ctx.fillRect(W/2-168,WALL+40,110,20); ctx.fillRect(W/2+70,WALL+40,96,20);
+    var snackCols=['#FFC400','#e93323','#53B5F9','#75F94C','#ff9ec6','#f4f1e8'];
+    for(var sk=0;sk<6;sk++){ctx.fillStyle=snackCols[sk]; ctx.fillRect(W/2-162+sk*17,WALL+44,12,12); ctx.fillStyle=snackCols[(sk+2)%6]; ctx.fillRect(W/2+76+sk*15,WALL+44,10,12);}
+    /* drinks fridge, right */
+    ctx.fillStyle='#2b4a73'; roundRect(W-150,WALL+44,54,72,5); ctx.fill(); ctx.strokeStyle='#cfd4e6'; ctx.lineWidth=2; roundRect(W-150,WALL+44,54,72,5); ctx.stroke();
+    for(var dr=0;dr<4;dr++){ctx.fillStyle=snackCols[dr]; ctx.fillRect(W-142,WALL+52+dr*15,10,11); ctx.fillRect(W-124,WALL+52+dr*15,10,11);}
+    /* magazine rack, left */
+    ctx.save(); ctx.translate(96,WALL+86); ctx.rotate(-0.1); ctx.fillStyle='#3a3f52'; ctx.fillRect(-22,-30,44,62); ctx.fillStyle='#e93323'; ctx.fillRect(-22,-30,44,16); ctx.fillStyle='#fff'; ctx.font='800 13px sans-serif'; ctx.textAlign='center'; ctx.fillText('T',0,-17); ctx.fillStyle='#f4f1e8'; ctx.fillRect(-16,-8,13,18); ctx.fillRect(3,-8,13,18); ctx.fillStyle='#FFC400'; ctx.fillRect(-16,14,13,14); ctx.fillStyle='#53B5F9'; ctx.fillRect(3,14,13,14); ctx.restore();
     if(rOk('prop_fridge'))ctx.drawImage(ROOMIMG.prop_fridge,W-150,WALL+44,54,72);
     if(rOk('prop_magazine_rack'))ctx.drawImage(ROOMIMG.prop_magazine_rack,72,WALL+53,48,66);
     if(rOk('prop_bin'))ctx.drawImage(ROOMIMG.prop_bin,W-110,WALL+126,33,40); /* small bin near the right wall — visual only, clear of the walkway */
-    ctx.fillStyle='#e8cf8a'; ctx.font='700 11px "Space Grotesk",sans-serif'; ctx.textAlign='center'; ctx.fillText('walk into an item to buy — prices in KM',W/2,WALL+96);
+    /* counter front */
+    ctx.fillStyle='#9aa0b0'; roundRect(W/2-180,WALL+44,360,36,5); ctx.fill(); ctx.strokeStyle='#0d091f'; ctx.lineWidth=2.5; roundRect(W/2-180,WALL+44,360,36,5); ctx.stroke(); ctx.fillStyle='#6b6f7d'; ctx.fillRect(W/2-180,WALL+44,360,8);
+    ctx.fillStyle='#17102e'; ctx.font='700 11px "Space Grotesk",sans-serif'; ctx.textAlign='center'; ctx.fillText('walk into an item to buy — prices in KM',W/2,WALL+96);
   }
   if(d&&d.t==='treasure'){ /* ===== TREASURE ROOM — locked golden entrance ornament, keyhole, sparkles ===== */
-    if(rOk('crest_gold')&&!nb.n)ctx.drawImage(ROOMIMG.crest_gold,W/2-42,1,84,38); /* heavy locked gold crest centred above */
+    ctx.strokeStyle='#FFC400'; ctx.lineWidth=4; [[W/2-DOORW/2,0,DOORW,WALL],[W/2-DOORW/2,H-WALL,DOORW,WALL],[0,H/2-DOORW/2,WALL,DOORW],[W-WALL,H/2-DOORW/2,WALL,DOORW]].forEach(function(fr){ if((fr[1]===0&&nb.n)||(fr[1]===H-WALL&&nb.s)||(fr[0]===0&&nb.w)||(fr[0]===W-WALL&&nb.e)) ctx.strokeRect(fr[0]+2,fr[1]+2,fr[2]-4,fr[3]-4); });
+    ctx.fillStyle='#FFC400'; ctx.beginPath(); ctx.arc(W/2,17,11,0,7); ctx.fill(); ctx.strokeStyle='#0d091f'; ctx.lineWidth=2; ctx.stroke(); ctx.fillStyle='#17102e'; ctx.beginPath(); ctx.arc(W/2,14,3.4,0,7); ctx.fill(); ctx.fillRect(W/2-2,14,4,7);
+    if(rOk('crest_gold'))ctx.drawImage(ROOMIMG.crest_gold,W/2-42,1,84,38); /* heavy locked gold crest centred above */
     if(rOk('sparkle_0')){ for(var spk=0;spk<5;spk++){ var sf2='sparkle_'+((spk+Math.floor(performance.now()/280))%3); if(rOk(sf2)){ var sax=W/2+Math.sin(spk*2.3+seed)*95, say=H/2-58+Math.cos(spk*1.8+seed)*52; ctx.drawImage(ROOMIMG[sf2],sax-9,say-9,18,18); } } }
     ctx.fillStyle='rgba(255,240,170,.9)'; for(var sp2=0;sp2<7;sp2++){var sx2=W/2+Math.sin(sp2*2.4+seed)*130, sy2=H/2-40+Math.cos(sp2*1.9+seed)*70, ss2=2+((sp2+Math.floor(performance.now()/400))%3); ctx.fillRect(sx2-ss2,sy2-1,ss2*2,2); ctx.fillRect(sx2-1,sy2-ss2,2,ss2*2);}
   }
   if(d&&d.t==='cellar'){ /* ===== CELLER — wine shelf, hanging meat, cobwebs, lantern, floor hatch ===== */
     ctx.fillStyle='rgba(0,0,0,.35)'; ctx.fillRect(WALL,WALL,W-2*WALL,H-2*WALL);
     if(rOk('prop_bottle_shelf'))ctx.drawImage(ROOMIMG.prop_bottle_shelf,WALL+10,WALL+2,120,64); /* wooden bottle shelf sprite */
+    ctx.fillStyle='#4a3318'; ctx.fillRect(WALL+16,WALL+8,120,10); for(var wb=0;wb<5;wb++){ctx.fillStyle=wb%2?'#2e5a2e':'#5a1f2b'; ctx.fillRect(WALL+22+wb*23,WALL+18,9,20); ctx.fillStyle='#d9c7a0'; ctx.fillRect(WALL+24+wb*23,WALL+18,5,5);}
+    for(var hm=0;hm<3;hm++){var hx=W-170+hm*52; ctx.strokeStyle='#888'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(hx,WALL+4); ctx.lineTo(hx,WALL+18); ctx.stroke(); ctx.fillStyle='#a85a3a'; ctx.beginPath(); ctx.ellipse(hx,WALL+34,10,17,0,0,7); ctx.fill(); ctx.strokeStyle='#0d091f'; ctx.lineWidth=1.6; ctx.stroke(); ctx.fillStyle='#c97a4d'; ctx.fillRect(hx-3,WALL+22,6,8);}
     if(rOk('prop_hanging_meat')){ for(var hm2=0;hm2<3;hm2++)ctx.drawImage(ROOMIMG.prop_hanging_meat,W-184+hm2*52,WALL+2,28,56); }
     if(rOk('prop_cobweb')){ ctx.drawImage(ROOMIMG.prop_cobweb,WALL,WALL,56,56); ctx.save(); ctx.translate(W-WALL,WALL); ctx.scale(-1,1); ctx.drawImage(ROOMIMG.prop_cobweb,0,0,56,56); ctx.restore(); ctx.save(); ctx.translate(WALL,H-WALL); ctx.scale(1,-1); ctx.drawImage(ROOMIMG.prop_cobweb,0,0,56,56); ctx.restore(); }
+    ctx.strokeStyle='rgba(230,230,240,.4)'; ctx.lineWidth=1.4; [[WALL+4,WALL+4,1,1],[W-WALL-4,WALL+4,-1,1],[WALL+4,H-WALL-4,1,-1]].forEach(function(cw2){for(var web=1;web<4;web++){ctx.beginPath(); ctx.arc(cw2[0],cw2[1],web*11,0,7); ctx.stroke();} ctx.beginPath(); ctx.moveTo(cw2[0],cw2[1]); ctx.lineTo(cw2[0]+cw2[2]*30,cw2[1]+cw2[3]*30); ctx.stroke();});
     var lg=ctx.createRadialGradient(W/2,WALL+26,4,W/2,WALL+26,120); lg.addColorStop(0,'rgba(255,190,80,.4)'); lg.addColorStop(1,'rgba(255,190,80,0)'); ctx.fillStyle=lg; ctx.fillRect(W/2-120,WALL-10,240,150);
+    ctx.strokeStyle='#555'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(W/2,WALL); ctx.lineTo(W/2,WALL+16); ctx.stroke(); ctx.fillStyle='#FFC400'; ctx.beginPath(); ctx.arc(W/2,WALL+24,6+Math.sin(performance.now()/200)*0.8,0,7); ctx.fill();
     if(!animEnv(2,W/2,WALL+42,44,2.4,0)&&rOk('prop_lamp'))ctx.drawImage(ROOMIMG.prop_lamp,W/2-10,WALL,20,40); /* hanging lamp, swaying */
-    if(rOk('prop_hatch'))ctx.drawImage(ROOMIMG.prop_hatch,W/2-32,H/2-32,64,64);
+    ctx.fillStyle='#241708'; roundRect(W/2-32,H/2-32,64,64,6); ctx.fill(); ctx.strokeStyle='#8a6a3a'; ctx.lineWidth=4; roundRect(W/2-32,H/2-32,64,64,6); ctx.stroke(); ctx.strokeStyle='#120a06'; ctx.lineWidth=3; for(var hb=1;hb<4;hb++){ctx.beginPath(); ctx.moveTo(W/2-32+hb*16,H/2-32); ctx.lineTo(W/2-32+hb*16,H/2+32); ctx.stroke();} ctx.fillStyle='#FFC400'; ctx.beginPath(); ctx.arc(W/2,H/2,5,0,7); ctx.fill();
     ctx.fillStyle='#e8cf8a'; ctx.font='700 11px "Space Grotesk",sans-serif'; ctx.textAlign='center'; ctx.fillText('PODRUM — step on the hatch…',W/2,H-WALL-10);
   }
   if(d&&d.t==='boss'){ctx.fillStyle='rgba(233,51,35,.14)'; ctx.beginPath(); ctx.arc(W/2,H/2,120,0,7); ctx.fill();
     /* ===== BOSS ROOM base design — Bosnian flags, skull over entrance, fleur-de-lis floor emblem, blood ===== */
-    if(rOk('flag_bosnia')){ [-1,1].forEach(function(sd2){ ctx.drawImage(ROOMIMG.flag_bosnia,W/2+sd2*190-42,WALL+2,84,62); }); } /* flag sprites over the canvas flags */
+    [-1,1].forEach(function(sd){ var fx0=W/2+sd*190-42; ctx.fillStyle='#1d3fae'; roundRect(fx0,WALL+2,84,58,3); ctx.fill(); ctx.strokeStyle='#0d091f'; ctx.lineWidth=2; roundRect(fx0,WALL+2,84,58,3); ctx.stroke(); ctx.fillStyle='#f7c948'; ctx.beginPath(); ctx.moveTo(fx0+84,WALL+2); ctx.lineTo(fx0+84,WALL+60); ctx.lineTo(fx0+30,WALL+2); ctx.closePath(); ctx.fill(); ctx.fillStyle='#fff'; for(var fs=0;fs<5;fs++)ctx.fillText('★',fx0+38+fs*9,WALL+16+fs*9); ctx.fillStyle='#FFC400'; ctx.fillRect(fx0,WALL+60,84,4); });
+    if(rOk('flag_bosnia')){ [-1,1].forEach(function(sd2){ ctx.drawImage(ROOMIMG.flag_bosnia,W/2+sd2*190-42,WALL+2,84,58); }); } /* flag sprites over the canvas flags */
+    ctx.fillStyle='#cfd4e6'; ctx.beginPath(); ctx.arc(W/2,20,13,0,7); ctx.fill(); ctx.strokeStyle='#0d091f'; ctx.lineWidth=2; ctx.stroke(); ctx.fillStyle='#17102e'; ctx.beginPath(); ctx.arc(W/2-5,18,3.4,0,7); ctx.arc(W/2+5,18,3.4,0,7); ctx.fill(); ctx.fillStyle='#cfd4e6'; ctx.fillRect(W/2-6,26,12,7); ctx.fillStyle='#17102e'; ctx.fillRect(W/2-1,26,2,7);
     if(typeof SKULLIMG!=='undefined'&&SKULLIMG.complete&&SKULLIMG.naturalWidth>0){var skh2=56,skw2=skh2*(SKULLIMG.naturalWidth/SKULLIMG.naturalHeight) /* v13: padded frame, size compensated */; ctx.drawImage(SKULLIMG,W/2-skw2/2,0,skw2,skh2);}
     if(rOk('emblem_fleur')){ ctx.save(); ctx.globalAlpha=.55; ctx.drawImage(ROOMIMG.emblem_fleur,W/2-120,H/2-120,240,240); ctx.restore(); }
+    ctx.save(); ctx.translate(W/2,H/2); ctx.globalAlpha=0.28; ctx.fillStyle='#FFC400'; ctx.beginPath(); ctx.moveTo(0,-34); ctx.quadraticCurveTo(10,-14,4,-4); ctx.quadraticCurveTo(16,-16,20,-6); ctx.quadraticCurveTo(12,4,2,2); ctx.lineTo(2,12); ctx.lineTo(-2,12); ctx.lineTo(-2,2); ctx.quadraticCurveTo(-12,4,-20,-6); ctx.quadraticCurveTo(-16,-16,-4,-4); ctx.quadraticCurveTo(-10,-14,0,-34); ctx.fill(); ctx.fillRect(-13,14,26,5); ctx.restore(); ctx.globalAlpha=1;
     ctx.fillStyle='rgba(140,10,20,.35)'; for(var bs=0;bs<5;bs++){ctx.beginPath(); ctx.ellipse(WALL+60+((bs*173+seed*37)%(W-2*WALL-120)),WALL+50+((bs*97+seed*53)%(H-2*WALL-100)),14+(bs%3)*7,6+(bs%2)*3,bs,0,7); ctx.fill();}
     var bk=curFloor().boss;
     if(bk==='plenkovic'){ /* DEDICATED ARENA: EU circle, money stacks, desk */
@@ -4562,7 +4548,7 @@ function drawItemIcon(id,x,y,s){
   var it=ITEMS[id]; if(!it){ctx.restore(); return;}
   if(v31Ok(ITEMIMG32[id])){ ctx.imageSmoothingEnabled=false; ctx.drawImage(ITEMIMG32[id],-16,-16,32,32); ctx.restore(); return; }
   ctx.fillStyle=it.col; ctx.beginPath(); ctx.arc(0,0,15,0,7); ctx.fill(); ctx.strokeStyle='#0d091f'; ctx.lineWidth=2.5; ctx.stroke();
-  ctx.fillStyle='#17102e'; ctx.font='800 12px "Space Grotesk",sans-serif'; ctx.textAlign='center'; ctx.fillText(it.sym,0,4.5);
+  ctx.fillStyle=it.symCol||'#17102e'; ctx.font='800 12px "Space Grotesk",sans-serif'; ctx.textAlign='center'; ctx.fillText(it.sym,0,4.5);
   ctx.restore();
 }
 function drawPickup(p){
@@ -4617,7 +4603,7 @@ function drawBullet(b){
   }
   /* BIG TEARS (v13): drawn at the VISUAL radius vr (~2x the old tear size),
      nearest-neighbour, aspect preserved — never stretched. Same size for Ivek,
-     Mijo Mačak and playable Filip; Filip's shots keep their own look via a warm
+     Garfild Mačak and playable Filip; Filip's shots keep their own look via a warm
      orange soup glow behind the tear art. */
   var vr=b.vr||b.r;
   var col=b.ffire?'#ff7a3c':b.fbrown?'#a85a24':b.brown?'#7a4a21':tearColorOf(b);
@@ -4789,8 +4775,8 @@ function drawEnemy(e){
     ctx.restore();
     ctx.save(); ctx.textAlign='center';
     ctx.font='700 15px "Space Grotesk",sans-serif'; ctx.lineWidth=4; ctx.strokeStyle='#0d091f';
-    ctx.strokeText('😡 PAJO (BUDAN!)',e.x,e.y-e.r-34); ctx.fillStyle='#ff6b5e';
-    ctx.fillText('😡 PAJO (BUDAN!)',e.x,e.y-e.r-34); ctx.restore();
+    ctx.strokeText('😡 PARO (BUDAN!)',e.x,e.y-e.r-34); ctx.fillStyle='#ff6b5e';
+    ctx.fillText('😡 PARO (BUDAN!)',e.x,e.y-e.r-34); ctx.restore();
     hpBar(e.x,e.y-e.r-24,120,Math.max(0,e.hp/e.maxHp));
     return;
   }
@@ -4804,10 +4790,6 @@ function drawEnemy(e){
 /* The little white dog from the photos — fluffy coat, brown cowboy hat, tongue
    out, pounces in bursts. Recreated as code art; the photo itself is never shown. */
 function drawPas(e){
-  var pl=animImg('pesek');
-  if(pl){ ctx.save(); ctx.translate(e.x,e.y+e.r+5); ctx.fillStyle='rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(0,0,e.r*1.2,4,0,0,7); ctx.fill();
-    ctx.scale(e.face<0?-1:1,1); if(e.flash>0)ctx.filter='brightness(2.6) saturate(.3)'; animCell(pl,2+animFrame(12,6,e.x),0,56,40,-42,-56,1.5); ctx.restore();
-    if(e.hp<e.maxHp)hpBar(e.x,e.y-e.r-26,30,e.hp/e.maxHp); return; }
   var R=e.r, fl=e.flash>0;
   function C(c){return fl?'#ffffff':c;}
   ctx.save(); ctx.translate(e.x,e.y);
@@ -4837,7 +4819,7 @@ function drawPas(e){
    original code-drawn characters (the photos themselves are never displayed):
    mcd = mustard-shirt lad · wendys = black-tee lad · bk = bearded hoodie brute ·
    kfc = dark-collar lad, hand at his mouth · manager = grey-haired boss ·
-   ina = radnik s pumpe with cap & lanyard · baker = Kralj Bureka baker, apron & red towel ·
+   ina = radnik s pumpe with cap & lanyard · baker = Burek King baker, apron & red towel ·
    delivery = delivery lad with the big backpack. ============ */
 function drawLad(e){
   var t=e.type, R=e.r, fl=e.flash>0, ink='#0d091f';
@@ -4870,7 +4852,7 @@ function drawLad(e){
   if(t==='manager'){ ctx.fillStyle=C('#f4f1e8'); ctx.beginPath(); ctx.moveTo(-R*0.28,-R*0.08); ctx.lineTo(R*0.28,-R*0.08); ctx.lineTo(0,R*0.42); ctx.closePath(); ctx.fill(); ctx.fillStyle=C('#7a1f2b'); ctx.fillRect(-R*0.07,-R*0.02,R*0.14,R*0.5); }
   if(t==='ina'){ ctx.strokeStyle=C('#53B5F9'); ctx.lineWidth=2.4; ctx.beginPath(); ctx.moveTo(-R*0.2,-R*0.05); ctx.lineTo(0,R*0.5); ctx.lineTo(R*0.2,-R*0.05); ctx.stroke();
     ctx.fillStyle=C('#f4f1e8'); ctx.fillRect(-R*0.14,R*0.5,R*0.28,R*0.34); ctx.strokeStyle=ink; ctx.lineWidth=1.2; ctx.strokeRect(-R*0.14,R*0.5,R*0.28,R*0.34);
-    ctx.fillStyle=C('#ffffff'); ctx.font='800 '+Math.round(R*0.34)+'px "Space Grotesk",sans-serif'; ctx.textAlign='center'; ctx.fillText('PUMPA',-R*0.55,R*0.42); }
+    ctx.fillStyle=C('#e93323'); ctx.beginPath(); for(var st5=0;st5<10;st5++){var sa=-Math.PI/2+st5*Math.PI/5,sr=(st5%2?R*0.09:R*0.2); var sx2=-R*0.82+Math.cos(sa)*sr, sy2=R*0.3+Math.sin(sa)*sr; if(st5===0)ctx.moveTo(sx2,sy2); else ctx.lineTo(sx2,sy2);} ctx.closePath(); ctx.fill(); ctx.strokeStyle=C('#ffd94d'); ctx.lineWidth=1; ctx.stroke(); ctx.fillStyle=C('#ffffff'); ctx.font='800 '+Math.round(R*0.34)+'px "Space Grotesk",sans-serif'; ctx.textAlign='center'; ctx.fillText('JNA',-R*0.42,R*0.42); }
   if(t==='baker'){ ctx.fillStyle=C('#d9c7a0'); roundRect(-R*0.52,-R*0.02,R*1.04,R*1.0,5); ctx.fill(); ctx.strokeStyle=ink; ctx.lineWidth=1.8; roundRect(-R*0.52,-R*0.02,R*1.04,R*1.0,5); ctx.stroke();
     ctx.strokeStyle=C('#b39b6d'); ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-R*0.52,-R*0.02); ctx.lineTo(-R*0.18,R*0.3); ctx.moveTo(R*0.52,-R*0.02); ctx.lineTo(R*0.18,R*0.3); ctx.stroke();
     ctx.fillStyle=C('#c1270a'); ctx.fillRect(R*0.62,-R*0.02,R*0.28,R*0.72); ctx.strokeStyle=ink; ctx.lineWidth=1.4; ctx.strokeRect(R*0.62,-R*0.02,R*0.28,R*0.72);
@@ -4904,8 +4886,8 @@ function drawLad(e){
   if(t==='ina'){ ctx.fillStyle=C('#5a3a1a'); ctx.fillRect(-hr*1.0,hy-hr*0.08,4,hr*0.4); ctx.fillRect(hr*1.0-4,hy-hr*0.08,4,hr*0.4);
     ctx.fillStyle=C('#13294b'); roundRect(-hr*1.03,hy-hr*1.08,hr*2.06,hr*0.62,4); ctx.fill(); ctx.strokeStyle=ink; ctx.lineWidth=1.8; roundRect(-hr*1.03,hy-hr*1.08,hr*2.06,hr*0.62,4); ctx.stroke();
     ctx.fillStyle=C('#13294b'); if(e.face>=0)ctx.fillRect(hr*0.35,hy-hr*0.52,hr*0.9,3.6); else ctx.fillRect(-hr*1.25,hy-hr*0.52,hr*0.9,3.6);
-    ctx.fillStyle=C('#e93323'); ctx.beginPath(); ctx.arc(-hr*0.55,hy-hr*0.77,2.6,0,7); ctx.fill();
-    ctx.fillStyle='#ffffff'; ctx.font='800 7.5px sans-serif'; ctx.textAlign='center'; ctx.fillText('PUMPA',hr*0.15,hy-hr*0.68); }
+    ctx.fillStyle=C('#e93323'); ctx.beginPath(); for(var st6=0;st6<10;st6++){var sa2=-Math.PI/2+st6*Math.PI/5,sr2=(st6%2?2.2:5); var sx3=-hr*0.55+Math.cos(sa2)*sr2, sy3=hy-hr*0.77+Math.sin(sa2)*sr2; if(st6===0)ctx.moveTo(sx3,sy3); else ctx.lineTo(sx3,sy3);} ctx.closePath(); ctx.fill(); ctx.strokeStyle=C('#ffd94d'); ctx.lineWidth=0.8; ctx.stroke();
+    ctx.fillStyle='#ffffff'; ctx.font='800 7.5px sans-serif'; ctx.textAlign='center'; ctx.fillText('JNA',hr*0.15,hy-hr*0.68); }
   if(t==='baker'){ ctx.fillStyle=C('#5a3a1a'); ctx.fillRect(-hr*1.0,hy-hr*0.04,4,hr*0.35); ctx.fillRect(hr*1.0-4,hy-hr*0.04,4,hr*0.35);
     ctx.fillStyle=C('#f4f1e8'); ctx.beginPath(); ctx.ellipse(0,hy-hr*0.84,hr*0.8,hr*0.4,0,0,7); ctx.fill(); ctx.strokeStyle=ink; ctx.lineWidth=1.8; ctx.stroke();
     ctx.fillStyle=C('#c1270a'); ctx.fillRect(-6,hy-hr*1.1,12,9); ctx.strokeStyle=ink; ctx.lineWidth=1.2; ctx.strokeRect(-6,hy-hr*1.1,12,9); ctx.fillStyle='#17102e'; ctx.fillRect(-1.4,hy-hr*1.07,2.8,4); }
@@ -4923,7 +4905,7 @@ function drawLad(e){
   if(e.hp<e.maxHp)hpBar(e.x,e.y-R-16,36,e.hp/e.maxHp);
 }
 
-/* ============ MIJO MAČAK — real frames extracted from the user's Mijo Mačak sprite
+/* ============ GARFILD MAČAK — real frames extracted from the user's Garfild Mačak sprite
    sheet (assets/sprites/garfield/): idle / walk in 4 directions / shoot / hurt /
    death, plus the framed portrait for the HUD. The original code-drawn cat below
    remains only as a fallback while images load. ============ */
@@ -5024,7 +5006,7 @@ function drawGarfieldPlayer(){
     drawGarfieldArt(ctx,x,groundY-20*s,s,{face:player.face, firing:player.firing, flash:player.hurtFlash>0, look:player.face});
   }
   if(!vr)vr={x:x-24*s,y:groundY-visH,w:48*s,h:visH,cx:x,groundY:groundY};
-  /* MIJO MAČAK'S CLAWS (v23) — part of his base identity, never a costume.
+  /* GARFILD MAČAK'S CLAWS (v23) — part of his base identity, never a costume.
      Drawn on his front paws: short nubs at rest, visibly EXTENDED while a
      swipe is live (clawT), and longer + glowing once claw tears unlock at
      5 items. */
@@ -5146,7 +5128,7 @@ function drawHumanoidArt(g,cx,cy,s,o){
   g.restore();
 }
 /* Sheet-sprite player rendering (v24) — same grounding pipeline as
-   Mijo Mačak and Filip: visible feet on the shadow centre, frame cycles from
+   Garfild Mačak and Filip: visible feet on the shadow centre, frame cycles from
    the extracted sheet frames, flip by facing. Falls back to the code-drawn
    humanoid only while a frame is still loading. */
 function sheetHumanoidFrame(isMafija){
@@ -5254,7 +5236,7 @@ function drawFamiliarsAndFx(){
   ctx.globalAlpha=1;
 }
 /* ============ BOSSES: Bosnian cuisine ============ */
-/* ============ REAL BOSS SPRITES — Premijer Papirković & Predsjednik Vinski extracted from the folklore
+/* ============ REAL BOSS SPRITES — Premijer Andrej Plenković & Predsjednik Zoran Milanović extracted from the folklore
    sheet (assets/sprites/bosses/), Filip's frames extracted from his animation sheet
    (assets/sprites/filip/: idle/walk/ladle/soup/hurt/death). Code art remains as fallback. ============ */
 var BOSSIMG={};
@@ -5319,7 +5301,7 @@ var MST={};
    and nothing is ever substituted with unrelated art. ============ */
 var ROOMIMG={};
 ['v27_candle','v27_bones','v27_mushroom','v27_bottle','v27_book','v27_lantern','v27_wheat','v27_anchor','v27_clock','v27_chalice'].forEach(function(k){var i=new Image(); i.src='assets/design/rooms/'+k+'.png'; ROOMIMG[k]=i;});
-['tisak_kiosk','prop_hatch','prop_island','prop_table','prop_brazier','tile_floor_a','tile_floor_b','tile_floor_gold_a','tile_floor_gold_b','tile_threshold','tile_wall_a','tile_wall_b','tile_wall_gold','decal_grime','decal_crack','decal_blood','decal_damp','decal_scratch','decal_scorch','decal_puddle','decal_blood_big','prop_barrel','prop_crate','prop_bottle_shelf','prop_hanging_meat','prop_lamp','prop_cobweb','prop_fridge','prop_magazine_rack','prop_bin','prop_tisak_sign','prop_torch','prop_banner','prop_rug','prop_sack','prop_jug','prop_candles','crest_gold','emblem_fleur','flag_bosnia','flame_0','flame_1','flame_2','sparkle_0','sparkle_1','sparkle_2'].forEach(function(k){var i=new Image(); i.src='assets/design/rooms/'+k+'.png'; ROOMIMG[k]=i;});
+['tile_floor_a','tile_floor_b','tile_floor_gold_a','tile_floor_gold_b','tile_threshold','tile_wall_a','tile_wall_b','tile_wall_gold','decal_grime','decal_crack','decal_blood','decal_damp','decal_scratch','decal_scorch','decal_puddle','decal_blood_big','prop_barrel','prop_crate','prop_bottle_shelf','prop_hanging_meat','prop_lamp','prop_cobweb','prop_fridge','prop_magazine_rack','prop_bin','prop_tisak_sign','prop_torch','prop_banner','prop_rug','prop_sack','prop_jug','prop_candles','crest_gold','emblem_fleur','flag_bosnia','flame_0','flame_1','flame_2','sparkle_0','sparkle_1','sparkle_2'].forEach(function(k){var i=new Image(); i.src='assets/design/rooms/'+k+'.png'; ROOMIMG[k]=i;});
 function rOk(k){var i=ROOMIMG[k]; return !!(i&&i.complete&&i.naturalWidth>0);}
 /* ===== ROOM ART (assets/rooms/) — original pixel art made for this game.
    The ISAACIMG / isaac_* identifiers are historical names only. ===== */
@@ -5444,8 +5426,8 @@ function drawBoss(){
     var usedImg=false;
     if(b.kind!=='pasuljFilip'){
       var bimg=(b.kind==='plenkovic'?BOSSIMG.plenkovic:BOSSIMG.milanovic);
-      /* master-sheet alt poses: Premijer Papirković points while spitting / signs papers in phase 3;
-         Predsjednik Vinski raises his wine while spitting / shakes his fist in phase 3 */
+      /* master-sheet alt poses: Premijer Andrej Plenković points while spitting / signs papers in phase 3;
+         Predsjednik Zoran Milanović raises his wine while spitting / shakes his fist in phase 3 */
       if(b.kind==='plenkovic'){ if((b.state==='spit'||b.state==='euStars')&&mstOk('plenkovic_point'))bimg=MST.plenkovic_point; else if(b.phase>=3&&mstOk('plenkovic_papers'))bimg=MST.plenkovic_papers; }
       else { if(b.state==='spit'&&mstOk('milanovic_wine'))bimg=MST.milanovic_wine; else if(b.phase>=3&&mstOk('milanovic_fist'))bimg=MST.milanovic_fist; }
       if(bimg&&bimg.complete&&bimg.naturalWidth>0){
@@ -5644,9 +5626,9 @@ requestAnimationFrame(loop);
 /* ============ SAVE FILES UI + RUN SAVE / RESUME (v20) ============
    Slot cards, Continue, Save & Quit, export/import codes, delete.
    Everything here reads the REAL game state and the REAL per-slot numbers. */
-var SAVE_CHAR_NAMES={ivek:'IVEK JR.',garfield:'PoznataNarancastaMacka',pivek:'PIVEK',mafija:'MAFIJA',filip:'PASULJ FILIP'};
+var SAVE_CHAR_NAMES={ivek:'IVEK JR.',garfield:'GARFILD MAČAK',pivek:'PIVEK',mafija:'MAFIJA',filip:'PASULJ FILIP'};
 var SAVE_CHAR_PORTRAITS={ivek:'assets/sprites/v31/portrait_ivek.png',garfield:'assets/sprites/v31/portrait_garfield.png',pivek:'assets/sprites/v31/portrait_pivek.png',mafija:'assets/sprites/v31/portrait_mafija.png',filip:'assets/sprites/v31/portrait_filip.png'};
-var SAVE_BOSS_NAMES={burek:'Kralj Burek',jogurt:'Jogurt Titan',cevap:'Giant Ćevap',sarmaBoss:'Sarma King',krofna:'Krofna Queen',pecenje:'Bero Bumbar',plenkovic:'Premijer Papirković',milanovic:'Predsjednik Vinski',pasuljFilip:'Pasulj Filip',savaSom:'Sava Som',queueWarden:'Queue Warden',kafanaKing:'Kafana King',mostGuardian:'Most Guardian',pobednik:'Pobednik',velikiGazda:'Veliki Gazda'};
+var SAVE_BOSS_NAMES={burek:'Kralj Burek',jogurt:'Jogurt Titan',cevap:'Giant Ćevap',sarmaBoss:'Sarma King',krofna:'Krofna Queen',pecenje:'Bero Bumbar',plenkovic:'Premijer Andrej Plenković',milanovic:'Predsjednik Zoran Milanović',pasuljFilip:'Pasulj Filip',savaSom:'Sava Som',queueWarden:'Queue Warden',kafanaKing:'Kafana King',mostGuardian:'Most Guardian',pobednik:'Pobednik',velikiGazda:'Veliki Gazda'};
 function saveCount(obj){ var n=0; for(var k in obj)if(obj[k])n++; return n; }
 function saveFmtDate(ts){ if(!ts)return '—'; var d=new Date(ts); return d.toLocaleDateString()+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); }
 function mirrorLegacyKeys(s){
@@ -5745,7 +5727,7 @@ function buildRunSave(){
       activeCd:player.activeCd||0,owned:player.owned,hats:player.hats,growth:player.growth||0,
       foodsEaten:player.foodsEaten,foodStats:player.foodStats,foodFx:player.foodFx,synDone:player.synDone,
       luck:player.luck||0,coinsEarned:player.coinsEarned||0,banked:player._banked||0,
-      xh:player.xh,eternal:player.eternal,gold:player.gold,lives34:player.lives34,redF:player.redF,redB:player.redB,act:player.act,die:player.die,mantle34:player.mantle34,tf:player.tf,deka:!!player.deka,clears32:player.clears32||0,poisonN:player.poisonN||0},
+      xh:player.xh,eternal:player.eternal,gold:player.gold,lives34:player.lives34,redF:player.redF,redB:player.redB,act:player.act,die:player.die,mantle34:player.mantle34,tf:player.tf,deka:!!player.deka,clears32:player.clears32||0},
     route:route34,
     visited:visited,cleared:cleared,openedChests:openedChests,takenPed:takenPed,boughtShop:boughtShop,
     roomItemAssign:roomItemAssign,roomFoodAssign:roomFoodAssign,roomFoodTaken:roomFoodTaken,
@@ -5769,7 +5751,7 @@ function resumeSavedRun(){
   /* a save can come from a pasted code, so only known values get through */
   player.xh=(Array.isArray(p.xh)?p.xh:[]).filter(function(h){return h&&['soul','black','bone'].indexOf(h.k)>=0;}).slice(0,12).map(function(h){return {k:h.k,v:clamp(Math.floor(+h.v)||0,h.k==='bone'?0:1,2)};});
   player.eternal=p.eternal?1:0; player.gold=clamp(Math.floor(+p.gold)||0,0,12); player.lives34=clamp(Math.floor(+p.lives34)||0,0,9);
-  player.redF=!!p.redF; player.redB=!!p.redB; player.mantle34=!!p.mantle34; player.deka=!!p.deka; player.clears32=+p.clears32||0; player.poisonN=Math.max(0,Math.floor(+p.poisonN)||0);
+  player.redF=!!p.redF; player.redB=!!p.redB; player.mantle34=!!p.mantle34; player.deka=!!p.deka; player.clears32=+p.clears32||0;
   player.die=DICE34.indexOf(p.die)>=0?p.die:'D6'; equipAct34(Object.keys(ACT34).indexOf(p.act)>=0?p.act:'hitniBurek',true);
   player.activeCd=Math.min(ACTIVE_ROOMS,Math.ceil(p.activeCd||0)); player.owned=p.owned||{}; loadTf35(p.tf); player.hats=p.hats||[];
   player.growth=p.growth||0; player.foodsEaten=p.foodsEaten||{};
@@ -5779,9 +5761,6 @@ function resumeSavedRun(){
   itemPool=r.itemPool||[]; poolIdx=r.poolIdx||0;
   visited=r.visited||{}; cleared=r.cleared||{}; openedChests=r.openedChests||{}; takenPed=r.takenPed||{}; boughtShop=r.boughtShop||{};
   roomItemAssign=r.roomItemAssign||{}; roomFoodAssign=r.roomFoodAssign||{}; roomFoodTaken=r.roomFoodTaken||{};
-  /* items that no longer exist in the base game (Surviving weapons, ws_*) */
-  itemPool=(Array.isArray(itemPool)?itemPool:[]).filter(function(id,i){ var ok=!!ITEMS[id]; if(!ok&&i<(r.poolIdx||0))poolIdx--; return ok; });
-  [player.owned,roomItemAssign].forEach(function(o,i){ Object.keys(o).forEach(function(k){ if(typeof(i?o[k]:k)==='string'&&!ITEMS[i?o[k]:k])delete o[k]; }); });
   cellarHatch=r.cellarHatch||{}; secretOpen=r.secretOpen||{}; dealPortals=r.dealPortals||{};
   if(typeof bossMemory!=='undefined'){ for(var bk in bossMemory)delete bossMemory[bk]; var rbm=r.bossMemory||{}; for(var bk2 in rbm)bossMemory[bk2]=rbm[bk2]; }
   dealState=r.dealState||{devilBonus:0,angelBonus:0,devilTaken:false,angelTaken:false};
@@ -6391,7 +6370,7 @@ function showTutorial(){
 }
 function contextHint(){
  try{var d=roomDef(room.c,room.r);if(!d)return;
-  if(d.t==='shop')hintOnce('shop','<b>🛒 Kiosk kod Željka:</b> stani uz pedestal — panel ispod minimape uspoređuje statse prije/poslije i cijenu.');
+  if(d.t==='shop')hintOnce('shop','<b>🛒 Tisak kod Željka:</b> stani uz pedestal — panel ispod minimape uspoređuje statse prije/poslije i cijenu.');
   else if(d.t==='treasure')hintOnce('treasure','<b>★ Blago:</b> stani uz pedestal za opis, sinergije i usporedbu statsa prije uzimanja.');
   else if(d.t==='boss')hintOnce('boss','<b>☠ Boss:</b> crveni prsten i „!“ znače wind-up — makni se iz linije! Faze se mijenjaju na 66% i 33% HP.');
   else if(d.t==='secret')hintOnce('secret','<b>🗝 Tajna soba!</b> Ovako se nalaze: bomba uz šuplji zid. Tracker ih broji.');
@@ -6456,5 +6435,6 @@ refreshMenuMega();
 
 <script src="assets/data/lessons.js"></script>
 <script src="assets/data/desktop.js"></script>
+<script src="assets/data/phases.js"></script>
 </body>
 </html>

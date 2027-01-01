@@ -162,7 +162,7 @@ function collectionPct(){
   var d=e.filter(function(x){return x.state!=='unknown';}).length;
   return Math.round(100*d/e.length);
 }
-var CAMPAIGN_BOSSES=['Burek','Jogurt','Ćevap','Sarma','Krofna','Pečenje','Premijer Papirković','Predsjednik Vinski','Pasulj Filip','Sava Som','Queue Warden','Kafana King','Guardian','Pobednik','Veliki Gazda','Deda Mraz','Zmaj iz Kafane','Gazda Tame'];
+var CAMPAIGN_BOSSES=['Burek','Jogurt','Ćevap','Sarma','Krofna','Pečenje','Premijer Andrej Plenković','Predsjednik Zoran Milanović','Pasulj Filip','Sava Som','Queue Warden','Kafana King','Guardian','Pobednik','Veliki Gazda','Deda Mraz','Zmaj iz Kafane','Gazda Tame'];
 
 /* ---------- 7. WEAPON FUSION (8 recepata) ---------- */
 var FUSIONS=[
@@ -170,7 +170,7 @@ var FUSIONS=[
  {id:'carska_gozba',a:'burek',b:'kuhaca',name:'CARSKA GOZBA',icon:'assets/items/burekKingCrown.png',desc:'Orbitalna gozba koja liječi.'},
  {id:'thunder_strike',a:'lopta',b:'laser',name:'THUNDER STRIKE',icon:'assets/items/perun.png',desc:'Lopta-munja skače i udara.'},
  {id:'babina_oluja',a:'noz',b:'papuca',name:'BABINA OLUJA',icon:'assets/items/papuca.png',desc:'Oluja noževa i papuča.'},
- {id:'somagedon',a:'mreza',b:'cevapi',name:'SOMAGEDON',icon:'assets/foods34/cevapi.png',desc:'Mreža ćevapa vuče hordu.'},
+ {id:'somagedon',a:'mreza',b:'cevapi',name:'SOMAGEDON',icon:'assets/foods/cevapi.png',desc:'Mreža ćevapa vuče hordu.'},
  {id:'apokalipsa',a:'svijeca',b:'zvono',name:'APOKALIPSA',icon:'assets/items/svijeca.png',desc:'Zvono + vječni plamen.'},
  {id:'vatromet_pakla',a:'petarda',b:'rakija',name:'VATROMET PAKLA',icon:'assets/items/bozicnaRakija.png',desc:'Eksplozivni vatromet.'},
  {id:'legenda_kafane',a:'gusle',b:'gemist',name:'LEGENDA KAFANE',icon:'assets/items/gusle.png',desc:'Ep + gemišt: val koji opija.'}
@@ -181,7 +181,7 @@ function injectFusions(){
 }
 
 /* ---------- 8. PET EVOLUTION ---------- */
-var PET_EVO={macka:['Mijo','Veliki Mijo','Kralj Mijo'],tux:['Tux','Cyber Tux','Tux Overlord'],
+var PET_EVO={macka:['Garfild','Veliki Garfild','Kralj Garfild'],tux:['Tux','Cyber Tux','Tux Overlord'],
  pas:['Rex','Alpha Rex','Primal Rex'],sova:['Sova','Noćna Sova','Oracle Sova'],
  svinja:['Pepa','Vatrena Pepa','Phoenix Pepa'],kokos:['Kata','Baka Kata','Witch Kata'],
  zmija:['Zmija','Kraljevska Zmija','Zmaj Zmija'],vuk:['Vuk','Alpha Vuk','Drevni Vuk'],
@@ -212,7 +212,7 @@ var RARE_EVENTS=[
  {id:'recipe',name:'📖 Tajni recept',desc:'Otključava food synergy.'},
  {id:'machine',name:'🎰 Kockarska mašina',desc:'Nasumični rezultat.'},
  {id:'door',name:'🚪 Mistična vrata',desc:'Bonus loot iza vrata.'},
- {id:'partyguy',name:'😴 Pajo spava',desc:'Pajo spava u secret roomu svakog kata. Jednom probuđen nestaje do kraja runa. Tiho uzmi sitniš, ali uzimanje Pajinog jointa (crvene oči, chill) ga budi — i buka ga budi, a budan je jači od bossa, ali joint dropa i tad.',img:'assets/photos/party_guy.png'}
+ {id:'partyguy',name:'😴 Paro spava',desc:'Paro spava u secret roomu svakog kata. Jednom probuđen nestaje do kraja runa. Tiho uzmi sitniš, ali uzimanje Parinog jointa (crvene oči, chill) ga budi — i buka ga budi, a budan je jači od bossa, ali joint dropa i tad.',img:'assets/photos/party_guy.png'}
 ];
 /* ---------- lore ---------- */
 var LORE=[
@@ -1216,7 +1216,7 @@ function survTick(dt){
     if(sv.env.id==='bloodmoon'&&Math.random()<dt*0.15){var be=T.spawnEnemy('drekavac',true);}
     if(sv.envT<=0){sv.env=null;fog.style.display='none';}
   }
-  /* photo event: Pajo spava (originalni pixel sprite) */
+  /* photo event: Paro spava (originalni pixel sprite) */
   sv.photoNext-=dt;
   if(sv.photoNext<=0){sv.photoNext=rnd(240,360);
     save.collection['rare:partyguy']=1;persist();
@@ -1224,7 +1224,7 @@ function survTick(dt){
     img.src='assets/photos/party_guy.png';
     img.style.cssText='position:fixed;left:50%;top:18%;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;z-index:60;max-width:220px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.7))';
     document.body.appendChild(img);setTimeout(function(){img.remove();},2600);
-    {S.p.hp=Math.min(S.p.maxhp,S.p.hp+25);S.coins+=12;toast('😴 Pajo spava: +25 HP, +12 🪙');}
+    {S.p.hp=Math.min(S.p.maxhp,S.p.hp+25);S.coins+=12;toast('😴 Paro spava: +25 HP, +12 🪙');}
   }
   /* endless modifiers */
   if(S.endless&&S.floorTime>sv.endlessMark+120){sv.endlessMark=S.floorTime;
@@ -1238,22 +1238,29 @@ function survTick(dt){
 }
 
 /* ---------- gameplay tick: CAMPAIGN ---------- */
-var cp={roomKey:'',eventDone:{},envNext:120,env:null,npcDone:{},overSeen:false};
+var cp={roomKey:'',eventDone:{},envNext:120,env:null,npcDone:{},mimicDone:{},overSeen:false};
 function campTick(dt){
   try{
     if(typeof state==='undefined'||state!=='playing'||!window.player)return;
     var key=floorIdx+':'+room.c+','+room.r;
     if(key!==cp.roomKey){cp.roomKey=key;
+      /* mimic pedestal */
+      if(window.pedestals&&pedestals.length&&Math.random()<0.06&&!cp.mimicDone[key]){
+        cp.mimicDone[key]=true;var pd=pedestals[0];
+        toast('😈 MIMIC! Pedestal je neprijatelj!');
+        if(window.makeEnemy&&window.enemies){var m=makeEnemy('drekavac',pd.x,pd.y);m.hp*=2;m.maxhp=m.hp;enemies.push(m);}
+        pedestals.splice(0,1);
+      }
       /* cursed treasure */
       if(Math.random()<0.05&&!cp.eventDone['curse'+key]){cp.eventDone['curse'+key]=true;
-        player.coins+=8;player.coinsEarned=(player.coinsEarned||0)+8;
+        player.coins+=30;player.coinsEarned=(player.coinsEarned||0)+30;
         if(player.hp>2)player.hp-=1;
-        toast('☠ CURSED TREASURE: +8 KM, -1 HP');}
+        toast('☠ CURSED TREASURE: +30 KM, -1 HP');}
       /* Matija: bez 'Prihvati rizik' popupa pri ulasku u sobu u base modu */
       /* boss invasion */
       if(Math.random()<0.03&&floorIdx>=2&&window.enemies&&!enemies.some(function(e){return e.boss;})){
         toast('⚔ BOSS INVAZIJA u običnoj sobi!');
-        if(window.makeEnemy){var bs=wallSpot34(),b=makeEnemy('krampus',bs.x,bs.y);b.stunT=1;b.hp*=3;b.maxhp=b.hp;b.boss=true;enemies.push(b);}
+        if(window.makeEnemy){var b=makeEnemy('krampus',player.x+180,player.y-120);b.hp*=3;b.maxhp=b.hp;b.boss=true;enemies.push(b);}
       }
       /* food combinations */
       var owned=Object.keys(player.owned||{});
@@ -1298,7 +1305,7 @@ function campTick(dt){
       toast(cp.env.name+' — '+cp.env.desc);
       fog.style.display=cp.env.id==='fog'?'block':'none';
       setTimeout(function(){fog.style.display='none';},20000);
-      if(cp.env.id==='goldrain'){player.coins+=5;toast('🪙 +5 KM');}
+      if(cp.env.id==='goldrain'){player.coins+=15;toast('🪙 +15 KM');}
       if(cp.env.id==='quake'&&window.enemies)enemies.forEach(function(e){if(window.damageEnemy)damageEnemy(e,1,0,null);});
     }
   }catch(e){}
@@ -1319,7 +1326,7 @@ function showRareEvent(ev){return; /* bez risk popupa u base modu */
       else if(ev.id==='traveller'){player.keys+=1;toast('🚶 Putnik: +1 ključ, quest zapisan');awardXp(window.CHAR||'ivek',15,'npc:'+Date.now(),'Secret NPC');}
       else if(ev.id==='festival'){player.regenT=60;toast('🍲 Festival: regen buff');}
       else if(ev.id==='mirror'){if(window.makeEnemy&&window.enemies){var m=makeEnemy('domovoj',player.x+140,player.y);m.hp*=2.5;m.maxhp=m.hp;enemies.push(m);}toast('🪞 Kopija te napada!');}
-      else if(ev.id==='partyguy'){if(r<0.6){player.hp=Math.min(player.maxHp,player.hp+2);player.coins+=12;toast('😴 Pajo spava: „još pet minuta...“ +2 HP, +12 KM');}else{player.tempDmg=(player.tempDmg||0)+0.2;player.tempDmgT=60;toast('🍾 Boca je prazna, ali inat je pun: +damage buff');}}
+      else if(ev.id==='partyguy'){if(r<0.6){player.hp=Math.min(player.maxHp,player.hp+2);player.coins+=12;toast('😴 Paro spava: „još pet minuta...“ +2 HP, +12 KM');}else{player.tempDmg=(player.tempDmg||0)+0.2;player.tempDmgT=60;toast('🍾 Boca je prazna, ali inat je pun: +damage buff');}}
       else if(ev.id==='recipe'){player.tempFireT=60;toast('📖 Tajni recept: +fire rate');}
       else{player.coins+=20;player.bombs+=1;toast('✨ Nagrada: +20 KM, +1 bomba');}
       if(window.updateHUD)updateHUD();
@@ -1393,6 +1400,22 @@ function selStandDef(){
   var id=selStandId();
   return id&&window.SMORING_WS&&SMORING_WS.STANDS?SMORING_WS.STANDS[id]:null;
 }
+/* podskup oruzja kao campaign pedestal itemi (treasure pool, pravi sprite) */
+(function registerCampaignWeapons(){
+  try{
+    if(!window.SMORING_WS||!window.ITEMS||!window.POOL)return;
+    var ids=Object.keys(SMORING_WS.WEAPONS).filter(function(id,i){return i%3===0;});
+    ids.forEach(function(id){
+      var d=SMORING_WS.WEAPONS[id], cid='ws_'+id;
+      if(ITEMS[cid])return;
+      ITEMS[cid]={name:d.name,col:d.color||'#d4af37',sym:'⚔',
+        desc:d.desc+' (+DMG, oruzje iz Weapon Packa)'};
+      POOL.push(cid);
+      if(window.BONUS32)BONUS32[cid]={dmg:0.25};
+      if(window.ITEMIMG32){var im=new Image();im.src=d.icon;ITEMIMG32[cid]=im;}
+    });
+  }catch(e){}
+})();
 /* stand familiar u campaignu: lebdi iza igraca, povremeno udara */
 var campStand={x:0,y:0,cd:3,img:null,sheet:'',attT:0,finT:0};
 (function wrapDrawPlayer(){
