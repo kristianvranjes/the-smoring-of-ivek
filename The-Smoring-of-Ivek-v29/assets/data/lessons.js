@@ -212,7 +212,7 @@ var css=''
 +'padding:8px 2px 6px;border:2px solid rgba(212,175,55,.55);border-radius:13px;cursor:pointer;touch-action:pan-y;'
 +'background:linear-gradient(180deg,#3d1220,#200a12);color:#f3dcc0;box-shadow:0 4px 0 #000;'
 +'font-family:"Cinzel Decorative","Titan One",serif;font-weight:400}'
-+'.menuTile .ic{font-size:28px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}'
++'.menuTile .ic{line-height:0}.menuTile .ic img{width:36px;height:36px;image-rendering:pixelated}.menuModeIcon{width:28px;height:28px;image-rendering:pixelated;vertical-align:-7px;margin-right:6px}'
 +'.menuIcon{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:1.2em;line-height:1;vertical-align:-.08em;margin-right:.18em}'
 +'.menuTile .lb{font-size:11.5px;line-height:1.1;letter-spacing:.01em}'
 +'.menuTile.on{background:linear-gradient(180deg,#7a1f3d,#4a1224);border-color:#ffe97a;color:#ffe9a8}'
@@ -242,11 +242,13 @@ var st=document.createElement('style');st.id='smLessonsCss';st.textContent=css;d
 var IKONE={'🎄':'jelka','⚔':'borba','🏃':'trk','☀':'sunce','👥':'likovi','📖':'knjiga','★':'zvijezda','📊':'graf','⚙':'zupcanik','🎨':'kist','🏆':'pehar','📜':'svitak','💛':'srce','📚':'knjige','🗓':'kalendar','🗄':'disketa','❓':'upitnik','🔊':'zvuk','✨':'iskre','📱':'mobitel','💻':'racunalo','🌱':'klica','⚖':'vaga'};
 function saIkonom(s){ var k=s.split(' ')[0]; return IKONE[k]?'<img class="px" src="assets/ui/'+IKONE[k]+'.png" alt=""> '+s.slice(k.length+1):s; }
 var MENU_TILES=[
- ['likovi','👥','Likovi'],
- ['zbirka','📖','Zbirka'],
- ['postignuca','★','Postignuća'],
- ['statistika','📊','Statistika'],
- ['postavke','⚙️','Postavke']];
+ ['likovi','people','Likovi'],
+ ['zbirka','book','Zbirka'],
+ ['postignuca','star','Postignuća'],
+ ['statistika','chart','Statistika'],
+ ['postavke','gear','Postavke']];
+var MODE_ICONS={christmasBtn:'tree',descentBtn:'swords',survivingBtn:'runner',dailyBtn:'sun'};
+function modeIconHtml(id){var n=MODE_ICONS[id];return n?'<img class="menuModeIcon" src="assets/menu-icons/icon_'+n+'.png" alt="">':'';}
 function menuPanel(id){
   var p=$('menuPanel-'+id);if(p)return p;
   var wrap=$('menuSimple');if(!wrap)return null;
@@ -277,8 +279,8 @@ var LANG_KEY='smoring-lang';
 function curLang(){try{var v=localStorage.getItem(LANG_KEY);return v==='hr'?'hr':'en';}catch(e){return 'en';}} /* base/default English; saved HR respected */
 var I18N={
  playBtn:['▶ IGRAJ','▶ PLAY'],continueBtn:['▶ NASTAVI','▶ CONTINUE'],postBtn:['▶ NASTAVAK','▶ POSTGAME'],
- christmasBtn:['🎄 Božić','🎄 Christmas'],descentBtn:['⚔️ Silazak','⚔️ Descent'],survivingBtn:['🏃 Preživljavanje','🏃 Surviving'],
- dailyBtn:['☀️ Dnevna','☀️ Daily'],menuCharBtn:['👥 Odaberi lika','👥 Choose character'],
+ christmasBtn:['Božić','Christmas'],descentBtn:['Silazak','Descent'],survivingBtn:['Preživljavanje','Surviving'],
+ dailyBtn:['Dnevna','Daily'],menuCharBtn:['👥 Odaberi lika','👥 Choose character'],
  menuMakerBtn:['🎨 Stvaralac likova','🎨 Character Maker'],menuMasteryBtn:['🏆 Majstorstvo','🏆 Mastery'],
  menuQuestsBtn:['📜 Zadaci','📜 Quests'],menuRelBtn:['💛 Odnosi','💛 Relationships'],
  expBtn:['📖 Zbirka svega','📖 Collection'],menuLoreBtn:['📚 Priča','📚 Lore'],
@@ -296,7 +298,7 @@ var TILE_I18N={likovi:['Likovi','Characters'],zbirka:['Zbirka','Collection'],pos
 function applyLanguage(){
  var en=curLang()==='en',i=en?1:0;
  document.documentElement.lang=en?'en':'hr';
- Object.keys(I18N).forEach(function(id){var b=$(id);if(b){b.innerHTML=iconLabel(I18N[id][i]);b.dataset.menu3=I18N[id][i];}});
+ Object.keys(I18N).forEach(function(id){var b=$(id);if(b){b.innerHTML=modeIconHtml(id)+iconLabel(I18N[id][i]);b.dataset.menu3=I18N[id][i];}});
  Object.keys(TILE_I18N).forEach(function(id){var b=$('menuTile-'+id);if(b){var lb=b.querySelector('.lb');if(lb)lb.textContent=TILE_I18N[id][i];b.setAttribute('aria-label',TILE_I18N[id][i]);}});
  var si=$('seedInput');if(si)si.placeholder=en?'Seed (empty = random)':'Sjeme (prazno = slučajno)';
  var il=$('installLine');if(il)il.textContent=en?'Installed app also works offline 📴':'Instalirana app radi i offline 📴';
@@ -321,7 +323,8 @@ function declutter(){
     MENU_TILES.forEach(function(t){
       var b=document.createElement('button');b.type='button';b.className='menuTile';
       b.id='menuTile-'+t[0];b.setAttribute('aria-label',t[2]);
-      b.innerHTML='<span class="ic">'+saIkonom(t[1])+'</span><span class="lb">'+t[2]+'</span>';
+
+      b.innerHTML='<span class="ic"><img src="assets/menu-icons/icon_'+t[1]+'.png" alt=""></span><span class="lb">'+t[2]+'</span>';
       b.onclick=function(){
         var open=$('menuPanel-'+t[0])&&$('menuPanel-'+t[0]).classList.contains('open');
         MENU_TILES.forEach(function(x){
@@ -338,9 +341,9 @@ function declutter(){
   /* redoslijed: PLAY, continue/postgame, 3 moda, Daily, ikone, paneli */
   [['playBtn','▶ IGRAJ'],['continueBtn','▶ NASTAVI'],['postBtn','▶ NASTAVAK']].forEach(function(x){
     var b=shortLabel($(x[0]),x[1]);if(b)wrap.insertBefore(b,modes);});
-  [['christmasBtn','🎄 Božić'],['descentBtn','⚔️ Silazak'],['survivingBtn','🏃 Preživljavanje']]
+  [['christmasBtn','Božić'],['descentBtn','Silazak'],['survivingBtn','Preživljavanje']]
     .forEach(function(x){var b=shortLabel($(x[0]),x[1]);if(b)modes.appendChild(b);});
-  var daily=shortLabel($('dailyBtn'),'☀️ Dnevna');
+  var daily=shortLabel($('dailyBtn'),'Dnevna');
   if(daily)wrap.insertBefore(daily,tiles);
   var dl=$('dailyLine');if(dl)wrap.insertBefore(dl,tiles);
   /* LIKOVI */
