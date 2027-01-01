@@ -959,3 +959,86 @@ body.od-open{overflow:hidden}
     white-space:normal;text-align:center}
   .od .vilsay{bottom:calc(env(safe-area-inset-bottom,0px) + 78px)}
 }
+
+/* ===== Odredfix: jedan ekran, bez skrolanja, KM/z etoni vidljivi (2027-01-01) ===== */
+.od .top .km{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border:2px solid #8a6a2a;border-radius:999px;background:rgba(16,7,12,.92);color:#ffe97a;font-weight:800;font-size:16px;white-space:nowrap}
+@media (max-width:820px){
+  .od main{overflow:hidden!important}
+  /* header: IZLAZ lijevo (fixed), z etoni+KM desno u istom redu, tabovi ispod */
+  .od .top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding-top:calc(env(safe-area-inset-top,0px) + 6px);padding-bottom:6px}
+  .od .top h1{display:none!important}
+  .od .top .x{display:none!important}
+  .od .top .tk{margin-left:auto!important;order:1}
+  .od .top .novac{margin-left:0!important;order:2}
+  .od .top .km{min-height:48px;font-size:17px;padding:6px 14px}
+  .od .top nav{order:3;flex:1 1 100%}
+  /* squad: jedan stupac, sve na jednom ekranu */
+  .od .two.sqv{display:flex;flex-direction:column;height:100%;min-height:0}
+  .od .sqv .hd{order:1;overflow:hidden!important;height:auto;padding:8px 10px 4px;gap:5px}
+  .od .sqv .roster{order:2;position:static!important;width:auto!important;overflow:hidden!important;height:auto;flex:1;min-height:0;padding:4px 10px 8px;gap:5px;border-right:0;border-top:3px solid #d4af37;background:#2a1012}
+  .od .hdh{gap:10px;align-items:center}
+  .od .stagelet{width:62px;height:66px;padding-bottom:4px;border-width:3px}
+  .od .stagelet .spr{width:54px;height:59px}
+  .od .hdh h2{font-size:21px}
+  .od .hdh .role{font-size:13px}
+  .od .hdh p{font-size:13px;line-height:1.3}
+  .od .stats{gap:2px 12px;font-size:13.5px}
+  .od .stats em{display:none}
+  .od .hact{flex-wrap:nowrap;gap:8px}
+  .od .hact .btn{flex:1;min-height:46px;padding:6px 8px;font-size:15px}
+  .od .hact .miss{flex:1;font-size:12px;line-height:1.25}
+  .od .identity{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .od .pas{display:none}
+  .od .hd h3{display:none}
+  .od .cards4{grid-template-columns:1fr 1fr;gap:6px}
+  .od .srow{font-size:12px;border-width:2px}
+  .od .shead{padding:3px 7px;border-bottom-width:2px}
+  .od .snum{padding:3px 7px 0}
+  .od .srow p{padding:2px 7px 5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .od .pw b{font-size:17px}
+  .od .roster h2{font-size:15px;display:inline-block;margin-right:8px}
+  .od .slots4{gap:6px}
+  .od .slot{flex-direction:row;justify-content:center;padding:3px 4px;font-size:12.5px;min-height:42px}
+  .od .slot .face{width:30px;height:33px}
+  .od .slot.empty{min-height:42px}
+  .od .flts{flex-wrap:nowrap;gap:4px;overflow:hidden}
+  .od .flt{min-height:32px;padding:2px 7px;font-size:12px!important;white-space:nowrap}
+  .od .roster h3{font-size:13px;margin-top:2px}
+  .od .grid12{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+  .od .hcell{padding:3px 1px;font-size:10.5px;line-height:1.1;border-width:2px}
+  .od .hcell .face{width:32px;height:35px}
+  .od .hcell b{white-space:normal;overflow-wrap:anywhere}
+  .od .hcell small{font-size:9.5px}
+  /* ostali tabovi: bez horizontalnog izlijevanja */
+  .od .two{grid-template-columns:minmax(0,1fr)}
+  .od .two.chap,.od .two.tr,.od .two.bk{height:100%;min-height:0}
+  .od .menu,.od .toc{border-right:0}
+  /* Utvrda: donja kartica cijela na ekranu */
+  .od .vilwrap{height:calc(100dvh - 430px);min-height:300px}
+  .od .vilhub .next{margin:6px 10px;padding:10px 12px}
+  .od .vilhub .info,.od .vilhub .tipline,.od .vilhub .megaBar,.od .vilhub .hint1,.od .vilhub .districts{display:none}
+}
+
+@media (max-width:820px){
+  .od .hdh p:not(.role){display:none}
+  .od .stagelet{width:52px;height:56px}.od .stagelet .spr{width:46px;height:50px}
+  .od .identity{font-size:12px}
+  .od .srow p{-webkit-line-clamp:1}
+  .od .roster h2{display:none}
+  .od .flts.grps .flt{flex:1;font-size:12.5px!important}
+  .od .flts.grps .flt[aria-pressed=true]{background:#d4af37;color:#1a0b0b;border-color:#120a06}
+  .od .hcell .face{width:27px;height:30px}
+  .od .hcell{font-size:10px}
+}
+@media (max-width:820px){
+  .od .grid12{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+  .od .hcell .face{width:24px;height:26px}
+  .od .hcell{font-size:9px;padding:2px 0}
+  .od .hcell small{display:none}
+  .od .slot{font-size:11.5px;min-height:38px}
+  .od .flt{min-height:30px}
+}
+@media (max-width:820px){
+  .od .flts:not(.grps){display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+  .od .flts:not(.grps) .flt{padding:2px 0;font-size:10px!important;overflow:hidden;text-overflow:ellipsis}
+}
