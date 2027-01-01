@@ -57,7 +57,7 @@ function atkStyleFor(aId,sk){
   }
   return 'boksacki';
 }
-function atkFxAt(id,style,big){
+function atkFxAt(id,style,big,fromId){
   if(!root||!id)return;
   var u=$('#u-'+id); if(!u)return;
   var live=root.querySelectorAll('.od-atkfx');
@@ -66,6 +66,7 @@ function atkFxAt(id,style,big){
   d.className='od-atkfx'+(big?' big':'')+(calm?' calm':'');
   d.setAttribute('aria-hidden','true');
   d.style.backgroundImage='url(assets/anim-surviving/atk_'+style+'.png)';
+  var fu=fromId&&$('#u-'+fromId); if(fu&&fu.getBoundingClientRect().left>u.getBoundingClientRect().left)d.style.transform='scaleX(-1)'; /* smjer napada */
   u.appendChild(d);
   setTimeout(function(){ d.remove(); },calm?360:540);
 }
@@ -260,11 +261,11 @@ function startVillage(){
   var imgs={};
   function img(src){ if(!imgs[src]){ var im=new Image(); im.src=src; imgs[src]=im; } return imgs[src]; }
   houses.forEach(function(h){ if(h.k)img(A+'odred/b_'+h.k+'_'+Math.max(1,meta.build[h.k]||1)+'.png'); });
-  img(A+'anim-descent/hero_ivek.png'); npcs.forEach(function(n){ img(A+'anim-descent/hero_'+n.id+'.png'); }); animals.forEach(function(a){ img(A+'surviving/pet_'+a.t+'_list.png'); }); npcs.forEach(function(n){ n.hx=n.x; n.hy=n.y; });
+  img(A+'anim-descent/hero_ivek.png'); img(A+'surviving/rk_stablo0.png'); img(A+'surviving/rk_stablo1.png'); npcs.forEach(function(n){ img(A+'anim-descent/hero_'+n.id+'.png'); }); animals.forEach(function(a){ img(A+'surviving/pet_'+a.t+'_list.png'); }); npcs.forEach(function(n){ n.hx=n.x; n.hy=n.y; });
   var V={cv:cv,ctx:ctx,keys:{},joy:{x:0,y:0,on:false},target:null,near:null,nearNpc:null,t:0,last:performance.now(),raf:0,houses:houses,npcs:npcs,animals:animals,trees:trees,lamps:lamps,img:img,W:W,H:H};
   VIL=V; vilTiles(V);
   if(vilSolid(V,vilPos.x,vilPos.y)){ vilPos.x=630; vilPos.y=673; }
-  function resize(){ var r=cv.parentElement.getBoundingClientRect(); cv.width=Math.max(320,Math.round(r.width)); cv.height=Math.max(420,Math.round(r.height)); }
+  function resize(){ var r=cv.parentElement.getBoundingClientRect(),d=Math.min(3,window.devicePixelRatio||1); V.dpr=d; cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); cv.style.width=r.width+'px'; cv.style.height=r.height+'px'; }
   resize(); V.resize=resize;
   var act=$('#vilact'),say=$('#vilsay'),joy=$('#viljoy'),knob=joy?joy.querySelector('i'):null;
   act.addEventListener('click',function(){ vilInteract(); });
@@ -283,7 +284,7 @@ function startVillage(){
   function frame(now){
     if(VIL!==V||!cv.isConnected)return;
     var dt=Math.min(.05,(now-V.last)/1000); V.last=now; V.t+=dt;
-    var pr=cv.parentElement.getBoundingClientRect(); if(Math.abs(cv.width-pr.width)>2||Math.abs(cv.height-pr.height)>2)resize();
+    var pr=cv.parentElement.getBoundingClientRect(); if(Math.abs(cv.width-pr.width*(V.dpr||1))>3||Math.abs(cv.height-pr.height*(V.dpr||1))>3)resize();
     vilStep(V,dt); vilDraw(V);
     var label=V.nearNpc?('Razgovaraj: '+V.nearNpc.name):V.near?(V.near.k?('Uđi: '+vilName(V.near.k)):'Gradi ovdje'):'';
     if(act.textContent!==label)act.textContent=label;
@@ -293,11 +294,11 @@ function startVillage(){
   V.say=function(txt){ say.textContent=txt; say.classList.add('on'); clearTimeout(V.sayT); V.sayT=setTimeout(function(){ say.classList.remove('on'); },3400); };
   V.raf=requestAnimationFrame(frame);
 }
-function vilCam(V){ var z=V.cv.width<560?.60:.78; return {z:z,x:Math.max(0,Math.min(V.W-V.cv.width/z,vilPos.x-V.cv.width/z/2)),y:Math.max(0,Math.min(V.H-V.cv.height/z,vilPos.y-V.cv.height/z/2))}; }
+function vilCam(V){ var cssW=V.cv.width/(V.dpr||1),z=(cssW<560?.60:.78)*(V.dpr||1); return {z:z,x:Math.max(0,Math.min(V.W-V.cv.width/z,vilPos.x-V.cv.width/z/2)),y:Math.max(0,Math.min(V.H-V.cv.height/z,vilPos.y-V.cv.height/z/2))}; }
 function vilSolid(V,x,y){
   for(var i=0;i<V.houses.length;i++){ var h=V.houses[i]; if(!h.k)continue; if(x>h.x+8&&x<h.x+h.w-8&&y>h.y+18&&y<h.y+h.h-4)return true; }
   if(vilTileAt(V,'path',x,y)===2)return false; /* door frontage */
-  if(vilTileAt(V,'fence',x,y)||vilTileAt(V,'props',x,y))return true;
+  /* ograde/rekviziti prohodni, samo kuce/stabla/kip blokiraju */
   if(Math.hypot(x-630,y-1140)<42)return true; /* spomenik */
   for(var j=0;j<V.trees.length;j++)if(Math.hypot(x-V.trees[j].x,y-(V.trees[j].y+34))<20)return true;
   return x<98||y<182||x>1162||y>1212;
@@ -656,6 +657,10 @@ function vilDraw(V){
     ctx.strokeStyle='#120a06'; ctx.stroke();
     vilPoly(ctx,[[621,1078],[601,1110],[617,1108]],'#332f3a','#120a06',2);
     vilPoly(ctx,[[639,1078],[659,1110],[643,1108]],'#454150','#120a06',2);
+    var sim=V.img(A+'anim-descent/hero_ivek.png');
+    if(sim&&sim.complete&&sim.naturalWidth){ ctx.save(); try{ctx.filter='grayscale(1) sepia(.35) brightness(1.15) contrast(1.1)';}catch(e){}
+      ctx.imageSmoothingEnabled=false; var fw=sim.naturalWidth/8; ctx.drawImage(sim,0,0,fw,sim.naturalHeight,596,1018,68,86); ctx.restore(); }
+    ctx.fillStyle='#d4af37'; ctx.font='700 15px "Space Grotesk",sans-serif'; ctx.textAlign='center'; ctx.fillText('IVEK',630,1142);
     var fl2=calm?.85:.85+Math.sin(t*3.2)*.15;
     ctx.fillStyle='rgba(255,110,40,'+(.3*fl2)+')'; ctx.beginPath(); ctx.arc(630,1152,34,0,7); ctx.fill();
     ctx.fillStyle='#ff8a3a'; ctx.beginPath(); ctx.ellipse(630,1150,10,6+fl2*4,0,0,7); ctx.fill();
@@ -669,7 +674,6 @@ function vilDraw(V){
   ctx.fillStyle='#241019'; ctx.fillRect(585,1196,90,48);
   ctx.strokeStyle='#8a6a2a'; ctx.lineWidth=3; ctx.strokeRect(585,1196,90,48);
   ctx.fillStyle='#d4af37'; ctx.font='700 13px "Space Grotesk",sans-serif'; ctx.textAlign='center';
-  ctx.fillText('UTVRDA',630,1225);
 
   /* light fog only */
   for(var fg=0;fg<3;fg++){ var fy2=300+fg*380,fx2=((t*12+fg*360)%(V.W+500))-250;
@@ -740,6 +744,9 @@ function vilHouse(V,h){
 }
 function vilTree(V,tr){
   var ctx=V.ctx,s=tr.s,kind=Math.abs(tr.x*7+tr.y*13)%5;
+  var tim=V.img(A+'surviving/rk_stablo'+(kind%2)+'.png');
+  if(tim&&tim.complete&&tim.naturalWidth){ ctx.fillStyle='rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(tr.x+6,tr.y+70*s,40*s,10*s,0,0,7); ctx.fill();
+    ctx.imageSmoothingEnabled=false; ctx.drawImage(tim,tr.x-52*s,tr.y-58*s,104*s,146*s); return; }
   ctx.fillStyle='rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(tr.x+8,tr.y+66*s,42*s,11*s,0,0,7); ctx.fill();
   ctx.fillStyle='#4a2f1c'; ctx.fillRect(tr.x-7*s,tr.y+28*s,14*s,40*s);
   ctx.strokeStyle='#120a06'; ctx.lineWidth=2; ctx.strokeRect(tr.x-7*s,tr.y+28*s,14*s,40*s);
@@ -944,7 +951,7 @@ function side(sk,p,fl,cls){ return '<div class="cs '+cls+'"><small>'+sk.n+'</sma
 function play(ev){ var i=0; return new Promise(function(done){ (function nx(){ if(!B||!shown)return done(); if(i>=ev.length)return done(); var e=ev[i++],p=wait(0); var up=function(){ snap(e.snap); res(e.res); };
   if(e.e==='clash'){ var c=$('#od-clash'),heroA=true; meet(e.a,e.b,true); $('.scene').classList.add('combo'); p=wait(260); e.rounds.slice(-5).forEach(function(r){ p=p.then(function(){ c.innerHTML=side(e.ska,r.pa,r.fa,r.pa>r.pb?'w':r.pa<r.pb?'l':'')+'<i>:</i>'+side(e.skb,r.pb,r.fb,r.pb>r.pa?'w':r.pb<r.pa?'l':''); pose(e.a,'atk',200); pose(e.b,'atk',200); sfx('swing'); return wait(430); }); }); p=p.then(function(){ $('.scene').classList.remove('combo'); say(e.win?'Sudar dobiven':'Sudar izgubljen'); if(e.win){burstAt($('#u-'+e.a),10,'gold'); atkFxAt(e.b,atkStyleFor(e.a,e.ska),true); megaFxAt(e.b,'mega_hit_bljesak',true);} if(e.win)banner('Sudar dobiven','clash'); up(); return wait(260); }).then(function(){ c.innerHTML=''; }); }
   else if(e.e==='ego'){ up(); banner('EGO — '+e.sk.n,'clash'); pose(e.a,'atk',320); burstAt($('#u-'+e.a),14,'gold'); sfx('win'); p=wait(520); }
-  else if(e.e==='hit'){ if(e.i===0&&!($('#u-'+e.a)||{classList:{contains:function(){}}}).classList.contains('front'))meet(e.a,e.b,true); p=wait(e.i===0?220:60).then(function(){ pose(e.a,'atk',220); pose(e.b,'ouch hitflash',260); if(e.of>1||e.i>0){ pose(e.a,'combo-hit',260); } burstAt($('#u-'+e.b),e.d>=18?12:6,e.weak>1?'gold':'red'); atkFxAt(e.b,atkStyleFor(e.a,e.sk),e.d>=18); if(e.d>=30)megaFxAt(e.b,'mega_impact_zvijezda',true); up(); floatN(e.b,(e.crit?'KRIT ':'')+(e.d||(e.sh?'štit':'0')),(e.crit?'crit':e.weak>1?'weak':e.head?'head':'')+(e.d>=30||e.crit?' big':'')); if(e.d>=18)shakeScene(e.d>=34); sfx('hit'); return wait(250); }).then(function(){ if(e.i===e.of-1||(ev[i]&&ev[i].e!=='hit'))return wait(80); }); }
+  else if(e.e==='hit'){ if(e.i===0&&!($('#u-'+e.a)||{classList:{contains:function(){}}}).classList.contains('front'))meet(e.a,e.b,true); p=wait(e.i===0?220:60).then(function(){ pose(e.a,'atk',220); pose(e.b,'ouch hitflash',260); if(e.of>1||e.i>0){ pose(e.a,'combo-hit',260); } burstAt($('#u-'+e.b),e.d>=18?12:6,e.weak>1?'gold':'red'); atkFxAt(e.b,atkStyleFor(e.a,e.sk),e.d>=18,e.a); if(e.d>=30)megaFxAt(e.b,'mega_impact_zvijezda',true); up(); floatN(e.b,(e.crit?'KRIT ':'')+(e.d||(e.sh?'štit':'0')),(e.crit?'crit':e.weak>1?'weak':e.head?'head':'')+(e.d>=30||e.crit?' big':'')); if(e.d>=18)shakeScene(e.d>=34); sfx('hit'); return wait(250); }).then(function(){ if(e.i===e.of-1||(ev[i]&&ev[i].e!=='hit'))return wait(80); }); }
   else if(e.e==='splash'||e.e==='bleed'||e.e==='burn'){ p=wait(40).then(function(){ pose(e.b||e.a,'ouch',200); megaFxAt(e.b||e.a,e.e==='burn'?'mega_status_vatra':e.e==='bleed'?'mega_hit_rez':'mega_impact_prasina',false); up(); floatN(e.b||e.a,e.d||'štit',e.e); return wait(e.e==='splash'?90:240); }); }
   else if(e.e==='gard'){ up(); floatN(e.a,'štit +'+e.n,'good'); p=wait(170); }
   else if(e.e==='die'){ up(); sfx('kill'); var du=B.unit(e.a||e.b),del=$('#u-'+(e.a||e.b)); if(del){ del.classList.add('dying'); burstAt(del,du&&du.def&&du.def.boss?26:12,du&&du.side==='h'?'red':'gold'); } if(du&&du.def&&du.def.boss){ banner('BOSS JE PAO','win'); shakeScene(true); if(del)del.classList.add('boss-die'); } else if(du&&du.side==='h')banner(du.n+' je pao','lose'); p=wait(du&&du.def&&du.def.boss?900:420); }
