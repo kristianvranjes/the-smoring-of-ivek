@@ -73,9 +73,9 @@ function status35(){ return Object.keys(SETS35).filter(function(k){return tf35(k
 /* collection: every set with its pieces; pieces never seen stay silhouettes */
 function setsHtml35(disc){
   return Object.keys(SETS35).map(function(k){ var s=SETS35[k];
-    return '<div class="dexcell"><div style="font-weight:800;font-size:12px;color:#7a2a10">'+s[1]+' '+s[0]+'</div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:#7a4a10">TRANSFORMATION • ANY 3 IN ONE RUN</div><div>'+
+    return '<div class="dexcell"><div style="font-weight:800;font-size:12px;color:#f3d27a">'+s[1]+' '+s[0]+'</div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:#e8b64c">TRANSFORMATION • ANY 3 IN ONE RUN</div><div>'+
       s[3].map(function(id){ var ok=!!disc[id]||!!(player&&has(id)), n=ok?ITEMS[id].name:'Undiscovered item'; return '<img src="'+(FOODIMG[id]||ITEMIMG32[id]).src+'" alt="'+n+'" title="'+n+'" class="'+(ok?'':'sil')+'" style="width:26px;height:26px;image-rendering:pixelated"/>'; }).join('')+
-      '</div><div style="font-size:11px;color:#4a2a12;line-height:1.3">'+s[2]+'</div></div>'; }).join('');
+      '</div><div style="font-size:11px;color:#e2d2b2;line-height:1.3">'+s[2]+'</div></div>'; }).join('');
 }
 
 /* ============ EFFECTS ============ */
