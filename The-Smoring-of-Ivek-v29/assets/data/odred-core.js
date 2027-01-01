@@ -333,6 +333,19 @@ O.BUILD={
  groblje:['Groblje','rub','Pali se nakon dobivene borbe sami dignu s 10 % života po razini.',[70,130,210],'Kod mene je uvijek mirno.'],
  zmajevi:['Utočište zmajeva','rub','Zmaj leti s odredom i na kraju poteza pali jednog neprijatelja. Raste s razinom.',[100,190,300],'Zmajevi vole sarmu. Tko ne voli?']
 };
+/* ---------- districts: expensive late-game quarters (original) ----------
+   One blueprint (boss drop) + a lot of KM each. Built once, permanent.
+   Keys are also flags on Battle.t (town) merged in odred-ui.js. */
+O.DISTRICTS={
+ distBanka:['Banka','Kamata: na kraju poglavlja dobiješ 5 % svojih KM (najviše 200).',650,'Novac koji spava, zarađuje.'],
+ distZitnica:['Žitnica','Zalihe hrane: nakon svake dobivene borbe odred vrati još 4 % života, a topli obrok u trgovini je upola jeftiniji.',450,'Pun trbuh, mirna glava.'],
+ distKazaliste:['Kazalište','Predstava prije puta: ekspediciju počinješ s +12 živaca i zadržavaš 75 % živaca između borbi umjesto pola.',500,'Plačemo od smijeha. Skoro.'],
+ distKartograf:['Kartograf','Bolje karte: borbe donose 15 % više KM, a tvoji udarci imaju 6 % šanse za kritičan pogodak (×1,5 štete).',550,'Svaka prečica ima cijenu. Ova je isplativa.'],
+ distRatnicka:['Ratnička četvrt','Napadači i Štitovi rade 8 % više štete.',700,'Ovdje se spava s čizmama.'],
+ distKafanska:['Kafanska četvrt','Podrška i Ometači rade 8 % više štete.',700,'Najbolje taktike nastaju za šankom.'],
+ distBakina:['Bakina četvrt','Iscjelitelji rade 8 % više štete, a svako liječenje odreda jače je za 25 %.',600,'Jesi li jeo? Sad ćeš.']
+};
+O.identity=function(id){ var h=O.HEROES[id]; return h?{title:h.role+' · '+h.pasn,ego:h.sp.n}:null; };
 /* ---------- events ---------- */
 O.EVENTS=[
  {n:'Pokvareni automat',t:'Automat za kavu trese se i svijetli. Netko je na njega napisao „RADI“.',o:[['Udari ga šakom','50 %: +60 KM. Inače svi gube 8 života.',{coin:[{km:60},{hurt:8}]}],['Popij što izađe','Svi dobiju +12 nerava.',{nerv:12}]]},
@@ -449,7 +462,8 @@ P.plan=function(){ var B=this,taken={},L=B.orderList.filter(function(o){ return 
   return taken; };
 P.forecast=function(o){ var B=this,h=B.unit(o.h),e=B.unit(o.u),s=e.slots[o.s],a=B.heroSide(h,o,e,s); var out={clash:o.clash,min:a.b,max:a.b+a.c*a.k,dmg:B.expected(h,B.skill(h,o),e,a)};
   if(o.clash)out.win=O.winChance(a,B.side(e,s.sk,h,0)); return out; };
-P.mult=function(a,sk,b){ var B=this,m=O.lvDmg(a.lv)*(b.def.res&&b.def.res[sk.t]||1); if(a.side==='h'){ m*=B.dmgMul*(1+B.g(sk.t))*(1+B.pas('teamDmg')); if(sk.cost)m*=1+.08*(B.t.radionica||0); if(B.known[b.eid])m*=1+.03*(B.t.zbirka||0); if(a.def.pas.big&&b.max>=O.BIG*B.ehp)m*=1+a.def.pas.big; var v=a.def.pas.vsDmg; if(v&&b.st[v[0]])m*=1+v[1]; if(b.stag)m*=1+(a.def.pas.stagDmg||0)+B.g('stagDmg'); } return m*(b.stag?1.6:1); };
+P.mult=function(a,sk,b){ var B=this,m=O.lvDmg(a.lv)*(b.def.res&&b.def.res[sk.t]||1); if(a.side==='h'){ m*=B.dmgMul*(1+B.g(sk.t))*(1+B.pas('teamDmg'));
+  var role=a.def.role; if((B.t.distRatnicka&&(role==='Napadač'||role==='Štit'))||(B.t.distKafanska&&(role==='Podrška'||role==='Ometač'))||(B.t.distBakina&&role==='Iscjelitelj'))m*=1.08; if(sk.cost)m*=1+.08*(B.t.radionica||0); if(B.known[b.eid])m*=1+.03*(B.t.zbirka||0); if(a.def.pas.big&&b.max>=O.BIG*B.ehp)m*=1+a.def.pas.big; var v=a.def.pas.vsDmg; if(v&&b.st[v[0]])m*=1+v[1]; if(b.stag)m*=1+(a.def.pas.stagDmg||0)+B.g('stagDmg'); } return m*(b.stag?1.6:1); };
 P.expected=function(a,sk,b,s){ var t=0; for(var i=1;i<=s.k;i++)t+=s.b+s.c*s.p*i; return Math.round(t*this.mult(a,sk,b)); };
 P.order=function(o){ this.clear(o.h); this.orderList.push(o); this.plan(); };
 P.clear=function(id){ this.orderList=this.orderList.filter(function(x){ return x.h!==id; }); this.plan(); };
@@ -466,7 +480,7 @@ P.suggest=function(only){ var B=this; B.alive('h').filter(function(h){ return !h
 P.ev=function(x){ var s={}; this.heroes.concat(this.foes).forEach(function(u){ s[u.id]={hp:u.hp,nerv:u.nerv,stag:u.stag,dead:u.dead,st:Object.assign({},u.st)}; }); x.snap=s; x.res=Object.assign({},this.res); return x; };
 P.addSt=function(u,k,n,late){ if(!n)return; u.st[k]=(u.st[k]||0)+n; if(k==='pijan'||k==='snaga'){ u.st[k]=Math.min(5,u.st[k]); u.fresh[k]=true; } };
 P.nerve=function(u,n){ u.nerv=clamp(u.nerv+n,-30,30); };
-P.heal=function(u,n){ if(u.side==='h')n=Math.round(n*this.pasMax('healMul')); u.hp=Math.min(u.max,u.hp+n); };
+P.heal=function(u,n){ if(u.side==='h')n=Math.round(n*this.pasMax('healMul')*(this.t.distBakina?1.25:1)); u.hp=Math.min(u.max,u.hp+n); };
 P.pasMax=function(k){ return this.heroes.reduce(function(s,h){ return h.dead?s:Math.max(s,h.def.pas[k]||1); },1); };
 /* raw damage to a unit: shield, thresholds, death; returns extra events */
 P.hurt=function(b,d,a){ var B=this,un=b.def.pas&&b.def.pas.undead,out=[],was=b.hp/b.max,sh=Math.min(b.st.stit||0,d); if(sh){ b.st.stit-=sh; d-=sh; } b.hp=Math.max(0,b.hp-d);
@@ -482,8 +496,8 @@ P.attack=function(a,b,sk,s,coins,ev){ var B=this; if(a.dead||b.dead)return;
   if(a.st.krv){ var kr=a.st.krv; a.st.krv=Math.floor(kr/2); var r0=B.hurt(a,kr); ev.push(B.ev({e:'bleed',a:a.id,d:kr})); r0.out.forEach(function(x){ ev.push(B.ev(x)); }); if(a.dead||a.stag)return; }
   var ap=a.def.pas||{},bp=b.def.pas||{}; if(bp.dodge&&rnd()<bp.dodge){ ev.push(B.ev({e:'dodge',a:a.id,b:b.id})); B.after(a,sk); ev.push(B.ev({e:'after',a:a.id})); return; }
   var heads=0,total=0,extra=function(o,d){ var r=B.hurt(o,Math.max(1,Math.round(d)),a); ev.push(B.ev({e:'splash',a:a.id,b:o.id,d:r.d,sh:r.sh})); r.out.forEach(function(x){ ev.push(B.ev(x)); }); };
-  for(var i=0;i<coins&&!b.dead;i++){ var h=rnd()<s.p; if(h)heads++; var pw=s.b+s.c*heads,d=Math.max(1,Math.round(pw*B.mult(a,sk,b))),r=B.hurt(b,d,a); total+=d; if(!i)B.fx(a,b,sk);
-    ev.push(B.ev({e:'hit',a:a.id,b:b.id,sk:sk,pw:pw,head:h,d:r.d,sh:r.sh,i:i,of:coins,weak:(b.def.res&&b.def.res[sk.t])||1})); r.out.forEach(function(x){ ev.push(B.ev(x)); }); }
+  for(var i=0;i<coins&&!b.dead;i++){ var h=rnd()<s.p; if(h)heads++; var pw=s.b+s.c*heads,crit=a.side==='h'&&B.t.distKartograf&&rnd()<.06,d=Math.max(1,Math.round(pw*B.mult(a,sk,b)*(crit?1.5:1))),r=B.hurt(b,d,a); total+=d; if(!i)B.fx(a,b,sk);
+    ev.push(B.ev({e:'hit',a:a.id,b:b.id,sk:sk,pw:pw,head:h,crit:crit,d:r.d,sh:r.sh,i:i,of:coins,weak:(b.def.res&&b.def.res[sk.t])||1})); r.out.forEach(function(x){ ev.push(B.ev(x)); }); }
   if(sk.aoe)B.alive(b.side).forEach(function(o){ if(o===b||o.dead)return; B.fx(a,o,sk); extra(o,total*(.5+(ap.aoeUp||0)*.5)); });
   else if(ap.ricochet){ var ro=pick(B.alive(b.side).filter(function(o){ return o!==b; })); if(ro)extra(ro,total*ap.ricochet); }
   if(ap.lifesteal)B.heal(a,Math.round(total*ap.lifesteal));
@@ -501,6 +515,7 @@ P.run=function(){ var B=this,ev=[],taken=B.plan(),acts=[],slog={};
     if(a.foe)return foeHit(a.e,a.s);
     if(a.h.dead||a.h.stag){ if(a.o.clash)foeHit(a.e,a.s); return; }
     var t=a.e; if(t.dead){ t=pick(B.alive('e')); ev.push(B.ev({e:'retarget',a:a.h.id,b:t.id})); }
+    if(a.o.k==='sp')ev.push(B.ev({e:'ego',a:a.h.id,sk:a.sk}));
     if(a.o.clash&&!a.e.dead&&!a.e.stag){ var es=B.side(a.e,a.s.sk,a.h,0),ka=a.sd.k,kb=es.k,rounds=[],guard=0;
       while(ka&&kb&&guard++<30){ var fa=[],fb=[],pa=a.sd.b,pb=es.b,i; for(i=0;i<ka;i++){ fa.push(rnd()<a.sd.p); if(fa[i])pa+=a.sd.c; } for(i=0;i<kb;i++){ fb.push(rnd()<es.p); if(fb[i])pb+=es.c; } rounds.push({pa:pa,pb:pb,fa:fa,fb:fb}); if(pa>pb)kb--; else if(pb>pa)ka--; }
       var win=ka>0&&!kb||(ka&&kb&&rnd()<.5); B.nerve(win?a.h:a.e,5+(win?B.g('clashNerv'):0)); B.nerve(win?a.e:a.h,-5);

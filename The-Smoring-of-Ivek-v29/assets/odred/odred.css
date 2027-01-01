@@ -782,3 +782,21 @@ body.od-open{overflow:hidden}
   .od .vilact.ready{right:12px;bottom:14px;max-width:70vw}
   .od .vilsay{bottom:84px}
 }
+
+/* ===== Districts (četvrti) + Limbus polish: SP sanity, EGO, crit ===== */
+.od .districts{margin:14px 0;padding:14px;border:2px solid var(--gold,#d4af37);border-radius:14px;background:linear-gradient(180deg,rgba(43,16,24,.96),rgba(16,7,12,.96))}
+.od .districts h2 small{font-size:13px;color:var(--soft,#cdb08a)}
+.od .bpCount{color:var(--gold2,#ffe97a)}
+.od .distGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}
+.od .distCard{border:1px solid rgba(212,175,55,.55);border-radius:12px;padding:12px;background:rgba(0,0,0,.28);display:flex;flex-direction:column;gap:7px}
+.od .distCard.built{border-color:#7ee08a;background:rgba(30,60,34,.35)}
+.od .distCard h3{margin:0}
+.od .distCard .quote{font-style:italic;color:var(--soft,#cdb08a)}
+.od .distCard .btn{margin-top:auto}
+.od .distDone{color:#7ee08a;font-weight:700}
+.od .identity{margin:8px 0;color:var(--paper,#f0ddbb)}
+.od .fx.sp.pos{color:#8fdc8f}.od .fx.sp.neg{color:#ff8f80}
+.od .alt.ego{border-color:var(--gold,#d4af37)}
+.od .egoTag{display:block;font-size:10px;letter-spacing:.18em;color:var(--gold2,#ffe97a);font-weight:700}
+.od .float.crit{color:#ffd23a;text-shadow:0 0 10px rgba(255,160,40,.9),0 2px 2px #000}
+@media (max-width:560px){.od .distGrid{grid-template-columns:1fr}}
