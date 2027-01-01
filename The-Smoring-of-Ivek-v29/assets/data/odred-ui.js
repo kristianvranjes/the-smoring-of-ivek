@@ -247,7 +247,7 @@ function hub(){ var ci=nextCh(),ch=C.CHAPTERS[ci],boss=C.ENEMIES[ch.boss];
   bindMega(hub); startVillage(); }
 function startVillage(){
   var cv=$('#vilcv'); if(!cv)return;
-  var ctx=cv.getContext('2d'),W=1260,H=1320;
+  var ctx=stepCircles(cv.getContext('2d')),W=1260,H=1320;
   var vst=vilState(); var houses=VIL_HOUSES.map(function(h,i){ var k=vst.assign[i]||'',sp=VIL_SPEC[k]||[150,118,'#444','#333','plot'],sw2=Math.round(sp[0]*.84),sh2=Math.round(sp[1]*.84); return {k:k,plot:i,x:h[1]+75-sw2/2,y:h[2]+118-sh2,roof:sp[2],wall:sp[3],shape:sp[4],w:sw2,h:sh2,doorX:h[1]+75,doorY:h[2]+118}; });
   var npcs=VIL_NPCS.map(function(n,i){ return {id:n[0],name:n[1],say:n[2],x:n[3],y:n[4],tx:n[3],ty:n[4],wait:i*40,dir:1,ph:i*1.7}; });
   var animals=[]; /* postojeci Surviving pet modeli */

@@ -230,6 +230,9 @@ var css=''
 +'@media (prefers-reduced-motion:reduce){.smPop,#ovStart .heroimg{animation:none}}';
 var st=document.createElement('style');st.id='smLessonsCss';st.textContent=css;document.head.appendChild(st);
 
+/* drawn icons: emoji look different on every device */
+var IKONE={'🎄':'jelka','⚔':'borba','🏃':'trk','☀':'sunce','👥':'likovi','📖':'knjiga','★':'zvijezda','📊':'graf','⚙':'zupcanik','🎨':'kist','🏆':'pehar','📜':'svitak','💛':'srce','📚':'knjige','🗓':'kalendar','🗄':'disketa','❓':'upitnik','🔊':'zvuk','✨':'iskre','📱':'mobitel','💻':'racunalo','🌱':'klica','⚖':'vaga'};
+function saIkonom(s){ var k=s.split(' ')[0]; return IKONE[k]?'<img class="px" src="assets/ui/'+IKONE[k]+'.png" alt=""> '+s.slice(k.length+1):s; }
 var MENU_TILES=[
  ['likovi','👥','Likovi'],
  ['zbirka','📖','Zbirka'],
@@ -244,7 +247,7 @@ function menuPanel(id){
 }
 function shortLabel(btn,label){
   if(!btn||!label||btn.dataset.menu3===label)return btn;
-  btn.dataset.menu3=label;btn.textContent=label;return btn;
+  btn.dataset.menu3=label;btn.innerHTML=saIkonom(label);return btn;
 }
 function putPanel(id,node,label,wide){
   var p=menuPanel(id);if(!p||!node)return;
@@ -270,7 +273,7 @@ function declutter(){
     MENU_TILES.forEach(function(t){
       var b=document.createElement('button');b.type='button';b.className='menuTile';
       b.id='menuTile-'+t[0];b.setAttribute('aria-label',t[2]);
-      b.innerHTML='<span class="ic">'+t[1]+'</span><span class="lb">'+t[2]+'</span>';
+      b.innerHTML='<span class="ic">'+saIkonom(t[1])+'</span><span class="lb">'+t[2]+'</span>';
       b.onclick=function(){
         var open=$('menuPanel-'+t[0])&&$('menuPanel-'+t[0]).classList.contains('open');
         MENU_TILES.forEach(function(x){
@@ -327,7 +330,7 @@ function declutter(){
   var mega=$('megaPanel');
   if(mega){var sum=mega.querySelector('summary');
     if(sum&&sum.dataset.menu3!=='1'){sum.dataset.menu3='1';
-      sum.innerHTML='⚖ Mutatori <span id="megaMutCount"></span>';}
+      sum.innerHTML=saIkonom('⚖ Mutatori')+' <span id="megaMutCount"></span>';}
     putPanel('postavke',mega,null,true);}
   if(!$('menuOpts')&&window.SMORING_MASTERY&&SMORING_MASTERY.optsHtml){
     var opts=document.createElement('div');opts.id='menuOpts';opts.className='wide';

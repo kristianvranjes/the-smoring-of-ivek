@@ -336,7 +336,7 @@ function showTown(){
     +'<div class="small">Loop: GRAD → RECRUIT → PRIPREMA → EKSPEDICIJA (one-way!) → BOSS → NAGRADE → GRAD. '
     +'U ekspediciji nema povratka ni savea usred puta.</div></div>'));
   var c=document.createElement('canvas'); c.width=720; c.height=300; w.appendChild(c);
-  cv=c; ctx=c.getContext('2d');
+  cv=c; ctx=stepCircles(c.getContext('2d'));
   if(!critters.length){ var kinds=['assets/sprites/v31/cat_ginger.png','assets/sprites/v31/cat_tux.png','assets/sprites/v31/sarko.png','assets/sprites/v31/koka.png'];
     for(var i=0;i<5;i++) critters.push({x:rnd(60,660),y:rnd(215,280),vx:rnd(-24,24),spr:img(kinds[i%kinds.length]),t:rnd(0,3)}); }
   var plots=Object.keys(BUILDINGS);
@@ -1008,7 +1008,7 @@ function startCombat(kind){
     +'<div class="small">WASD/strelice ili povuci prst: kretanje. STOJIS = auto-pucas na najblizeg. '
     +'SPACE dash, Q rakija bomba, E cigareta, F rakija buff.</div>';
   var c=document.createElement('canvas'); c.width=720; c.height=540; w.appendChild(c);
-  cv=c; ctx=c.getContext('2d');
+  cv=c; ctx=stepCircles(c.getContext('2d'));
   var ab=el('<div></div>'); w.appendChild(ab);
   [['💨 Dash (Space)',abilityDash],['🍶 Bomba (Q)',abilityBomb],['🚬 Cigareta (E)',useCig],['🥃 Rakija (F)',useAlk],
    ['✨ Ability (R)',function(){ useAbility(0); }],['🎒 Potrosno (T)',useConsumable]]
