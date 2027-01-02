@@ -1225,3 +1225,7 @@ body.od-open{overflow:hidden}
   #od-duel{transition:none}
   .od .u{transition:opacity .3s,filter .3s}
 }
+/* položeni mobitel: engleski nazivi kartica (Journey/expeditions) moraju stati */
+@media (max-height:520px) and (min-width:560px){.od .tab{padding:5px 2px}.od .tab b{font-size:15px}.od .tab small{font-size:11px}}
+/* uski mobitel: filtri u dva reda, a duga imena (Stručnjak za eksploziv) stanu bez lomljenja riječi */
+@media (max-width:480px){.od .flts:not(.grps){grid-template-columns:repeat(4,minmax(0,1fr))}.od .flts:not(.grps) .flt{font-size:12.5px!important;text-align:center}.od .flts.grps .flt{padding:2px 3px;font-size:12px!important;text-align:center}.od .who b,.od .slot b{font-size:10.5px;overflow-wrap:normal}}

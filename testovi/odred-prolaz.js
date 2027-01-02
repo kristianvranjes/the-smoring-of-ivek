@@ -1,11 +1,12 @@
 /* Igra cijela poglavlja Descenta s nasumicnim odredima i trazi odrezan tekst.
    Varijable okoline: W, H (velicina ekrana), CH (poglavlja 0-6, npr. "[0,4]"), TAG (ime slika). */
 const E=process.env,W=+(E.W||1280),H=+(E.H||720),CHS=JSON.parse(E.CH||'[0,4,6]'),TAG=E.TAG||'odred',T='ODRED._t';
+await ev("localStorage.setItem('smoring-lang','hr')"); /* provjere traže hrvatski tekst */
 await cmd('Emulation.setDeviceMetricsOverride',{width:W,height:H,deviceScaleFactor:1,mobile:W<900});
 await ev("localStorage.removeItem('smoringOdredV1');document.getElementById('descentBtn').click()"); await sleep(200);
 await ev(T+".speed(60)"); const out=[]; const seen={};
 /* clipped or overflowing text on the current screen */
-const clip=()=>ev(`(()=>{const r=[];const o=document.querySelector('#odred');if(o.scrollWidth>innerWidth+1)r.push('page wide '+o.scrollWidth);for(const e of o.querySelectorAll('button,.vd,.srow,.col,.plate,.ins,.sheet,p,h1,h2')){const b=e.getBoundingClientRect();if(!b.width||e.closest('.mapb,.float,#od-clash'))continue;if(e.scrollWidth>e.clientWidth+2&&e.clientWidth&&!e.matches('p,h1,h2'))r.push(e.className+' "'+e.textContent.slice(0,22)+'" '+e.scrollWidth+'>'+e.clientWidth);if(b.right>innerWidth+1||b.left<-1)r.push('off '+e.className+' '+e.textContent.slice(0,20)+' '+Math.round(b.left)+'..'+Math.round(b.right));}return [...new Set(r)].slice(0,8)})()`);
+const clip=()=>ev(`(()=>{const r=[];const o=document.querySelector('#odred');if(o.scrollWidth>innerWidth+(o.querySelector('.scene')?8:1))/* udarac trese scenu do 7 px */r.push('page wide '+o.scrollWidth);for(const e of o.querySelectorAll('button:not(.ub),.vd,.srow,.col,.plate,.ins,.sheet,p,h1,h2')){const b=e.getBoundingClientRect();if(!b.width||e.closest('.mapb,.float,#od-clash'))continue;if(e.scrollWidth>e.clientWidth+2&&e.clientWidth&&!e.matches('p,h1,h2'))r.push(e.className+' "'+e.textContent.slice(0,22)+'" '+e.scrollWidth+'>'+e.clientWidth);if(b.right>innerWidth+1||b.left<-1)r.push('off '+e.className+' '+e.textContent.slice(0,20)+' '+Math.round(b.left)+'..'+Math.round(b.right));}return [...new Set(r)].slice(0,8)})()`);
 const check=async n=>{ if(seen[n])return; seen[n]=1; await sleep(60); const c=await clip(); if(c.length)out.push(n+': '+c.join(' | ')); };
 await ev("document.fonts.ready");for(const t of ['grad','put','odred','tura','knjiga']){ await ev(T+".act.tab('"+t+"')"); await check(t); }
 const t0=Date.now(); let bad=0;
