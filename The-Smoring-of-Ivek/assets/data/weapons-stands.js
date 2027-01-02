@@ -979,8 +979,8 @@ window.SMORING_WS = {
    "projBobPx": 2
   },
   "energetski_mac": {
-   "name": "Energetski mač",
-   "desc": "Svijetli, zuji i drži te budnim.",
+   "name": "Lajtsejber",
+   "desc": "Svijetli i zuji: bzzz. Nije običan mač, nego lajtsejber.",
    "icon": "assets/weapons/energetski_mac.png",
    "proj": "assets/weapons/energetski_mac_proj.png",
    "pattern": "melee_arc",

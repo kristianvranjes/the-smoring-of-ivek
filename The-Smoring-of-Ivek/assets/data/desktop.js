@@ -21,7 +21,7 @@
   }
   function quit() {
     if (window.smoringDesktop && window.smoringDesktop.quit) return window.smoringDesktop.quit();
-    if (confirm('Izaći iz igre? Napredak je spremljen.')) window.close();
+    window.close(); /* bez dijaloga: blokiran u iframeu, napredak je spremljen */
   }
   window.smoringFullscreen = fullscreen;
   window.smoringQuit = quit;

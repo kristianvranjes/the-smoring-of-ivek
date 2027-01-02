@@ -8,6 +8,7 @@
 var DESCENT = (function(){
 var META_KEY = 'smoringDescentMetaV1';
 function $(id){ return document.getElementById(id); }
+function smToast(m){ try{ if(window.SMORING_CORE&&SMORING_CORE.toast)SMORING_CORE.toast(String(m),true); }catch(e){} } /* umjesto smToast(): blokiran u iframeu */
 function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
 function rnd(a,b){ return a + Math.random()*(b-a); }
 function irnd(a,b){ return Math.floor(rnd(a,b+1)); }
@@ -350,7 +351,7 @@ function showTown(){
     b.onclick=function(){ showBuilding(k); }; card.appendChild(b);
     if(lv<3){ var cst=buildingCost(k); var u=document.createElement('button');
       u.textContent='Upgrade ('+cst.gold+'g/'+cst.mat+'m)';
-      u.onclick=function(){ alert(upgradeBuilding(k)); showTown(); }; card.appendChild(u); }
+      u.onclick=function(){ smToast(upgradeBuilding(k)); showTown(); }; card.appendChild(u); }
     grid.appendChild(card);
   });
   w.appendChild(grid);
@@ -385,6 +386,10 @@ function showTown(){
 }
 function townLoop(t){
   if(screen!=='town') return;
+  raf=requestAnimationFrame(townLoop); /* queue first: a bad frame must not freeze town */
+  try{ townFrame(t); }catch(e){ if((townLoop.errs=(townLoop.errs||0)+1)<3)console.error('town frame skipped',e); }
+}
+function townFrame(t){
   var dt=Math.max(0,Math.min(0.05,(t-lastT)/1000)); lastT=t;
   townT+=dt; ctx.imageSmoothingEnabled=false;
   var bg=img('assets/descent/town.png'); ctx.drawImage(bg,0,-120,720,540);
@@ -418,7 +423,6 @@ function townLoop(t){
     for(var di=0;di<Math.min(10,meta.decorations);di++)
       ctx.drawImage(img('assets/descent/santa_hat.png'),50+di*68,132,30,22); }
   dEnv(townParts,dt,720,300,.35); dEnvDraw(townParts);
-  raf=requestAnimationFrame(townLoop);
 }
 
 function backTownBtn(w){ var b=document.createElement('button'); b.textContent='← Grad'; b.onclick=showTown; w.appendChild(b); }
@@ -427,7 +431,7 @@ function showBuilding(k){
   var w=wrap(); w.innerHTML='<h2>'+BUILDINGS[k].name+' Lv '+meta.buildings[k]+'/3</h2><div>'+resLine()+'</div>';
   var p=el('<div class="panel"><div>'+BUILDINGS[k].desc+'</div></div>'); w.appendChild(p);
   function btn(txt,fn,dis){ var b=document.createElement('button'); b.textContent=txt; b.disabled=!!dis;
-    b.onclick=function(){ var m=fn(); if(m)alert(m); showBuilding(k); }; p.appendChild(b); }
+    b.onclick=function(){ var m=fn(); if(m)smToast(m); showBuilding(k); }; p.appendChild(b); }
   if(meta.buildings[k]<3){ var c=buildingCost(k);
     btn('Upgrade ('+c.gold+' gold, '+c.mat+' mat)',function(){ return upgradeBuilding(k); }); }
   if(k==='tavern'){ Object.keys(CHARS).forEach(function(id){ if(meta.owned[id])return;
@@ -484,7 +488,7 @@ function showVariants(){
       +'<div><b>'+v.name+'</b></div><div class="small">'+v.trait+'<br>HP '+(100+v.hp)+' DMG '+(12+v.dmg)+' SPD '+(175+v.spd)+'</div></div>');
     var b=document.createElement('button');
     b.textContent=owned?(meta.lineup[0]===id?'Lead ✓':'Postavi za lead'):'Otkljucaj ('+v.cost+(v.trophy?' trofeja':'g')+')';
-    b.onclick=function(){ if(!owned){ alert(recruit(id)); }
+    b.onclick=function(){ if(!owned){ smToast(recruit(id)); }
       else { meta.lineup=[id].concat(meta.lineup.filter(function(x){return x!==id;})).slice(0,3); saveMeta(); }
       showVariants(); };
     card.appendChild(b); grid.appendChild(card); });
@@ -502,14 +506,14 @@ function showRecruitPool(){
       +'<div class="small">'+(info.rarity||'').toUpperCase()+' · '+info.cls+'<br>Trait: '+(trait?trait[1]+' ('+trait[2]+')':info.trait)
       +'<br>Ability: '+(ab?ab.name+' (CD '+ab.cd+'s)':'—')+'</div></div>');
     var b=document.createElement('button'); b.textContent='Recruit ('+recruitCost(id)+'g)';
-    b.onclick=function(){ var m=recruit(id); alert(m);
+    b.onclick=function(){ var m=recruit(id); smToast(m);
       if(meta.owned[id]){ meta.recruitPool=meta.recruitPool.filter(function(x){return x!==id;}); saveMeta(); }
       showRecruitPool(); };
     card.appendChild(b); grid.appendChild(card); });
   if(!meta.recruitPool.length) grid.appendChild(el('<div>Svi recruti su vec u ekipi!</div>'));
   w.appendChild(grid);
   var rf=document.createElement('button'); rf.textContent='🔄 Refresh pool (15g)';
-  rf.onclick=function(){ if(meta.gold<15){alert('Nemas golda.');return;} meta.gold-=15; genRecruitPool(true); showRecruitPool(); };
+  rf.onclick=function(){ if(meta.gold<15){smToast('Nemas golda.');return;} meta.gold-=15; genRecruitPool(true); showRecruitPool(); };
   w.appendChild(rf);
   var lb=document.createElement('button'); lb.textContent='👥 Lineup'; lb.onclick=showLineup; w.appendChild(lb);
   backTownBtn(w);
@@ -533,14 +537,14 @@ function showArsenal(){
     w.appendChild(grid);
   }
   section('Oruzje',M.WEAPONS,meta.weapons,function(it){
-    if(!meta.weapons[it.id]){ if(meta.gold<it.cost){alert('Nemas golda.');return;}
+    if(!meta.weapons[it.id]){ if(meta.gold<it.cost){smToast('Nemas golda.');return;}
       meta.gold-=it.cost; meta.weapons[it.id]=true; meta.weaponsOwned++; }
     meta.weaponOn=it.id; saveMeta(); });
   section('Relikvije',M.RELICS,meta.relics,function(it){
-    if(!meta.relics[it.id]){ if(meta.gold<it.cost){alert('Nemas golda.');return;}
+    if(!meta.relics[it.id]){ if(meta.gold<it.cost){smToast('Nemas golda.');return;}
       meta.gold-=it.cost; meta.relics[it.id]=true; saveMeta(); } });
   section('Potrosno',M.CONSUMABLES,meta.consumables,function(it){
-    if(meta.gold<it.cost){alert('Nemas golda.');return;}
+    if(meta.gold<it.cost){smToast('Nemas golda.');return;}
     meta.gold-=it.cost; meta.consumables[it.id]=(meta.consumables[it.id]||0)+1; saveMeta(); });
   backTownBtn(w);
 }
@@ -556,13 +560,13 @@ function showDragons(){
       +(st?'<br>Lv '+st.level+' · XP '+st.xp+' · evolucija '+(st.level>=6?'III':st.level>=3?'II':'I'):'<br>🔒 Nije izlegnut')+'</div></div>');
     var b=document.createElement('button');
     b.textContent=!st?'Izlegni (1 jaje, 50g)':(meta.dragonOn===d.id?'Aktivan ✓':'Aktiviraj');
-    b.onclick=function(){ if(!st){ if(meta.eggs<1||meta.gold<50){alert('Treba 1 jaje i 50 golda.');return;}
+    b.onclick=function(){ if(!st){ if(meta.eggs<1||meta.gold<50){smToast('Treba 1 jaje i 50 golda.');return;}
         meta.eggs--; meta.gold-=50; meta.dragons[d.id]={level:1,xp:0}; meta.dragonOn=d.id; }
       else meta.dragonOn=d.id; saveMeta(); showDragons(); };
     card.appendChild(b);
     if(st){ var fb=document.createElement('button'); fb.textContent='🍞 Nahrani (1 hrana)';
-      fb.onclick=function(){ if(meta.food<1){alert('Nemas hrane.');return;} meta.food--;
-        st.xp+=10; if(st.xp>=st.level*30){st.xp=0;st.level++;alert(d.name+' je sada Lv '+st.level+'!');}
+      fb.onclick=function(){ if(meta.food<1){smToast('Nemas hrane.');return;} meta.food--;
+        st.xp+=10; if(st.xp>=st.level*30){st.xp=0;st.level++;smToast(d.name+' je sada Lv '+st.level+'!');}
         saveMeta(); showDragons(); }; card.appendChild(fb); }
     grid.appendChild(card); });
   w.appendChild(grid); backTownBtn(w);
@@ -574,10 +578,10 @@ function showNPCs(){
     +'<div><b>'+n.name+'</b></div><div class="small">'+n.line+'</div></div>');
     var b=document.createElement('button'); b.textContent='Pričaj / quest';
     b.onclick=function(){ var q=meta.quests[n.id]||0;
-      if(q===0){ meta.quests[n.id]=1; saveMeta(); alert(n.name+': "Donesi mi pobjedu u ekspediciji pa cemo pricati o nagradi." (quest aktivan)'); }
+      if(q===0){ meta.quests[n.id]=1; saveMeta(); smToast(n.name+': "Donesi mi pobjedu u ekspediciji pa cemo pricati o nagradi." (quest aktivan)'); }
       else if(q===1&&meta.wins>0){ meta.quests[n.id]=2; meta.gold+=40; meta.reputation+=1; saveMeta();
-        alert(n.name+': "Svaka cast!" +40 golda, reputacija +1.'); }
-      else alert(n.line); showNPCs(); };
+        smToast(n.name+': "Svaka cast!" +40 golda, reputacija +1.'); }
+      else smToast(n.line); showNPCs(); };
     card.appendChild(b); grid.appendChild(card); });
   w.appendChild(grid); backTownBtn(w);
 }
@@ -585,7 +589,7 @@ function showCraft(){
   var w=megaPanel('🔨 CRAFT / EKONOMIJA');
   var p=el('<div class="panel"></div>'); w.appendChild(p);
   function btn(txt,fn){ var b=document.createElement('button'); b.textContent=txt;
-    b.onclick=function(){ var m=fn(); if(m)alert(m); showCraft(); }; p.appendChild(b); }
+    b.onclick=function(){ var m=fn(); if(m)smToast(m); showCraft(); }; p.appendChild(b); }
   btn('Craft consumable (10 mat) -> random',function(){ if(meta.mat<10)return 'Nemas materijala.';
     meta.mat-=10; var c=pick(M.CONSUMABLES); meta.consumables[c.id]=(meta.consumables[c.id]||0)+1; saveMeta();
     return 'Napravio si: '+c.name; });
@@ -660,7 +664,7 @@ function showModes(){
   modeBtn('💥 MEGABONK SURVIVAL — 20 MIN','survival'); modeBtn('📅 DAILY CHALLENGE','daily');
   var ng=document.createElement('button'); ng.textContent='🔁 New Game+ (treba 1 pobjeda)';
   ng.disabled=meta.wins<1;
-  ng.onclick=function(){ meta.ngPlus++; saveMeta(); alert('NG+'+meta.ngPlus+' aktivan: neprijatelji jaci, nagrade vece.'); showModes(); };
+  ng.onclick=function(){ meta.ngPlus++; saveMeta(); smToast('NG+'+meta.ngPlus+' aktivan: neprijatelji jaci, nagrade vece.'); showModes(); };
   p.appendChild(ng);
   backTownBtn(w);
 }
@@ -704,11 +708,11 @@ function showLineup(){
     if(owned){ var b=document.createElement('button'); b.textContent=inL?'Makni':'U ekipu';
       b.onclick=function(){ var i=meta.lineup.indexOf(id);
         if(i>=0){ if(meta.lineup.length>1) meta.lineup.splice(i,1); }
-        else if(meta.lineup.length<3) meta.lineup.push(id); else alert('Max 3 u ekipi.');
+        else if(meta.lineup.length<3) meta.lineup.push(id); else smToast('Max 3 u ekipi.');
         saveMeta(); showLineup(); }; card.appendChild(b);
       var cb=document.createElement('button');
       cb.textContent=meta.costumes[id]?(meta.costumeOn[id]?'Skini kapicu':'🎅 Stavi kapicu'):'🎅 Kostim (1 trofej)';
-      cb.onclick=function(){ if(!meta.costumes[id]){ if(meta.trophies<1){alert('Treba 1 trofej (boss kill).');return;}
+      cb.onclick=function(){ if(!meta.costumes[id]){ if(meta.trophies<1){smToast('Treba 1 trofej (boss kill).');return;}
           meta.trophies--; meta.costumes[id]=true; meta.costumeOn[id]=true; }
         else meta.costumeOn[id]=!meta.costumeOn[id]; saveMeta(); showLineup(); };
       card.appendChild(cb); }
@@ -742,10 +746,10 @@ function showPrepare(ex){
     p.innerHTML='<div>🚬 Cigarete: '+prep.cig+' &nbsp; 🍶 Rakija: '+prep.alk+'</div>';
     [['+ Cigareta (8g)','cig',8],['+ Rakija (12g)','alk',12]].forEach(function(x){
       var b=document.createElement('button'); b.textContent=x[0];
-      b.onclick=function(){ if(meta.gold<x[2]){alert('Nemas golda.');return;} meta.gold-=x[2]; prep[x[1]]++; saveMeta(); showPrepareKeep(); };
+      b.onclick=function(){ if(meta.gold<x[2]){smToast('Nemas golda.');return;} meta.gold-=x[2]; prep[x[1]]++; saveMeta(); showPrepareKeep(); };
       p.appendChild(b); });
     var s=document.createElement('button'); s.className='red'; s.textContent='⬇ KRENI U EKSPEDICIJU (one-way!)';
-    s.onclick=function(){ if(meta.food<2){alert('Treba 2 hrane. Kupi na trznici/farmi.');return;}
+    s.onclick=function(){ if(meta.food<2){smToast('Treba 2 hrane. Kupi na trznici/farmi.');return;}
       meta.food-=2; saveMeta(); startExpedition(ex,prep); };
     p.appendChild(s);
   }
@@ -851,7 +855,7 @@ function enterNode(n){
     pBtn(cp,'Uzmi prokletstvo (+20% DMG, +25 stres)',function(){ run.dmg*=1.2; run.stress+=25; afterRoom(true); });
     pBtn(cp,'Izbjegni',function(){ afterRoom(false); }); }
   else if(n.type==='gambling'){ var gp=panelScreen('🎲 KOCKANJE','Ulog 30 golda.');
-    pBtn(gp,'Igraj',function(){ if(run.gold<30){alert('Nemas golda.');return;} run.gold-=30;
+    pBtn(gp,'Igraj',function(){ if(run.gold<30){smToast('Nemas golda.');return;} run.gold-=30;
       if(Math.random()<0.45)run.gold+=90; afterRoom(false); });
     pBtn(gp,'Ne igraj',function(){ afterRoom(false); }); }
   else if(n.type==='shrine'){ var sp=panelScreen('⛩ SVETIŠTE','Tiho i toplo.');
@@ -918,7 +922,7 @@ function showShop(){
    ['Rakija (14g)',14,function(){run.alk++;}],
    ['-40 stres (20g)',20,function(){run.stress=Math.max(0,run.stress-40);}],
    ['Random upgrade (70g)',70,function(){ applyUpgrade(pick(UPGRADES)); }]]
-  .forEach(function(x){ pBtn(p,x[0],function(){ if(run.gold<x[1]){alert('Nemas golda.');return;}
+  .forEach(function(x){ pBtn(p,x[0],function(){ if(run.gold<x[1]){smToast('Nemas golda.');return;}
     run.gold-=x[1]; x[2](); showShop(); }); });
   pBtn(p,'Idi dalje →',function(){ afterRoom(false); });
 }
@@ -1109,7 +1113,7 @@ function useAbility(idx){
 function useConsumable(){
   if(!run||!M)return;
   var ids=Object.keys(run.consumableBag).filter(function(id){return run.consumableBag[id]>0;});
-  if(!ids.length){ alert('Nemas potrosnog. Kupi u Arsenalu/craftu.'); return; }
+  if(!ids.length){ smToast('Nemas potrosnog. Kupi u Arsenalu/craftu.'); return; }
   var id=ids[0]; run.consumableBag[id]--;
   var c=M.CONSUMABLES.filter(function(x){return x.id===id;})[0];
   applyConsumable(c); playTone(740,0.1);
@@ -1168,9 +1172,11 @@ function hurtPlayer(dmg){
 }
 function combatLoop(t){
   if(screen!=='combat'||!fight) return;
-  var dt=Math.max(0,Math.min(0.033,(t-lastT)/1000)); lastT=t; run.time+=dt; fight.t+=dt;
-  stepCombat(dt); drawCombat();
-  if(screen==='combat') raf=requestAnimationFrame(combatLoop);
+  raf=requestAnimationFrame(combatLoop); /* queue first: a bad frame must not freeze combat */
+  try{
+    var dt=Math.max(0,Math.min(0.033,(t-lastT)/1000)); lastT=t; run.time+=dt; fight.t+=dt;
+    stepCombat(dt); drawCombat();
+  }catch(e){ if((combatLoop.errs=(combatLoop.errs||0)+1)<3)console.error('combat frame skipped',e); }
 }
 function stepCombat(dt){
   var f=fight;
@@ -1371,7 +1377,7 @@ function stepCombat(dt){
   /* stres */
   var stressRate=(run.hp<run.maxhp*0.3?1.6:0.35)*(run.upgrades.cigCalm?0.5:1)+(run.upgrades.rakijaDmg?0.25:0);
   run.stress=clamp(run.stress+stressRate*dt,0,100);
-  if(run.stress>=100){ run.stress=70; run.hp-=10; alert('😖 PANIKA! Stres te slomio: -10 HP.'); }
+  if(run.stress>=100){ run.stress=70; run.hp-=10; smToast('😖 PANIKA! Stres te slomio: -10 HP.'); }
   /* kraj sobe: kratki victory bounce prije prijelaza */
   if(!f.enemies.length&&screen==='combat'&&run.mode!=='survival'&&!dCalm()&&f.victoryT<0.85){
     f.victoryT+=dt; f.parts=f.parts.filter(function(p){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.t-=dt; return p.t>0; });

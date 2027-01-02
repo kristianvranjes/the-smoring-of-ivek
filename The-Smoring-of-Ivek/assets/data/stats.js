@@ -488,7 +488,7 @@ function helpHtml() {
     '<b>E</b> bomba · <b>Q</b> aktivni predmet · <b>F</b> karta/pilula · <b>P/Esc</b> pauza · <b>M</b> zvuk. ' +
     'Na mobitelu: lijevi stick kreće, desni cilja i puca, 💣 bomba, ✦ aktivni.</p>' +
     '<p class="smStP">Očisti sobu da se vrata otključaju. <b>★ Treasure</b> = besplatan predmet na postolju, ' +
-    '<b>T Kiosk</b> = trgovina (KM), <b>☠ Boss</b> ostavlja nagradu, <b>🍷 Celler</b> je prolaz dolje. ' +
+    '<b>T Kiosk</b> = trgovina (KM), <b>☠ Boss</b> ostavlja nagradu, <b>🍷 Cellar</b> je prolaz dolje. ' +
     'Tajna soba nema vrata ni oznaku na karti — otvara je samo bomba uz pravi zid. Sve što pokupiš se slaže (stacka) i vidi na liku; ' +
     'predmeti s <b>⚠ DOWNSIDE</b> imaju cijenu — pročitaj opis prije zalogaja. Nakon bossa ponekad se otvori deal portal. ' +
     'Cilj: kroz 15 katova do Velikog Gazde.</p>') +

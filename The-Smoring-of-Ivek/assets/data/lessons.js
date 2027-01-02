@@ -184,7 +184,7 @@ var css=''
 +'.smFlash.win{background:radial-gradient(circle at 50% 42%,rgba(255,220,120,.5),rgba(255,170,40,0) 65%)}'
 +'.smFlash.over{background:radial-gradient(circle at 50% 42%,rgba(200,30,30,.45),rgba(60,0,0,0) 70%)}'
 +'.smFlash.on{opacity:1}'
-+'#ovStart{gap:8px;flex-direction:column!important;flex-wrap:nowrap!important;align-items:center;justify-content:safe center!important;overflow-y:auto;touch-action:pan-y;padding:18px 12px}'
++'#ovStart{gap:8px;flex-direction:column!important;flex-wrap:nowrap!important;align-items:center;justify-content:safe center!important;overflow-y:auto;touch-action:pan-y;padding:18px 12px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}'
 +'#ovStart>*{margin-left:auto;margin-right:auto;text-align:center}'
 +'#menuSimple{margin-left:auto;margin-right:auto;margin-bottom:auto}'
 +'#ovStart .heroimg{margin-top:auto}'
@@ -192,24 +192,30 @@ var css=''
 +'.menuModes .playbtn{min-width:0;overflow-wrap:anywhere}'
 +'.menuTiles{grid-template-columns:repeat(5,minmax(0,1fr))!important}'
 +'.menuTile{min-width:0}'
-+'#ovStart .heroimg{width:56px;height:56px;flex:none;animation:smIdle 2.6s ease-in-out infinite}'
++'.menuTile .lb{max-width:100%;text-align:center;overflow-wrap:anywhere;font-size:10px!important}'
++'#ovStart .heroimg{margin-top:0!important}#menuSimple{margin-bottom:0!important}'
++'@media (max-width:480px){.menuModes .playbtn{font-size:13px!important}.menuTile .lb{font-size:6.8px!important;letter-spacing:0!important}}'
++'#ovStart .heroimg{width:64px;height:64px;flex:none;animation:smIdle 2.6s ease-in-out infinite}'
 +'@keyframes smIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}'
 +'#ovStart .tag{font-size:11px;padding:3px 10px;max-width:94vw;flex:none}'
 +'#ovStart .big{flex:none}'
-+'#menuSimple{display:flex;flex-direction:column;gap:8px;flex:none}'
++'#menuSimple{display:flex;flex-direction:column;gap:10px;flex:none}'
++'.menuSub{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.25;opacity:.78;text-transform:none;margin-top:3px}'
++'#menuSimple .playbtn:focus-visible,.menuTile:focus-visible,.menuPanel button:focus-visible{outline:3px solid #ffe97a;outline-offset:2px}'
++'@media (max-width:480px){.menuSub{font-size:9.5px}}'
 +'#menuSimple>*,#menuSimple .playbtn,#menuSimple .menubtn{flex:none!important}'
 +'#menuSimple{width:min(94vw,520px);flex:none;padding-bottom:12px}'
 +'#menuSimple .playbtn,#menuSimple .menubtn,#menuSimple .smStatsBtn{width:100%!important;max-width:none;margin:0!important;'
 +'touch-action:pan-y;cursor:pointer;white-space:normal;overflow-wrap:break-word;text-align:center}'
-+'#menuSimple #playBtn{font-size:34px!important;padding:16px 14px 12px!important;min-height:72px}'
++'#menuSimple #playBtn{font-size:34px!important;padding:16px 14px 12px!important;min-height:86px}'
 +'#menuSimple #continueBtn,#menuSimple #postBtn{font-size:17px!important;padding:10px 12px 8px!important}'
 +'.menuModes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}'
-+'.menuModes .playbtn{min-height:64px;font-size:16px!important;line-height:1.2;padding:10px 4px 8px!important}'
-+'#menuSimple #dailyBtn{min-height:48px;font-size:17px!important;padding:10px 12px 8px!important}'
++'.menuModes .playbtn{min-height:80px;font-size:16px!important;line-height:1.2;padding:10px 4px 8px!important}'
++'#menuSimple #dailyBtn{min-height:58px;font-size:17px!important;padding:10px 12px 8px!important}'
 +'#menuSimple #dailyLine{font-size:12px;min-height:0;text-align:center}'
 +'#menuSimple #dailyLine:empty{display:none}'
 +'.menuTiles{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}'
-+'.menuTile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:68px;'
++'.menuTile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:78px;'
 +'padding:8px 2px 6px;border:2px solid rgba(212,175,55,.55);border-radius:13px;cursor:pointer;touch-action:pan-y;'
 +'background:linear-gradient(180deg,#3d1220,#200a12);color:#f3dcc0;box-shadow:0 4px 0 #000;'
 +'font-family:"Cinzel Decorative","Titan One",serif;font-weight:400}'
@@ -236,34 +242,7 @@ var css=''
 +'.menuPanel .megaCredits,.menuPanel #installLine{grid-column:1/-1;text-align:center}'
 +'#menuOpts{grid-column:1/-1}'
 +'.menuPanel .smOpts{justify-content:flex-start}'
-+'@media (prefers-reduced-motion:reduce){.smPop,#ovStart .heroimg{animation:none}}'
-/* DEEP UI PASS: centred gothic menu, labels never break mid-word,
-   mode accents restored, one spacing rhythm at every resolution. */
-+'#ovStart{gap:10px;padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}'
-+'#ovStart>*{margin-top:0;margin-bottom:0}'
-+'#ovStart #menuSimple{margin-bottom:0;width:min(94vw,560px);gap:9px;padding-bottom:0}'
-+'#ovStart .heroimg{width:66px;height:66px;margin-top:0}'
-+'#ovStart .big{font-size:clamp(40px,7.2vw,64px);line-height:1.02}'
-+'#ovStart .big::after{content:"◆ ◆ ◆";display:block;margin-top:8px;font-size:11px;letter-spacing:14px;text-indent:14px;color:rgba(212,175,55,.75);text-shadow:none;-webkit-text-stroke:0}'
-+'#ovStart #menuSimple #playBtn{font-size:36px!important;padding:17px 14px 13px!important;min-height:78px}'
-+'#ovStart .menuModes{gap:9px}'
-+'#ovStart .menuModes .playbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:72px;font-size:16px!important;letter-spacing:.02em}'
-+'#ovStart .menuModes .menuModeIcon{width:30px;height:30px;margin:0}'
-+'#ovStart #christmasBtn{color:#ffc9c2!important;box-shadow:0 5px 0 #000,0 0 22px rgba(200,40,60,.38),inset 0 1px 0 rgba(255,220,150,.25)!important}'
-+'#ovStart #descentBtn{color:#e8cf8a!important;box-shadow:0 5px 0 #000,0 0 22px rgba(120,90,200,.34),inset 0 1px 0 rgba(255,220,150,.25)!important}'
-+'#ovStart #survivingBtn{color:#ffd9e8!important;box-shadow:0 5px 0 #000,0 0 22px rgba(220,60,110,.36),inset 0 1px 0 rgba(255,220,150,.25)!important}'
-+'#ovStart #dailyBtn{min-height:52px}'
-+'#ovStart .menuTiles{gap:8px}'
-+'#ovStart .menuTile{min-height:76px;gap:5px;padding:9px 2px 7px;border-radius:14px;transition:transform .16s cubic-bezier(.34,1.56,.64,1),box-shadow .16s,background .16s}'
-+'#ovStart .menuTile .ic img{width:38px;height:38px}'
-+'#ovStart .menuTile .lb{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.01em;line-height:1.15;white-space:nowrap;overflow-wrap:normal;word-break:normal}'
-+'#ovStart .menuTile.on{box-shadow:0 4px 0 #000,0 0 20px rgba(212,175,55,.4)}'
-+'@media (hover:hover) and (pointer:fine){#ovStart .menuTile:hover{transform:translateY(-3px);box-shadow:0 7px 0 #000,0 0 22px rgba(255,170,60,.35)}#ovStart .menuPanel .menubtn:hover,#ovStart .menuPanel .smStatsBtn:hover{filter:brightness(1.22)}}'
-+'#ovStart .menuPanel{gap:8px;padding:11px;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,233,168,.14),0 10px 30px rgba(0,0,0,.45)}'
-+'#ovStart .menuPanel .menubtn,#ovStart .menuPanel .smStatsBtn,#ovStart .menuPanel .playbtn{min-height:50px;overflow-wrap:normal}'
-+'#ovStart .menuPanel .bestline{line-height:1.5}'
-+'@media (max-width:700px){#ovStart{gap:8px}#ovStart .heroimg{width:58px;height:58px}#ovStart .big{font-size:40px}#ovStart #menuSimple{gap:8px}#ovStart #menuSimple #playBtn{font-size:31px!important;min-height:70px;padding:14px 12px 11px!important}#ovStart .menuModes .playbtn{min-height:66px;font-size:13.5px!important}#ovStart .menuTile{min-height:70px}#ovStart .menuTile .ic img{width:34px;height:34px}#ovStart .menuTile .lb{font-size:9.3px;letter-spacing:0}#ovStart .menuPanel .menubtn,#ovStart .menuPanel .smStatsBtn{font-size:14.5px!important}}'
-+'@media (max-height:500px){#ovStart{gap:6px;padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}#ovStart .heroimg{display:none}#ovStart .big{font-size:31px}#ovStart .big::after{display:none}#ovStart #menuSimple{gap:6px;width:min(94vw,620px)}#ovStart #menuSimple #playBtn{font-size:27px!important;min-height:56px;padding:10px 12px 8px!important}#ovStart .menuModes .playbtn{min-height:54px;flex-direction:row;gap:7px}#ovStart .menuModes .menuModeIcon{width:24px;height:24px}#ovStart #dailyBtn{min-height:44px}#ovStart .menuTile{min-height:56px;padding:6px 2px 5px}#ovStart .menuTile .ic img{width:28px;height:28px}}';
++'@media (prefers-reduced-motion:reduce){.smPop,#ovStart .heroimg{animation:none}}';
 var st=document.createElement('style');st.id='smLessonsCss';st.textContent=css;document.head.appendChild(st);
 
 var MENU_TILES=[
@@ -273,7 +252,16 @@ var MENU_TILES=[
  ['statistika','chart','Statistika'],
  ['postavke','gear','Postavke']];
 var MODE_ICONS={christmasBtn:'tree',descentBtn:'swords',survivingBtn:'runner',dailyBtn:'sun'};
-function modeIconHtml(id){var n=MODE_ICONS[id];return n?'<img class="menuModeIcon" src="assets/menu-icons/icon_'+n+'.png" alt="">':'';}
+function modeIconHtml(id){var src=MODE_ICONS[id]?'assets/menu-icons/icon_'+MODE_ICONS[id]+'.png':null;
+ return src?'<img class="menuModeIcon" width="28" height="28" decoding="async" onerror="this.style.display=\'none\'" src="'+src+'" alt="">':'';}
+/* One-line "what is this?" under each play choice — a new player should
+   not have to guess what Descent/Surviving/Daily mean. [HR,EN] */
+var MENU_SUB={playBtn:['Kampanja · 15 katova','Campaign · 15 floors'],
+ christmasBtn:['16. kat · Deda Mraz','Floor 16 · Deda Mraz boss'],
+ descentBtn:['Potezni odred + grad','Turn-based squad + town'],
+ survivingBtn:['Valovi · auto-oružje','Waves · auto-weapons'],
+ dailyBtn:['Isti seed za sve danas','Same seed for everyone today']};
+function menuSubHtml(id){var t=MENU_SUB[id];return t?'<small class="menuSub">'+t[curLang()==='en'?1:0]+'</small>':'';}
 function menuPanel(id){
   var p=$('menuPanel-'+id);if(p)return p;
   var wrap=$('menuSimple');if(!wrap)return null;
@@ -309,29 +297,24 @@ var I18N={
  menuQuestsBtn:['📜 Zadaci','📜 Quests'],menuRelBtn:['💛 Odnosi','💛 Relationships'],
  expBtn:['📖 Zbirka svega','📖 Collection'],menuLoreBtn:['📚 Priča','📚 Lore'],
  menuReplayBtn:['▶ Runovi','▶ Runs'],menuWeeklyBtn:['🗓 Tjedni','🗓 Weekly'],
- 'smStatsBtn-ach':['★ Postignuća','★ Achievements'],achBtn:['★ Polica','★ Shelf'],
+ 'smStatsBtn-ach':['★ Postignuća','★ Achievements'],achBtn:['★ Polica medalja','★ Medal shelf'],
  'smStatsBtn-stats':['📊 Statistika','📊 Statistics'],savesBtn:['🗄 Save','🗄 Saves'],
  'smStatsBtn-help':['❓ Kako igrati','❓ How to play'],menuSoundBtn:['🔊 Zvuk','🔊 Sound'],
  'smStatsBtn-credits':['✨ Zasluge','✨ Credits'],installBtn:['📱 App','📱 App'],pcDownloadBtn:['💻 PC ZIP','💻 PC ZIP'],
  seedBtn:['🌱 Seed','🌱 Seed'],resumeBtn:['▶ NASTAVI','▶ RESUME'],saveQuitBtn:['💾 SPREMI I IZAĐI','💾 SAVE & QUIT'],
  restartBtn1:['↻ PONOVNO','↻ RESTART'],quitMenuBtn:['✕ IZLAZ U MENI','✕ QUIT TO MENU'],
  savesBackBtn:['✕ NATRAG','✕ BACK'],achBackBtn:['✕ NATRAG','✕ BACK'],
- smFsBtn:['⛶ Puni zaslon','⛶ Fullscreen'],smQuitBtn:['✕ Izlaz','✕ Quit'],
- dexCloseBtn:['✕ ZATVORI','✕ CLOSE'],againBtn:['↻ IGRAJ PONOVNO','↻ PLAY AGAIN'],
- retryBtn:['↻ POKUŠAJ PONOVNO','↻ TRY AGAIN'],winPostBtn:['▶ NASTAVAK — KATOVI 10–12','▶ POSTGAME — FLOORS 10–12']
+ smFsBtn:['⛶ Puni zaslon','⛶ Fullscreen'],smQuitBtn:['✕ Izlaz','✕ Quit']
 };
 var TILE_I18N={likovi:['Likovi','Characters'],zbirka:['Zbirka','Collection'],postignuca:['Postignuća','Achievements'],statistika:['Statistika','Statistics'],postavke:['Postavke','Settings']};
 function applyLanguage(){
  var en=curLang()==='en',i=en?1:0;
  document.documentElement.lang=en?'en':'hr';
- Object.keys(I18N).forEach(function(id){var b=$(id);if(b){b.innerHTML=modeIconHtml(id)+iconLabel(I18N[id][i]);b.dataset.menu3=I18N[id][i];}});
+ Object.keys(I18N).forEach(function(id){var b=$(id);if(b){b.innerHTML=modeIconHtml(id)+iconLabel(I18N[id][i])+menuSubHtml(id);b.dataset.menu3=I18N[id][i];}});
  Object.keys(TILE_I18N).forEach(function(id){var b=$('menuTile-'+id);if(b){var lb=b.querySelector('.lb');if(lb)lb.textContent=TILE_I18N[id][i];b.setAttribute('aria-label',TILE_I18N[id][i]);}});
  var si=$('seedInput');if(si)si.placeholder=en?'Seed (empty = random)':'Sjeme (prazno = slučajno)';
  var il=$('installLine');if(il)il.textContent=en?'Installed app also works offline 📴':'Instalirana app radi i offline 📴';
  var lb=$('menuLangBtn');if(lb)lb.textContent=en?'🌐 Language: EN':'🌐 Jezik: HR';
- var xb=$('smExitBtn');if(xb){xb.textContent=en?'✕ EXIT':'✕ IZLAZ';
-  xb.setAttribute('aria-label',en?'Exit to main menu':'Izlaz u glavni izbornik');
-  xb.title=en?'Exit to main menu':'Izlaz u glavni izbornik';}
  var mega=$('megaPanel');if(mega){var sum=mega.querySelector('summary');if(sum)sum.innerHTML=(en?'⚖ Mutators ':'⚖ Mutatori ')+'<span id="megaMutCount"></span>';}
 }
 function toggleLanguage(){
@@ -352,13 +335,14 @@ function declutter(){
     MENU_TILES.forEach(function(t){
       var b=document.createElement('button');b.type='button';b.className='menuTile';
       b.id='menuTile-'+t[0];b.setAttribute('aria-label',t[2]);
-      b.innerHTML='<span class="ic"><img src="assets/menu-icons/icon_'+t[1]+'.png" alt=""></span><span class="lb">'+t[2]+'</span>';
+      b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','menuPanel-'+t[0]);
+      b.innerHTML='<span class="ic"><img width="36" height="36" decoding="async" onerror="this.style.display=\'none\'" src="assets/menu-icons/icon_'+t[1]+'.png" alt=""></span><span class="lb">'+t[2]+'</span>';
       b.onclick=function(){
         var open=$('menuPanel-'+t[0])&&$('menuPanel-'+t[0]).classList.contains('open');
         MENU_TILES.forEach(function(x){
           var p=$('menuPanel-'+x[0]);if(p)p.classList.remove('open');
-          var tb=$('menuTile-'+x[0]);if(tb)tb.classList.remove('on');});
-        if(!open){var p=$('menuPanel-'+t[0]);if(p)p.classList.add('open');b.classList.add('on');}
+          var tb=$('menuTile-'+x[0]);if(tb){tb.classList.remove('on');tb.setAttribute('aria-expanded','false');}});
+        if(!open){var p=$('menuPanel-'+t[0]);if(p)p.classList.add('open');b.classList.add('on');b.setAttribute('aria-expanded','true');}
       };
       tiles.appendChild(b);
     });
@@ -366,8 +350,9 @@ function declutter(){
     MENU_TILES.forEach(function(t){menuPanel(t[0]);});
   }
   var wrap=$('menuSimple'),modes=$('menuModes'),tiles=$('menuTiles');
-  /* redoslijed: PLAY, continue/postgame, 3 moda, Daily, ikone, paneli */
-  [['playBtn','▶ IGRAJ'],['continueBtn','▶ NASTAVI'],['postBtn','▶ NASTAVAK']].forEach(function(x){
+  /* redoslijed: CONTINUE (nastavi gdje si stao) pa PLAY pa POSTGAME,
+     3 moda, Daily, ikone, paneli. Skriveni gumbi ne zauzimaju mjesto. */
+  [['continueBtn','▶ NASTAVI'],['playBtn','▶ IGRAJ'],['postBtn','▶ NASTAVAK']].forEach(function(x){
     var b=shortLabel($(x[0]),x[1]);if(b)wrap.insertBefore(b,modes);});
   [['christmasBtn','Božić'],['descentBtn','Silazak'],['survivingBtn','Preživljavanje']]
     .forEach(function(x){var b=shortLabel($(x[0]),x[1]);if(b)modes.appendChild(b);});
@@ -378,7 +363,6 @@ function declutter(){
   putPanel('likovi',menuBtn('menuCharBtn','👥 Odaberi lika',
     function(){var b=$('playBtn');if(b)b.click();}),null,true);
   putPanel('likovi',menuBtn('menuMakerBtn','🎨 Stvaralac likova',expOpen('maker')));
-  putPanel('likovi',menuBtn('menuMasteryBtn','🏆 Majstorstvo',expOpen('mastery')));
   putPanel('likovi',menuBtn('menuQuestsBtn','📜 Zadaci',expOpen('quests')));
   putPanel('likovi',menuBtn('menuRelBtn','💛 Odnosi',expOpen('rel')));
   /* ZBIRKA */
@@ -388,20 +372,19 @@ function declutter(){
   putPanel('zbirka',menuBtn('menuWeeklyBtn','🗓 Tjedni',expOpen('weekly')));
   /* POSTIGNUCA */
   putPanel('postignuca',$('smStatsBtn-ach'),'★ Postignuća',true);
-  putPanel('postignuca',$('achBtn'),'★ Polica',true);
+  putPanel('postignuca',$('achBtn'),'★ Polica medalja',true);
+  putPanel('postignuca',menuBtn('menuMasteryBtn','🏆 Majstorstvo',expOpen('mastery')),null,true);
   /* STATISTIKA */
   putPanel('statistika',$('smStatsBtn-stats'),'📊 Statistika',true);
   ['bestLine','smMasteryLine','activeSlotLine','megaStatsLine']
     .forEach(function(id){putPanel('statistika',$(id),null,true);});
-  /* POSTAVKE */
+  /* POSTAVKE — redom: jezik/zvuk/pomoć, save, opcije runa
+     (seed + mutatori), instalacija, pa kontrole/priča/zasluge na dnu */
   putPanel('postavke',menuBtn('menuLangBtn',curLang()==='en'?'🌐 Language: EN':'🌐 Jezik: HR',toggleLanguage),null,true);
-  putPanel('postavke',$('savesBtn'),'🗄 Save');
-  putPanel('postavke',$('smStatsBtn-help'),'❓ Kako igrati');
   putPanel('postavke',menuBtn('menuSoundBtn','🔊 Zvuk',
     function(){var b=$('muteBtn');if(b)b.click();}));
-  putPanel('postavke',$('smStatsBtn-credits'),'✨ Zasluge');
-  putPanel('postavke',$('installBtn'),'📱 App');
-  putPanel('postavke',$('pcDownloadBtn'),'💻 PC ZIP');
+  putPanel('postavke',$('smStatsBtn-help'),'❓ Kako igrati');
+  putPanel('postavke',$('savesBtn'),'🗄 Save',true);
   var seedRow=$('seedInput')?$('seedInput').parentNode:null;
   if(seedRow&&seedRow.id!=='menuSimple'){seedRow.id='menuSeedRow';
     shortLabel($('seedBtn'),'🌱 Seed');
@@ -418,9 +401,12 @@ function declutter(){
       SMORING_MASTERY.bindOpts(opts,renderOpts);};
     renderOpts();putPanel('postavke',opts,null,true);
   } else putPanel('postavke',$('menuOpts'),null,true);
+  putPanel('postavke',$('installBtn'),'📱 App');
+  putPanel('postavke',$('pcDownloadBtn'),'💻 PC ZIP');
   putPanel('postavke',$('installLine'),null,true);
   putPanel('postavke',ov.querySelector('.keys'),null,true);
   putPanel('postavke',ov.querySelector('.ovtext'),null,true);
+  putPanel('postavke',$('smStatsBtn-credits'),'✨ Zasluge',true);
   Array.prototype.forEach.call(ov.querySelectorAll('.megaCredits'),function(n){putPanel('postavke',n,null,true);});
   /* smStatsRow se NE brise: stats.js ga inace ponovno ubaci. Samo sakrij. */
   var sr=$('smStatsRow');if(sr&&!sr.children.length)sr.style.display='none';
@@ -592,11 +578,9 @@ function addExit(){
     +'body.sm-exit-on #odred .btop .bt{margin-left:126px}#smExitBtn{font-size:16px;padding:9px 14px;min-height:48px}}';
   document.head.appendChild(st);
   var b=document.createElement('button');
-  b.id='smExitBtn';b.type='button';
-  var en0=curLang()==='en';
-  b.textContent=en0?'✕ EXIT':'✕ IZLAZ';
-  b.setAttribute('aria-label',en0?'Exit to main menu':'Izlaz u glavni izbornik');
-  b.title=en0?'Exit to main menu':'Izlaz u glavni izbornik';
+  b.id='smExitBtn';b.type='button';b.textContent='✕ IZLAZ';
+  b.setAttribute('aria-label','Izlaz u glavni izbornik');
+  b.title='Izlaz u glavni izbornik';
   b.onclick=exitToMenu;
   document.body.appendChild(b);
   var tick=function(){var up=modeUp();b.classList.toggle('on',up);

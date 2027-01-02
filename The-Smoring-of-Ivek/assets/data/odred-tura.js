@@ -69,7 +69,7 @@ window.ODRED_SHOW=function(o){
     bits(false);
     if((ph==='idle'||ph==='charge')&&ready('star')){ for(var i=0;i<5;i++){ var on=i<lvl,d=Math.round((on&&i===lvl-1?9+pulse*8:9)*Z/ (Z>4?1.25:1)); x.globalAlpha=on?1:.16; var gap=12*Z/(Z>4?1.25:1); x.drawImage(img.star,Math.round(cx+(i-2)*gap-d/2),Math.round((side?Z*8:ty+27*Z)-d/2),d,d); } x.globalAlpha=1; }
     if(flash>0){ x.setTransform(1,0,0,1,0,0); x.globalAlpha=Math.min(.9,flash); x.fillStyle=T>3?'#fff6d8':c; x.fillRect(0,0,W,H); x.globalAlpha=1; } }
-  function loop(now){ if(over||!el.isConnected||o.root.style.display==='none')return; var dt=Math.min(50,last?now-last:16); last=now; size(); tick(dt); draw(); requestAnimationFrame(loop); }
+  function loop(now){ if(over||!el.isConnected||o.root.style.display==='none')return; requestAnimationFrame(loop); try{ var dt=Math.min(50,last?now-last:16); last=now; size(); tick(dt); draw(); }catch(e){} }
   var firstTura=false;
   try{ var st={}; try{ st=JSON.parse(localStorage.getItem('smoring-stats')||'{}')||{}; }catch(e){}
     firstTura=!st.turaSeen; st.turaSeen=(st.turaSeen||0)+1; st.turaReveals=(st.turaReveals||0)+n;

@@ -267,15 +267,15 @@ O.CHAPTERS=[
  {id:'kuca',n:'Bakina kuća',lv:5,pow:2,hp:.95,foes:['prasina','papucica','usisavac','skare'],elite:'teta',boss:'bBaka',alt:['bKrofna'],d:'Izuj se. Odmah.'},
  {id:'most',n:'Stari most',lv:7,pow:1,hp:1,foes:['kamenjak','ovan','golub','inkasator'],elite:'kip',boss:'bMost',alt:['bZmaj'],d:'Mostarina se plaća. U krvi ili u kovanicama.'},
  {id:'pakao',n:'Pakao',lv:9,pow:0,hp:0.85,foes:['vrazic','plamenko','kost','kuga'],elite:'krampus',boss:'bVrag',alt:['bKotao','bKerber'],d:'Stol je rezerviran na tvoje ime.'},
- {id:'nebo',n:'Nebeski stol',lv:11,pow:-3,hp:.72,foes:['vukodlak','vjestica','drekavac','kuga'],elite:'domovoj',boss:'bGazda',alt:['bAndeo'],d:'Veliki Gazda čeka. Račun plaća onaj tko izgubi.'},
- {id:'ulica',n:'Zadnji tramvaj',lv:12,pow:-1,hp:.76,foes:['cistac','nocniStakor','kontrolor','bljuzga'],elite:'susjed',boss:'bTramvaj',alt:['bInspektor'],d:'Tri su ujutro. Sljedeći tramvaj vozi ravno na tebe.'},
+ {id:'nebo',n:'Nebeski stol',lv:11,pow:-2,hp:.72,foes:['vukodlak','vjestica','drekavac','kuga'],elite:'domovoj',boss:'bGazda',alt:['bAndeo'],d:'Veliki Gazda čeka. Račun plaća onaj tko izgubi.'},
+ {id:'ulica',n:'Zadnji tramvaj',lv:12,pow:-1,hp:.8,foes:['cistac','nocniStakor','kontrolor','bljuzga'],elite:'susjed',boss:'bTramvaj',alt:['bInspektor'],d:'Tri su ujutro. Sljedeći tramvaj vozi ravno na tebe.'},
  {id:'tavan',n:'Tavan',lv:13,pow:0,hp:.85,foes:['stiropor','lutak','staraPrasina','zahrdjale'],elite:'tavanski',boss:'bTelevizor',alt:['bLutka'],d:'Netko je gore ostavio upaljen televizor. Prije trideset godina.'},
  {id:'kuhinja',n:'Velika kuhinja',lv:14,pow:-1,hp:.9,foes:['kriska','lonac','ulje','zacin'],elite:'prezrela',boss:'bPecenje',alt:['bBurek','bCevap','bAjvar'],d:'Nedjeljni ručak se predomislio i sad on jede goste.'},
  {id:'salter',n:'Šalter broj 3',lv:15,pow:0,hp:.8,foes:['ovrsitelj','klijent','pismonosa','paket'],elite:'sefica',boss:'bSalter',d:'Imaš broj 8.412. Trenutno je na redu 11.'},
  {id:'katedrala',n:'Katedrala',lv:16,pow:0,hp:.8,foes:['svijecnjak','zvonar','bezPlace','jauk'],elite:'svetac',boss:'bArkandeo',alt:['bZvono'],d:'Gore imaju popis svega što si pojeo. Dug je.'},
  {id:'svemir',n:'Janjetina u orbiti',lv:17,pow:0,hp:.95,foes:['marsovac','meteor','satelit','iskra'],elite:'kapetan',boss:'bPeka',alt:['bMjesec'],d:'Selo je izgubilo janje. Ti si izgubio tlo pod nogama.'},
  {id:'tvrdava',n:'Stara tvrđava',lv:18,pow:0,hp:.9,foes:['vucja','bojni','zaboravljen','nocna'],elite:'kula',boss:'bPobednik',d:'Spomenik je sišao sa stupa i traži protivnika.'},
- {id:'zadnja',n:'Zadnja kafana',lv:20,pow:1,hp:.75,foes:['zadnjaBoca','prolivena','sankerica','vrazjiKonobar'],elite:'izbKrampus',boss:'bKafanaKing',d:'Iza nje nema ničega. Zato svi ostaju do jutra.'}
+ {id:'zadnja',n:'Zadnja kafana',lv:20,pow:1,hp:.85,foes:['zadnjaBoca','prolivena','sankerica','vrazjiKonobar'],elite:'izbKrampus',boss:'bKafanaKing',d:'Iza nje nema ničega. Zato svi ostaju do jutra.'}
 ];
 /* every boss and the chapter it lives in; a boss can be met anywhere, so its strength is fitted to the place */
 O.HOME={}; O.CHAPTERS.forEach(function(c,i){ [c.boss].concat(c.alt||[]).forEach(function(b){ O.HOME[b]=i; }); });
@@ -462,19 +462,6 @@ P.plan=function(){ var B=this,taken={},L=B.orderList.filter(function(o){ return 
   return taken; };
 P.forecast=function(o){ var B=this,h=B.unit(o.h),e=B.unit(o.u),s=e.slots[o.s],a=B.heroSide(h,o,e,s); var out={clash:o.clash,min:a.b,max:a.b+a.c*a.k,dmg:B.expected(h,B.skill(h,o),e,a)};
   if(o.clash)out.win=O.winChance(a,B.side(e,s.sk,h,0)); return out; };
-/* what the player must see before ordering: every enemy slot that is a
-   telegraphed big/AoE attack, who it targets, and whether a clash can stop it */
-P.telegraphs=function(){ var B=this,out=[];
-  B.alive('e').forEach(function(e){ (e.slots||[]).forEach(function(s,i){
-    if(s.sk.big||s.sk.aoe)out.push({u:e.id,s:i,n:e.n,sk:s.sk.n,big:!!s.sk.big,
-      aoe:!!s.sk.aoe,target:s.t,stag:!!e.stag}); }); });
-  return out; };
-/* stagger/phase readability: which threshold is next and how much HP to it */
-P.phaseOf=function(u){ var frac=u.max?u.hp/u.max:0,next=null;
-  (u.thr||[]).forEach(function(t){ if(frac>t&&(next===null||t>next))next=t; });
-  return {frac:frac,phase:(u.thr||[]).filter(function(t){ return frac<=t; }).length+1,
-    phases:(u.thr||[]).length+1,nextAt:next,
-    hpToNext:next===null?0:Math.max(0,Math.ceil(u.hp-next*u.max)),stag:u.stag||0}; };
 P.mult=function(a,sk,b){ var B=this,m=O.lvDmg(a.lv)*(b.def.res&&b.def.res[sk.t]||1); if(a.side==='h'){ m*=B.dmgMul*(1+B.g(sk.t))*(1+B.pas('teamDmg'));
   var role=a.def.role; if((B.t.distRatnicka&&(role==='Napadač'||role==='Štit'))||(B.t.distKafanska&&(role==='Podrška'||role==='Ometač'))||(B.t.distBakina&&role==='Iscjelitelj'))m*=1.08; if(sk.cost)m*=1+.08*(B.t.radionica||0); if(B.known[b.eid])m*=1+.03*(B.t.zbirka||0); if(a.def.pas.big&&b.max>=O.BIG*B.ehp)m*=1+a.def.pas.big; var v=a.def.pas.vsDmg; if(v&&b.st[v[0]])m*=1+v[1]; if(b.stag)m*=1+(a.def.pas.stagDmg||0)+B.g('stagDmg'); } return m*(b.stag?1.6:1); };
 P.expected=function(a,sk,b,s){ var t=0; for(var i=1;i<=s.k;i++)t+=s.b+s.c*s.p*i; return Math.round(t*this.mult(a,sk,b)); };

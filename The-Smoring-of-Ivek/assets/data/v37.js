@@ -25,7 +25,7 @@ var CARDS37={
   pk2c:['TREF DVOJKA','Doubles your bombs.'], pk2d:['KARO DVOJKA','Doubles your KM.'], pk2s:['PIK DVOJKA','Doubles your keys.'], pk2h:['HERC DVOJKA','Doubles your red hearts.'],
   pkAc:['TREF AS','Every pickup in the room becomes a BOMB.'], pkAd:['KARO AS','Every pickup in the room becomes KM.'], pkAs:['PIK AS','Every pickup in the room becomes a KEY.'], pkAh:['HERC AS','Every pickup in the room becomes a HEART.'],
   royal:['ROYAL FLUSH','10 KM, 2 keys, 2 bombs and a soul heart.'],
-  joker:['JOKER',"Takes you straight to MATIJA DEAL or JESUS DEAL."],
+  joker:['JOKER',"Takes you straight to MATIJA'S FORMAL or JESUS'S LOVE."],
   bDecko:['BELA: DEČKO ADUT','The strongest trump: a lot of extra DMG for 30 seconds.'], bDevet:['BELA: DEVETKA ADUT','Second strongest trump: much faster shots for 30 seconds.'],
   bBela:['BELA!','King and queen together: all red hearts back and one soul heart.'], bTerca:['TERCA','Three in a row: +10 KM.'], bKvarta:['KVARTA','Four in a row: 50 points straight into everybody in the room.'],
   bBelot:['BELOT!','Every enemy in the room is out. A boss loses a quarter of its health.'], bStih:['ŠTIH','Everything for sale in this room is half price. Nothing for sale: +4 KM.'], bAs:['AS ŽIR','Nothing can hurt you for 8 seconds.'],
