@@ -6,7 +6,7 @@
    scope pokriva samo assets/ i index.html nikad nije kontroliran.
    Ova datoteka ipak ispravno rješava putanje i iz assets/ (precache),
    ali fetch presretanje radi tek kad je u korijenu. */
-var CACHE = 'smoring-v104-20270102-ostali-nedostaci';
+var CACHE = 'smoring-v105-20270102-prijevod';
 var SCOPE = self.registration.scope;               // završava s '/'
 var ROOT = /\/assets\/$/.test(SCOPE) ? SCOPE.slice(0, -7) : SCOPE;
 function U(p) { return new URL(p, ROOT).href; }
@@ -21,7 +21,7 @@ var CORE = [
   'assets/data/weapons-stands.js', 'assets/data/surviving-zvuk.js',
   'assets/data/mastery.js', 'assets/data/stats.js', 'assets/data/surviving.js',
   'assets/data/expansion.js', 'assets/data/lessons.js', 'assets/data/desktop.js',
-  'assets/data/phases.js', 'assets/data/vfx50.js', 'assets/data/overhaul.js', 'assets/data/i18n.js',
+  'assets/data/phases.js', 'assets/data/vfx50.js', 'assets/data/overhaul.js', 'assets/data/prijevod.js', 'assets/data/i18n.js',
   'assets/odred/odred.css', 'assets/odred/kip_ivek.png', 'assets/odred/kip_ivek_sjena.png',
   'assets/fonts/luckiest-guy.ttf', 'assets/fonts/space-grotesk-400.ttf',
   'assets/fonts/space-grotesk-500.ttf', 'assets/fonts/space-grotesk-600.ttf',
