@@ -1,7 +1,7 @@
 /* Ujednacen stil: piksel-sloj vraca platno, sve se slike ucitaju, likovi u sobama i ikone su nacrtani. */
 const ok=(n,c,d)=>{ if(d!==undefined){ if(c!==d)console.log('   ',c); c=c===d; } console.log(c?'ok  ':'BAD ',n); if(!c)errors.push('nije proslo: '+n); };
 await cmd('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false}); await sleep(900);
-ok('ikone izbornika i HUD-a',await ev(`(()=>{const l=[...document.querySelectorAll('img.px')]; return l.length>20&&l.every(i=>i.complete&&i.naturalWidth===16);})()`)); await shot('stil-izbornik.png');
+ok('ikone izbornika i HUD-a',await ev(`(()=>{const l=[...document.querySelectorAll('img.px')], m=[...document.querySelectorAll('img[src*="menu-icons/"]')]; return l.length>=10&&l.every(i=>i.complete&&i.naturalWidth===16)&&m.length>5&&m.every(i=>i.complete&&i.naturalWidth);})()`)); await shot('stil-izbornik.png');
 await ev(`CHAR='ivek';startGame(4242);state='playing';showOverlay(null)`); await sleep(300);
 ok('platno je vraceno i nakon greske u crtanju',await ev(`(()=>{const c=ctx; render(); let a=ctx===c; try{PIX(()=>{throw 1;});}catch(e){} return a&&ctx===c;})()`));
 /* oblik iz koda sjeda u mrezu 2x2, slika i tekst idu izravno i ostaju iznad njega */
