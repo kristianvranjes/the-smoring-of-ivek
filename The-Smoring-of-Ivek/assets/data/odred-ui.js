@@ -273,7 +273,7 @@ function startVillage(){
   var imgs={};
   function img(src){ if(!imgs[src]){ var im=new Image(); im.src=src; imgs[src]=im; } return imgs[src]; }
   houses.forEach(function(h){ if(h.k)img(A+'odred/b_'+h.k+'_'+Math.max(1,meta.build[h.k]||1)+'.png'); });
-  img(A+'anim-descent/hero_ivek.png'); ['surviving/tlo_sava.png','surviving/rk_stablo0.png','surviving/rk_stablo1.png','surviving/rk_bacva.png','surviving/rk_gajba.png','surviving/rk_stol0.png','surviving/rk_stijena0.png','mega/prop_fence.png','design/rooms/prop_torch.png'].forEach(function(f){ img(A+f); }); npcs.forEach(function(n){ img(A+'anim-descent/hero_'+n.id+'.png'); }); animals.forEach(function(a){ img(A+'surviving/pet_'+a.t+'_list.png'); }); npcs.forEach(function(n){ n.hx=n.x; n.hy=n.y; });
+  img(A+'anim-descent/hero_ivek.png'); ['surviving/tlo_sava.png','surviving/rk_stablo0.png','surviving/rk_stablo1.png','surviving/rk_bacva.png','surviving/rk_gajba.png','surviving/rk_stol0.png','surviving/rk_stijena0.png','mega/prop_fence.png','design/rooms/prop_torch.png','odred/kip_ivek.png','odred/kip_ivek_sjena.png'].forEach(function(f){ img(A+f); }); npcs.forEach(function(n){ img(A+'anim-descent/hero_'+n.id+'.png'); }); animals.forEach(function(a){ img(A+'surviving/pet_'+a.t+'_list.png'); }); npcs.forEach(function(n){ n.hx=n.x; n.hy=n.y; });
   var V={cv:cv,ctx:ctx,keys:{},joy:{x:0,y:0,on:false},target:null,near:null,nearNpc:null,t:0,last:performance.now(),raf:0,houses:houses,npcs:npcs,animals:animals,trees:trees,lamps:lamps,img:img,W:W,H:H};
   VIL=V; vilTiles(V);
   if(vilSolid(V,vilPos.x,vilPos.y)){ vilPos.x=630; vilPos.y=673; }
@@ -674,20 +674,17 @@ function vilDraw(V){
     ctx.beginPath(); ctx.moveTo(660,1138); ctx.lineTo(654,1145); ctx.lineTo(658,1151); ctx.stroke();
     ctx.fillStyle='rgba(90,120,70,.8)';
     [[584,1148],[596,1150],[672,1149],[600,1110],[656,1111]].forEach(function(mp){ ctx.beginPath(); ctx.ellipse(mp[0],mp[1],6,3,0,0,7); ctx.fill(); });
-    /* figura: prednji Ivek, cijeli od sivog kamena (bez boje, jači kontrast) */
-    var sim=V.img(A+'sprites/v31/portrait_ivek.png');
+    /* figura: kameni kip Iveka, gleda prema naprijed (front-facing).
+       Sprite je unaprijed ispečen u kamen (sivi kamen, pukotine,
+       mahovina) — bez ctx.filter, koji stariji Safari ne podržava
+       pa je kip znao izaći u boji / krivo okrenut. */
+    var sim=V.img(A+'odred/kip_ivek.png'),sjen=V.img(A+'odred/kip_ivek_sjena.png');
     if(sim&&sim.complete&&sim.naturalWidth){
-      /* stone figure prerendered once: ctx.filter every frame is very
-         expensive on iPhone Safari and helped freeze the village */
-      if(!V.statueCv){ V.statueCv=[0,1].map(function(k){
-        var c=document.createElement('canvas'); c.width=92; c.height=100;
-        var g=c.getContext('2d'); g.imageSmoothingEnabled=false;
-        try{g.filter=k?'grayscale(1) brightness(.92) contrast(1.08)':'brightness(0)';}catch(e){}
-        g.drawImage(sim,0,0,92,100); return c; }); }
-      ctx.save(); ctx.imageSmoothingEnabled=false; ctx.globalAlpha=.35;
-      ctx.drawImage(V.statueCv[0],587,1015,92,100); /* uklesana sjena iza figure */
-      ctx.globalAlpha=1;
-      ctx.drawImage(V.statueCv[1],584,1012,92,100); ctx.restore();
+      ctx.save(); ctx.imageSmoothingEnabled=false;
+      if(sjen&&sjen.complete&&sjen.naturalWidth){ ctx.globalAlpha=.35;
+        ctx.drawImage(sjen,587,1015,92,100); /* uklesana sjena iza figure */
+        ctx.globalAlpha=1; }
+      ctx.drawImage(sim,584,1012,92,100); ctx.restore();
       /* pukotine i svijetli rubovi po kamenu figure */
       ctx.strokeStyle='rgba(40,42,46,.6)'; ctx.lineWidth=2;
       ctx.beginPath(); ctx.moveTo(606,1032); ctx.lineTo(612,1044); ctx.lineTo(607,1054); ctx.stroke();
