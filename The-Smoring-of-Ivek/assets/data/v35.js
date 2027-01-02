@@ -1,5 +1,5 @@
 "use strict";
-/* ============ v35: 20 more items and 4 transformations ============
+/* ============ v35: 26 more items and 4 transformations ============
    Loaded right after v34.js, which calls the *35 hooks below. */
 /* id: [name, colour, symbol, description, where (as in v34: t d a A), set] */
 var ITEMDEF35={
@@ -22,7 +22,13 @@ var ITEMDEF35={
   perun:['PERUNOVA SJEKIRA','#c4c8d4','PS','TEARS sometimes call LIGHTNING that jumps between enemies. +DMG.','a','zduhac'],
   vila:['VILINA KRILA','#c4f0e8','VK','FLIGHT, and one hit in five passes right through you.','a','zduhac'],
   potkova:['POTKOVA','#c4c8d4','PO','+3 LUCK, and enemies drop KM more often.','t','zduhac'],
-  gusle:['GUSLE','#be783c','GU','ACTIVE: ten verses. Every shot in the air vanishes and everybody falls asleep for 4 seconds.','A','']
+  gusle:['GUSLE','#be783c','GU','ACTIVE: ten verses. Every shot in the air vanishes and everybody falls asleep for 4 seconds.','A',''],
+  krvavica:['KRVAVICA','#5a1420','KR','Blood sausage: every 15th enemy you kill heals half a heart.','d',''],
+  dalekozor:['DALEKOZOR S TRIBINA','#302a36','DT','The view from the cheap seats: much longer RANGE and faster tears.','d',''],
+  baklja:['BAKLJA S TRIBINA','#e0322c','BT','You light a flare at every door: enemies start each fight with a quarter of their health burned away.','d',''],
+  tamjan:['TAMJAN','#c8a03c','TA','Holy smoke: every 5 seconds, when a shot comes close, all shots around you vanish.','a',''],
+  svetaVodica:['SVETA VODICA','#60a8e0','SV','A full heal on every new floor.','a',''],
+  crkvenoZvono:['CRKVENO ZVONO','#e6b43c','CZ','When you are hit the bell rings: every shot vanishes and enemies are stunned for 2.5 seconds.','a','']
 };
 ACT34.gusle=4;
 Object.keys(ITEMDEF35).forEach(function(id){
@@ -31,7 +37,7 @@ Object.keys(ITEMDEF35).forEach(function(id){
   i.src='assets/items/'+id+'.png'; ITEMIMG32[id]=i;
 });
 FOOD_ITEMS.push('raznjici','cvarci','kobasica');
-Object.assign(BONUS32,{raznjici:{dmg:0.5},kobasica:{dmg:0.4},turska:{fire:25,spd:10},kokta:{dmg:0.2},pelinkovac:{dmg:0.3},carape:{spd:20},pekmez:{dmg:0.4},glog:{dmg:0.3},perun:{dmg:0.5},vila:{spd:8}});
+Object.assign(BONUS32,{raznjici:{dmg:0.5},kobasica:{dmg:0.4},turska:{fire:25,spd:10},kokta:{dmg:0.2},pelinkovac:{dmg:0.3},carape:{spd:20},pekmez:{dmg:0.4},glog:{dmg:0.3},perun:{dmg:0.5},vila:{spd:8},dalekozor:{range:180,shot:0.15}});
 
 /* ============ TRANSFORMATIONS ============
    Three items of one set found in the same run change you for the rest of it, even if a die takes the items later. */
@@ -67,9 +73,9 @@ function status35(){ return Object.keys(SETS35).filter(function(k){return tf35(k
 /* collection: every set with its pieces; pieces never seen stay silhouettes */
 function setsHtml35(disc){
   return Object.keys(SETS35).map(function(k){ var s=SETS35[k];
-    return '<div class="dexcell"><div style="font-weight:800;font-size:12px;color:#7a2a10">'+s[1]+' '+s[0]+'</div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:#7a4a10">TRANSFORMATION • ANY 3 IN ONE RUN</div><div>'+
+    return '<div class="dexcell"><div style="font-weight:800;font-size:12px;color:#f3d27a">'+s[1]+' '+s[0]+'</div><div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:#e8b64c">TRANSFORMATION • ANY 3 IN ONE RUN</div><div>'+
       s[3].map(function(id){ var ok=!!disc[id]||!!(player&&has(id)), n=ok?ITEMS[id].name:'Undiscovered item'; return '<img src="'+(FOODIMG[id]||ITEMIMG32[id]).src+'" alt="'+n+'" title="'+n+'" class="'+(ok?'':'sil')+'" style="width:26px;height:26px;image-rendering:pixelated"/>'; }).join('')+
-      '</div><div style="font-size:11px;color:#4a2a12;line-height:1.3">'+s[2]+'</div></div>'; }).join('');
+      '</div><div style="font-size:11px;color:#e2d2b2;line-height:1.3">'+s[2]+'</div></div>'; }).join('');
 }
 
 /* ============ EFFECTS ============ */
@@ -102,25 +108,31 @@ function bossDmg35(d){ return has('glog')&&boss.hp<boss.maxHp*0.25?d*1.5:d; }
 function onKill35(e){
   if(has('cvarci')&&bullets.length<150){ var st=stats(); for(var i=0;i<6;i++)bullets.push(mkBullet(player,e.x,e.y,i*1.047+0.3,st,st.dmg*0.4,true)); }
   if(e.noDrop)return;
+  if(has('krvavica')&&(player.krvN=(player.krvN||0)+1)>=15){ player.krvN=0; if(player.hp<player.maxHp){ player.hp++; SFX.heart(); addText(player.x,player.y-52,'KRVAVICA: +½ HEART','#e0506a',14); } }
   if(has('medica')&&Math.random()<0.06)pickups.push({type:'heart',k:heartKind34(),x:e.x,y:e.y,t:0,drop:true});
   if(has('potkova')&&Math.random()<0.25)pickups.push({type:'coin',val:1,x:e.x,y:e.y,t:0,drop:true});
 }
 function dodge35(){ if(!has('vila')||Math.random()>0.2)return false; player.invuln=0.7; addText(player.x,player.y-52,'RIGHT THROUGH YOU!','#c4f0e8',14); return true; }
 function onHurt35(){
   if(has('nazar')){ var st=stats(); for(var i=0;i<10;i++){ var b=mkBullet(player,player.x,player.y,i*0.628,st,st.dmg,true); b.homing=true; bullets.push(b); } }
+  if(has('crkvenoZvono')){ ebullets.length=0; enemies.forEach(function(e){ e.stunT=Math.max(e.stunT||0,2.5); }); SFX.slam(); addText(player.x,player.y-88,'DONG!','#ffe08a',20); }
   if(tf35('birtija')){ rings.push({x:player.x,y:player.y,r:14,max:170,hitDone:true}); addText(player.x,player.y-70,'BAR FIGHT!','#e8c860',18); enemies.forEach(function(e){ if(dist(e.x,e.y,player.x,player.y)<180)e.stunT=2.2; }); }
 }
 function onRoom35(){ coals35=[]; bolts35=[]; stomp35=null; if(player){ player.room35=0; yarn35.x=player.x; yarn35.y=player.y; } }
-function onFloor35(){ if(has('zimnica')){ jar35(); addText(W/2,H/2-112,'ZIMNICA: BAKA OPENED A NEW JAR','#c8e6a0',14); } }
+function onFloor35(){ if(has('svetaVodica')&&player.hp<player.maxHp){ player.hp=player.maxHp; addText(W/2,H/2-130,'SVETA VODICA: FULL HEAL','#9fd4ff',14); }
+  if(has('zimnica')){ jar35(); addText(W/2,H/2-112,'ZIMNICA: BAKA OPENED A NEW JAR','#c8e6a0',14); } }
 function gusle35(){ ebullets.length=0; enemies.forEach(function(e){ e.stunT=4; }); if(bossOk32())damageBoss(25+floorIdx*7); rings.push({x:player.x,y:player.y,r:14,max:420,hitDone:true}); addText(player.x,player.y-60,'...AND THE TENTH VERSE!','#e8c37a',18); }
 function every35(key,sec,dt){ player[key]=(player[key]||0)+dt; if(player[key]<sec)return false; player[key]=0; return true; }
 function inRoom35(e){ e.x=clamp(e.x,WALL+e.r,W-WALL-e.r); e.y=clamp(e.y,WALL+e.r,H-WALL-e.r); }
 function update35(dt,st){
+  if(has('baklja')&&!player.room35)enemies.forEach(function(e){ e.hp=Math.min(e.hp,e.maxHp*0.75); burst(e.x,e.y,'#ff5a3c',6); }); /* first frame in a room */
   player.room35=(player.room35||0)+dt; var px=player.x, py=player.y, foes=foes35();
   coals35=coals35.filter(function(c){ c.t+=dt; hitArea34(c.x,c.y,15,st.dmg*1.2*dt); return c.t<2.5; });
   bolts35=bolts35.filter(function(b){ return (b.t+=dt)<0.22; });
   if(has('mangal')){ var last=coals35[coals35.length-1]; if(!last||dist(last.x,last.y,px,py+12)>24)coals35.push({x:px,y:py+12,t:0}); }
   if(has('kokta')&&player.firing&&every35('kokT',2,dt)){ for(var i=0;i<8;i++)bullets.push(mkBullet(player,px,py,(player.aimAng||0)+i*0.785,st,st.dmg*0.6,true)); burst(px,py,'#c8963c',10); }
+  if(has('tamjan')){ player.tamT=(player.tamT||0)+dt; if(player.tamT>5&&ebullets.some(function(q){return dist(q.x,q.y,px,py)<80;})){ player.tamT=0; burst(px,py,'#e8e0c8',18);
+    for(var q=ebullets.length-1;q>=0;q--)if(dist(ebullets[q].x,ebullets[q].y,px,py)<150)ebullets.splice(q,1); } }
   if(has('cesnjak'))enemies.forEach(function(e){ var d=dist(e.x,e.y,px,py); if(d>1&&d<100+e.r){ e.x+=(e.x-px)/d*70*dt; e.y+=(e.y-py)/d*70*dt; inRoom35(e); } });
   if(has('klupko')){ var y=yarn35; y.x+=y.vx*dt; y.y+=y.vy*dt;
     if(y.x<WALL+14){ y.x=WALL+14; y.vx=Math.abs(y.vx); } if(y.x>W-WALL-14){ y.x=W-WALL-14; y.vx=-Math.abs(y.vx); }

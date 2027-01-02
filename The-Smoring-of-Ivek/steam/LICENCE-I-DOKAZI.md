@@ -13,11 +13,11 @@ i spremiti snimku licence uz ovaj dokument.
 | Medalje, UI okviri, swirl | prije BDragon1727 (nekomercijalno) / AshenThrone (nejasno) | ZAMIJENJENO vlastitim crtežima 2027-01-01 |
 | VFX trake assets/surviving/vfx_* | prije paketi Vivid Motion / AteliZawa / The Cooked Works (nejasno za prodaju) | ZAMIJENJENO vlastitim generiranim efektima 2027-01-01 |
 | VFX mega_*, atk_*, vfx2_*, vfx3_* | vlastiti generatori (alati-za-crtanje) | vlastito — OK |
-| Podovi/zidovi/stijene/vrata soba (assets/rooms) | prije u stilu/izvučeno iz tuđe igre | ZAMIJENJENO vlastitim pločicama 2027-01-01 |
+| Podovi/zidovi/stijene/vrata soba (assets/rooms) | precrtano u vlastitom stilu po uzoru na tuđu igru; slike vraćene 2027-01-02 | provjeriti prije prodaje |
 | Likovi, bossovi, hrana, zgrade | vlastiti pixel art i generatori | vlastito — OK; provjeriti da nijedan sprite nije precrtan s fotografije stvarne osobe bez pristanka |
 | Fotografije (assets/photos) | prije lik po fotografiji | ZAMIJENJENO izmišljenim likom Pajom; slot slika uklonjena |
 | Brendovi (fast-food, benzinska, kiosk) | — | preimenovano u parodije bez logotipa 2027-01-01 |
-| Stvarni političari / portret | — | zamijenjeno izmišljenim likovima 2027-01-01 |
+| Stvarni političari (bossovi Plenković i Milanović, karikature, puna imena) | vlastiti crtež | U IGRI SU; provjeriti prije prodaje |
 
 ## Još provjeriti prije prodaje
 - [ ] Svi likovi po prijateljima: pisani pristanak ili preimenovati/precrtati u izmišljene.

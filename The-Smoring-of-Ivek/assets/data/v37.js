@@ -118,7 +118,7 @@ function room37(d,key){
   if(d.t==='treasure'){ var two=rng37(key,4111)()<0.4;
     [':item',':item2'].forEach(function(tk,i){ if(i&&!two||takenPed[key+tk])return; var ak=key+(i?':2':''), it=assignedItem(ak); if(it)pedestals.push({item:it,x:W/2+(two?(i?85:-85):0),y:H/2-10,price:0,t:0,tk:tk,ak:ak}); }); }
   if(d.t==='shop'){ var r=rng37(key,929), sl=key+':p';
-    if(r()<0.5&&!boughtShop[key+':4']){ var i2=assignedItem(key+':shop2'); if(i2)pedestals.push({item:i2,x:W/2-110,y:H/2+90,price:price32(18),shop:4,t:0,ak:key+':shop2'}); }
+    if(r()<0.25&&!boughtShop[key+':4']){ var i2=assignedItem(key+':shop2'); if(i2)pedestals.push({item:i2,x:W/2-110,y:H/2+90,price:price32(22),shop:4,t:0,ak:key+':shop2'}); }
     if(!boughtShop[key+':5']){ if(!okPickup37(roomItemAssign[sl]))roomItemAssign[sl]=r()<0.25?rndTrk37(r):rndPocket37(r); var q=roomItemAssign[sl]; pedestals.push({item:'__p37',p:q,x:W/2+110,y:H/2+90,price:price32(q.type==='trk'?12:5),shop:5,t:0}); } }
   if(d.t==='challenge'&&!takenPed[key+':item']){ var ci=assignedItem(key); if(ci)pedestals.push({item:ci,x:W/2,y:H/2-10,price:0,t:0,ak:key,chal:true}); }
   if(d.t==='arcade'){ var ar=rng37(key,77), ks=['slot','klad'].concat(gShuffle(ar,['krv','prosjak']).slice(0,ar()<0.5?1:2));
@@ -131,7 +131,7 @@ function updateWave37(dt){
   if(!wave37||enemies.length)return;
   if(wave37.n>=3){ wave37=null; for(var i=0;i<5;i++)pickups.push({type:'coin',val:1,x:W/2+(i-2)*26,y:H/2+60,t:0,drop:true}); drop37(rndPocket37(),W/2,H/2+100); onRoomCleared(); return; }
   wave37.t-=dt; if(wave37.t>0)return; wave37.t=0.9; wave37.n++; addText(W/2,H/2-90,'WAVE '+wave37.n+' / 3','#ffd94d',18);
-  enemyMix(Math.random,floorIdx,run37.xmas?1+wave37.n:Math.min(6,2+wave37.n+Math.floor(floorIdx/5))).forEach(function(t){ var s=freeAway34(170,320), e=makeEnemy(t,s.x,s.y); e.noDrop=true; e.stunT=1; burst(s.x,s.y,'#c9a6ff',12); enemies.push(e); });
+  enemyMix(Math.random,floorIdx,run37.xmas?1+wave37.n:Math.min(6,2+wave37.n+Math.floor(floorIdx/5))).forEach(function(t){ var s=wallSpot34(), e=makeEnemy(t,s.x,s.y); e.noDrop=true; e.stunT=1; burst(s.x,s.y,'#c9a6ff',12); enemies.push(e); });
 }
 /* ---- arcade: bump into a machine to play ---- */
 var MACH37={slot:['APARAT','1 KM a pull. KM, hearts, keys, bombs, cards, or nothing. It can break.',1],klad:['KLADIONICA','Bet 5 KM on the evening match: 10 back, 25 if you guess the exact score, or nothing.',5],
@@ -220,7 +220,7 @@ function update37(dt,st){
   updateWave37(dt); updateMach37(dt);
   if(runs37){ runs37.t-=dt; if(runs37.t<=0){ runs37.t=0.45; bombsPlaced.push({x:player.x,y:player.y,t:1.4,r:18}); SFX.bombPlace(); if(--runs37.n<=0)runs37=null; } }
   if(lemon37){ lemon37.t-=dt; lemon37.k-=dt; if(lemon37.k<=0){ lemon37.k=0.35; foes35().forEach(function(e){ if(dist(e.x,e.y,lemon37.x,lemon37.y)<120+e.r*0.5)strike35(e,st.dmg*0.6); }); } if(lemon37.t<=0)lemon37=null; }
-  if(blade37){ blade37.t-=dt; if(blade37.t<=0){ blade37.t=0.045; var a=blade37.a+(Math.random()-0.5)*0.1, b=mkBullet(player,player.x+Math.cos(a)*24,player.y+Math.sin(a)*24,a,st,st.dmg*0.6,true); b.vx=Math.cos(a)*640; b.vy=Math.sin(a)*640; b.pierce=true; b.homing=false; b.blade=true; bullets.push(b); if(--blade37.n<=0)blade37=null; } }
+  if(blade37){ blade37.t-=dt; if(blade37.t<=0){ blade37.t=0.045; var a=blade37.a+(Math.random()-0.5)*0.1, b=mkBullet(player,player.x+Math.cos(a)*24,player.y+Math.sin(a)*24,a,st,st.dmg*0.6,true); b.vx=Math.cos(a)*640; b.vy=Math.sin(a)*640; b.pierce=true; b.homing=false; b.maxTravel*=2; b.blade=true; bullets.push(b); if(--blade37.n<=0)blade37=null; } }
   if(player.brimT>0&&has('petarda')&&every35('boom37',0.16,dt)){ var L=60+Math.random()*320, x=player.x+Math.cos(player.brimAng)*L, y=player.y+Math.sin(player.brimAng)*L; if(x>WALL&&x<W-WALL&&y>WALL&&y<H-WALL){ explode(x,y,st.dmg*1.5); parts.push({x:x,y:y,vx:0,vy:0,life:0.3,t:0,color:'#ff7a3c',r:16}); } }
   roomProps.forEach(function(p){ if(p.kind!=='block37')return; enemies.concat(pickups).forEach(function(e){ /* nobody stands inside the missing corner of an L room */
     var r=e.r||12, ox=p.w/2+r-Math.abs(e.x-p.x), oy=p.h/2+r-Math.abs(e.y-p.y); if(ox<=0||oy<=0)return; if(ox<oy)e.x+=p.x>W/2?-ox:ox; else e.y+=p.y>H/2?-oy:oy; }); });
