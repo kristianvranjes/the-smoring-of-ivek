@@ -650,8 +650,8 @@
         </button>
         <button class="charcard" id="charGarfild" type="button">
           <canvas id="garfCardCv" width="76" height="76"></canvas>
-          <div class="cname" style="font-size:17px">Garfich<br>Mačak</div>
-          <div class="cdesc">The CLAW cat. Melee swipes only — half range, heavy claw damage, claws that extend on every swipe. Pick up 5 items and his claws start SHOOTING TEARS from their tips. Two extra bombs too.</div>
+          <div class="cname">GARFICH</div>
+          <div class="cdesc">The orange CLAW cat. Melee swipes only — half range, heavy claw damage, claws that extend on every swipe. Pick up 5 items and every swipe unleashes RAKIJA DAH — a cone of rakija fire at half range. Two extra bombs too.</div>
           <div class="cstat">SPD ●○○ · DMG ●●●</div>
 
         </button>
@@ -4962,9 +4962,8 @@ function drawLad(e){
   if(e.hp<e.maxHp)hpBar(e.x,e.y-R-16,36,e.hp/e.maxHp);
 }
 
-/* ============ GARFICH MAČAK — OG animacije koje je Kiki dodao s Claudeom (frameovi iz
-   GitHub snapshota prije 2027-01-01 večernjih izmjena), siva paleta
-   prebojana u narančastu; poze/frameovi nepromijenjeni. Claw ciklus 0.80s /
+/* ============ GARFICH — četvrtasti narančasti mačak s poluspuštenim očima
+   (Muse verzija koju je Matija potvrdio); poze/frameovi nepromijenjeni. Claw ciklus 0.80s /
    rakija dah nakon 5 itema / hurt / death. Code-drawn
    mačak ispod je samo fallback dok se slike učitavaju. ============ */
 var GARFIMG={idle:[],blink:[],walk:[],run:[],down:[],left:[],right:[],up:[],shoot:[],attack:[],skill:[],interact:[],hurt:[],death:[],revive:[]};
@@ -5005,13 +5004,13 @@ function drawGarfieldArt(g,cx,cy,s,o){
   g.fillStyle=orange; g.strokeStyle=ink; g.lineWidth=1.6*s;
   g.beginPath(); g.ellipse(-8*s+tr,16*s,7*s,4*s,0,0,7); g.fill(); g.stroke();
   g.beginPath(); g.ellipse(8*s-tr,16*s,7*s,4*s,0,0,7); g.fill(); g.stroke();
-  g.fillStyle=orange; g.beginPath(); g.ellipse(0,4*s,15*s,13*s,0,0,7); g.fill(); g.lineWidth=2.2*s; g.stroke();
+  g.fillStyle=orange; g.beginPath(); g.rect(-14*s,-8*s,28*s,25*s); g.fill(); g.lineWidth=2.2*s; g.stroke();
   g.fillStyle=cream; g.beginPath(); g.ellipse(0,8*s,9*s,8*s,0,0,7); g.fill();
   g.strokeStyle=dark; g.lineWidth=2.2*s;
   [-7,0,7].forEach(function(off){ g.beginPath(); g.moveTo(off*s-3*s,-5*s); g.lineTo(off*s+3*s,-5*s); g.stroke(); });
   g.fillStyle=orange; g.strokeStyle=ink; g.lineWidth=1.8*s;
   [-9,9].forEach(function(ex){ g.beginPath(); g.moveTo(ex*s-4.5*s,-16.5*s); g.lineTo(ex*s,-23.5*s); g.lineTo(ex*s+4.5*s,-16.5*s); g.closePath(); g.fill(); g.stroke(); });
-  g.fillStyle=orange; g.beginPath(); g.ellipse(0,-11*s,13.5*s,11*s,0,0,7); g.fill(); g.lineWidth=2.2*s; g.stroke();
+  g.fillStyle=orange; g.beginPath(); g.rect(-13.5*s,-21*s,27*s,20*s); g.fill(); g.lineWidth=2.2*s; g.stroke();
   g.strokeStyle=dark; g.lineWidth=1.8*s;
   [-1,1].forEach(function(sd){ g.beginPath(); g.moveTo(sd*9.5*s,-13.5*s); g.lineTo(sd*13*s,-13.5*s); g.moveTo(sd*9.5*s,-9.5*s); g.lineTo(sd*13*s,-9.5*s); g.stroke(); });
   g.fillStyle=cream; g.beginPath(); g.ellipse(0,-6.5*s,7.5*s,5*s,0,0,7); g.fill();
