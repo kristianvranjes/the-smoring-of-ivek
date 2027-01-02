@@ -6,7 +6,7 @@
    scope pokriva samo assets/ i index.html nikad nije kontroliran.
    Ova datoteka ipak ispravno rješava putanje i iz assets/ (precache),
    ali fetch presretanje radi tek kad je u korijenu. */
-var CACHE = 'smoring-v99-20270102-no-unlock';
+var CACHE = 'smoring-v100-20270102-language-fix';
 var SCOPE = self.registration.scope;               // završava s '/'
 var ROOT = /\/assets\/$/.test(SCOPE) ? SCOPE.slice(0, -7) : SCOPE;
 function U(p) { return new URL(p, ROOT).href; }

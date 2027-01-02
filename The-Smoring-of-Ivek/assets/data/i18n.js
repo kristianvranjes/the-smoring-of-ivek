@@ -2048,6 +2048,253 @@ PHRASES.push(
 
 Object.assign(WORDS,{'vrata':'doors','Vrata':'Doors','VRATA':'DOORS','blago':'treasure','Blago':'Treasure','BLAGO':'TREASURE','teže':'harder','Teže':'Harder','TEŽE':'HARDER','više':'more','Više':'More','VIŠE':'MORE','crveni':'red','Crveni':'Red','CRVENI':'RED','crvene':'red','Crvene':'Red','CRVENE':'RED','igra':'game','Igra':'Game','IGRA':'GAME','nema':'has no','Nema':'Has no','NEMA':'HAS NO'});
 ['da','Da','DA','dan','Dan','DAN','meni','Meni','MENI','pita','Pita','PITA'].forEach(function(k){delete WORDS[k];});
+
+/* ---------- 2027-01-02 language fix, part 2 ----------
+   Audit of every string literal in index.html + assets/data/*.js run
+   through translateEN/translateHR: these were the Croatian words and
+   phrases still leaking into EN (and the English function words still
+   leaking into HR, handled in the engine below). Proper names and
+   foods (Ćevap, Burek, Željko, Plenković...) stay untranslated. */
+PHRASES.push(
+['u špilu','in the deck'],['iz špila','from the deck'],['špil','deck'],['Špil','Deck'],
+['Matija i Roko','Matija and Roko'],['kod mene','with me'],['kod kuće','at home'],
+['kod Željka',"at Željko's"],['ga budi','wakes him'],['je budi','wakes her'],
+['buka ga budi','noise wakes him'],['u oko','in the eye'],['oko sebe','around himself'],
+['ja sam','I am'],['ti si','you are'],['on je','he is'],['ona je','she is'],
+['mi smo','we are'],['oni su','they are'],['nije','is not'],['nisu','are not'],
+['u Survivingu','in Surviving'],['u Descentu','in Descent'],['u Campaignu','in Campaign'],
+['u gameu','in the game'],['na screenu','on screen'],['na levelu','at level'],
+['Ivekova Utvrda',"Ivek's Fortress"],['Ivekove Utvrde',"Ivek's Fortress"],
+['utvrdom','the fortress'],['utvrdi','the fortress'],['u utvrdi','in the fortress'],
+['prijeđenih poglavlja','chapters cleared'],['prijeđenim poglavljima','cleared chapters'],
+['tri točkice','three dots'],['gore desno','top right'],['gore lijevo','top left'],
+['dolje desno','bottom right'],['dolje lijevo','bottom left'],
+['na Androidu','on Android'],['u Chromeu','in Chrome'],['u Safariju','in Safari'],
+['na mobitelu','on your phone'],['na drugom uređaju','on another device'],
+['radit će','will work'],['će biti','will be'],['bit će','will be'],
+['Pajo spava u secret roomu svakog kata. Jednom probuđen nestaje do kraja runa. Tiho uzmi sitniš, ali uzimanje Pajinog jointa (crvene oči, chill) ga budi — i buka ga budi, a budan je jači od bossa, ali joint dropa i tad.',
+ 'Paro sleeps in the secret room of every floor. Once woken he vanishes until the run ends. Quietly take the small change, but taking Paro\'s joint (red eyes, chill) wakes him — and noise wakes him too, and awake he is stronger than a boss, but the joint still drops.'],
+['Ćevapi na ražnju, bijes','Ćevapi on a skewer, rage'],
+['Miješanje boja','Mixing colours'],['Kipući napitak','Boiling potion'],
+['Do gležnja','Ankle-deep'],['Koštica u oko','A seed in the eye'],
+['Žohar iz začina','Cockroach from the spices'],['Salva koštica','Seed volley'],
+['Na dušak','In one gulp'],['Miješano piće','Mixed drink'],['Leteća peka','Flying peka'],
+['Ne trepći','Do not blink'],['Netko jede zalihe. Siđi i vidi tko.','Someone is eating the supplies. Go down and see who.'],
+['Sjećam se kad je ovdje bila samo kafana.','I remember when there was only a kafana here.'],
+['Svaka prečica ima cijenu. Ova je isplativa.','Every shortcut has a price. This one is worth it.'],
+['Prekriži se i idi','Cross yourself and go'],
+['Kratka priča s izborom. Može pomoći ili zaboljeti.','A short story with a choice. It can help or hurt.'],
+['Vrsta napada. Dobar protiv krhkih i koščatih neprijatelja.','Attack type. Good against frail and bony enemies.'],
+['Pogađa i sve ostale, s pola štete.','Also hits everyone else, for half damage.'],
+['Bez dodatnog učinka.','No extra effect.'],['Treba prijeći poglavlje.','Clear a chapter first.'],
+['Grah se ne žuri. Ni mi nećemo.','Beans are in no hurry. Neither are we.'],
+['Priđi vratima kuće ili praznoj parceli.','Walk up to a house door or an empty plot.'],
+['Na kraju te može dočekati i netko drugi. Boss se bira kad kreneš.','Someone else may be waiting at the end. The boss is chosen when you set out.'],
+['Hodaj utvrdom.','Walk around the fortress.'],
+['Tapni praznu parcelu','Tap an empty plot'],
+['gradnja košta KM i traje, skela pokazuje napredak','building costs KM and takes time, the scaffold shows progress'],
+['Kuće se nadograđuju na vratima.','Houses are upgraded at their doors.'],
+['odaberi zgradu','choose a building'],
+['Izjednačeno','Draw'],['Dominiraš','You dominate'],
+['Sudar je najbolja obrana: neprijatelj koji izgubi sudar ne napadne uopće.',
+ 'A clash is the best defence: an enemy who loses a clash does not attack at all.'],
+['Brži od neprijatelja? Možeš mu ukrasti napad koji je gađao nekog drugog.',
+ 'Faster than the enemy? You can steal an attack that was aimed at someone else.'],
+['Crtica na traci života je prag. Kad ga probiješ, neprijatelj je ošamućen i prima 60 % više štete.',
+ 'The tick on the health bar is the threshold. Break through it and the enemy is staggered and takes 60% more damage.'],
+['Suvenir koji se slaže s odredom svijetli zlatno pri izboru — pročitaj zašto prije nego klikneš.',
+ 'A souvenir that fits your squad glows gold when you choose — read why before you click.'],
+['Predstava prije puta: ekspediciju počinješ s +12 živaca i zadržavaš 75 % živaca između borbi umjesto pola.',
+ 'A show before the road: you start the expedition with +12 nerves and keep 75% of your nerves between fights instead of half.'],
+['Meni je dosta',"I've had enough"],['Da,','Yes,'],['Imaš','You have'],['Možeš','You can'],
+['Ti si','You are'],['Hoćeš','You will'],['Moraš','You must'],['Trebaš','You need'],['Želiš','You want'],
+['Stari most','Old Bridge'],['STARI MOST','STARI MOST'],['Probudi se','Wake up'],['Boss za bossom','Boss after boss'],
+['jedan dan','one day'],['svaki dan','every day'],['ovaj dan','this day'],['tri dana','three days'],
+['Ne diraj to','Do not touch that'],['diraj to','touch that'],
+/* menu intro paragraph (split into text nodes by <b> tags) */
+['Jedan neprekidni prolaz kroz 15 katova, svaki put s drugim bossevima. Nakon nekih bosseva otvara se drugi put dolje: plati cijenu i idi kroz kanalizaciju, kutiju, bakinu kuću, svemir, katedralu ili pakao. Sve što pokupiš slaže se i vidi na tvom liku. Pobijedi',
+ 'One continuous run through 15 floors, with different bosses every time. After some bosses a second way down opens: pay the price and go through the sewers, a box, grandma\'s house, space, a cathedral or hell. Everything you pick up stacks up and shows on your character. Defeat'],
+['Pasulj Filipa','Pasulj Filip'],
+['na 9. katu i nastavi kroz poplavljenu Savu, Formalno podzemlje i Zadnju kafanu — očisti',
+ 'on Floor 9 and continue through the flooded Sava, the Formal Underworld and the Last Kafana — clear'],
+['12. kat','Floor 12'],
+['da otključaš Pasulj Filipa — zatim prijeđi Stari most, osvoji Kalemegdan i suoči se s',
+ 'to unlock Pasulj Filip — then cross the Old Bridge, take Kalemegdan and face'],
+['Velikim Gazdom','Veliki Gazda'],
+['za Nebeskim stolom na 15. katu. Karte, pilule i sitnice pune ti džepove, a neki jaki predmeti imaju pravu lošu stranu — čitaj prije zalogaja!',
+ 'at the Heavenly Table on Floor 15. Cards, pills and trinkets fill your pockets, and some strong items have a real downside — read before you bite!']
+);
+Object.assign(WORDS,{
+'kao':'like','sam':'alone','suvenir':'souvenir','suvenira':'souvenir','suvenire':'souvenirs','suvenirom':'souvenir',
+'nerava':'nerves','nerva':'nerve','živaca':'nerves','dosegni':'reach','pali':'fallen','pale':'fallen','pala':'fell','palo':'fell',
+'spremanja':'saves','spremanje':'saving','spremanja':'saves','prima':'takes','primaju':'take','primljene':'taken','primljenog':'received',
+'koga':'whom','vise':'more','gost':'guest','goste':'guests','gosta':'guest','vrijedi':'counts','napadne':'attacks','napadnu':'attack',
+'nego':'than','napravi':'make','digni':'raise','dignu':'raise','recke':'ticks','fali':'is missing','potezni':'turn-based',
+'ulog':'stake','boca':'bottle','bocu':'bottle','boce':'bottles','leti':'flies','lete':'fly','leteća':'flying','leteće':'flying',
+'svijetli':'glows','kovanica':'coin','kovanice':'coins','kovanicu':'coin','kovanicom':'coin','kovanicama':'coins',
+'prag':'threshold','praga':'threshold','pragovi':'thresholds','vrsta':'type','vrste':'types','padne':'falls','padnu':'fall',
+'eventa':'event','eventi':'events','eventova':'events','kodu':'code','stil':'style','mraza':'frost','pojedi':'eat','pojeo':'ate',
+'svim':'all','rakiju':'rakija','pri':'at','usporavaju':'slow','usporava':'slows','prazna':'empty','praznu':'empty','prazne':'empty','praznih':'empty',
+'medenjaka':'gingerbread','jaje':'egg','vec':'already','prati':'follows','oznakom':'mark','spust':'descent','gemova':'gems',
+'rijedak':'rare','rijetki':'rare','rijetkost':'rarity','rijetkosti':'rarity','runova':'runs','pobijedio':'won','udarce':'hits',
+'nedjeljni':'Sunday','ostavlja':'leaves','nekoga':'someone','nekog':'someone','sudara':'clash','sudaru':'clash','sudar':'clash',
+'jeftinije':'cheaper','jeftinija':'cheaper','jeftiniji':'cheaper','odjednom':'at once','kugla':'ball','kugle':'balls','peka':'peka',
+'svega':'everything','pod':'under','rez':'cut','reza':'cut','rezova':'cuts','odredom':'squad','topli':'warm','drugog':'other',
+'poklopac':'lid','poklopcem':'lid','poklopca':'lid','dodaje':'adds','turi':'round','drugu':'other','parcelu':'plot','parceli':'plot','parcela':'plot',
+'fajront':'last call','otkrij':'reveal','spoji':'join','drugom':'other','smjeru':'direction','smjerovima':'directions',
+'ambijent':'ambience','vrti':'spins','teta':'aunt','ikona':'icon','ikonu':'icon','ozdravi':'heals','trese':'shakes','tresu':'shake',
+'izgleda':'looks','pogledaj':'look','okreni':'turn','pregledniku':'browser','preglednik':'browser','sansa':'chance','šansa':'chance',
+'lijeci':'heals','skida':'removes','kapacitet':'capacity','proizvodi':'produces','nesto':'something','nešto':'something',
+'kutu':'corner','kvake':'handles','zvecka':'rattles','kosturom':'skeleton','kimne':'nods','tihi':'quiet','tiha':'quiet','tih':'quiet',
+'zbor':'choir','glas':'voice','glasa':'voice','sreca':'luck','sreća':'luck','evoluira':'evolves','evoluiraj':'evolve',
+'ukleta':'cursed','uhvati':'catch','hvata':'catches','hvataju':'catch','sva':'all','imena':'names','boja':'colour','boje':'colours',
+'luka':'port','inat':'spite','starta':'start','seoski':'village','pogode':'hit','sredim':'fix','hrabre':'brave','hrabro':'bravely',
+'sprema':'prepares','spremaš':'prepare','zeleno':'green','jos':'still','još':'still','vraca':'returns','vraća':'returns',
+'snu':'dream','koljeno':'knee','vijesti':'news','tamno':'dark','prepolovi':'halves','gori':'burns','lice':'face',
+'najranjenijeg':'most wounded','krvarenje':'bleeding','krvarenja':'bleeding','hitac':'shot','smiruje':'calms','sloga':'harmony','slogu':'harmony',
+'koplje':'spear','cijelom':'whole','cijeli':'whole','cijelu':'whole','pouzdan':'reliable','smjena':'shift','smjene':'shifts',
+'protivnika':'opponent','pregled':'overview','prekipilo':'boiled over','ugriz':'bite','rupa':'hole','rupe':'holes',
+'koštica':'seed','koštice':'seeds','zavijanje':'howling','ekranu':'screen','ekrane':'screens','odozgo':'from above',
+'lutka':'doll','lutak':'doll','zalet':'run-up','luk':'bow','orbiti':'orbit','zalihe':'supplies','ubod':'sting','belu':'bela','bela':'bela',
+'specijali':'specials','negdje':'somewhere','razinom':'level','obrok':'meal','nastaju':'appear','gajbi':'crate','gajba':'crate',
+'potvrdu':'confirmation','kruh':'bread','unaprijed':'in advance','par':'pair','traci':'bar','traka':'bar','dvaput':'twice',
+'izjednačeno':'draw','flag':'flag','znaka':'sign','prijeći':'clear','prijeđenih':'cleared','prijeđenim':'cleared','prijeđena':'cleared',
+'nacrt':'blueprint','nacrta':'blueprints','zaradi':'earn','zarađeno':'earned','traje':'lasts','sastav':'lineup','nikoga':'nobody',
+'zaredom':'in a row','crta':'line','crti':'line','crtica':'tick','crtice':'ticks','ukratko':'in short','njihove':'their','njihov':'their',
+'odigrava':'plays out','spremno':'ready','jela':'dishes','glavnu':'main','glavnoj':'main','savršen':'perfect','savršeni':'perfect','savršenih':'perfect',
+'ogrebotine':'scratches','standova':'stands','standovi':'stands','junaka':'heroes','osvojeno':'won','prijenos':'transfer',
+'probija':'pierces','probijaju':'pierce','probiješ':'break through','zuji':'buzzes','zvoncic':'little bell','zvoni':'rings',
+'krigla':'mug','gradske':'city','katana':'katana','postaju':'become','postane':'becomes','stvara':'creates','mjehurići':'bubbles','mjehur':'bubble',
+'žalbi':'complaints','žalba':'complaint','uređaju':'device','uređaj':'device','opcina':'municipality','općina':'municipality',
+'stozer':'headquarters','stožer':'headquarters','kovac':'blacksmith','kovač':'blacksmith','alkemicar':'alchemist','alkemičar':'alchemist',
+'trznica':'market','tržnica':'market','trznici':'market','straza':'guard','straža':'guard','gorivo':'fuel','grickalice':'snacks',
+'provjeri':'check','iteme':'items','itema':'items','kravata':'tie','ispustio':'dropped','budan':'awake','bocama':'bottles',
+'instalirano':'installed','interneta':'internet','isplatio':'paid off','kletva':'curse','nevolja':'trouble','ogledalu':'mirror',
+'gladnije':'hungrier','pristojnost':'manners','pristojno':'politely','skrolaj':'scroll','radit':'work','napomena':'note',
+'drugoj':'other','ovu':'this','bosov':'boss','bossov':'boss','borova':'pine','kupuj':'buy','kupuju':'buy','ozlijedene':'wounded',
+'otkljucava':'unlocks','otključava':'unlocks','otključavaš':'unlock','pocetak':'start','početak':'start','zalede':'backing','zaleđe':'backing',
+'rijede':'rarer','rjeđe':'rarer','rjeđeg':'rarer','upgradei':'upgrades','zidova':'walls','zidove':'walls','pec':'oven','peć':'oven',
+'odmorio':'rested','paket':'pack','adrese':'address','mozda':'maybe','možda':'maybe','pametno':'smart','kukavicki':'cowardly','kukavički':'cowardly',
+'ranjeni':'wounded','ranjene':'wounded','stenje':'groans','zahvalan':'grateful','kuca':'house','kuća':'house','kuće':'houses','kući':'home',
+'svijeca':'candle','svijeća':'candle','pise':'writes','piše':'writes','tece':'flows','teče':'flows','sicisno':'tiny','sićušno':'tiny',
+'kucice':'little houses','kućice':'little houses','keksa':'biscuits','bombona':'sweets','bombone':'sweets','macici':'kittens','mačići':'kittens',
+'bozicnim':'Christmas','božićnim':'Christmas','kapicama':'little hats','doda':'adds','prorez':'slot','generira':'generates',
+'poolu':'pool','zmajevo':'dragon','nosit':'carry','nosiš':'carry','ces':'you will','ćeš':'you will','ceka':'waits','čeka':'waits',
+'pridruzio':'joined','pridružio':'joined','savea':'save','izgradjeno':'built','izgrađeno':'built','izgrađena':'built',
+'tisina':'silence','tišina':'silence','sjeca':'remembers','sjeća':'remembers','sjećam':'remember','palih':'fallen','povecano':'increased','povećan':'increased',
+'postavi':'place','postavljen':'placed','postavljene':'placed','recruti':'recruits','equippa':'equips','elementom':'element',
+'izlegnut':'hatched','ljepsi':'nicer','ljepši':'nicer','modovi':'modes','modova':'modes','koriste':'use','koristi':'uses',
+'neprekidne':'unbroken','buildovi':'builds','trznici':'market','zeli':'wants','želi':'wants','želji':'wish','zrtvuj':'sacrifice','žrtvuj':'sacrifice',
+'poluge':'levers','gasi':'puts out','prezivis':'survive','preživiš':'survive','izlaza':'exit','nemas':'you have no','nemaš':'you have no',
+'potrosnog':'consumable','potrošnog':'consumable','arsenalu':'arsenal','arsenala':'arsenal','craftu':'crafting','ubili':'killed',
+'bijesan':'furious','zadrzao':'kept','ozlijedjena':'wounded','ozlijeđena':'wounded','opija':'intoxicates','toplinski':'heat',
+'pukotine':'cracks','arenu':'arena','hordi':'horde','zamjena':'replacement','kopija':'copy','kockarska':'gambling',
+'rezultat':'result','dugove':'debts','veresiju':'tab','zakon':'law','pokeru':'poker','osvetu':'revenge','ulovi':'catch',
+'brade':'beard','bradu':'beard','slamnati':'straw','izrazi':'expressions','bakica':'granny','makera':'maker','snimljenih':'recorded',
+'ivekom':'Ivek','babom':'Baba','izgled':'look','odvojen':'separate','statova':'stats','statove':'stats','invazija':'invasion',
+'putnik':'traveller','zapisan':'written','moze':'can','može':'can','izac':'get out','izać':'get out','kosta':'costs','košta':'costs',
+'trofeje':'trophies','umirovljeni':'retired','ekspert':'expert','kratko':'briefly','odmara':'rests','kompas':'compass','tupi':'dull','tupo':'dully',
+'trazim':'looking for','tražim':'looking for','zive':'alive','žive':'alive','ziva':'alive','živa':'alive','moras':'you must','moraš':'you must',
+'kaze':'says','kaže':'says','prokleto':'cursed','manja':'smaller','upija':'absorbs','nestaje':'vanishes','pijanima':'drunks',
+'trude':'try','cjenkati':'haggle','cjenikom':'price list','nadoknada':'compensation','izlazi':'comes out','njegovi':'his',
+'statusi':'statuses','nanese':'deals','miješanje':'mixing','pogoditi':'hit','najskuplji':'most expensive','vrela':'hot',
+'krokodil':'crocodile','kanala':'channel','usisavač':'vacuum cleaner','kip':'statue','mramorni':'marble','kašalj':'cough',
+'pandže':'claws','kipući':'boiling','napitak':'potion','mašna':'bow','obraza':'cheek','gležnja':'ankle','osamdesetih':'eighties',
+'kriška':'slice','začina':'spices','salva':'volley','ovršitelj':'enforcer','klijent':'client','jauk':'yelp','kripte':'crypt',
+'signala':'signal','solarna':'solar','iskra':'spark','vodite':'lead','zapovijedi':'commands','kula':'tower','kule':'towers',
+'dušak':'gulp','mrlja':'stain','miješano':'mixed','zatvaraju':'close','dnevnik':'diary','daljnjega':'further','ognjeni':'fiery',
+'krhko':'frail','krhkih':'frail','kiseli':'sour','povlačenje':'retreat','odvodu':'drain','prolio':'spilled','sedmi':'seventh',
+'pogled':'look','trepći':'blink','dlaka':'hair','objekt':'object','mrvice':'crumbs','siđi':'go down','pregovora':'negotiations',
+'popio':'drank','izuj':'take off','mostarina':'bridge toll','rezerviran':'reserved','ujutro':'in the morning','vozi':'drives',
+'ravno':'straight','ostavio':'left','upaljen':'lit','trideset':'thirty','predomislio':'changed his mind','trenutno':'right now',
+'janjetina':'lamb','izgubilo':'lost','janje':'lamb','tlo':'ground','spomenik':'monument','stupa':'pillar','stup':'pillar',
+'djedov':'grandfather','nagradom':'prize','energetsko':'energy','stupnju':'degree','dignu':'raise','mene':'me','sarmu':'sarma',
+'upola':'half','zadržavaš':'keep','prečica':'shortcut','isplativa':'worth it','taktike':'tactics','iscjelitelji':'healers',
+'jeo':'ate','automat':'machine','napisao':'wrote','popij':'drink up','klupi':'bench','jeli':'ate','poznaje':'knows',
+'tanjuru':'plate','reci':'say','gurne':'pushes','kartanje':'card playing','hodniku':'hallway','trojica':'three of them',
+'tvrde':'claim','trik':'trick','miri':'reconciles','tamjan':'incense','ostavi':'leave','prekriži':'cross','publike':'audience',
+'uniforma':'uniform','uvjerljivo':'convincingly','raspravljaj':'argue','partije':'games','gospodine':'sir','zaboravili':'forgot',
+'stolova':'tables','stepenica':'stairs','ishod':'outcome','uopće':'at all','ukrasti':'steal','gađao':'aimed','crtica':'tick',
+'naredbu':'order','naredbe':'orders','brani':'defends','braniš':'defend','zaboravljen':'forgotten','izgubljen':'lost','izgubljenog':'lost',
+'propao':'failed','klikneš':'click','jedva':'barely','dominiraš':'dominate','pomoći':'help','zaboljeti':'hurt','suvenire':'souvenirs',
+'prijeđenih':'cleared','koščatih':'bony','debele':'fat','preuzeti':'take over','nulu':'zero','nuli':'zero','pogađa':'hits',
+'dodatnog':'extra','učinka':'effect','nećemo':'we will not','pobjegla':'escaped','pobjegne':'escapes','premjesti':'move','premješteno':'moved',
+'ivekova':'Ivek','košta':'costs','skela':'scaffold','napredak':'progress','nadograđuju':'upgrade','priđi':'come closer',
+'praznoj':'empty','dočekati':'await','kreneš':'set out','pojavljivati':'appear','pojavljuju':'appear','pojavila':'appeared','pojavilo':'appeared',
+'filtru':'filter','regrutiraj':'recruit','putu':'road','roster':'roster','gosta':'guest','željkova':'Željko','ponovi':'repeat',
+'vodiš':'lead','odigraju':'play','presretnu':'intercept','napade':'attacks','češću':'more often','rundi':'rounds',
+'zivci':'nerves','živci':'nerves','slučajeva':'cases','izgubiš':'lose','suborac':'comrade','suborca':'comrade',
+'fajrontp':'last call','nasumično':'randomly','marendu':'snack','marenda':'snack','poglavljima':'chapters','neobičnije':'stranger',
+'nijedan':'none','nijednog':'none','uglu':'corner','sitno':'small','sitniš':'small change','palo':'fell','vratili':'returned',
+'izgubili':'lost','dogodilo':'happened','otporan':'resistant','spremne':'ready','neprijateljev':'enemy','puknuo':'burst',
+'stigli':'arrived','nekome':'someone','ipak':'still','predahni':'catch your breath','onoga':'that','procjenu':'estimate',
+'zadaj':'deal','razuman':'reasonable','dobiveni':'gained','dižu':'raise','priručniku':'manual','priručnika':'manual',
+'preklapanja':'overlap','boraca':'fighters','treptanje':'blinking','mekši':'softer','zbirci':'collection','pasoš':'passport',
+'dodiruje':'touches','matijina':'Matija','seta':'set','zauvijek':'forever','cijelu':'whole','odustaje':'gives up','odustaju':'give up',
+'umri':'die','podigni':'raise','izgradi':'build','izvedi':'perform','dovedi':'bring','dvaju':'two','questova':'quests',
+'genetski':'genetic','odigraj':'play','stalni':'permanent','preživljavanja':'surviving','čitljiv':'readable','zalijepio':'pasted',
+'započeto':'started','najdalji':'farthest','najdulje':'longest','savršenih':'perfect','dashova':'dashes','ispuste':'drop',
+'kontrole':'controls','okupljaj':'gather','svojih':'your','ciljaš':'aim','bureke':'bureks','bankiraju':'bank','trajne':'permanent','trajni':'permanent',
+'powerupove':'power-ups','koristi':'uses','balkanski':'Balkan','napravljen':'made','dio':'part','grafike':'graphics','nastao':'created',
+'alata':'tools','datoteka':'file','originalna':'original','umjetnost':'art','kopiran':'copied','prepisuje':'overwrites',
+'osvježi':'refresh','uspio':'succeeded','puffovi':'puffs','najblizeg':'nearest','najbližeg':'nearest','kruze':'circle','kruže':'circle',
+'mlate':'beat','dotaknu':'touch','dotakne':'touches','skace':'jumps','skače':'jumps','susjede':'neighbours','nozeve':'knives','noževe':'knives',
+'zvucni':'sound','zvučni':'sound','snop':'beam','bumerang':'boomerang','papuca':'slipper','papuča':'slipper','mreze':'nets','mreže':'nets',
+'grupu':'group','raznjevi':'skewers','ražnjevi':'skewers','cevapa':'ćevapi','ćevapa':'ćevapi','projektil':'projectile','projektile':'projectiles',
+'oživiš':'revive','oživi':'revives','radijus':'radius','aure':'aura','bureca':'burek','cooldowna':'cooldown','obnavlja':'restores',
+'jace':'stronger','jače':'stronger','lakse':'easier','lakše':'easier','hladnjak':'fridge','boci':'bottle','kristal':'crystal','kristali':'crystals',
+'balansiran':'balanced','kuhaca':'ladle','kuhača':'ladle','pomalo':'slowly','eksploderi':'exploders','jurisa':'charges','juriša':'charges',
+'glavom':'head','epički':'epic','bina':'stage','radni':'work','sredinom':'middle','platforme':'platform','praznini':'void','praznina':'void',
+'asteroidi':'asteroids','skriva':'hides','powerscaling':'powerscaling','hrabro':'bravely','ritual':'ritual','dovodi':'brings',
+'sita':'full','križ':'cross','krije':'hides','pojacan':'boosted','pojačan':'boosted','krece':'starts','kreće':'starts',
+'slotovi':'slots','okruzuju':'surround','okružuju':'surround','drzi':'holds','drži':'holds','ruba':'edge','staj':'stable',
+'dashovi':'dashes','sokolovo':'falcon','vrganj':'porcini','nećak':'nephew','prekjučer':'day before yesterday','šestica':'six',
+'beskonačna':'endless','njuške':'snouts','repa':'tail','švedski':'Swedish','adut':'trump','štih':'trick','kalendar':'calendar',
+'badnje':'Christmas Eve','veče':'evening','kamilice':'chamomile','žganci':'žganci','stric':'uncle','položaju':'position',
+'proljev':'diarrhea','ukočeni':'stiff','trska':'reed','pogodak':'hit','doseg':'range','trostruke':'triple','vezanje':'binding',
+'vezani':'bound','vezan':'bound','stup':'pillar','pojavljuje':'appears','prasak':'bang','standa':'stand','iscjeđivanje':'squeezing',
+'najava':'announcement','prekinut':'interrupted','kruna':'crown','dimnjaka':'chimney','interijer':'interior','livada':'meadow',
+'pjenu':'foam','pjene':'foam','prskaju':'splash','lomi':'breaks','zamah':'swing','dvora':'court','polukrug':'semicircle',
+'strijele':'arrows','redove':'rows','samostrel':'crossbow','groma':'thunder','gromov':'thunder','tih':'quiet','zvjezdice':'little stars',
+'palica':'staff','kosa':'scythe','tamničara':'jailer','unatrag':'backwards','topovske':'cannon','gomile':'piles','predviđa':'predicts',
+'šalje':'sends','poput':'like','nizu':'series','zvijeri':'beasts','mlaza':'jet','trozubac':'trident','priliku':'chance',
+'helebarda':'halberd','putujućeg':'travelling','smjele':'bold','ode':'goes','pogodi':'hits','olujnog':'stormy','pivski':'beer',
+'briga':'worry','bacanje':'throwing','preciznost':'accuracy','bakinog':'grandma','blagdanskog':'holiday','hrskava':'crispy',
+'slano':'salty','posvuda':'everywhere','metla':'broom','užina':'snack','ruksak':'backpack','prvaka':'champion','daljinski':'remote',
+'omata':'wraps','lajtsejber':'lightsaber','raspave':'arguments','raspave':'arguments','uspavljuje':'puts to sleep','problem':'problem',
+'konopac':'rope','mornarskog':'sailor','kafeinski':'caffeine','jutarnja':'morning','espressa':'espresso','prska':'splashes',
+'pjeni':'foams','hladnog':'cold','gemišta':'gemišt','dosadan':'boring','varaždinski':'Varaždin','ornamentiran':'ornate',
+'baroknog':'baroque','vijećnice':'town hall','srpnju':'July','slomio':'broke','dotakne':'touches','pogotovo':'especially',
+'biljke':'plants','postojanja':'existence','zarobe':'capture','rajsferšlus':'zipper','rajsferšlusi':'zippers','pokoja':'occasional',
+'gratis':'free','vlastitu':'own','korist':'benefit','paralelnog':'parallel','pomaže':'helps','vrtjeti':'spin','htjelo':'wanted',
+'prostor':'space','najgore':'worst','trenutke':'moments','slatke':'sweet','poveća':'increases','gravitaciju':'gravity',
+'nesreća':'accident','nezgode':'mishaps','stalno':'constantly','zagrebom':'Zagreb','dinosaur':'dinosaur','muzeja':'museum',
+'pretvara':'turns','spore':'slow','dinosaure':'dinosaurs','spori':'slow','umorni':'tired','bezvoljni':'listless','čajem':'tea',
+'sjena':'shadow','mjehur':'bubble'
+});
+Object.assign(WORDS,{'točkice':'dots','špek':'bacon','špila':'deck','špilu':'deck','špil':'deck',
+'rasprave':'arguments','survivingu':'Surviving','descentu':'Descent','campaignu':'Campaign','gameu':'game',
+'screenu':'screen','levelu':'level','iveka':'Ivek','iveku':'Ivek','babu':'Baba','gazdu':'Gazda','gazde':'Gazda',
+'šarko':'Šarko','šarka':'Šarko','pantovčak':'Pantovčak','željkova':'Željko','željkov':'Željko','željku':'Željko',
+'tu':'here','tamo':'there','ovdje':'here','ondje':'there','gdje':'where','kamo':'where to','odakle':'from where',
+'dosta':'enough','zna':'knows','znaju':'know','diraj':'touch','gotov':'over','gotova':'over','gotovo':'done',
+'ćevapi':'ćevapi','ćevap':'ćevap','gemišt':'gemišt','krompiruša':'krompiruša','šljivovica':'šljivovica','sudžuk':'sudžuk',
+'čorba':'čorba','paprikaš':'paprikaš','pogača':'pogača','pršut':'pršut','ražnjići':'ražnjići','pečenje':'pečenje',
+'došli':'arrived','došao':'arrived','zajedničku':'shared','zajednička':'shared','dići':'raise','pljačkaj':'loot',
+'ključeve':'keys','upiši':'type in','ručno':'manually','čvarci':'čvarci','čvarak':'čvarak','zduhać':'zduhać',
+'spremaju':'store','pamti':'remembers','sakrio':'hid','ovom':'this','baroknjak':'baroque fellow','uniforme':'uniforms',
+'telegrafe':'telegraphs','parin':'Paro','zove':'calls','valove':'waves','bos':'barefoot','povecan':'increased','povećano':'increased',
+'stageovi':'stages','stagea':'stage','nosis':'carry','nosi':'carries','sjecam':'remember','semaforu':'traffic light',
+'posjeta':'visit','zore':'dawn','lomljenje':'breaking','okupu':'together','naslijepo':'blindly','svakoga':'everyone',
+'psovka':'swear word','zube':'teeth','korisne':'useful','torbe':'bags','akcija':'action','truje':'poisons',
+'reakcija':'reaction','udario':'hit','popisu':'list','ovratnik':'collar','let':'flight','cestu':'road','uzbuna':'alarm',
+'elitama':'elites','mjesto':'place','stopa':'foot','rukava':'sleeve','rukavu':'sleeve','plotun':'volley',
+'drugima':'others','britva':'razor','sjene':'shadows','uleti':'flies in','pregazi':'runs over','blagajnu':'till',
+'trula':'rotten','krvlju':'blood','krvna':'blood','grupa':'group','gutljaj':'sip','najopasniji':'most dangerous',
+'samom':'alone','metak':'bullet','okrzne':'grazes','obiteljski':'family','nazar':'evil eye','ivekov':'Ivek','nad':'above'});
+
+
+
 PHRASES.push(['nema vrata','has no door'],['Nema vrata','Has no door']);
 Object.assign(WORDS,{
 'skupljaj':'collect','Skupljaj':'Collect','SKUPLJAJ':'COLLECT','skupljam':'I collect','skupljaš':'you collect','skuplja':'collects','skupljamo':'we collect','skupljate':'you collect','skupljaju':'they collect','skupljati':'collect','skupljanje':'collecting','skupljanja':'collecting','skupljanju':'collecting','skupljanjem':'collecting','Skupljanje':'Collecting','SKUPLJANJE':'COLLECTING','skupiti':'collect','skupim':'I collect','skupiš':'you collect','skupi':'collects','skupimo':'we collect','skupite':'you collect','skupe':'they collect','skupi':'collect','Skupi':'Collect','SKUPI':'COLLECT','skupljen':'collected','skupljena':'collected','skupljeno':'collected','skupljene':'collected','skupljenu':'collected','skupljenog':'collected','skupljenoj':'collected','skupljenom':'collected','skupljenim':'collected','skupljenih':'collected','Skupljen':'Collected','SKUPLJEN':'COLLECTED','skup':'set','skupa':'set','skupu':'set','skupom':'set','skupovi':'sets','skupovima':'sets','Skup':'Set','SKUP':'SET','skupina':'group','skupine':'groups','skupinu':'group','skupini':'group','skupinom':'group','skupinama':'groups','Skupina':'Group','SKUPINA':'GROUP','skupni':'group','skupna':'group','skupno':'group','skupne':'group','skupnu':'group','skupnog':'group','skupnoj':'group','skupnom':'group','skupnim':'group','skupnih':'group',
@@ -2123,30 +2370,150 @@ PHRASES.push(
 ['da','Da','DA','dan','Dan','DAN','meni','Meni','MENI','pita','Pita','PITA'].forEach(function(k){delete WORDS[k];});
 
 /* ---------- engine ---------- */
-var AMBIG={more:1,red:1,pet:1,sam:1,dan:1,sat:1,list:1,most:1,put:1,sin:1,park:1,film:1,radio:1,auto:1,brat:1,grad:0,kat:0,val:0,lik:0,kraj:0};
+/* Words that exist in both languages (rat=war/rat, on=he/on, sad=now/sad,
+   dan=day, meni=menu, more=sea/more...): translated only inside a
+   Croatian-looking string, never in plain English text. They were
+   deleted from WORDS above; re-add them here, after every delete. */
+Object.assign(WORDS,{'rat':'war','rata':'war','on':'he','sad':'now','dan':'day','dana':'days','meni':'menu',
+'more':'sea','list':'leaf','most':'bridge','put':'road','sin':'son','sat':'hour','brat':'brother','auto':'car',
+'park':'park','film':'film','radio':'radio','pet':'five','red':'row','pod':'under','ga':'him','mu':'him',
+'te':'you','si':'are','bi':'would','li':'','sam':'alone','pita':'pita','to':'that','ovo':'this','ono':'that','da':'that'});
+var AMBIG={more:1,red:1,pet:1,sam:1,dan:1,sat:1,list:1,most:1,put:1,sin:1,park:1,film:1,radio:1,auto:1,brat:1,
+rat:1,on:1,sad:1,meni:1,pita:1,bar:1,div:1,plate:1,dna:1,dim:1,to:1,grad:0,kat:0,val:0,lik:0,kraj:0};
 var FUNC={i:1,a:1,u:1,s:1,sa:1,o:1,od:1,do:1,iz:1,kod:1,na:1,za:1,po:1,je:1,su:1,se:1,ga:1,mu:1,ih:1,im:1,ju:1,joj:1,me:1,mi:1,vi:1,ja:1,ti:1,te:1,pa:1,da:1,ne:1,li:1,će:1,ću:1,bi:1,kao:1,ali:1,ili:1,jer:1,ako:1,kad:1,dok:1,bez:1,kroz:1,preko:1,uz:1,niz:1,iza:1,oko:1};
+/* Lowercase Croatian function words are safe to translate even in a
+   fragment with no other Croatian signal ("Matija i Roko", "3 u špilu"
+   pieces, "X za Y"): English never writes its pronoun "i" lowercase
+   mid-string and has no words u/na/za/od/iz/je/su/ne/li/bi/te/ga/mu. */
+var LOWFUNC={i:1,u:1,na:1,za:1,od:1,do:1,iz:1,s:1,sa:1,je:1,su:1,ne:1,li:1,bi:1,te:1,ga:1,mu:1,ih:1,im:1,ju:1,mi:1,vi:1,ja:1,ti:1,po:1,kod:1,bez:1,kroz:1,ali:1,ili:1,kad:1,ako:1,kao:1,jer:1,dok:1,uz:1,niz:1,iza:1,se:1,tu:1,ovdje:1,tamo:1,ondje:1,da:1};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+/* No lookbehind: Safari < 16.4 throws on (?<!...) and the whole i18n
+   script died there, leaving the game mixed-language. Capture the
+   boundary character instead and put it back in the replacement. */
+function phraseRe(text,flags){
+  return new RegExp('(^|[^A-Za-zČĆĐŠŽčćđšž0-9])('+escRe(text)+')(?![A-Za-zČĆĐŠŽčćđšž0-9])',flags);
+}
 var phraseRes=PHRASES.slice().sort(function(a,b){return b[0].length-a[0].length;}).map(function(p){
-  return {re:new RegExp('(?<![A-Za-zČĆĐŠŽčćđšž0-9])'+escRe(p[0])+'(?![A-Za-zČĆĐŠŽčćđšž0-9])','gi'),en:p[1],hr:p[0]};
+  return {re:phraseRe(p[0],'gi'),en:p[1],hr:p[0]};
 });
+var ACRONYM={EU:1,KM:1,HP:1,XP:1,OK:1,PC:1,TV:1,AI:1,JNA:1,USA:1};
+function deShout(en,title){
+  return en.split(' ').map(function(w){
+    var bare=w.replace(/[^A-Za-zČĆĐŠŽčćđšž]/g,'');
+    if(ACRONYM[bare]||bare.length<=2)return w;
+    var low=w.toLowerCase();
+    return title?low[0].toUpperCase()+low.slice(1):low;
+  }).join(' ');
+}
 function phraseCase(match,en){
-  if(match.length>2&&match===match.toUpperCase()&&match!==match.toLowerCase())return en.toUpperCase();
+  var mUp=match===match.toUpperCase()&&match!==match.toLowerCase();
+  var eUp=en===en.toUpperCase()&&en!==en.toLowerCase();
+  if(mUp)return en.toUpperCase();
+  if(eUp&&en.length>=2){
+    /* "Božićni Ivek" matched the ALL-CAPS entry: don't shout back. */
+    var cap=match[0]===match[0].toUpperCase()&&match[0]!==match[0].toLowerCase();
+    return deShout(en,cap);
+  }
   if(match[0]===match[0].toUpperCase()&&match[0]!==match[0].toLowerCase()&&en[0]===en[0].toLowerCase())
     return en[0].toUpperCase()+en.slice(1);
+  if(match===match.toLowerCase()&&en[0]!==en[0].toLowerCase()&&en!==en.toUpperCase()
+     &&typeof REV_NAME!=='undefined'&&!REV_NAME[en.toLowerCase()])
+    return en[0].toLowerCase()+en.slice(1);
   return en;
 }
 var revPhraseRes=PHRASES.slice().sort(function(a,b){return b[1].length-a[1].length;}).map(function(p){
-  return {re:new RegExp('(?<![A-Za-zČĆĐŠŽčćđšž0-9])'+escRe(p[1])+'(?![A-Za-zČĆĐŠŽčćđšž0-9])','g'),hr:p[0],en:p[1]};
+  return {re:phraseRe(p[1],'gi'),hr:p[0],en:p[1]};
 });
-/* reverse word map for HR mode: single-word English values only */
-var REV={},REV_SKIP={is:1,are:1,am:1,can:1,will:1,has:1,have:1,was:1,were:1,be:1,the:1,a:1,an:1,and:1,or:1,but:1,if:1,when:1,while:1,than:1,then:1,so:1,very:1,more:1,most:1,all:1,each:1,any:1,no:1,not:1,you:1,I:1,we:1,they:1,he:1,she:1,it:1,my:1,your:1,our:1,his:1,her:1,their:1,this:1,that:1,these:1,those:1,who:1,what:1,why:1,how:1,where:1,here:1,there:1,now:1,still:1,already:1,only:1,even:1,just:1,also:1,too:1,up:1,down:1,out:1,off:1,on:1,in:1,at:1,to:1,from:1,for:1,with:1,without:1,about:1,into:1,over:1,under:1,before:1,after:1,during:1,through:1,across:1,behind:1,around:1,between:1,among:1,towards:1,against:1,along:1,inside:1,outside:1,above:1,below:1};
+/* reverse word map for HR mode: single-word English values only.
+   Proper names never reverse (Ivek must not become "Iveka" in HR). */
+var REV={},REV_NAME={ivek:1,baba:1,gazda:1,željko:1,matija:1,šarko:1,paro:1,pajo:1,garfich:1,mijo:1,
+kafana:1,burek:1,sarma:1,krofna:1,jogurt:1,pasulj:1,ajvar:1,rakija:1,gemišt:1,ćevap:1,ćevapi:1,pečenje:1,
+surviving:1,descent:1,campaign:1,zagreb:1,varaždinski:1,pantovčak:1,plenković:1,milanović:1,krampus:1,
+deda:1,mraz:1,peka:1,bela:1,žganci:1,šljivovica:1,sudžuk:1,čorba:1,paprikaš:1,pogača:1,pršut:1,
+ražnjići:1,krompiruša:1};
 Object.keys(WORDS).forEach(function(hr){
   var en=WORDS[hr];
   if(!en||en.indexOf(' ')>=0||en.indexOf("'")>=0)return;
   var k=en.toLowerCase();
-  if(REV_SKIP[k]||k.length<3)return;
+  if(REV_NAME[k]||k.length<3)return;
   if(!REV[k]||hr.length<REV[k].length)REV[k]=hr;
 });
+/* English function words -> Croatian. Without these HR mode read
+   "Odaberi your lik" / "You have 3 novčići": half English. Applied
+   only inside English-looking strings (see enContext), so Croatian
+   source text in HR mode is never mangled ("Matija i Roko" stays). */
+var REV_FUNC={the:'',a:'',an:'',and:'i',or:'ili',but:'ali',if:'ako',when:'kad',while:'dok',than:'nego',
+then:'onda',you:'ti',your:'tvoj',yours:'tvoj',i:'ja',we:'mi',they:'oni',he:'on',she:'ona',it:'to',
+its:'njegov',my:'moj',our:'naš',their:'njihov',this:'ovo',that:'to',these:'ovi',those:'oni',is:'je',
+are:'su',am:'sam',was:'bio',were:'bili',be:'biti',been:'bio',can:'može',will:'će',has:'ima',have:'ima',
+had:'imao',not:'ne',no:'ne',all:'sve',each:'svaki',every:'svaki',any:'bilo koji',more:'više',most:'najviše',
+only:'samo',even:'čak',just:'samo',also:'također',too:'previše',very:'vrlo',so:'tako',still:'još',
+already:'već',now:'sad',here:'ovdje',there:'tamo',where:'gdje',what:'što',who:'tko',why:'zašto',how:'kako',
+in:'u',on:'na',at:'kod',to:'',of:'',for:'za',with:'s',without:'bez',from:'iz',by:'od',into:'u',
+over:'preko',under:'ispod',before:'prije',after:'poslije',through:'kroz',around:'oko',between:'između',
+up:'gore',down:'dolje',out:'van',off:'',once:'jednom',again:'opet',back:'natrag',never:'nikad',
+always:'uvijek',both:'oba',same:'isti',other:'drugi',another:'drugi',first:'prvi',last:'zadnji',
+next:'sljedeći',new:'novi',one:'jedan',two:'dva',three:'tri',get:'uzmi',gets:'dobiva',got:'dobio',
+go:'idi',goes:'ide',come:'dođi',take:'uzmi',takes:'uzima',make:'napravi',makes:'radi',keep:'čuvaj',
+keeps:'čuva',need:'treba',needs:'treba',want:'želi',let:'pusti',lets:'pusti',do:'radi',does:'radi',
+did:'napravio',say:'reci',says:'kaže',see:'vidi',look:'pogledaj',find:'pronađi',give:'daj',gives:'daje',
+use:'koristi',try:'pokušaj',help:'pomoć',win:'pobjeda',lose:'izgubi',play:'igraj',start:'početak',
+end:'kraj',open:'otvori',close:'zatvori',buy:'kupi',sell:'prodaj',hit:'udarac',hits:'udara',kill:'ubij',
+kills:'ubija',die:'umri',dies:'umire',live:'živi',run:'run',runs:'runovi',walk:'hodaj',stand:'stand',
+wait:'čekaj',talk:'razgovaraj',choose:'odaberi',pick:'odaberi',press:'stisni',click:'klikni',tap:'tapni',
+hold:'drži',release:'pusti',move:'miči se',attack:'napad',defend:'brani se',heal:'liječi',heals:'liječi',
+collect:'skupi',unlock:'otključaj',locked:'zaključano',unlocked:'otključano',free:'besplatno',full:'puno',
+empty:'prazno',ready:'spremno',done:'gotovo',over:'gotovo',left:'lijevo',right:'desno',top:'vrh',
+bottom:'dno',big:'velik',small:'malen',strong:'jak',weak:'slab',fast:'brz',slow:'spor',hard:'teško',
+easy:'lako',good:'dobro',bad:'loše',best:'najbolje',better:'bolje',worse:'gore',high:'visoko',low:'nisko',
+long:'dugo',short:'kratko',old:'staro',young:'mlado',hot:'vruće',cold:'hladno',dark:'tamno',light:'svjetlo',
+red:'crveno',green:'zeleno',blue:'plavo',gold:'zlato',golden:'zlatno',black:'crno',white:'bijelo',
+day:'dan',night:'noć',morning:'jutro',time:'vrijeme',way:'put',thing:'stvar',things:'stvari',place:'mjesto',
+room:'soba',rooms:'sobe',door:'vrata',doors:'vrata',wall:'zid',walls:'zidovi',floor:'kat',floors:'katovi',
+house:'kuća',town:'grad',city:'grad',village:'selo',table:'stol',chair:'stolica',key:'ključ',keys:'ključevi',
+coin:'novčić',coins:'novčići',money:'novac',price:'cijena',cost:'košta',costs:'košta',item:'predmet',
+items:'predmeti',weapon:'oružje',weapons:'oružje',enemy:'neprijatelj',enemies:'neprijatelji',boss:'boss',
+bosses:'bossovi',hero:'heroj',heroes:'heroji',character:'lik',characters:'likovi',player:'igrač',
+health:'život',damage:'šteta',heart:'srce',hearts:'srca',food:'hrana',drink:'piće',beer:'pivo',wine:'vino',
+coffee:'kava',water:'voda',fire:'vatra',smoke:'dim',blood:'krv',bone:'kost',bones:'kosti',eye:'oko',
+eyes:'oči',head:'glava',hand:'ruka',hands:'ruke',foot:'noga',feet:'noge',dog:'pas',cat:'mačka',
+king:'kralj',queen:'kraljica',man:'čovjek',woman:'žena',boy:'dečko',girl:'cura',friend:'prijatelj',
+friends:'prijatelji',name:'ime',level:'razina',levels:'razine',wave:'val',waves:'valovi',chapter:'poglavlje',
+chapters:'poglavlja',quest:'zadatak',quests:'zadaci',reward:'nagrada',rewards:'nagrade',gift:'poklon',
+gifts:'pokloni',chest:'škrinja',shop:'trgovina',market:'plac',street:'ulica',bridge:'most',river:'rijeka',
+mountain:'planina',forest:'šuma',tree:'stablo',trees:'stabla',stone:'kamen',iron:'željezo',wood:'drvo',
+glass:'staklo',paper:'papir',book:'knjiga',card:'karta',cards:'karte',deck:'špil',dice:'kocka',
+luck:'sreća',power:'snaga',speed:'brzina',shield:'štit',armor:'oklop',armour:'oklop',magic:'magija',
+spell:'čarolija',curse:'kletva',cursed:'proklet',secret:'tajna',secrets:'tajne',treasure:'blago',
+story:'priča',lore:'priča',song:'pjesma',music:'glazba',sound:'zvuk',voice:'glas',word:'riječ',
+words:'riječi',language:'jezik',settings:'postavke',menu:'meni',button:'gumb',screen:'ekran',
+phone:'mobitel',game:'igra',games:'igre',mode:'mod',modes:'modovi',score:'bodovi',points:'bodovi',
+life:'život',death:'smrt',dead:'mrtav',alive:'živ',soul:'duša',spirit:'duh',ghost:'duh',devil:'vrag',
+angel:'anđeo',god:'bog',heaven:'nebo',hell:'pakao',earth:'zemlja',sky:'nebo',sun:'sunce',moon:'mjesec',
+star:'zvijezda',stars:'zvijezde',rain:'kiša',snow:'snijeg',wind:'vjetar',storm:'oluja',winter:'zima',
+summer:'ljeto',christmas:'božić',birthday:'rođendan',party:'zabava',dance:'ples',sleep:'spavanje',
+dream:'san',wake:'probudi se',wakes:'budi',hungry:'gladan',thirsty:'žedan',tired:'umoran',happy:'sretan',
+sad:'tužan',angry:'ljut',afraid:'uplašen',brave:'hrabar',funny:'smiješan',strange:'čudan',crazy:'lud',
+mad:'ljut',sick:'bolestan',drunk:'pijan',sober:'trijazan',rich:'bogat',poor:'siromašan',hungry:'gladan'};
+Object.assign(REV_FUNC,{over:'iznad',keeps:'nastavlja',going:'dalje',beat:'pobijedi',beats:'pobjeđuje',
+mist:'magla',charged:'naplaćivao',toll:'mostarina',centuries:'stoljeća',century:'stoljeće',hurls:'baca',
+volleys:'salve',volley:'salva',quakes:'trese',quake:'potres',rubble:'ruševine',marked:'označena',spots:'mjesta',
+calls:'zove',minions:'sluge',minion:'sluga',watch:'pazi',marks:'oznake',works:'radi',installed:'instalirana',
+came:'došao',change:'promjena',air:'zrak',his:'njegov',hers:'njezin',mine:'moj',ours:'naš',theirs:'njihov',
+himself:'sam',herself:'sama',itself:'samo',them:'njih',him:'njega',her:'nju',me:'mene',us:'nas',
+after:'poslije',before:'prije',only:'samo',even:'čak',just:'samo',also:'također',still:'još',already:'već',
+here:'ovdje',there:'tamo',where:'gdje',what:'što',who:'tko',why:'zašto',how:'kako',each:'svaki',every:'svaki',
+any:'bilo koji',not:'ne',once:'jednom',again:'opet',never:'nikad',always:'uvijek',both:'oba',
+other:'drugi',another:'drugi',when:'kad',while:'dok',than:'nego',then:'onda',now:'sad',
+less:'manje',bigger:'veći',smaller:'manji',overhaul:'preuređenje',watchdog:'čuvar',base:'baza',
+shake:'tresenje',flashes:'bljeskovi',effects:'efekti',accessibility:'pristupačnost',display:'prikaz'});
+function enContext(s){
+  if(/\b(the|you|your|yours|is|are|was|were|with|without|for|this|that|these|those|and|will|can|cannot|has|have|from|into|choose|press|click|tap|collect|unlock|defeat|clear|reach|survive|after|before|only|even|just|also|still|already|here|there|where|what|who|why|how|each|every|any|not|once|again|never|always|both|other|another|when|while|than|then|now)\b/i.test(s))return true;
+  var hits=0,m,re=/[A-Za-z]+/g;
+  while((m=re.exec(s))){var w=m[0].toLowerCase();
+    if(w.length>=4&&REV[w]&&!WORDS[w]){hits++;if(hits>=2)return true;}}
+  return false;
+}
 function capLike(src,en){
   if(!en)return en;
   if(src.length===1)return en==='I'?en:en.toLowerCase();
@@ -2158,34 +2525,76 @@ function capLike(src,en){
 var cacheEN={},cacheHR={},cacheN=0;
 function hrContext(s){
   if(/[čćđšžČĆĐŠŽ]/.test(s))return true;
-  var hits=0,m,re=/[A-Za-zČĆĐŠŽčćđšž]+/g;
+  var hits=0,func=0,m,re=/[A-Za-zČĆĐŠŽčćđšž]+/g;
   while((m=re.exec(s))){var w=m[0].toLowerCase();
-    if(w.length>=4&&WORDS[w]&&!AMBIG[w]){hits++;if(hits>=2)return true;}}
-  return false;
+    if(FUNC[w]||AMBIG[w])func++;
+    /* English loanwords in the dictionary (floor, unlock, shield, play,
+       hearts...) must not make an English sentence look Croatian:
+       "Lose no red hearts on a floor" became "...row hearts he...". */
+    if(w.length>=3&&WORDS[w]&&!AMBIG[w]&&REV_FUNC[w]===undefined)hits++;
+    if((w==='tu'||w==='ovdje'||w==='tamo'||w==='ondje')&&WORDS[w])hits++;}
+  /* "Sad idemo" / "More je mirno": one real Croatian word plus a
+     function/ambiguous word is Croatian, not English. */
+  return hits>=2||(hits>=1&&func>=1);
+}
+/* Whole-string answers only: mid-sentence "da" is "that", not "yes",
+   and "ne" is negation, not "No" — the old ['Da','Yes'] phrase entry
+   turned "Zna da je boss pao" into "Zna Yes je boss pao". */
+var EXACT_EN={Da:'Yes',Ne:'No',DA:'YES',NE:'NO',da:'yes',ne:'no'};
+var EXACT_HR={Yes:'Da',No:'Ne',YES:'DA',NO:'NE',yes:'da',no:'ne'};
+function tidy(out){
+  /* Keep exactly one leading/trailing space: fragments like
+     " kretanje · " sit between <b> tags and losing the space glues
+     words together ("joystickmovement", "Filipon Floor"). */
+  return out.replace(/ {2,}/g,' ').replace(/ ([,.;:!?%)\]])/g,'$1').replace(/([(\[]) /g,'$1')
+            .replace(/^ +/,' ').replace(/ +$/,' ');
 }
 function translateEN(s){
   if(typeof s!=='string'||!s)return s;
   var c=cacheEN[s];if(c!==undefined)return c;
-  var out=s,ctx=hrContext(s),changed=false,held=[];
+  var exact=EXACT_EN[s.trim()];
+  if(exact!==undefined){var r=s.replace(s.trim(),exact);cacheEN[s]=r;return r;}
+  var out=s,ctx=hrContext(s),enCtx=enContext(s),changed=false,held=[];
+  /* Plain English source stays English ("The rat is sad" is not
+     "The war is now"): phrase entries like rat->war must not fire. */
+  if(!ctx&&enCtx){cacheEN[s]=s;return s;}
   for(var i=0;i<phraseRes.length;i++){
     var p=phraseRes[i];
+    if(p.hr==='Da'||p.hr==='Ne')continue;
+    /* Single ambiguous words go through the word layer (context-gated),
+       not phrases, unless the whole string is that word ("Meni" button). */
+    if(p.hr.indexOf(' ')<0&&AMBIG[p.hr.toLowerCase()]&&s.trim()!==p.hr)continue;
     if(out.toLowerCase().indexOf(p.hr.toLowerCase())>=0){
-      var tok='\uE000'+held.length+'\uE001',en=p.en,hit=false;
-      var n=out.replace(p.re,function(m){hit=true;return tok;});
-      if(hit){held.push(phraseCase(out.match(p.re)[0],en));out=n;changed=true;}
+      var tok='\uE000'+held.length+'\uE001',en=p.en,hit=false,first=null;
+      var n=out.replace(p.re,function(m,pre,match){
+        if(!hit)first=match;hit=true;return pre+tok;
+      });
+      if(hit){held.push(phraseCase(first,en));out=n;changed=true;}
     }
   }
-  out=out.replace(/[A-Za-zČĆĐŠŽčćđšž]+/g,function(w,off){if(off>0&&out[off-1]==="'")return w;
+  var src=out,strong=/[čćđšžČĆĐŠŽ]/.test(s);
+  out=out.replace(/[A-Za-zČĆĐŠŽčćđšž]+/g,function(w,off){
+    if(off>0&&src[off-1]==="'")return w;
+    if(off>0&&/[0-9]/.test(src[off-1]))return w; /* 10s, 20s, 2x: units, not words */
     var k=w.toLowerCase(),en=WORDS[k]||WORDS[w];
     if(en===undefined)return w;
     var dia=/[čćđšžČĆĐŠŽ]/.test(w);
-    if(!ctx&&!dia&&(FUNC[k]||AMBIG[k]||k.length<4))return w;
+    /* Ambiguous lowercase words (on, red, to, da, sad, dan, more, most)
+       are English far more often than Croatian in a string without
+       diacritics: "red hearts on a floor" must stay English. Capitalised
+       ("Sad idemo", "More je mirno") or diacritic-bearing strings still
+       translate them. */
+    if(AMBIG[k]&&w===k&&(!strong||enCtx))return w;
+    if(!ctx&&!dia&&(FUNC[k]||AMBIG[k]||k.length<4)){
+      /* fragment rescue: lowercase Croatian function word mid-string */
+      if(!(w===k&&LOWFUNC[k]&&off>0))return w;
+    }
     if(en===w)return w;
     changed=true;
     return capLike(w,en);
   });
   if(held.length)out=out.replace(/\uE000(\d+)\uE001/g,function(m,n){return held[+n];});
-  if(changed)out=out.replace(/ {2,}/g,' ').replace(/ ([,.;:!?%)\]])/g,'$1').replace(/([(\[]) /g,'$1');
+  if(changed)out=tidy(out);
   if(cacheN++>6000){cacheEN={};cacheHR={};cacheN=0;}
   cacheEN[s]=out;
   return out;
@@ -2193,20 +2602,48 @@ function translateEN(s){
 function translateHR(s){
   if(typeof s!=='string'||!s)return s;
   var c=cacheHR[s];if(c!==undefined)return c;
-  var out=s,held=[];
+  var exact=EXACT_HR[s.trim()];
+  if(exact!==undefined){var r=s.replace(s.trim(),exact);cacheHR[s]=r;return r;}
+  /* Croatian source stays Croatian ("Rat je gotov" is not "Štakor..."):
+     reverse phrases like Rat->Štakor must not fire on it. */
+  if(hrContext(s)&&!enContext(s)){cacheHR[s]=s;return s;}
+  var out=s,held=[],changed=false;
   for(var i=0;i<revPhraseRes.length;i++){
     var p=revPhraseRes[i];
-    if(out.indexOf(p.en)>=0){
-      var tok='\uE000'+held.length+'\uE001';
-      var n=out.replace(p.re,tok);
-      if(n!==out){held.push(p.hr);out=n;}
+    if(p.en==='Yes'||p.en==='No')continue;
+    /* "on" the preposition is "na", not the toggle label "Uključeno";
+       function words go through REV_FUNC unless they are the whole
+       string (a toggle button reading exactly "On"). */
+    if(p.en.indexOf(' ')<0&&REV_FUNC[p.en.toLowerCase()]!==undefined&&s.trim()!==p.en)continue;
+    if(out.toLowerCase().indexOf(p.en.toLowerCase())>=0){
+      var tok='\uE000'+held.length+'\uE001',hit=false,first=null;
+      var n=out.replace(p.re,function(m,pre,match){
+        if(!hit)first=match;hit=true;return pre+tok;
+      });
+      if(hit){
+        var hr=p.hr;
+        if(first===first.toLowerCase()&&hr[0]!==hr[0].toLowerCase()&&!REV_NAME[hr.toLowerCase()])
+          hr=hr[0].toLowerCase()+hr.slice(1);
+        held.push(phraseCase(first,hr));out=n;changed=true;
+      }
     }
   }
-  out=out.replace(/[A-Za-z]+/g,function(w){
-    var hr=REV[w.toLowerCase()];
-    return hr?capLike(w,hr):w;
-  });
+  /* Croatian source text stays Croatian: only translate word-by-word
+     when the string actually looks English. */
+  var enCtx=enContext(out);
+  var hrCtx=(/[čćđšžČĆĐŠŽ]/.test(out)||hrContext(out))&&!enCtx;
+  if(enCtx||!hrCtx){
+    out=out.replace(/[A-Za-z]+/g,function(w){
+      var k=w.toLowerCase(),hr;
+      if(enCtx&&REV_FUNC[k]!==undefined)hr=REV_FUNC[k];
+      else hr=REV[k];
+      if(hr===undefined||hr===w)return w;
+      changed=true;
+      return capLike(w,hr);
+    });
+  }
   if(held.length)out=out.replace(/\uE000(\d+)\uE001/g,function(m,n){return held[+n];});
+  if(changed)out=tidy(out);
   if(cacheN++>6000){cacheEN={};cacheHR={};cacheN=0;}
   cacheHR[s]=out;
   return out;
@@ -2289,13 +2726,18 @@ function watch(){
 }
 sweepAll();watch();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){sweepAll();watch();});
-/* language toggle re-sweeps everything (lessons toggle + SMORING_LANG.set) */
+/* Language toggle re-sweeps everything (lessons toggle + SMORING_LANG.set).
+   The remembered-node map MUST reset too: without it every already-swept
+   text node was skipped, so switching EN->HR left the visible screen
+   English (and HR->EN left it Croatian) until the game re-rendered. */
 var lastLang=lang();
-setInterval(function(){
-  var l=lang();
-  if(l!==lastLang){lastLang=l;cacheEN={};cacheHR={};sweepAll();}
-},400);
-window.addEventListener('storage',function(e){if(e.key==='smoring-lang'){lastLang=lang();sweepAll();}});
+function langChanged(){
+  lastLang=lang();cacheEN={};cacheHR={};
+  lastOut=(typeof WeakMap!=='undefined')?new WeakMap():null;
+  sweepAll();
+}
+setInterval(function(){if(lang()!==lastLang)langChanged();},400);
+window.addEventListener('storage',function(e){if(e.key==='smoring-lang')langChanged();});
 window.SMORING_I18N={lang:lang,translate:tr,translateEN:translateEN,translateHR:translateHR,sweep:sweepAll,
   dictSize:Object.keys(WORDS).length,phraseCount:PHRASES.length};
 })();
