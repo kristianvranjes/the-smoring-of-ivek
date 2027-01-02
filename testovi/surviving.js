@@ -16,7 +16,7 @@ const zmaj=JSON.parse(await ev(`(()=>{const T=${T}; T.getMeta().sel.pet='none'; 
  const korak=()=>{ e.chargeT=e.addT=9; S.eprojs=[]; S.rings=[]; e.shootT=e.slamT=9; T.update(1/60); S.paused=false; };
  e.x=S.p.x+200; e.y=S.p.y; let h=S.p.hp; for(let i=0;i<60*9;i++){ e.touchCd=9; korak(); if(o.st[o.st.length-1]!==e.state)o.st.push(e.state); if(e.state==='pije'&&!o.pije){o.pije=1;} } o.u=Math.round(h-S.p.hp);
  e.state='bljuje'; e.stateT=1.3; e.fa=Math.PI; S.p.x=e.x; S.p.y=e.y+200; S.p.invuln=0; h=S.p.hp; e.touchCd=9; for(let i=0;i<20;i++)korak(); o.izvan=Math.round(h-S.p.hp);
- e.hp=0.0001; T.killEnemy(e); e.hp=0; o.tijelo=S.tijela.length; o.odmah=!!document.getElementById('survNextFloor'); for(let i=0;i<60*2.2&&!document.getElementById('survNextFloor');i++)T.update(1/60); o.poslije=!!document.getElementById('survNextFloor'); return JSON.stringify(o);})()`));
+ e.hp=0.0001; T.killEnemy(e); e.hp=0; o.tijelo=S.tijela.length; o.odmah=!!document.getElementById('survNextFloor'); for(let i=0;i<60*2.2&&!document.getElementById('survNextFloor');i++){ S.paused=false; T.update(1/60); } o.poslije=!!document.getElementById('survNextFloor'); return JSON.stringify(o);})()`));
 console.log('zmaj',JSON.stringify(zmaj)); if(!/chase,pije,bljuje,chase/.test(zmaj.st.join())) bad('Zmaj ne bljuje redom'); if(!zmaj.u) bad('vatra ne boli'); if(zmaj.izvan) bad('vatra boli izvan stosca'); if(!zmaj.tijelo||zmaj.odmah||!zmaj.poslije) bad('pad Zmaja i pobjeda');
 await ev(`document.getElementById('survNextFloor').click()`); if(await ev(`${T}.getState().floor`)!==2) bad('sljedeci floor');
 /* sve mape: start nije u opasnosti ni u predmetu */

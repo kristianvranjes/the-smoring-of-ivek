@@ -1,4 +1,4 @@
-"""Rekviziti soba, kiosk Tisak, likovi u sobama, bijeli pesek i ikone izbornika u istom stilu.
+"""Rekviziti soba, kiosk, likovi u sobama, bijeli pesek i ikone izbornika u istom stilu.
 Sobe su crtane u mreži od 2 px, pa se i rekviziti crtaju u pola veličine i povećaju dvaput.
 Pokretanje: python -P alati-za-crtanje/art_stil.py The-Smoring-of-Ivek pregled.png"""
 import math, os, sys
@@ -153,7 +153,7 @@ def _(i):
     put(i, {(x,y) for x, y in ell(17,12,13,7) if (x//3+y//3) % 2}, CREAM); o(i, ell(12,11,3.4,2.2), CREAM, CREAM_S); put(i, rect(11,10,13,11), CLAY); o(i, rect(21,7,23,12), (214,158,60), GOLD_S); put(i, rect(21,7,23,7), (255,255,255))
 @slika(R+"prop_brazier", 22, 20)
 def _(i): o(i, poly([(9,8),(12,8),(16,18),(5,18)]), IRON_S, None); m = poly([(2,4),(19,4),(16,10),(5,10)]); o(i, m, IRON, IRON_S, IRON_H); put(i, rect(4,4,17,4), (232,92,30)); put(i, {(6,4),(10,4),(15,4)}, GOLD_H)
-SLOVA = {"T":["###",".#.",".#.",".#.",".#."],"I":["#"]*5,"S":["###","#..","###","..#","###"],"A":[".#.","#.#","###","#.#","#.#"],"K":["#.#","#.#","##.","#.#","#.#"]}
+SLOVA = {"T":["###",".#.",".#.",".#.",".#."],"I":["#"]*5,"S":["###","#..","###","..#","###"],"O":["###","#.#","#.#","#.#","###"],"K":["#.#","#.#","##.","#.#","#.#"]}
 def natpis(i, txt, x, y, c, k=2):
     for ch in txt:
         g = SLOVA[ch]
@@ -163,7 +163,7 @@ def natpis(i, txt, x, y, c, k=2):
         x += len(g[0])*k+2
 @slika(R+"tisak_kiosk", 190, 41)
 def _(i):
-    o(i, rect(1,1,188,13), RED, RED_S, RED_H); natpis(i, "TISAK", 44, 3, RED_S); natpis(i, "TISAK", 43, 2, CREAM)
+    o(i, rect(1,1,188,13), RED, RED_S, RED_H); natpis(i, "KIOSK", 44, 3, RED_S); natpis(i, "KIOSK", 43, 2, CREAM)
     for x in (14,168): o(i, rect(x,4,x+9,10), CREAM, CREAM_S); put(i, rect(x+1,5,x+8,5)|rect(x+1,7,x+3,7)|rect(x+1,9,x+3,9), INK); put(i, rect(x+5,7,x+8,9), BLUE)
     put(i, rect(4,15,185,24), (44,24,24))
     for n in range(28):
@@ -330,6 +330,19 @@ def _(i): o(i, poly([(3,6),(1,1),(6,4)])|poly([(12,6),(14,1),(9,4)]), CREAM, CRE
 @ikona("kriz")
 def _(i): o(i, rect(6,1,8,14)|rect(3,4,11,6), GOLD, GOLD_S, GOLD_H)
 
+# ---------- listovi pokreta za neprijatelje koji imaju samo dvije sličice ----------
+POKRET = "zohar mutljag krokodil stiropor lutak skare prasina papucica usisavac marsovac meteor satelit golub svijecnjak kip vrazic kost plamenko inkasator susjed teta".split()
+# (sličica, kut, visina, pomak gore) za redove: mirovanje, hod, napad, udarac, pad
+POZE = [[(0,0,1,0),(0,0,.96,0),(1,0,1,0),(1,0,.96,0)], [(0,3,1,0),(1,0,1,2),(0,-3,1,0),(1,0,1,2)], [(0,9,.9,0),(1,-13,1,0),(1,-6,1,0),(0,0,1,0)],
+        [(1,10,.84,0),(1,-7,.94,0),(0,3,1,0),(0,0,1,0)], [(1,8,.85,0),(1,0,.6,0),(1,0,.36,0),(1,0,.18,0)]]
+def pokreti(im):
+    l = Image.new("RGBA", (176, 240))
+    for r, red in enumerate(POZE):
+        for s, (k, kut, v, gore) in enumerate(red):
+            c = Image.new("RGBA", (44, 48)); d = im.crop((k*44, 0, k*44+44, 48)).resize((44, round(48*v)), Image.NEAREST); c.paste(d, (0, 48-d.height-gore))
+            l.paste(c.rotate(kut, Image.NEAREST, center=(22, 44)), (s*44, r*48))
+    return l
+
 def sve():
     out = {k+".png": f() for k, f in SLIKE.items()}
     for k, f in IKONE.items(): i = nova(16,16); f(i); out["ui/"+k+".png"] = i
@@ -341,6 +354,7 @@ def sve():
 if __name__ == "__main__":
     igra, pregled = sys.argv[1:3]; slike = sve()
     for k, f in STARO.items(): slike[k] = f(Image.open(os.path.join(igra, "assets", k)).convert("RGBA"))
+    for k in POKRET: slike["anim-campaign/e_"+k+".png"] = pokreti(Image.open(os.path.join(igra, "assets/sprites/v31/e_"+k+".png")).convert("RGBA"))
     if "--pregled" not in sys.argv:
         for k, i in slike.items(): p = os.path.join(igra, "assets", k); os.makedirs(os.path.dirname(p), exist_ok=True); i.save(p, optimize=True)
     K, C = 12, 130; sh = Image.new("RGB", (K*C, C*(len(slike)//K+6)), (74,60,58)); x = y = 0

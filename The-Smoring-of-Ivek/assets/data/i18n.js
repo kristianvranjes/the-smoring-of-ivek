@@ -2673,6 +2673,9 @@ function remember(node,val){if(lastOut)lastOut.set(node,val);}
 function remembered(node,val){return lastOut&&lastOut.get(node)===val;}
 function sweepNode(node){
   if(!node)return;
+  /* Descent je pisan na hrvatskom: bez ovoga kartica "Put" postane "Stavi" */
+  var el=node.nodeType===1?node:node.parentElement;
+  if(lang()==='hr'&&el&&el.closest('#odred'))return;
   if(node.nodeType===3){
     var p=node.parentNode;
     if(p&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)){

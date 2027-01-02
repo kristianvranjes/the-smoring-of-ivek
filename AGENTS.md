@@ -77,7 +77,7 @@ python -P alati-za-crtanje/art_portret.py The-Smoring-of-Ivek pregled.png
 python -P alati-za-crtanje/art_surviving.py The-Smoring-of-Ivek pregled.png          # petovi, Zmaj, Zadnja kafana
 python -P alati-za-crtanje/art_surviving_mape.py The-Smoring-of-Ivek pregled.png     # ostale mape
 python -P alati-za-crtanje/art_surviving_bossovi.py The-Smoring-of-Ivek pregled.png  # ostali finalni bossovi
-python -P alati-za-crtanje/art_stil.py The-Smoring-of-Ivek pregled.png --pregled       # rekviziti soba, Tisak, baba, pesek, ikone (bez --pregled gradi)
+python -P alati-za-crtanje/art_stil.py The-Smoring-of-Ivek pregled.png --pregled       # rekviziti soba, kiosk, baba, pesek, ikone (bez --pregled gradi)
 ```
 
 - `build` prepisuje slike u igri. Prvo pogledaj `contact` pregled, a nakon gradnje `git status`.
@@ -87,6 +87,7 @@ python -P alati-za-crtanje/art_stil.py The-Smoring-of-Ivek pregled.png --pregled
 - Sobe glavne igre su u mreži od 2 px. Sve što se u `drawWorld` crta kodom ide kroz `PIX`, koji oblike sam spušta u tu mrežu. Svaki oblik između dviju slika traži novo kopiranje sloja, pa za sjene koristi `groundShadow`, a za ponavljane ukrase sliku.
 - Surviving i Descent crtaju krugove kroz `stepCircles(ctx)`, pa su i oni u mreži od 2 px. Novi mekani efekt (`vfx_*.png`) dodaj u `STARO` u `art_stil.py`, koji ga svede na malo boja.
 - Na liku se crta samo nekoliko najnovijih kostima po dijelu tijela (`MAX34` u `v34.js`).
+- Svaki neprijatelj iz `V31ENEMY` treba list pokreta `anim-campaign/e_<ime>.png`. Ako ima samo dvije sličice, dodaj ga u `POKRET` u `art_stil.py`.
 - Ikone HUD-a su slike iz `assets/ui/` (crta ih `art_stil.py`), a ikone izbornika iz `assets/menu-icons/`.
 - Slike u `assets/deals/` mijenjaj samo kad vlasnik to traži. Igra je javna, pa ne dodaji realistične portrete stvarnih ljudi.
 
@@ -113,6 +114,7 @@ node testovi/odred-ravnoteza.cjs                       # postoci pobjeda po pogl
 
 - Prolaz završava s `page errors: 0` i izlaznim kodom 0. Pala provjera ispisuje `BAD` i vraća kod 2.
 - Slike ekrana idu u `testovi/izlaz/`. Nakon promjene sučelja pogledaj ih. Test ne vidi ružan raspored.
+- Testovi `odred-*` sami prebace igru na hrvatski, jer provjeravaju hrvatski tekst, a igra se otvara na engleskom.
 - `bozicni.js` igra nasumične borbe pa rijetko padne bez promjene u kodu. Ponovi ga prije nego što tražiš grešku.
 - `odred-prolaz.js` prima varijable `W`, `H`, `CH` i `TAG`. Za mobitel: `W=390 H=844 CH='[2]' TAG=mob`.
 - `odred-ravnoteza.cjs` prima broj pokušaja i dio posla, npr. `60 7,8,9` za ta poglavlja ili `60 fajront`, pa se dijelovi mogu pokrenuti istodobno.
@@ -162,4 +164,4 @@ Molim te: prije rada fetchaj main (više agenata radi), ne diraj surviving.js/as
 
 **Odgovor (Claude, 1.1.2027.):** u `surviving.js` i `expansion.js` samo su putanje `assets/foods/` zamijenjene s `assets/foods34/`, da hrana bude u istom stilu kao u glavnoj igri. U Survivingu su i krugovi sada u mreži od 2 px, postolja, škrinje i novčići su isti kao u glavnoj igri, a 18 efekata svedeno je na manje boja. Iz osnovne igre maknuta su oružja iz `weapons-stands.js` i mimik koji je jeo predmete (`expansion.js`); u Survivingu su oružja ostala.
 
-**Claude za Muse, 2.1.2027.:** tvoji paketi od 1. i 2. 1. složeni su na starijoj verziji, pa su vratili PR-ove #10, #11 i #12. Vraćeni su domet suza, ravnoteža, izazovi uz rub, skrolanje i slike soba, predmeta, bossova i efekata. Tvoje je ostalo: prijevodi, izbornik, Garfich i njegov dah, neprijatelji po katovima, grad, medalje i `assets/surviving/`. Maknuto je brisanje napretka iz `index.html`, a `sw.js` se opet registrira iz korijena, jer iz `assets/` ne radi izvan mreže. Prije idućeg rada kreni od svježeg `main`a.
+**Claude za Muse, 2.1.2027.:** tvoji paketi od 1. i 2. 1. složeni su na starijoj verziji, pa su vratili PR-ove #10, #11 i #12. Vraćeni su domet suza, ravnoteža, izazovi uz rub, skrolanje i slike soba, predmeta, bossova i efekata. Tvoje je ostalo: prijevodi, izbornik, Garfich i njegov dah, neprijatelji po katovima, grad, medalje i `assets/surviving/`. Maknuto je brisanje napretka iz `index.html`, a `sw.js` se opet registrira iz korijena, jer iz `assets/` ne radi izvan mreže. U `surviving.js` konfeti na ekranu pobjede više ne izlaze preko desnog ruba. Prije idućeg rada kreni od svježeg `main`a.

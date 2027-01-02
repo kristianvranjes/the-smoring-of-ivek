@@ -431,8 +431,8 @@ P.g=function(k){ return this.gifts.reduce(function(s,id){ return s+(O.GIFTS[id][
 P.pasSum=function(k,team){ return team.reduce(function(s,t){ return s+(O.HEROES[t.id].pas[k]||0); },0); };
 P.pas=function(k){ return this.heroes.reduce(function(s,h){ return s+(h.dead?0:h.def.pas[k]||0); },0); };
 P.alive=function(side){ return (side==='h'?this.heroes:this.foes).filter(function(u){ return !u.dead; }); };
-P.unit=function(id){ return this.heroes.concat(this.foes).filter(function(u){ return u.id===id; })[0]; };
-P.spawn=function(){ var B=this; B.foes=B.waves[B.wave].map(function(id){ return newUnit('e'+(B.n++),'e',O.ENEMIES[id],B.elv,{hp:B.ehp}); }); B.foes.forEach(function(f,i){ f.eid=B.waves[B.wave][i]; }); B.alive('h').forEach(function(h){ var x=h.def.pas.openFx; if(x)B.foes.forEach(function(f){ for(var k in x)B.addSt(f,k,x[k]); }); }); };
+P.unit=function(id){ return this.heroes.concat(this.foes,this.pali||[]).filter(function(u){ return u.id===id; })[0]; };
+P.spawn=function(){ var B=this; B.pali=B.foes; /* zadnji potez prošlog vala tek se prikazuje */ B.foes=B.waves[B.wave].map(function(id){ return newUnit('e'+(B.n++),'e',O.ENEMIES[id],B.elv,{hp:B.ehp}); }); B.foes.forEach(function(f,i){ f.eid=B.waves[B.wave][i]; }); B.alive('h').forEach(function(h){ var x=h.def.pas.openFx; if(x)B.foes.forEach(function(f){ for(var k in x)B.addSt(f,k,x[k]); }); }); };
 P.p=function(u){ return clamp(.5+u.nerv/100+(u.side==='h'?this.g('luck')+(u.def.pas.luck||0):0),.05,.95); };
 P.skill=function(h,ord){ return ord.k==='sp'?h.def.sp:h.def.sk[h.hand[ord.i]]; };
 P.canSp=function(h){ var c=h.def.sp.cost,used={}; var B=this;

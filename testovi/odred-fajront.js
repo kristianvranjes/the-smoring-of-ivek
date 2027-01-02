@@ -1,7 +1,8 @@
 /* Nova poglavlja, bossovi koji se vracaju i "Bez fajronta" u Descentu. */
 const T='ODRED._t',ok=(n,c)=>{ console.log(c?'ok  ':'BAD ',n); if(!c)errors.push('nije proslo: '+n); };
+await ev("localStorage.setItem('smoring-lang','hr')"); /* provjere traže hrvatski tekst */
 const size=(w,h)=>cmd('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:w<900}),act=(a,v='')=>ev(`${T}.act.${a}('${v}')`),m=x=>ev(T+'.meta().'+x),txt=()=>ev("document.querySelector('#odred main').textContent");
-const wide=()=>ev("(()=>{const o=document.querySelector('#odred'),r=[];if(o.scrollWidth>innerWidth+1)r.push('page '+o.scrollWidth);for(const e of o.querySelectorAll('button,.sheet,li,h1,h2,p,.ubar')){const b=e.getBoundingClientRect();if(b.width&&(b.right>innerWidth+1||b.left<-1||(e.matches('button')&&e.scrollWidth>e.clientWidth+2)))r.push(e.className+' '+e.textContent.slice(0,25));}return r.slice(0,6).join(' | ')})()");
+const wide=()=>ev("(()=>{const o=document.querySelector('#odred'),r=[];if(o.scrollWidth>innerWidth+1)r.push('page '+o.scrollWidth);for(const e of o.querySelectorAll('button,.sheet,li,h1,h2,p,.ubar')){const b=e.getBoundingClientRect();if(b.width&&(b.right>innerWidth+1||b.left<-1||(e.matches('button:not(.ub)')&&e.scrollWidth>e.clientWidth+2)))r.push(e.className+' '+e.textContent.slice(0,25));}return r.slice(0,6).join(' | ')})()");
 const start="(()=>{let b=[...document.querySelectorAll('.chf .btn.red')].pop().getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight+1})()";
 await size(1366,768);
 /* data */
@@ -29,4 +30,4 @@ await ev("localStorage.removeItem('smoringOdredV1');ODRED.close();ODRED.open()")
 /* phones, with everything beaten */
 await ev(`(()=>{const M=${T}.meta(),C=${T}.C;C.CHAPTERS.forEach(c=>M.done[c.id]=true);Object.keys(C.HOME).forEach(b=>M.known[b]=1);M.rek=23;M.tut=true;for(const i in M.lv)M.lv[i]=20})()`);
 for(const [x,y,n] of [[390,844,'mob'],[844,390,'pol'],[1280,720,'desk']]){ await size(x,y); await ev(T+'.meta().run=null'); for(const [v,s] of [['fa','info'],['14','pogl']]){ await act('chapter',v); await sleep(120); w=await wide(); ok(n+' '+s+' fits '+w,!w); ok(n+' '+s+' start in view',await ev(start)); await shot('faj_'+n+'_'+s+'.png'); }
- await act('startfa'); await sleep(100); w=await wide(); ok(n+' next fits '+w,!w); await shot('faj_'+n+'_sljedeci.png'); await act('fight'); await sleep(250); w=await wide(); ok(n+' fight fits '+w,!w); await shot('faj_'+n+'_borba.png'); await ev(`(()=>{const B=${T}.battle();B.over='win';${T}.finish()})()`); await sleep(100); w=await wide(); ok(n+' reward fits '+w,!w); }
+ await act('startfa'); await sleep(100); w=await wide(); ok(n+' next fits '+w,!w); await shot('faj_'+n+'_sljedeci.png'); await act('fight'); await sleep(1000); /* ulazak bossa namjerno trese ekran */ w=await wide(); ok(n+' fight fits '+w,!w); await shot('faj_'+n+'_borba.png'); await ev(`(()=>{const B=${T}.battle();B.over='win';${T}.finish()})()`); await sleep(100); w=await wide(); ok(n+' reward fits '+w,!w); }

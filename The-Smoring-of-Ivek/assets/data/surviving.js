@@ -3359,7 +3359,7 @@ function foodConfetti(){
   if(REDUCED)return '';
   var foods=['🥟','🍖','🧀','🍞','🥐','🍗','🌶','🧅'],html='';
   for(var i=0;i<28;i++)
-    html+='<span class="survConfetti" style="left:'+rnd(1,97).toFixed(1)+'%;font-size:'+irnd(18,34)
+    html+='<span class="survConfetti" style="left:'+rnd(1,84).toFixed(1)+'%;font-size:'+irnd(18,34)
       +'px;animation-duration:'+rnd(2.4,4.4).toFixed(2)+'s;animation-delay:'+rnd(0,1.4).toFixed(2)+'s">'+pick(foods)+'</span>';
   return html;
 }
