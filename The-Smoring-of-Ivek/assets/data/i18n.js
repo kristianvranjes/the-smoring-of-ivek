@@ -2523,6 +2523,11 @@ function capLike(src,en){
   return en;
 }
 var cacheEN={},cacheHR={},cacheN=0;
+function pamti(cache,s,out){
+  if(cacheN++>6000){cacheEN={};cacheHR={};cacheN=0;}
+  return cache[s]=out;
+}
+function vrati(out,held){return out.replace(/\uE000(\d+)\uE001/g,function(m,n){return held[+n];});}
 function hrContext(s){
   if(/[čćđšžČĆĐŠŽ]/.test(s))return true;
   var hits=0,func=0,m,re=/[A-Za-zČĆĐŠŽčćđšž]+/g;
@@ -2549,18 +2554,91 @@ function tidy(out){
   return out.replace(/ {2,}/g,' ').replace(/ ([,.;:!?%)\]])/g,'$1').replace(/([(\[]) /g,'$1')
             .replace(/^ +/,' ').replace(/ +$/,' ');
 }
+/* ---------- cijeli tekstovi (prijevod.js) ----------
+   Prvo se traže cijele rečenice i njihovi dijelovi, najdulji prvi. Brojevi se
+   usporedbom preskaču i prepisuju redom. Riječ po riječ ide samo kratak ostatak. */
+var SLOVO=/[A-Za-zČĆĐŠŽčćđšž]/,BROJ=/\d+/g,RUB=4;
+function sazmi(s){return s.replace(BROJ,'\uE002').toLowerCase();}
+function popis(list,fraze){
+  var ix={};
+  list.concat(fraze).forEach(function(p){
+    var k=sazmi(p[0]),a=p[0].match(BROJ)||[],b=p[1].match(BROJ)||[],h=k.slice(0,RUB);
+    (ix[h]=ix[h]||[]).push({k:k,src:p[0],out:p[1],nums:a.join(),
+      isti:a.length===b.length&&a.slice().sort().join()===b.slice().sort().join()&&a.join()===b.join(),
+      rijeci:(p[0].match(/[A-Za-zČĆĐŠŽčćđšž]+/g)||[]).length});
+  });
+  for(var h in ix)ix[h].sort(function(a,b){return b.k.length-a.k.length;});
+  return ix;
+}
+var P=window.PRIJEVOD||{en:[],hr:[]},dulje=function(p){return p[0].indexOf(' ')>0;};
+/* Tekst koji je već na traženom jeziku ostaje kakav jest. */
+var ostaje=function(p){return [p[0],p[0]];};
+var IX_EN=popis(P.en,P.hr.map(ostaje).concat(PHRASES.filter(dulje)));
+var IX_HR=popis(P.hr,P.en.map(ostaje).concat(PHRASES.map(function(p){return [p[1],p[0]];}).filter(dulje)));
+/* Jedna riječ iz prijevod.js vrijedi i za kratke ostatke i ima prednost pred starim rječnikom. */
+var MOJE={};
+function dodaj(list,u){list.forEach(function(p){
+  var k=p[0].toLowerCase();
+  if((p[0]===p[1]&&u===WORDS)||!/^[a-zčćđšž]+$/.test(k))return;
+  MOJE[k]=1;u[k]=p[1]===p[1].toUpperCase()?p[1].toLowerCase():p[1][0].toLowerCase()+p[1].slice(1);
+});}
+dodaj(P.en,WORDS);dodaj(P.hr,REV);
+function rijeci(s){return (s.replace(/\uE000\d+\uE001/g,' ').match(/[A-Za-zČĆĐŠŽčćđšž]+/g)||[]).length;}
+/* Popis po prvim slovima: kraći ključ stoji pod cijelom svojom duljinom. */
+function kandidati(ix,t){
+  var o=[];for(var r=RUB;r>0;r--)if(t.length>=r&&ix[t.slice(0,r)])o=o.concat(ix[t.slice(0,r)]);
+  return o;
+}
+/* Vraća tekst s oznakama umjesto poznatih dijelova, ili null kad je nepoznat ostatak predug. */
+function cijeli(s,ix,held){
+  var nums=s.match(BROJ)||[],t=s.replace(BROJ,'\uE002'),low=t.toLowerCase(),out='',i=0,n=0,puno=0;
+  var a=t.search(/[A-Za-zČĆĐŠŽčćđšž\uE002]/),b=t.length;
+  while(b>0&&!/[A-Za-zČĆĐŠŽčćđšž\uE002]/.test(t[b-1]))b--;
+  while(i<t.length){
+    var kod=t[i]==='S'&&/^SMORING-\S+/.exec(t.slice(i)); /* seed i kod spremanja se ne prevode */
+    if(kod){out+='\uE000'+held.length+'\uE001';held.push(kod[0].replace(/\uE002/g,function(){return nums[n++];}));i+=kod[0].length;continue;}
+    var hit=null,l=(i&&SLOVO.test(t[i-1])&&SLOVO.test(t[i]))?null:kandidati(ix,low.substr(i,RUB));
+    for(var j=0;l&&j<l.length;j++){
+      var p=l[j],e=i+p.k.length;
+      if(low.substr(i,p.k.length)!==p.k||(SLOVO.test(t[e]||'')&&SLOVO.test(t[e-1])))continue;
+      if(p.rijeci<2&&!/\uE002/.test(p.k)&&(i>a||e<b))continue; /* jedna riječ vrijedi samo kad je cijeli tekst */
+      var c=(p.k.match(/\uE002/g)||[]).length,moji=nums.slice(n,n+c);
+      /* isti tekst: prednost ima onaj s točnim brojevima, pa s istim velikim slovima */
+      var izv=t.substr(i,p.k.length),bod=-1;
+      for(var q=j;q<l.length&&l[q].k.length===p.k.length;q++){
+        var x=l[q],tocno=moji.join()===x.nums;
+        if(x.k!==p.k||!(tocno||x.isti))continue;
+        var n2=(tocno?2:0)+(x.src.replace(BROJ,'\uE002')===izv?1:0);
+        if(n2>bod){bod=n2;hit=x;}
+      }
+      if(hit)break;
+    }
+    if(hit){
+      var m=t.substr(i,hit.k.length).replace(/\uE002/g,function(){return nums[n++];}),y=0,src=m.match(BROJ)||[];
+      var v=hit.isti?hit.out.replace(BROJ,function(){return src[y++];}):hit.out;
+      out+='\uE000'+held.length+'\uE001';
+      held.push(m.replace(BROJ,'')===hit.src.replace(BROJ,'')?v:phraseCase(m,v));
+      puno+=hit.rijeci;i+=hit.k.length;
+    }else{out+=t[i]==='\uE002'?nums[n++]:t[i];i++;}
+  }
+  var ostalo=rijeci(out.replace(/[A-Za-zČĆĐŠŽčćđšž]+/g,function(w){return MOJE[w.toLowerCase()]?'':w;}));
+  return ostalo>Math.max(3,puno)?null:out;
+}
 function translateEN(s){
   if(typeof s!=='string'||!s)return s;
   var c=cacheEN[s];if(c!==undefined)return c;
   var exact=EXACT_EN[s.trim()];
   if(exact!==undefined){var r=s.replace(s.trim(),exact);cacheEN[s]=r;return r;}
-  var out=s,ctx=hrContext(s),enCtx=enContext(s),changed=false,held=[];
+  var held=[],out=cijeli(s,IX_EN,held),changed=held.length>0;
+  if(out===null)return pamti(cacheEN,s,s);
+  if(!rijeci(out))return pamti(cacheEN,s,vrati(out,held));
+  var ctx=hrContext(s),enCtx=enContext(s);
   /* Plain English source stays English ("The rat is sad" is not
      "The war is now"): phrase entries like rat->war must not fire. */
-  if(!ctx&&enCtx){cacheEN[s]=s;return s;}
+  if(!ctx&&enCtx)return pamti(cacheEN,s,vrati(out,held));
   for(var i=0;i<phraseRes.length;i++){
     var p=phraseRes[i];
-    if(p.hr==='Da'||p.hr==='Ne')continue;
+    if(p.hr==='Da'||p.hr==='Ne'||MOJE[p.hr.toLowerCase()])continue;
     /* Single ambiguous words go through the word layer (context-gated),
        not phrases, unless the whole string is that word ("Meni" button). */
     if(p.hr.indexOf(' ')<0&&AMBIG[p.hr.toLowerCase()]&&s.trim()!==p.hr)continue;
@@ -2593,11 +2671,8 @@ function translateEN(s){
     changed=true;
     return capLike(w,en);
   });
-  if(held.length)out=out.replace(/\uE000(\d+)\uE001/g,function(m,n){return held[+n];});
   if(changed)out=tidy(out);
-  if(cacheN++>6000){cacheEN={};cacheHR={};cacheN=0;}
-  cacheEN[s]=out;
-  return out;
+  return pamti(cacheEN,s,vrati(out,held));
 }
 function translateHR(s){
   if(typeof s!=='string'||!s)return s;
@@ -2606,11 +2681,12 @@ function translateHR(s){
   if(exact!==undefined){var r=s.replace(s.trim(),exact);cacheHR[s]=r;return r;}
   /* Croatian source stays Croatian ("Rat je gotov" is not "Štakor..."):
      reverse phrases like Rat->Štakor must not fire on it. */
-  if(hrContext(s)&&!enContext(s)){cacheHR[s]=s;return s;}
-  var out=s,held=[],changed=false;
+  var held=[],out=cijeli(s,IX_HR,held),changed=held.length>0;
+  if(out===null)return pamti(cacheHR,s,s);
+  if(!rijeci(out)||(hrContext(s)&&!enContext(s)))return pamti(cacheHR,s,vrati(out,held));
   for(var i=0;i<revPhraseRes.length;i++){
     var p=revPhraseRes[i];
-    if(p.en==='Yes'||p.en==='No')continue;
+    if(p.en==='Yes'||p.en==='No'||MOJE[p.en.toLowerCase()])continue;
     /* "on" the preposition is "na", not the toggle label "Uključeno";
        function words go through REV_FUNC unless they are the whole
        string (a toggle button reading exactly "On"). */
@@ -2642,11 +2718,8 @@ function translateHR(s){
       return capLike(w,hr);
     });
   }
-  if(held.length)out=out.replace(/\uE000(\d+)\uE001/g,function(m,n){return held[+n];});
   if(changed)out=tidy(out);
-  if(cacheN++>6000){cacheEN={};cacheHR={};cacheN=0;}
-  cacheHR[s]=out;
-  return out;
+  return pamti(cacheHR,s,vrati(out,held));
 }
 function tr(s){return lang()==='hr'?translateHR(s):translateEN(s);}
 
@@ -2667,10 +2740,21 @@ try{
 }catch(e){}
 
 /* ---------- DOM sweep + observer (microtask: before paint) ---------- */
+/* Prijevod mijenja visinu teksta nakon crtanja; bez ovoga preglednik pri svakom osvježenju malo pomakne skrol. */
+var sidro=document.createElement('style');sidro.textContent='*{overflow-anchor:none}';document.head.appendChild(sidro);
 var ATTRS=['title','aria-label','placeholder','alt'];
 var sweeping=false,lastOut=(typeof WeakMap!=='undefined')?new WeakMap():null;
-function remember(node,val){if(lastOut)lastOut.set(node,val);}
-function remembered(node,val){return lastOut&&lastOut.get(node)===val;}
+/* Uz prijevod se pamti izvornik, da promjena jezika krene od njega, a ne od prijevoda. */
+function prevedi(node,mjesto,v){
+  var r=lastOut&&lastOut.get(node);
+  if(lastOut&&!r)lastOut.set(node,r={});
+  r=r||{};
+  var z=r[mjesto];
+  if(z&&z.out===v&&z.lang===lang())return v;
+  var src=z&&z.out===v?z.src:v;
+  r[mjesto]={src:src,out:tr(src),lang:lang()};
+  return r[mjesto].out;
+}
 function sweepNode(node){
   if(!node)return;
   /* Descent je pisan na hrvatskom: bez ovoga kartica "Put" postane "Stavi" */
@@ -2680,7 +2764,7 @@ function sweepNode(node){
     var p=node.parentNode;
     if(p&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)){
       var v=node.nodeValue;
-      if(!remembered(node,v)){var nv=tr(v);remember(node,nv);if(nv!==v)node.nodeValue=nv;}
+      var nv=prevedi(node,'t',v);if(nv!==v)node.nodeValue=nv;
     }
     return;
   }
@@ -2688,7 +2772,7 @@ function sweepNode(node){
   if(/^(SCRIPT|STYLE)$/.test(node.nodeName))return;
   for(var i=0;i<ATTRS.length;i++){
     var a=node.getAttribute&&node.getAttribute(ATTRS[i]);
-    if(a){var na=tr(a);if(na!==a)node.setAttribute(ATTRS[i],na);}
+    if(a){var na=prevedi(node,ATTRS[i],a);if(na!==a)node.setAttribute(ATTRS[i],na);}
   }
   var walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT,null,false),n,list=[];
   while((n=walker.nextNode()))list.push(n);
@@ -2698,7 +2782,7 @@ function sweepNode(node){
     for(var j=0;j<els.length;j++){
       for(var k=0;k<ATTRS.length;k++){
         var av=els[j].getAttribute(ATTRS[k]);
-        if(av){var nav=tr(av);if(nav!==av)els[j].setAttribute(ATTRS[k],nav);}
+        if(av){var nav=prevedi(els[j],ATTRS[k],av);if(nav!==av)els[j].setAttribute(ATTRS[k],nav);}
       }
     }
   }
@@ -2706,7 +2790,7 @@ function sweepNode(node){
 function sweepAll(){
   if(sweeping||!document.body)return;
   sweeping=true;
-  try{sweepNode(document.body);if(document.title)document.title=tr(document.title);}catch(e){}
+  try{sweepNode(document.body);if(document.title)document.title=prevedi(document,'t',document.title);}catch(e){}
   sweeping=false;
 }
 var obs=null;
@@ -2730,13 +2814,10 @@ function watch(){
 sweepAll();watch();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){sweepAll();watch();});
 /* Language toggle re-sweeps everything (lessons toggle + SMORING_LANG.set).
-   The remembered-node map MUST reset too: without it every already-swept
-   text node was skipped, so switching EN->HR left the visible screen
-   English (and HR->EN left it Croatian) until the game re-rendered. */
+   prevedi() sees the other language and starts again from the source text. */
 var lastLang=lang();
 function langChanged(){
   lastLang=lang();cacheEN={};cacheHR={};
-  lastOut=(typeof WeakMap!=='undefined')?new WeakMap():null;
   sweepAll();
 }
 setInterval(function(){if(lang()!==lastLang)langChanged();},400);

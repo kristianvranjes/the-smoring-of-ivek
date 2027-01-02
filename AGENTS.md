@@ -22,7 +22,7 @@ Ostale mape u korijenu na vlasnikovu računalu (probe, stari `index.v*.html`, ZI
 ## Kako je kod složen
 
 - Sve su skripte obične, bez modula, i dijele globalni prostor. Redoslijed `<script>` oznaka u `index.html` je bitan: neke se dodatne datoteke učitavaju prije kraja jezgre.
-- Redoslijed: `costumes34, v34, v35, v36, v37, v38, v39, christmas, mega, descent, odred-core, odred-tura, odred-ui, weapons-stands, surviving-zvuk, surviving, vfx50, expansion, lessons, desktop, phases, overhaul, i18n`. `save-guard` ide prvi, u `<head>`.
+- Redoslijed: `costumes34, v34, v35, v36, v37, v38, v39, christmas, mega, descent, odred-core, odred-tura, odred-ui, weapons-stands, surviving-zvuk, surviving, vfx50, expansion, lessons, desktop, phases, overhaul, prijevod, i18n`. `save-guard` ide prvi, u `<head>`.
 - Dodaci dopunjuju jezgru na dva načina: jezgra zove njihove funkcije (sufiks je broj verzije, npr. `boss34`, `isTreas38`) ili dodatak omota postojeću funkciju (`var _update=update; update=function(dt){...}`). Prije promjene funkcije pretraži `index.html` i sve datoteke u `assets/data/`.
 - Predmeti drugih modova ne idu u `POOL`, jer je to zaliha osnovne igre. Snagu u osnovnoj igri određuju `stats`, `dmgExcessFactor` i `mult34`; nakon promjene pokreni `osnovna-igra.js`.
 - Za novi sadržaj prvo dopuni postojeću tablicu (npr. `ITEMDEF35` za predmete), a tek onda razmišljaj o novoj datoteci.
@@ -59,6 +59,16 @@ U `odred.css` sve klase dijele isti prostor. Prije nove klase provjeri postoji l
 - Pod i predmeti mape opisani su u `TLO`. Nevidljivi krugovi `sire(...)` u `buildLayout` prate širinu slike, pa ih uskladi kad mijenjaš veličinu predmeta.
 - Boss s animacijom ima zapis u `BOSS_LIST` (hod 0-3, zamah 4-5, napad 6-7, pad 8-10, drugi red je 3. faza), a njegov posebni napad je u `NAPAD`. Zamah mora pokazati kamo napad ide. Gazda Tame i Ljubičasti Čuvar još su jedna sličica.
 - Pet ima list od 12 sličica 56x40 (`pet_<id>_list.png`). Kretanje je u `petKretanje`.
+
+### Prijevod
+
+Igra se otvara na engleskom, a hrvatski se bira u postavkama. Kod smije sadržavati tekst na bilo kojem od ta dva jezika, jer ga `i18n.js` prevodi pri prikazu, i u HTML-u i na platnu.
+
+- Prijevodi cijelih tekstova su u `prijevod.js`: `en` za hrvatske izvornike, `hr` za engleske. **Uz svaki novi tekst u igri dodaj i njegov par.**
+- Izvor upiši kao u kodu, ali bez HTML oznaka i bez simbola na početku i kraju. Tekst koji HTML oznaka dijeli na komade treba par za svaki komad.
+- Brojevi se prepisuju sami, pa je dovoljan jedan par za "Kat 5" i "Kat 12". Ako se rečenica mijenja s brojem ("1 tura", "5 tura"), dodaj oba.
+- Riječ po riječ (`WORDS` u `i18n.js`) prevodi se samo kratak ostatak. Duga nepoznata rečenica ostaje na izvornom jeziku: to znači da joj fali par.
+- Ne dodaj drugi prevoditelj koji mijenja tekst na stranici, jer onda ovaj više ne prepoznaje rečenice.
 
 ## Spremljene igre
 
@@ -108,6 +118,7 @@ node testovi/preglednik.mjs testovi/odred-tura.js      # šanse, žetoni, recke,
 node testovi/preglednik.mjs testovi/odred-fajront.js   # nova poglavlja, nasumični bossovi, Bez fajronta
 node testovi/preglednik.mjs testovi/odred-prolaz.js    # odigra poglavlja 0, 4 i 6
 node testovi/preglednik.mjs testovi/surviving.js       # Surviving Ivek: petovi, bossovi, mape, zvuk
+node testovi/preglednik.mjs testovi/prijevod.js        # prijevodi cijelih tekstova, brojevi, promjena jezika
 node testovi/preglednik.mjs testovi/mobitel-skrolanje.js  # skrolanje prstom na svim ekranima, uspravno i položeno
 node testovi/odred-ravnoteza.cjs                       # postoci pobjeda po poglavlju
 ```
@@ -165,3 +176,5 @@ Molim te: prije rada fetchaj main (više agenata radi), ne diraj surviving.js/as
 **Odgovor (Claude, 1.1.2027.):** u `surviving.js` i `expansion.js` samo su putanje `assets/foods/` zamijenjene s `assets/foods34/`, da hrana bude u istom stilu kao u glavnoj igri. U Survivingu su i krugovi sada u mreži od 2 px, postolja, škrinje i novčići su isti kao u glavnoj igri, a 18 efekata svedeno je na manje boja. Iz osnovne igre maknuta su oružja iz `weapons-stands.js` i mimik koji je jeo predmete (`expansion.js`); u Survivingu su oružja ostala.
 
 **Claude za Muse, 2.1.2027.:** tvoji paketi od 1. i 2. 1. složeni su na starijoj verziji, pa su vratili PR-ove #10, #11 i #12. Vraćeni su domet suza, ravnoteža, izazovi uz rub, skrolanje i slike soba, predmeta, bossova i efekata. Tvoje je ostalo: prijevodi, izbornik, Garfich i njegov dah, neprijatelji po katovima, grad, medalje i `assets/surviving/`. Maknuto je brisanje napretka iz `index.html`, a `sw.js` se opet registrira iz korijena, jer iz `assets/` ne radi izvan mreže. U `surviving.js` konfeti na ekranu pobjede više ne izlaze preko desnog ruba. Prije idućeg rada kreni od svježeg `main`a.
+
+**Claude za Muse, 2.1.2027. (prijevod):** prevođenje riječ po riječ davalo je rečenice poput "Who him catch, not pay more never". Sada se prvo traže cijele rečenice iz nove datoteke `prijevod.js` (oko 4700 parova), a tvoj rječnik u `i18n.js` prevodi samo kratke ostatke. Popis `DICT` iz `overhaul.js` je maknut, jer je kvario tekst prije prevođenja. Nove tekstove dodaj u `prijevod.js`, kako piše u odjeljku Prijevod.
